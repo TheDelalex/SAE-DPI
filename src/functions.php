@@ -1,16 +1,28 @@
 <?php
-require("connexion_DB.php");
-session_start();
+/**
+* Page contenant toutes les fonctions du site
+* @version 1.5
+* @author Thomas Sandra <Thomas.Sandra@uphf.fr>
+*/
+require("connexion_DB.php"); // importation de la base de données
+session_start(); // commencement de la session
 
+/**
+* Fonction de connexion utilisateur
+* @version 1.0
+* @author Thomas Sandra <Thomas.Sandra@uphf.fr>
+*/
 function checkConnection($mail, $password, $db): void
 {
     $errorMessage = "";
     if($mail != null && $password != null) {
+        // selection des utilisateurs correspondant au mail et au mot de passe
         $selectUser = $db->prepare("SELECT * FROM utilisateur where mail = ? and mdp = ?");
         $selectUser->execute(array($mail, $password));
         $userExist = $selectUser->rowCount();
 
         if($userExist == 1) {
+            // entrée des données utilisateur dans la session en cours
             $userInfo = $selectUser->fetch();
             $_SESSION['idUtil'] = $userInfo['idUtil'];
             $_SESSION['prenom'] = $userInfo['prenom'];
@@ -19,7 +31,7 @@ function checkConnection($mail, $password, $db): void
             $_SESSION['mail'] = $userInfo['mail'];
             $_SESSION['mdp'] = $userInfo['mdp'];
 
-            header('Location: accueil.php');
+            header('Location: accueil.php'); // redirection vers la page d'accueil du site
         } else {
             $errorMessage = "Veuillez vérifier votre email ou votre mot de passe.";
         }
@@ -29,17 +41,34 @@ function checkConnection($mail, $password, $db): void
     echo $errorMessage;
 }
 
+/**
+* fonction de validation de mot de passe
+* @version 1.0
+* @author Thomas Sandra <Thomas.Sandra@uphf.fr>
+*/
 function checkPassword($password, $confirmPassword) {
-    return $password == $confirmPassword; //&& preg_match('/(?=.*[a-z])(?=.*[A-Z])(?=.*\d)', $password);
+    return $password == $confirmPassword;
+    // ajouter la vérification de 8 caractères, d'une majuscule, d'une minuscule et d'un digit minimum
 }
 
+/**
+* fonction de vérification de l'email
+* @version 1.0
+* @author Thomas Sandra <Thomas.Sandra@uphf.fr>
+*/
 function checkEmail($mail,$db) {
     $selectMail = $db->prepare("SELECT * FROM utilisateur where mail = ?");
     $selectMail->execute(array($mail));
     $mailExist = $selectMail->rowCount();
     return $mailExist == 0;
+    // ajouter la vérification du '@'
 }
 
+/**
+* fonction d'inscription utilisateur
+* @version 2.0
+* @author Thomas Sandra <Thomas.Sandra@uphf.fr>
+*/
 function inscription($surname, $name, $role, $mail, $password, $confirmPassword, $db): void
 {
     $errorMessage = "";
