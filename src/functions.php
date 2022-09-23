@@ -48,14 +48,15 @@ function checkConnection($mail, $password, $db): void
 * @author Alexandre Delloue <alexandre.delloue@uphf.fr>
 */
 function checkPassword($password, $confirmPassword) {
-    $checkMajuscule = preg_match('@[A-Z]@', $password); //On vérifie si un caractère en maj entre a et z est present
-    $checkMinuscule = preg_match('@[a-z]@', $password);
+    $checkMinuscule = preg_match('@[a-z]@', $password); //Vérifier si un caractère entre a et z est présent
     $chiffre = preg_match('@[0-9]@', $password);
 
-    if (!$checkMajuscule || !$checkMinuscule || !$chiffre || strlen($password) < 8 || $password != $confirmPassword) {
+    if (!$checkMinuscule || !$chiffre || strlen($password) < 8 || $password != $confirmPassword) {
+        echo "passeword faux";
         return false;
     }
     else {
+        echo "password true";
         return true;
     }
 }
@@ -70,10 +71,11 @@ function checkEmail($mail,$db) {
     $selectMail = $db->prepare("SELECT * FROM utilisateur where mail = ?");
     $selectMail->execute(array($mail));
     $mailExist = $selectMail->rowCount();
-    echo strpos($mail, "@");
     if ((strpos($mail, "@") !== false) && ($mailExist == 0)) {
+        echo "email true";
         return true;     
     }
+    echo "email false";
     return false;
 }
 
