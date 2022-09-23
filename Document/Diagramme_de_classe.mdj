@@ -1082,13 +1082,30 @@
 											"height": 13,
 											"text": "+date: date",
 											"horizontalAlignment": 0
+										},
+										{
+											"_type": "UMLAttributeView",
+											"_id": "AAAAAAGDad8vp9m5TgQ=",
+											"_parent": {
+												"$ref": "AAAAAAGDXzSHYmj3/Qw="
+											},
+											"model": {
+												"$ref": "AAAAAAGDad8vjdm2IrE="
+											},
+											"font": "Arial;13;0",
+											"left": 245,
+											"top": 739,
+											"width": 151,
+											"height": 13,
+											"text": "+objet: text",
+											"horizontalAlignment": 0
 										}
 									],
 									"font": "Arial;13;0",
 									"left": 240,
 									"top": 689,
 									"width": 161,
-									"height": 53
+									"height": 68
 								},
 								{
 									"_type": "UMLOperationCompartmentView",
@@ -1101,7 +1118,7 @@
 									},
 									"font": "Arial;13;0",
 									"left": 240,
-									"top": 742,
+									"top": 757,
 									"width": 161,
 									"height": 10
 								},
@@ -3547,9 +3564,9 @@
 										"$ref": "AAAAAAGDaVRQHHdxxQM="
 									},
 									"font": "Arial;13;0",
-									"left": 650,
+									"left": 649,
 									"top": 680,
-									"width": 5.05908203125,
+									"width": 6.5,
 									"height": 13,
 									"alpha": 0.5235987755982988,
 									"distance": 25,
@@ -4325,6 +4342,15 @@
 							},
 							"name": "date",
 							"type": "date"
+						},
+						{
+							"_type": "UMLAttribute",
+							"_id": "AAAAAAGDad8vjdm2IrE=",
+							"_parent": {
+								"$ref": "AAAAAAGDXzSHYWjvfHU="
+							},
+							"name": "objet",
+							"type": "text"
 						}
 					]
 				},
