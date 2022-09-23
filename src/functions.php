@@ -43,25 +43,38 @@ function checkConnection($mail, $password, $db): void
 
 /**
 * fonction de validation de mot de passe
-* @version 1.0
+* @version 2.0
 * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
+* @author Alexandre Delloue <alexandre.delloue@uphf.fr>
 */
 function checkPassword($password, $confirmPassword) {
-    return $password == $confirmPassword;
-    // ajouter la vérification de 8 caractères, d'une majuscule, d'une minuscule et d'un digit minimum
+    $checkMajuscule = preg_match('@[A-Z]@', $password); //On vérifie si un caractère en maj entre a et z est present
+    $checkMinuscule = preg_match('@[a-z]@', $password);
+    $chiffre = preg_match('@[0-9]@', $password);
+
+    if (!$checkMajuscule || !$checkMinuscule || !$chiffre || strlen($password) < 8 || $password != $confirmPassword) {
+        return false;
+    }
+    else {
+        return true;
+    }
 }
 
 /**
 * fonction de vérification de l'email
-* @version 1.0
+* @version 2.0
 * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
+* @author Alexandre Delloue <alexandre.delloue@uphf.fr>
 */
 function checkEmail($mail,$db) {
     $selectMail = $db->prepare("SELECT * FROM utilisateur where mail = ?");
     $selectMail->execute(array($mail));
     $mailExist = $selectMail->rowCount();
-    return $mailExist == 0;
-    // ajouter la vérification du '@'
+    echo strpos($mail, "@");
+    if ((strpos($mail, "@") !== false) && ($mailExist == 0)) {
+        return true;     
+    }
+    return false;
 }
 
 /**
