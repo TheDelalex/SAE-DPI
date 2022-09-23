@@ -5,7 +5,8 @@
 	<title>Messagerie</title>
 </head>
 <body>
-<a href="">Nouveau message</a>
+<a href="accueil.php">Accueil</a>
+<a href="message.php">Nouveau message</a>
 <?php 
 session_start();
 
@@ -26,6 +27,7 @@ $liste = $listederoulante->fetch();
 $mail= $db-> prepare("SELECT DISTINCT idMail,Destinataire,Expediteur,date FROM Mail WHERE idUtil=Destinaire AND idUtil=Expediteur");
 $mail->execute();
 $mails=$mail->fetch();
+
 
  ?>
 
