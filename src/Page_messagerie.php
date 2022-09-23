@@ -9,6 +9,13 @@
 <?php 
 session_start();
 
+
+/**
+* Requêtes sql pour la messagerie
+* @version 1.1
+* @author Anthony WILLIAME
+*/
+
 //requête pour la liste déroulante
 
 $listederoulante =$db-> prepare("SELECT mail FROM Utilisateur");
