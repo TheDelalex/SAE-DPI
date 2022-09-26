@@ -96,15 +96,20 @@ function inscription($surname, $name, $role, $mail, $password, $confirmPassword,
             header("Location: connexion.php");
         } else {
             $errorMessage = "Une erreur est survenue. Faites attention à bien entrer les bonnes informations. N'oubliez
-            pas de mettre au moins une majuscule, une minuscule et un chiffre";
+            pas de mettre au moins une majuscule, une minuscule et un chiffre et surtout 8 caractères.";
         }
     } else {
         $errorMessage = "Une erreur est survenue. Faites attention à bien entrer les bonnes informations. N'oubliez pas
-        de mettre au moins une majuscule, une minuscule et un chiffre";
+        de mettre au moins une majuscule, une minuscule et un chiffre et surtout 8 caractères.";
     }
     echo $errorMessage;
 }
 
+/**
+* fonction de réinitialisation du mot de passe utilisateur
+* @version 1.0
+* @author Thomas Sandra <Thomas.Sandra@uphf.fr>
+*/
 function reinitialiser($mail,$password, $confirmPassword, $db): void {
     $errorMessage = "";
     if ($password != null && $confirmPassword != null && checkPassword($password, $confirmPassword)) {
