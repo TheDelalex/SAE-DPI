@@ -14,6 +14,9 @@ session_start();
 <form method="post">
     <input type="radio" id="1" name="role" value="1">Étudiant
     <input type="radio" id="2" name="role" value="2">Professeur
+    <?php if($_POST['role'] == 2): ?>
+    <p>Entrez le code professeur : <input type="password" name="code" /></p>
+    <?php endif; ?>
     <p>Nom : <input type="text" name="nom"><br></p>
     <p>Prénom : <input type="text" name="prenom"><br></p>
     <p>Adresse email : <input type="text" name="email"></p>
