@@ -10,6 +10,17 @@ session_start();
     <meta charset="UTF-8">
 </head>
 <body>
-<p>Vous venez de recevoir un mail bla bla bla</p>
+<form method="POST">
+    <p>Veuillez entrer votre email : <input type="text" name="email"></p>
+    <input type="submit" name="submit" value="Réinitialiser">
+</form>
+<?php
+if(isset($_POST['submit'])) {
+    if($_POST['email'] != null) {
+        sendReinitialisationMail($_POST['email']);
+    } else {
+        echo "Réessayez en entrant votre email !";
+}
+?>
 </body>
 </html>
