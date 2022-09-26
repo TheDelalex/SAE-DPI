@@ -6,6 +6,14 @@
 */
 require("connexion_DB.php"); // importation de la base de données
 session_start(); // commencement de la session
+use PHPMailer\PHPMailer\PHPMailer;
+use PHPMailer\PHPMailer\SMTP;
+use PHPMailer\PHPMailer\Exception;
+error_reporting(0);
+
+require 'phpmailer/includes/PHPMailer.php';
+require 'phpmailer/includes/SMTP.php';
+require 'phpmailer/includes/Exception.php';
 
 /**
 * Fonction de connexion utilisateur
@@ -122,4 +130,34 @@ function reinitialiser($mail,$password, $confirmPassword, $db): void {
     }
     echo $errorMessage;
 }
+
+/**
+* Fonction d'envoie d'email pour réinitialiser le mot de passe utilisateur
+* @version 1.0
+* @author Thomas Sandra <Thomas.Sandra@uphf.fr>
+*/
+function sendReinitialisationMail($mail) {
+    $email = new PHPMailer();
+    $email->isSMTP();
+    $email->CharSet = "UTF-8";
+    $email->Host = "smtp.gmail.com";
+    $email->SMTPAuth = true;
+    $email->SMTPSecure = "tls";
+    $email->Port = "25";
+    $email->Username = $mail;
+    $email->Subject = "Réinitialisation du mot de passe";
+    $email->From = $mail;
+    $email->isHTML(true);
+    $message = n12br("Si vous voulez réinitialiser votre mot de passe, merci de suivre ce lien : http://localhost/SAE-DPI/src/reinitialisation.php.\nSi vous n'êtes pas à l'origine de la demande, prévenez le support technique.");
+    $email->Body = $message;
+    $email->AltBody = $message;
+    $email->addAddress($mail);
+    $email->addAddress("Admin.DPI@gmail.com");
+    
+    if(!$email->Send()) {
+        echo "Un problème technique est survenu !" . $email->ErrorInfo;
+    } else {
+        echo "Message envoyé !";
+    }
+}    
 ?>
