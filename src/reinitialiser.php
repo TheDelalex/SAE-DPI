@@ -11,8 +11,8 @@ session_start();
 </head>
 <body>
 <form method="POST">
-    <p>Veuillez entrer votre email : <input type="text" name="email"></p>
-    <input type="submit" name="submit" value="Réinitialiser">
+    <p>Veuillez entrer votre email : <input type="text" name="email" /></p>
+    <input type="submit" name="submit" value="Réinitialiser" />
 </form>
 <?php
 if(isset($_POST['submit'])) {
@@ -20,6 +20,7 @@ if(isset($_POST['submit'])) {
         sendReinitialisationMail($_POST['email']);
     } else {
         echo "Réessayez en entrant votre email !";
+    }
 }
 ?>
 </body>
