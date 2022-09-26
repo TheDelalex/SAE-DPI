@@ -24,7 +24,7 @@ session_start();
 
 <?php
 if(isset($_POST['inscrire'])) {
-    if($_POST['role'] == 2) {
+    if($_POST['role'] == "2") {
         echo "<form method='POST'><p>Veuillez entrer le Prof'Code : <input type='password' name='profCode' /><<input type='submit' name='envoyer' value='Envoyer' /></p></form>";
         if(isset($_POST['envoyer']) && $_POST['profCode'] == '589203') {
             $role = intval($_POST['role']);
