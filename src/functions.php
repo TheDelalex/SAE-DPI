@@ -158,6 +158,7 @@ function sendReinitialisationMail($mail) {
         echo "Un problème technique est survenu !" . $email->ErrorInfo;
     } else {
         echo "Message envoyé !";
+        $_SESSION['email'] = $mail;
     }
 }    
 ?>
