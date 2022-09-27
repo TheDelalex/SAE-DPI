@@ -137,32 +137,33 @@ function reinitialiser($mail,$password, $confirmPassword, $db): void {
 
 /**
 * Fonction d'envoie d'email pour réinitialiser le mot de passe utilisateur
-* @version 1.0
+* @version 1.1
 * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
 */
 function sendReinitialisationMail($mail) {
     $email = new PHPMailer();
-    $email->isSMTP();
-    $email->CharSet = "UTF-8";
-    $email->Host = "smtp.gmail.com";
-    $email->SMTPAuth = true;
-    $email->SMTPSecure = "tls";
-    $email->Port = "25";
-    $email->Username = $mail;
-    $email->Subject = "Réinitialisation du mot de passe";
-    $email->From = $mail;
-    $email->isHTML(true);
-    $message = n12br("Si vous voulez réinitialiser votre mot de passe, merci de suivre ce lien : http://localhost/SAE-DPI/src/reinitialisation.php.\nSi vous n'êtes pas à l'origine de la demande, prévenez le support technique.");
-    $email->Body = $message;
-    $email->AltBody = $message;
-    $email->addAddress($mail);
-    $email->addAddress("Admin.DPI@gmail.com");
-    
-    if(!$email->Send()) {
-        echo "Un problème technique est survenu !" . $email->ErrorInfo;
-    } else {
+    try {
+        $email->SMTPDebug = 1;
+        $email->isSMTP();
+        $email->CharSet = "UTF-8";
+        $email->Host = "smtp.gmail.com";
+        $email->SMTPAuth = true;
+        $email->SMTPSecure = "tls";
+        $email->Port = "25";
+        $email->Username = "relookmeuphf@gmail.com";
+        $email->Password = "Relookme123456789";
+        $email->Subject = "Réinitialisation du mot de passe";
+        $email->setFrom("sae.DPI@gmail.com", "Admin DPI");
+        $email->isHTML(true);
+        $message = "Si vous voulez réinitialiser votre mot de passe, merci de suivre ce lien : http://localhost/SAE-DPI/src/reinitialisation.php.\nSi vous n'êtes pas à l'origine de la demande, prévenez le support technique.";
+        $email->Body = $message;
+        $email->AltBody = $message;
+        $email->addAddress($mail);
+        $email->Send();
         echo "Message envoyé !";
         $_SESSION['email'] = $mail;
+    } catch (Exception $e) {
+        echo "Un problème technique est survenu !" . $e;
     }
 }  
 ?>
