@@ -36,23 +36,36 @@ $mail->execute(array($_SESSION['idUtil']));
 $mails=$mail->fetchAll();
 }
 ?>
+
+<!-- affichage d'un tableau qui contient les données du mail -->
 <table>
 	<tr>
 		<td><b>Objet</b></td>
 		<td><b>Date</b></td>
+		<td><b>Expéditeur</b></td>
 	</tr>
 	<?php foreach($mails as $maile): ?>
+		<?php $n = 0; ?>
 		<tr>
 			<td><?php echo $maile['objet'];?></a></td>
 			<td><?php echo $maile['date']; ?></td>
-		</target>
+			<td><?php echo $maile['expediteur'];?></td>
+			<td><form method="POST">
+				<input type="hidden" name="id" value=<?php echo $maile['idMail'] ?> />
+				<input type="submit" name="submit" value="Afficher le mail" />
+			</form></td>
 		</tr>
+		<?php $n += 1 ?>
 	<?php endforeach; ?>
 
 <?php 
 
 if(isset($_POST['retour'])){
 	header("Location: Page_messagerie.php");
+}
+if(isset($_POST['submit'])) {
+	$_SESSION['idMail'] = $_POST['id'];
+	header("Location: mail.php");
 }
 
  ?>
