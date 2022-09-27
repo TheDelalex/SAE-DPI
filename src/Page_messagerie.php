@@ -42,7 +42,11 @@ $mails=$mail->fetchAll();
 	<tr>
 		<td><b>Objet</b></td>
 		<td><b>Date</b></td>
-		<td><b>Expéditeur</b></td>
+		<?php if(isset($_POST['mail_envoye'])): ?>
+			<td><b>Destinataire</b></td>
+		<?php else: ?>
+			<td><b>Expéditeur</b></td>
+		<?php endif; ?>
 	</tr>
 	<?php foreach($mails as $maile): ?>
 		<?php $n = 0; ?>
