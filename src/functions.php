@@ -164,5 +164,5 @@ function sendReinitialisationMail($mail) {
         echo "Message envoyé !";
         $_SESSION['email'] = $mail;
     }
-}    
+}  
 ?>

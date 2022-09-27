@@ -28,16 +28,11 @@ if(isset($_POST['envoyer'])){
 	*/
 	
 	$findIdDestinataire= $db->prepare("SELECT * FROM utilisateur WHERE mail=?");
-	echo "1";
 	$findIdDestinataire->execute(array($_POST['destinataire']));
-	echo "2";
 	$idDestinataire=$findIdDestinataire->fetch();
 	//Ajout des valeurs dans la base de donnée
-	echo "3";
 	$insertMail = $db->prepare("INSERT INTO mail(objet,message,expediteur,destinataire) VALUES (?,?,?,?)");
-	echo "4";
      $insertMail->execute(array($_POST["objet"],$_POST["message"],$_SESSION["idUtil"],$idDestinataire["idUtil"]));
-     echo "5";
 	header("Location: Page_messagerie.php");
 }
 ?>
