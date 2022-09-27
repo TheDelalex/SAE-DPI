@@ -1,0 +1,48 @@
+.haut {
+  position: sticky;
+  background-color: #88A9E5;
+}
+
+.tete{
+  display: flex;
+  float: center;
+  height: 100px;
+  text-align: center;
+}
+
+body{
+  margin: 0
+}
+
+ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: cornflowerblue;
+}
+
+img{
+  vertical-align: top;
+}
+
+h1 {
+  margin-left: 450px;
+  text-align: center;
+  color: white;} 
+
+li {
+  float: left;
+}
+
+li a {
+  display: block;
+  color: white;
+  text-align: center;
+  padding: 14px 16px;
+  text-decoration: none;
+}
+
+li a:hover {
+  background-color: #6EAFF7;
+}
