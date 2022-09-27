@@ -56,16 +56,17 @@ function checkConnection($mail, $password, $db): void
 * @author Alexandre Delloue <alexandre.delloue@uphf.fr>
 */
 function checkPassword($password, $confirmPassword) {
-    $checkMinuscule = preg_match('@[a-z]@', $password); //Vérifier si un caractère entre a et z est présent
-    $chiffre = preg_match('@[0-9]@', $password);
+    $checkMajuscule = preg_match("/[ABCDEFGHIJKLMNOPQRSTUVWXYZ]/", $password);
+    $checkMinuscule = preg_match("/[abcdefghijklmnopqrstuvwxyz]/", $password);
+    $checkChiffre = preg_match("/[0123456789]/", $password);
 
-    if (!$checkMinuscule || !$chiffre || strlen($password) < 8 || $password != $confirmPassword) {
-        echo "passeword faux";
-        return false;
+    if ($checkMajuscule && $checkMinuscule && $checkChiffre && strlen($password) >= 8 && $password == $confirmPassword) {
+        echo "password vrai";
+        return true;
     }
     else {
-        echo "password true";
-        return true;
+        echo "password faux";
+        return false;
     }
 }
 
@@ -89,8 +90,9 @@ function checkEmail($mail,$db) {
 
 /**
 * fonction d'inscription utilisateur
-* @version 2.0
+* @version 3.0
 * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
+* @author Alexandre Delloue <alexandre.delloue@uphf.fr>
 */
 function inscription($surname, $name, $role, $mail, $password, $confirmPassword, $db): void
 {
@@ -98,6 +100,8 @@ function inscription($surname, $name, $role, $mail, $password, $confirmPassword,
     if ($surname != null && $name != null && $role != null && $mail != null && $password != null
         && $confirmPassword != null) {
         if (checkPassword($password, $confirmPassword) && checkEmail($mail, $db)) {
+            $password = sha1($_POST['mdp']); //On crypte le mot de passe après l'avoir fait vérifier
+            $confirmPassword = sha1($_POST['confirm_mdp']);
             $insertUser = $db->prepare("INSERT INTO utilisateur(prenom, nom, `role`, mail, mdp) VALUES (?,?,?,?,?)");
             $insertUser->execute(array($surname, $name, $role, $mail, $password));
 
