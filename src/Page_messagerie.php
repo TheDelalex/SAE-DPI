@@ -31,7 +31,6 @@ $mails=$mail->fetchAll();
 
 <?php 
 if(isset($_POST['mail_envoye'])){
-
 	$mail= $db-> prepare("SELECT * FROM mail WHERE expediteur=?");
 $mail->execute(array($_SESSION['idUtil']));
 $mails=$mail->fetchAll();
@@ -43,9 +42,11 @@ $mails=$mail->fetchAll();
 		<td><b>Date</b></td>
 	</tr>
 	<?php foreach($mails as $maile): ?>
-		<tr>
-			<td><?php echo $maile['objet'];?></td>
+		<tr><target = "BLANK_">
+			<td><?php echo $maile['objet'];?></a></td>
 			<td><?php echo $maile['date']; ?></td>
+		</target>
+		</tr>
 	<?php endforeach; ?>
 
 <?php 
