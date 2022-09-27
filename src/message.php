@@ -3,21 +3,33 @@
 <head>
 	<meta charset="utf-8">
 	<title>Message</title>
+	<link rel="stylesheet" href="message.css">
 </head>
 <body>
 <!-- 
 	@version : 1.1
 	@author : Anthony WILLIAME
 -->
-<a href="Page_messagerie.php">Retour</a>
+
+<div class="container2">
+	<h1>Nouveau message</h1>
+	<a href="Page_messagerie.php"><img src="fleche_retour.png" class="fleche"></a>
+</div>
+
+<div class="container main">
+
 <form method="post">
     
-    <p>Destinataire : <input type="text" name="destinataire"></p>
-    <p>Objet : <input type="text" name="objet"></p>
-    <p>Message : <input type="text" name="message"></p>
+	<input type="text" name="destinataire" placeholder="Destinataire" class="input_destinataire_objet">
 
-<input type=submit value="Envoyer" name="envoyer">
+	<input type="text" name="objet" placeholder="Objet" class="input_destinataire_objet">
+    
+	<input type="text" name="message" placeholder="Entrez votre message ..." class="input_message">
+
+<input type=submit value="Envoyer" name="envoyer" class="button">
 </form>
+
+</div>
 
 <?php
 require('connexion_DB.php');

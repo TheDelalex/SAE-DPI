@@ -1,0 +1,101 @@
+@import url("https://fonts.googleapis.com/css2?family=Bitter&family=Delius&family=Open+Sans:wght@500&family=Raleway:wght@400;500&family=Roboto&display=swap");
+
+body {
+  font-family: "Roboto", sans-serif;
+  color: #24303d;
+  background-color: #fafafa;
+}
+
+h1 {
+  font-size: 16px;
+  margin-top: 20px;
+}
+
+.main {
+  width: 60%;
+  height: 500px;
+  border-radius: 5%;
+  text-align: center;
+  background-color: white;
+}
+
+.container {
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container2 {
+  display: flex;
+  justify-content: center;
+}
+
+::placeholder {
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+.input_message::placeholder {
+  display: block;
+  float: left;
+  margin-top: 10px;
+  margin-left: 10px;
+}
+
+.input_destinataire_objet::placeholder {
+  display: block;
+  float: left;
+  margin-top: 10px;
+  margin-left: 10px;
+}
+
+a:hover {
+  background: #abbdff;
+}
+
+a:active {
+  color: #24303d;
+  background: #abbdff;
+}
+
+a:visited {
+  color: #24303d;
+}
+
+.button {
+  background-color: #24303d;
+  color: white;
+  margin-top: 20px;
+  font-size: 16px;
+  width: 180px;
+}
+
+.button:hover {
+  background-color: #abbdff;
+  border: none;
+  color: #24303d;
+  font-weight: bold;
+  border: 1.5px solid #abbdff;
+}
+
+.input_message {
+  width: 800px;
+  height: 200px;
+  border: 1.5px solid #dddddd;
+}
+
+.input_destinataire_objet {
+  width: 800px;
+  height: 30px;
+  border: 1.5px solid #dddddd;
+  margin-bottom: 10px;
+}
+
+.fleche {
+  width: 70px;
+  background-color: transparent;
+  border: none;
+  margin-left: 600px;
+}
