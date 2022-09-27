@@ -37,8 +37,8 @@ if(isset($_POST['inscrire'])) {
     $name = htmlspecialchars($_POST['nom']);
     $surname = htmlspecialchars($_POST['prenom']);
     $mail = htmlspecialchars($_POST['email']);
-    $password = sha1($_POST['mdp']);
-    $confirmPassword = sha1($_POST['confirm_mdp']);
+    $password = $_POST['mdp'];
+    $confirmPassword = $_POST['confirm_mdp'];
     inscription($surname, $name, $role, $mail, $password, $confirmPassword, $db);
 }
 ?>
