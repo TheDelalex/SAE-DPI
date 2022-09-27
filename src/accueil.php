@@ -2,16 +2,21 @@
 <html>
 <head>
 	<meta charset="utf-8">
-	<title>Acceuil</title>
+	<link rel="stylesheet" href="AccueilCSS.css">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Accueil</title>
 </head>
 <body>
-<!--/**
-* Création des boutons de navigation
-* @version 1.0
-* @author Anthony WILLIAME
-*/    -->
-<a href="">DPI</a>
-<a href="">Simulation</a>
-<a href="Page_messagerie.php">Messagerie</a>
+<div class="haut">
+	<div class="tete">
+	<img src="UPHF_logo.png" alt="logo UPHF" width="240" height="96">
+	<h1>Accueil</h1>
+</div>
+	<ul>
+  		<li><a href="fichier.php">DPI</a></li>
+  		<li><a href="fichier.php">Simulation</a></li>
+  		<li><a href="Page_messagerie.php">Messagerie</a></li>
+	</ul>
+</div>
 </body>
 </html>
