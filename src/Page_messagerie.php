@@ -42,7 +42,7 @@ $mails=$mail->fetchAll();
 		<td><b>Date</b></td>
 	</tr>
 	<?php foreach($mails as $maile): ?>
-		<tr><target = "BLANK_">
+		<tr>
 			<td><?php echo $maile['objet'];?></a></td>
 			<td><?php echo $maile['date']; ?></td>
 		</target>
