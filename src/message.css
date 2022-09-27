@@ -7,6 +7,12 @@ body {
 }
 
 h1 {
+  margin-left: 450px;
+  text-align: center;
+  color: white;
+}
+
+h2 {
   font-size: 16px;
   margin-top: 20px;
 }
@@ -51,15 +57,6 @@ h1 {
   margin-left: 10px;
 }
 
-a:hover {
-  background: #abbdff;
-}
-
-a:active {
-  color: #24303d;
-  background: #abbdff;
-}
-
 a:visited {
   color: #24303d;
 }
@@ -98,4 +95,51 @@ a:visited {
   background-color: transparent;
   border: none;
   margin-left: 600px;
+}
+
+/* Barre de navigation */
+
+.haut {
+  position: sticky;
+  background-color: #88a9e5;
+}
+
+.tete {
+  display: flex;
+  float: center;
+  height: 100px;
+  text-align: center;
+}
+
+body {
+  margin: 0;
+}
+
+ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: cornflowerblue;
+  margin-bottom: 18px;
+}
+
+img {
+  vertical-align: top;
+}
+
+li {
+  float: left;
+}
+
+li a {
+  display: block;
+  color: white;
+  text-align: center;
+  padding: 14px 16px;
+  text-decoration: none;
+}
+
+li a:hover {
+  background-color: #6eaff7;
 }

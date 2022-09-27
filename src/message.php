@@ -11,22 +11,31 @@
 	@author : Anthony WILLIAME
 -->
 
+<div class="haut">
+	<div class="tete">
+	<img src="UPHF_logo.png" alt="logo UPHF" width="240" height="96">
+	<h1>Accueil</h1>
+</div>
+	<ul>
+  		<li><a href="fichier.php">DPI</a></li>
+  		<li><a href="fichier.php">Simulation</a></li>
+  		<li><a href="Page_messagerie.php">Messagerie</a></li>
+	</ul>
+</div>
+
 <div class="container2">
-	<h1>Nouveau message</h1>
+	<h2 class="nouveau_message">Nouveau message</h2>
 	<a href="Page_messagerie.php"><img src="fleche_retour.png" class="fleche"></a>
 </div>
 
 <div class="container main">
 
 <form method="post">
-    
 	<input type="text" name="destinataire" placeholder="Destinataire" class="input_destinataire_objet">
-
 	<input type="text" name="objet" placeholder="Objet" class="input_destinataire_objet">
-    
 	<input type="text" name="message" placeholder="Entrez votre message ..." class="input_message">
 
-<input type=submit value="Envoyer" name="envoyer" class="button">
+	<input type=submit value="Envoyer" name="envoyer" class="button">
 </form>
 
 </div>
