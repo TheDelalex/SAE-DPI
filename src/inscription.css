@@ -15,6 +15,7 @@ h1 {
   height: 500px;
   border-radius: 5%;
   background-color: white;
+  text-align: center;
 }
 
 .container {
@@ -51,24 +52,17 @@ input:hover {
   margin-top: 20px;
 }
 
-.button2 {
-  background-color: #24303d;
-  color: white;
-  margin-top: 10px;
-}
-
-.button,
-.button2 {
+.button {
   font-size: 16px;
   width: 180px;
 }
 
-.button:hover,
-.button2:hover {
+.button:hover {
   background-color: #abbdff;
   border: none;
   color: #24303d;
   font-weight: bold;
+  border: 1.5px solid #abbdff;
 }
 
 label {
@@ -102,7 +96,7 @@ label {
   opacity: 0.6;
 }
 
-a {
+.a_img {
   margin-bottom: 30px;
   margin-right: 30px;
   background-color: transparent;
@@ -112,6 +106,23 @@ a {
   bottom: 0;
 }
 
+a:hover {
+  background: #abbdff;
+}
+
+a:active {
+  color: #24303d;
+  background: #abbdff;
+}
+
+a:visited {
+  color: #24303d;
+}
+
 img {
   width: 50px;
+}
+
+.input_margin_bottom {
+  margin-bottom: 8px;
 }

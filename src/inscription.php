@@ -24,11 +24,11 @@ session_start();
         <p>Confirmer le mot de passe : </p><input type="password" name="confirm_mdp" placeholder="Confirmez votre mot de passe"><br>
         <input type="radio" id="1" name="role" value="1" class="input_radio"><span>Étudiant</span>
         <input type="radio" id="2" name="role" value="2" class="input_radio"><span>Professeur</span><br>
-        <input type="submit" value="S'inscrire" name="inscrire" class="button"><br>
-        <input type="submit" value="Se connecter" name="connexion" class="button2">
+        <input type="submit" value="S'inscrire" name="inscrire" class="button input_margin_bottom"><br>
+        <a href="inscription.php">Se connecter</a>
     </form>
 
-    <a href="support_technique.php"><img src="support_technique.png"></a>
+    <a href="support_technique.php" class="a_img"><img src="support_technique.png"></a>
 </div>
 
 <?php
