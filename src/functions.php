@@ -146,8 +146,8 @@ function sendReinitialisationMail($mail) {
         $email->SMTPAuth = true;
         $email->SMTPSecure = "tls";
         $email->Port = "25";
-        $email->Username = "relookmeuphf@gmail.com";
-        $email->Password = "Relookme123456789";
+        $email->Username = "sae.dpi123456789@gmail.com";
+        $email->Password = "admindpi1234";
         $email->Subject = "Réinitialisation du mot de passe";
         $email->setFrom("sae.DPI@gmail.com", "Admin DPI");
         $email->isHTML(true);

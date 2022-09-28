@@ -15,6 +15,7 @@
 	<div class="tete">
 	<img src="UPHF_logo.png" alt="logo UPHF" width="240" height="96">
 	<h1>Messagerie</h1>
+	<a href="connexion.php">Déconnexion</a>
 	</div>
 	<ul>
   		<li><a href="fichier.php">DPI</a></li>

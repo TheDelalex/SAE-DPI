@@ -1,6 +1,12 @@
 <?php
 require("functions.php");
-//session_start();
+//Initialise les variables, permet de les reset à chaque retour sur la page
+$_SESSION['idUtil'] = null;
+$_SESSION['prenom'] = null;
+$_SESSION['nom'] = null;
+$_SESSION['role'] = null;
+$_SESSION['mail'] = null;
+$_SESSION['mdp'] = null;
 ?>
 
 <!DOCTYPE html>
