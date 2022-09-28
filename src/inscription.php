@@ -26,7 +26,7 @@ session_start();
         <input type="radio" id="1" name="role" value="1" class="input_radio"><span>Étudiant</span>
         <input type="radio" id="2" name="role" value="2" class="input_radio"><span>Professeur</span><br>
         <input type="submit" value="S'inscrire" name="inscrire" class="button input_margin_bottom"><br>
-        <a href="inscription.php">Se connecter</a>
+        <a href="connexion.php">Se connecter</a>
     </form>
 
     <a href="support_technique.php" class="a_img"><img src="support_technique.png"></a>
@@ -34,7 +34,7 @@ session_start();
 
 <?php
 if(isset($_POST['inscrire'])) {
-    if($_POST['role'] == "1" || ($_POST['role'] == "2" && $_POST['profCode'] == '589203')) { //Si l'utilisateur s'inscrit en tant qu'étudiant
+    if($_POST['role'] == "1" || ($_POST['role'] == "2" && $_POST['profCode'] == '589203')){
         $role = intval($_POST['role']);
         $name = htmlspecialchars($_POST['nom']);
         $surname = htmlspecialchars($_POST['prenom']);
