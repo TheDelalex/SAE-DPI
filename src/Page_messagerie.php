@@ -74,7 +74,11 @@ $mails=$mail->fetchAll();
 		<tr>
 			<td><?php echo $maile['objet'];?></a></td>
 			<td><?php echo $maile['date']; ?></td>
-			<td><?php echo $maile['expediteur'];?></td>
+			<?php if(isset($_POST['mail_envoye'])): ?>
+				<td><?php echo $maile['destinataire'];?></td>
+			<?php else: ?>
+				<td><?php echo $maile['expediteur']; ?></td>
+			<?php endif; ?>
 			<td><form method="POST">
 				<input type="hidden" name="id" value=<?php echo $maile['idMail'] ?> />
 				<input type="submit" name="submit" value="Afficher le mail" />
