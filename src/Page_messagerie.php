@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html>
 <head>
+	<!-- 
+*@author Nathan Lermigeaux
+*@version 1.0
+* Création du css
+	-->
 	<meta charset="utf-8">
 	<link rel="stylesheet" href="PageMessagerieCSS.css">
 	<title>Messagerie</title>
@@ -18,10 +23,7 @@
 	</ul>
 </div>
 	<a href="message.php">Nouveau message</a><br>
-<form method="POST">
-<input type=submit value="Mails envoyés" name="mail_envoye">
-<input type=submit value="Retour" name="retour">
-</form>
+
 <?php 
 session_start();
 require('connexion_DB.php');
@@ -29,7 +31,7 @@ require('connexion_DB.php');
 
 /**
 * Requêtes sql pour la messagerie
-* @version 1.1
+* @version 1.2
 * @author Anthony WILLIAME
 * @author Thomas SANDRA <Thomas.Sandra@uphf.fr>
 */
@@ -55,8 +57,15 @@ $mails=$mail->fetchAll();
 		<td><b>Date</b></td>
 		<?php if(isset($_POST['mail_envoye'])): ?>
 			<td><b>Destinataire</b></td>
+			<form>
+			<input type=submit value="Mails reçus" name="retour">
+		</form>
 		<?php else: ?>
+
 			<td><b>Expéditeur</b></td>
+			<form method="POST">
+<input type=submit value="Mails envoyés" name="mail_envoye">
+</form>
 		<?php endif; ?>
 	</tr>
 	<?php foreach($mails as $maile): ?>
