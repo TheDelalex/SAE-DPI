@@ -33,10 +33,13 @@
 <form method="post">
 	<input type="text" name="destinataire" placeholder="Destinataire" class="input_destinataire_objet">
 	<input type="text" name="objet" placeholder="Objet" class="input_destinataire_objet">
-	<input type="text" name="message" placeholder="Entrez votre message ..." class="input_message">
+	<textarea rows="4" cols="50" name="message" placeholder="Entrez votre message ..." class="input_message"></textarea>
 
 	<input type=submit value="Envoyer" name="envoyer" class="button">
 </form>
+
+<a href="support_technique.php" class="support"><img src="support_technique.png" class="img_support"></a>
+
 
 </div>
 

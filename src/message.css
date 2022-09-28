@@ -10,11 +10,13 @@ h1 {
   margin-left: 450px;
   text-align: center;
   color: white;
+  cursor: default;
 }
 
 h2 {
   font-size: 16px;
   margin-top: 20px;
+  cursor: default;
 }
 
 .main {
@@ -95,6 +97,7 @@ a:visited {
   background-color: transparent;
   border: none;
   margin-left: 600px;
+  cursor: default;
 }
 
 /* Barre de navigation */
@@ -142,4 +145,19 @@ li a {
 
 li a:hover {
   background-color: #6eaff7;
+}
+
+.support {
+  margin-bottom: 30px;
+  margin-right: 30px;
+  background-color: transparent;
+  border: none;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  cursor: help;
+}
+
+.img_support {
+  width: 50px;
 }
