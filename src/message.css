@@ -1,6 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Bitter&family=Delius&family=Open+Sans:wght@500&family=Raleway:wght@400;500&family=Roboto&display=swap");
 
 body {
+  margin:0;
   font-family: "Roboto", sans-serif;
   color: #24303d;
   background-color: #fafafa;
@@ -105,10 +106,6 @@ h1 {
   float: top;
   height: 100px;
   text-align: center;
-}
-
-body {
-  margin: 0;
 }
 
 ul {
