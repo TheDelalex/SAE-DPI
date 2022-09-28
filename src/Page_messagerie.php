@@ -54,21 +54,21 @@ $mails=$mail->fetchAll();
 <!-- affichage d'un tableau qui contient les données du mail -->
 <table>
 	<tr>
-		<td><b>Objet</b></td>
-		<td><b>Date</b></td>
+		<th><b>Objet</b></th>
+		<th><b>Date</b></th>
 		<?php if(isset($_POST['mail_envoye'])): ?>
-			<td><b>Destinataire</b></td>
+			<th><b>Destinataire</b></th>
 			<form>
 			<input type=submit value="Mails reçus" name="retour">
 		</form>
 		<?php else: ?>
 
-			<td><b>Expéditeur</b></td>
+			<th><b>Expéditeur</b></th>
+			</tr>
 			<form method="POST">
 <input type=submit value="Mails envoyés" name="mail_envoye">
 </form>
 		<?php endif; ?>
-	</tr>
 	<?php foreach($mails as $maile): ?>
 		<?php $n = 0; ?>
 		<tr>
@@ -96,6 +96,8 @@ if(isset($_POST['submit'])) {
 	$_SESSION['idMail'] = $_POST['id'];
 	header("Location: mail.php");
 }
+
+
 
  ?>
 </table>
