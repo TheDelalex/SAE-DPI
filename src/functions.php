@@ -3,6 +3,7 @@
 * Page contenant toutes les fonctions du site
 * @version 1.5
 * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
+* @author Delloue Alexandre <alexandre.delloue@uphf.fr>
 */
 require("connexion_DB.php"); // importation de la base de données
 session_start(); // commencement de la session
@@ -51,7 +52,7 @@ function checkConnection($mail, $password, $db): void
 
 /**
 * fonction de validation de mot de passe
-* @version 2.0
+* @version 2.5
 * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
 * @author Alexandre Delloue <alexandre.delloue@uphf.fr>
 */
@@ -61,13 +62,10 @@ function checkPassword($password, $confirmPassword) {
     $checkChiffre = preg_match("/[0123456789]/", $password);
 
     if ($checkMajuscule && $checkMinuscule && $checkChiffre && strlen($password) >= 8 && $password == $confirmPassword) {
-        echo "password vrai";
         return true;
     }
-    else {
-        echo "password faux";
-        return false;
-    }
+
+    return false;
 }
 
 /**
@@ -81,10 +79,8 @@ function checkEmail($mail,$db) {
     $selectMail->execute(array($mail));
     $mailExist = $selectMail->rowCount();
     if ((strpos($mail, "@") !== false) && ($mailExist == 0)) {
-        echo "email true";
         return true;     
     }
-    echo "email false";
     return false;
 }
 
@@ -101,7 +97,7 @@ function inscription($surname, $name, $role, $mail, $password, $confirmPassword,
         && $confirmPassword != null) {
         if (checkPassword($password, $confirmPassword) && checkEmail($mail, $db)) {
             $password = sha1($_POST['mdp']); //On crypte le mot de passe après l'avoir fait vérifier
-            $confirmPassword = sha1($_POST['confirm_mdp']);
+            $confirmPassword = sha1($_POST['confirm_mdp']); //Idem
             $insertUser = $db->prepare("INSERT INTO utilisateur(prenom, nom, `role`, mail, mdp) VALUES (?,?,?,?,?)");
             $insertUser->execute(array($surname, $name, $role, $mail, $password));
 
