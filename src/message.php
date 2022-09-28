@@ -14,7 +14,7 @@
 <div class="haut">
 	<div class="tete">
 	<img src="UPHF_logo.png" alt="logo UPHF" width="240" height="96">
-	<h1>Accueil</h1>
+	<h1>Nouveau Message</h1>
 </div>
 	<ul>
   		<li><a href="fichier.php">DPI</a></li>
@@ -24,7 +24,6 @@
 </div>
 
 <div class="container2">
-	<h2 class="nouveau_message">Nouveau message</h2>
 	<a href="Page_messagerie.php"><img src="fleche_retour.png" class="fleche"></a>
 </div>
 
