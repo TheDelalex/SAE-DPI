@@ -2,11 +2,22 @@
 <html>
 <head>
 	<meta charset="utf-8">
+	<link rel="stylesheet" href="PageMessagerieCSS.css">
 	<title>Messagerie</title>
 </head>
 <body>
-<a href="accueil.php">Accueil</a>
-<a href="message.php">Nouveau message</a><br>
+<div class="haut">
+	<div class="tete">
+	<img src="UPHF_logo.png" alt="logo UPHF" width="240" height="96">
+	<h1>Messagerie</h1>
+	</div>
+	<ul>
+  		<li><a href="fichier.php">DPI</a></li>
+  		<li><a href="fichier.php">Simulation</a></li>
+		<li><a href="Accueil.php">Accueil</a></li>
+	</ul>
+</div>
+	<a href="message.php">Nouveau message</a><br>
 <form method="POST">
 <input type=submit value="Mails envoyés" name="mail_envoye">
 <input type=submit value="Retour" name="retour">

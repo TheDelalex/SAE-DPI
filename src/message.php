@@ -3,21 +3,45 @@
 <head>
 	<meta charset="utf-8">
 	<title>Message</title>
+	<link rel="stylesheet" href="message.css">
 </head>
 <body>
 <!-- 
 	@version : 1.1
 	@author : Anthony WILLIAME
 -->
-<a href="Page_messagerie.php">Retour</a>
-<form method="post">
-    
-    <p>Destinataire : <input type="text" name="destinataire"></p>
-    <p>Objet : <input type="text" name="objet"></p>
-    <p>Message : <input type="text" name="message"></p>
 
-<input type=submit value="Envoyer" name="envoyer">
+<div class="haut">
+	<div class="tete">
+	<img src="UPHF_logo.png" alt="logo UPHF" width="240" height="96">
+	<h1>Accueil</h1>
+</div>
+	<ul>
+  		<li><a href="fichier.php">DPI</a></li>
+  		<li><a href="fichier.php">Simulation</a></li>
+  		<li><a href="Page_messagerie.php">Messagerie</a></li>
+	</ul>
+</div>
+
+<div class="container2">
+	<h2 class="nouveau_message">Nouveau message</h2>
+	<a href="Page_messagerie.php"><img src="fleche_retour.png" class="fleche"></a>
+</div>
+
+<div class="container main">
+
+<form method="post">
+	<input type="text" name="destinataire" placeholder="Destinataire" class="input_destinataire_objet">
+	<input type="text" name="objet" placeholder="Objet" class="input_destinataire_objet">
+	<textarea rows="4" cols="50" name="message" placeholder="Entrez votre message ..." class="input_message"></textarea>
+
+	<input type=submit value="Envoyer" name="envoyer" class="button">
 </form>
+
+<a href="support_technique.php" class="support"><img src="support_technique.png" class="img_support"></a>
+
+
+</div>
 
 <?php
 require('connexion_DB.php');

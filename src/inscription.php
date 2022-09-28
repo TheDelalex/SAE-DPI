@@ -22,10 +22,11 @@ session_start();
         <p>Adresse email : </p><input type="text" name="email" placeholder="Entrez votre email">
         <p>Mot de passe : </p><input type="password" name="mdp" placeholder="Entrez votre mot de passe">
         <p>Confirmer le mot de passe : </p><input type="password" name="confirm_mdp" placeholder="Confirmez votre mot de passe"><br>
+        <p>Si vous êtes prof, entrer le Prof'Code : </p><input type="password" name="profCode" placeholder="Entrez le Prof'Code"><br>
         <input type="radio" id="1" name="role" value="1" class="input_radio"><span>Étudiant</span>
         <input type="radio" id="2" name="role" value="2" class="input_radio"><span>Professeur</span><br>
         <input type="submit" value="S'inscrire" name="inscrire" class="button input_margin_bottom"><br>
-        <a href="inscription.php">Se connecter</a>
+        <a href="connexion.php">Se connecter</a>
     </form>
 
     <a href="support_technique.php" class="a_img"><img src="support_technique.png"></a>
@@ -33,13 +34,15 @@ session_start();
 
 <?php
 if(isset($_POST['inscrire'])) {
-    $role = intval($_POST['role']);
-    $name = htmlspecialchars($_POST['nom']);
-    $surname = htmlspecialchars($_POST['prenom']);
-    $mail = htmlspecialchars($_POST['email']);
-    $password = $_POST['mdp'];
-    $confirmPassword = $_POST['confirm_mdp'];
-    inscription($surname, $name, $role, $mail, $password, $confirmPassword, $db);
+    if($_POST['role'] == "1" || ($_POST['role'] == "2" && $_POST['profCode'] == '589203')){
+        $role = intval($_POST['role']);
+        $name = htmlspecialchars($_POST['nom']);
+        $surname = htmlspecialchars($_POST['prenom']);
+        $mail = htmlspecialchars($_POST['email']);
+        $password = $_POST['mdp'];
+        $confirmPassword = $_POST['confirm_mdp'];
+        inscription($surname, $name, $role, $mail, $password, $confirmPassword, $db);
+    }
 }
 ?>
 </body>
