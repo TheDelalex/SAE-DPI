@@ -1,21 +1,18 @@
 @import url("https://fonts.googleapis.com/css2?family=Bitter&family=Delius&family=Open+Sans:wght@500&family=Raleway:wght@400;500&family=Roboto&display=swap");
 
 body {
+  margin:0;
   font-family: "Roboto", sans-serif;
   color: #24303d;
   background-color: #fafafa;
 }
 
 h1 {
-  margin-left: 450px;
+  top: 0;
+  width: 100%;
+  position: absolute;
   text-align: center;
   color: white;
-  cursor: default;
-}
-
-h2 {
-  font-size: 16px;
-  margin-top: 20px;
   cursor: default;
 }
 
@@ -59,10 +56,6 @@ h2 {
   margin-left: 10px;
 }
 
-a:visited {
-  color: #24303d;
-}
-
 .button {
   background-color: #24303d;
   color: white;
@@ -80,6 +73,7 @@ a:visited {
 }
 
 .input_message {
+
   width: 800px;
   height: 200px;
   border: 1.5px solid #dddddd;
@@ -96,7 +90,7 @@ a:visited {
   width: 70px;
   background-color: transparent;
   border: none;
-  margin-left: 600px;
+  margin-left: 780px;
   cursor: default;
 }
 
@@ -104,18 +98,14 @@ a:visited {
 
 .haut {
   position: sticky;
-  background-color: #88a9e5;
+  background-color: #7a9fe4;
 }
 
 .tete {
   display: flex;
-  float: center;
+  float: top;
   height: 100px;
   text-align: center;
-}
-
-body {
-  margin: 0;
 }
 
 ul {
@@ -128,6 +118,7 @@ ul {
 }
 
 img {
+  float:inline-start;
   vertical-align: top;
 }
 

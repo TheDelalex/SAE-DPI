@@ -19,5 +19,6 @@
   		<li><a href="Page_messagerie.php">Messagerie</a></li>
 	</ul>
 </div>
+<a href="support_technique.php" class="support"><img src="support_technique.png" class="img_support"></a>
 </body>
 </html>

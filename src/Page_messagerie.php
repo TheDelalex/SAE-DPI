@@ -98,8 +98,8 @@ if(isset($_POST['submit'])) {
 }
 
 
-
  ?>
+ <a href="support_technique.php" class="support"><img src="support_technique.png" class="img_support"></a>
 </table>
 </body>
 </html>
