@@ -1,7 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Bitter&family=Delius&family=Open+Sans:wght@500&family=Raleway:wght@400;500&family=Roboto&display=swap");
 
 body {
-  margin:0;
+  margin: 0;
   font-family: "Roboto", sans-serif;
   color: #24303d;
   background-color: #fafafa;
@@ -73,14 +73,13 @@ h1 {
 }
 
 .input_message {
-
-  width: 800px;
+  width: 90%;
   height: 200px;
   border: 1.5px solid #dddddd;
 }
 
 .input_destinataire_objet {
-  width: 800px;
+  width: 90%;
   height: 30px;
   border: 1.5px solid #dddddd;
   margin-bottom: 10px;
@@ -118,7 +117,7 @@ ul {
 }
 
 img {
-  float:inline-start;
+  float: inline-start;
   vertical-align: top;
 }
 
