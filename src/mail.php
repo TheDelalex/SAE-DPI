@@ -16,17 +16,28 @@ $mail = $query->fetch();
 <head>
 	<meta charset="utf-8">
 	<title><?php echo $mail['objet']; ?></title>
+	<link rel="stylesheet" href="mail.css">
 </head>
 <body>
-	<p>Objet : <?php echo $mail['objet']; ?></p>
-	<p>-----------------------------------------------------------------------------------------------------------------------------------------------</p>
-	<p>Message : <?php  echo $mail['message']; ?></p>
+	<div class="container">
+		<p><?php echo $mail['objet']; ?></p>
+		<p><?php echo $mail['message']; ?></p>
+	</div>
 
-<form method="post">
-	<input type="submit" value="Retour" name="retour">
-</form>
+<!-- Div comprenant les 2 boutons -->
+<div class="container_button">
+	<!-- Bouton autres messages -->
+	<form method="post" action="Page_messagerie.php">
+		<input type="submit" value="Autres mails" name="mails" class="button">
+	</form>
+
+	<!-- Bouton nouveau message -->
+	<form method="post" action="message.php">
+		<input type="submit" value="Nouveau mail" name="mails" class="button">
+	</form>
+</div>
+
 <?php 
-session_start();
 if(isset($_POST['retour'])){
 	header('Location: Page_messagerie.php');
 }
