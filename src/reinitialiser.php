@@ -10,11 +10,16 @@ session_start();
     <title>Réinitialiser</title>
     <meta charset="UTF-8">
 </head>
+<link rel="stylesheet" href="reinitialiser.css">
 <body>
-<form method="POST">
-    <p>Veuillez entrer votre email : <input type="text" name="email" /></p>
-    <input type="submit" name="submit" value="Réinitialiser" />
-</form>
+
+<div class="container">
+    <h1>Réinitialiser mot de passe</h1>
+    <form method="POST">
+        <input type="text" name="email" placeholder="Entrez votre email"/></p>
+        <input type="submit" name="submit" value="Réinitialiser mot de passe" class="button"/>
+    </form>
+</div>
 <?php
 if(isset($_POST['submit'])) {
     echo "u";
