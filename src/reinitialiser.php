@@ -1,5 +1,6 @@
 <?php
 require("functions.php");
+require("connexion_DB.php");
 session_start();
 ?>
 
@@ -16,8 +17,10 @@ session_start();
 </form>
 <?php
 if(isset($_POST['submit'])) {
+    echo "u";
     if($_POST['email'] != null) {
-        sendReinitialisationMail($_POST['email']);
+        echo "r dumb";
+        sendReinitialisationMail($_POST['email'],$db);
     } else {
         echo "Réessayez en entrant votre email !";
     }

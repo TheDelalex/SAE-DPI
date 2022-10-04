@@ -17,10 +17,12 @@
 	<h1>Nouveau Message</h1>
 </div>
 	<ul>
+		<li><a href="Accueil.php">Accueil</a></li>
   		<li><a href="fichier.php">DPI</a></li>
   		<li><a href="fichier.php">Simulation</a></li>
   		<li><a href="Page_messagerie.php">Messagerie</a></li>
 	</ul>
+</div>
 </div>
 
 <div class="container2">
