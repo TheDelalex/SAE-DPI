@@ -1,7 +1,6 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Roboto&display=swap');
 
-
 h1 {
   top: 0;
   width: 100%;
@@ -19,7 +18,7 @@ h1 {
 .tete {
   display: flex;
   float: top;
-  height: 100px;
+  height: 30%;
   text-align: center;
 }
 
@@ -69,6 +68,19 @@ li a:hover {
   right: 0;
   bottom: 0;
   cursor: help;
+}
+
+.logo{
+  width:240px;
+  height: 96px;
+}
+
+.img_logout{
+  width: 30px;
+  position: absolute;
+  right: 25px;
+  top: 25px;
+  
 }
 
 .img_support {

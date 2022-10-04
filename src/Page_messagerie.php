@@ -8,23 +8,17 @@
 	-->
 	<meta charset="utf-8">
 	<link rel="stylesheet" href="PageMessagerieCSS.css">
+	<script src="https://code.jquery.com/jquery-3.5.1.min.js" integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script>
+	<script> 
+    $(function(){
+      $("#inclusion").load("accueil.php"); 
+    });
+    </script> 
 	<title>Messagerie</title>
 </head>
 <body>
-<div class="haut">
-	<div class="tete">
-	<img src="UPHF_logo.png" alt="logo UPHF" width="240" height="96">
-	<h1>Messagerie</h1>
-	<a href="connexion.php">Déconnexion</a>
-	</div>
-	<ul>
-		<li><a href="Accueil.php">Accueil</a></li>
-  		<li><a href="fichier.php">DPI</a></li>
-  		<li><a href="fichier.php">Simulation</a></li>
-  		<li><a href="Page_messagerie.php">Messagerie</a></li>
-	</ul>
-</div>
-</div>
+	<div id="inclusion"></div>
+	<h1>Messsagerie</h1>
 	<a href="message.php">Nouveau message</a><br>
 
 <?php 
