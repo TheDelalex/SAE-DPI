@@ -18,7 +18,7 @@
 </head>
 <body>
 	<div id="inclusion"></div>
-	<h1>Messsagerie</h1>
+	<h1>Messagerie</h1>
 	<a href="message.php">Nouveau message</a><br>
 
 <?php 
