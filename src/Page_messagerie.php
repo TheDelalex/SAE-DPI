@@ -66,7 +66,6 @@ $mails=$mail->fetchAll();
 </form>
 		<?php endif; ?>
 	<?php foreach($mails as $maile): ?>
-		<?php $n = 0; ?>
 		<tr>
 			<td><?php echo $maile['objet'];?></a></td>
 			<td><?php echo $maile['date']; ?></td>
@@ -80,7 +79,6 @@ $mails=$mail->fetchAll();
 				<input type="submit" name="submit" value="Afficher le mail" />
 			</form></td>
 		</tr>
-		<?php $n += 1 ?>
 	<?php endforeach; ?>
 
 <?php 

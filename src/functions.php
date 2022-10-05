@@ -113,23 +113,7 @@ function inscription($surname, $name, $role, $mail, $password, $confirmPassword,
     echo $errorMessage;
 }
 
-/**
-* fonction de réinitialisation du mot de passe utilisateur
-* @version 1.0
-* @author Thomas Sandra <Thomas.Sandra@uphf.fr>
-*/
-function reinitialiser($mail,$password, $confirmPassword): void {
-    $errorMessage = "";
-    if ($password != null && $confirmPassword != null && checkPassword($password, $confirmPassword)) {
-        $insertUser = $db->prepare("UPDATE utilisateur SET mdp = ? WHERE mail = ?");
-        $insertUser->execute(array($mail, $password));
 
-        header("Location: connexion.php");
-    } else {
-        $errorMessage = "Veuillez remplir les informations demandées et/ou confirmer votre mot de passe.";
-    }
-    echo $errorMessage;
-}
 
 /**
 * Fonction d'envoie d'email pour réinitialiser le mot de passe utilisateur
@@ -137,9 +121,7 @@ function reinitialiser($mail,$password, $confirmPassword): void {
 * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
 */
 function sendReinitialisationMail($mail,$db) {
-    echo "1";
     if(checkEmail($mail, $db) == false) {
-        echo "2";
         $email = new PHPMailer();
         try {
             $email->SMTPDebug = 1;
@@ -160,12 +142,32 @@ function sendReinitialisationMail($mail,$db) {
             $email->addAddress($mail);
             $email->Send();
             header("Location: connexion.php");
-            $_SESSION['email'] = $mail;
+            $setMail = $db->prepare("INSERT INTO mailtemp(mail) VALUES (?)");
+            $setMail->execute(array($mail));
         } catch (Exception $e) {
             echo "Un problème technique est survenu !" . $e;
         }
     } else {
         echo "Compte inexistant.";
+    }
+}
+
+function updatePassword($db, $mdp, $confirm) {
+    if(checkPassword($mdp, $confirm)) {
+        $selectMaile = $db->prepare("SELECT mail FROM mailtemp");
+        $selectMaile->execute();
+        $mailes = $selectMaile->fetchAll();
+        foreach($mailes as $truc) {
+            $ema = $truc['mail'];
+        }
+        $updatePassword = $db->prepare("UPDATE utilisateur SET mdp = ? WHERE mail = ?");
+        $motdepasse = sha1($_POST['mdp']);
+        $updatePassword->execute(array($motdepasse,$ema));
+        $deleteMail = $db->prepare("DELETE FROM mailtemp WHERE mail = ?");
+        $deleteMail->execute(array($ema));
+        header("Location: connexion.php");
+    } else {
+        echo "Mot de passe invalide.";
     }
 }
 ?>

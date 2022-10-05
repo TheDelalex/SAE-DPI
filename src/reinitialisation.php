@@ -1,5 +1,6 @@
 <?php
 require("functions.php");
+require("connexion_DB.php");
 session_start();
 ?>
 
@@ -19,7 +20,7 @@ session_start();
 <?php 
 if(isset($_POST['submit'])) {
     if($_POST['mdp'] != null && $_POST['confirm_mdp'] != null) {
-        updatePassword($_SESSION['email'],$mdp, $confirm_mdp);
+        updatePassword($db, $_POST['mdp'], $_POST['confirm_mdp']);
     } else {
         echo "Veuillez entrez votre mot de passe et la confirmation de celui-ci.";
     }
