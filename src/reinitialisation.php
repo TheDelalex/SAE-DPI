@@ -18,7 +18,7 @@ session_start();
             <input type="password" name="mdp" placeholder="Entrez votre nouveau mot de passe">
             <p>Confirmer le  mot de passe : </p>
             <input type="password" name="confirm_mdp" placeholder="Confirmez le mot de passe" class="confirmation"><br>
-            <input type="submit" name="submit" value="reinitialiser" class="button"/>
+            <input type="submit" name="submit" value="réinitialiser" class="button"/>
         </form>
     </div>
 <?php 

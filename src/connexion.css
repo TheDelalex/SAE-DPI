@@ -38,6 +38,10 @@ input {
   border: 1.5px solid #24303d;
 }
 
+input:hover {
+  color: #abbdff;
+}
+
 .button {
   background-color: #24303d;
   color: white;
