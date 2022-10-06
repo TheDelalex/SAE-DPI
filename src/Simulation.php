@@ -8,7 +8,7 @@
 	-->
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<link rel="website icon" type="png" href="UPHF_logo.png">
+	<link rel="website icon" href="UPHF_logo.png">
 	<title>Simulation</title>
 </head>
 <body>
