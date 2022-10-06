@@ -14,8 +14,9 @@ $_SESSION['mdp'] = null;
 <head>
     <title>Page de connexion</title>
     <meta charset="UTF-8">
+    <link rel="stylesheet" href="connexion.css">
+
 </head>
-<link rel="stylesheet" href="connexion.css">
 <body>
 
 <h1>Connexion</h1>
@@ -29,7 +30,7 @@ $_SESSION['mdp'] = null;
         <a href="inscription.php">S'inscrire</a>
     </form>
 
-    <a href="support_technique.php" class="support"><img src="support_technique.png"></a>
+    <a href="support_technique.php" class="support"><img src="support_technique.png" alt="icon support technique"></a>
 
 </div>
 

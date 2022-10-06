@@ -1,15 +1,3 @@
-<?php 
-/**
-* @author SANDRA Thomas
-* @author WILLIAME Anthony
-* @version 1.0
-*/
-session_start();
-require('connexion_DB.php');
-$query = $db->prepare("SELECT * FROM mail WHERE idMail = ?");
-$query->execute(array($_SESSION['idMail']));
-$mail = $query->fetch();
-?>
 
 <!DOCTYPE html>
 <html>
@@ -18,6 +6,7 @@ $mail = $query->fetch();
 	<title><?php echo $mail['objet']; ?></title>
 	<link rel="stylesheet" href="mail.css">
 </head>
+
 <body>
 	<div class="container">
 		<p class="p_objet"><?php echo $mail['objet']; ?></p>
@@ -42,5 +31,19 @@ if(isset($_POST['retour'])){
 	header('Location: Page_messagerie.php');
 }
  ?>
+
+<?php 
+/**
+* @author SANDRA Thomas
+* @author WILLIAME Anthony
+* @version 1.0
+*/
+session_start();
+require('connexion_DB.php');
+$query = $db->prepare("SELECT * FROM mail WHERE idMail = ?");
+$query->execute(array($_SESSION['idMail']));
+$mail = $query->fetch();
+?>
+
 </body>
 </html>
