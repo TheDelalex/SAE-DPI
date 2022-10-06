@@ -14,7 +14,7 @@
 <div class="haut">
 	<div class="tete">
 	<img src="UPHF_logo.png" alt="logo UPHF" class="logo">
-	<a href="connexion.php"><img src="Logout.png" class="img_logout"></a>
+	<a href="connexion.php" class="img_logout"><img src="Logout.png" class="img_logout"></a>
 </div>
 	<ul>
 		<li><a href="Accueil.php">Accueil</a></li>
