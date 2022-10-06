@@ -85,3 +85,13 @@ li a:hover {
 .img_support {
   width: 50px;
 }
+
+
+.logout {
+  margin-right: 30px;
+  background-color: transparent;
+  border: none;
+  position: absolute;
+  right: 15px;
+  top: 15px;
+}
