@@ -78,10 +78,18 @@ li a:hover {
 .img_logout{
   width: 30px;
   position: absolute;
-  right: 25px;
-  top: 10px;
 }
 
 .img_support {
   width: 50px;
+}
+
+
+.logout {
+  background-color: transparent;
+  border: none;
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  right: 25px;
 }
