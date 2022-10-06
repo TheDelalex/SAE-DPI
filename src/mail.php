@@ -20,7 +20,7 @@ $mail = $query->fetch();
 </head>
 <body>
 	<div class="container">
-		<p><?php echo $mail['objet']; ?></p>
+		<p class="p_objet"><?php echo $mail['objet']; ?></p>
 		<p><?php echo $mail['message']; ?></p>
 	</div>
 

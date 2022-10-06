@@ -23,6 +23,10 @@ p {
   word-wrap: break-word;
 }
 
+.p_objet {
+  font-weight: bold;
+}
+
 .container_button {
   display: flex;
   justify-content: center;
