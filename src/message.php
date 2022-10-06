@@ -13,9 +13,9 @@
 
 <div class="haut">
 	<div class="tete">
-	<img src="UPHF_logo.png" alt="logo UPHF" width="240" height="96">
-	<h1>Nouveau Message</h1>
-</div>
+		<img src="UPHF_logo.png" alt="logo UPHF" width="240" height="96">
+		<h1>Nouveau Message</h1>
+	</div>
 	<ul>
 		<li><a href="Accueil.php">Accueil</a></li>
   		<li><a href="fichier.php">DPI</a></li>
@@ -23,10 +23,9 @@
   		<li><a href="Page_messagerie.php">Messagerie</a></li>
 	</ul>
 </div>
-</div>
 
 <div class="container2">
-	<a href="Page_messagerie.php"><img src="fleche_retour.png" class="fleche"></a>
+	<a href="Page_messagerie.php"><img src="fleche_retour.png" class="fleche" alt="icon pour le bouton retour"></a>
 </div>
 
 <div class="container main">
@@ -39,7 +38,7 @@
 	<input type=submit value="Envoyer" name="envoyer" class="button">
 </form>
 
-<a href="support_technique.php" class="support"><img src="support_technique.png" class="img_support"></a>
+<a href="support_technique.php" class="support"><img src="support_technique.png" class="img_support" alt="icon pour le support technique"></a>
 
 
 </div>
