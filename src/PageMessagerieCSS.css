@@ -4,10 +4,13 @@
 
   td, th{
     border: 1px solid black;
+    max-width: 300px;
+    word-wrap: break-word 
   }
 
   th { 
     width: 300px;
-    overflow:hidden;
-    white-space: nowrap;
   }
+
+
+ 
