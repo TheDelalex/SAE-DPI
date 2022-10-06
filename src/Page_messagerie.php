@@ -8,6 +8,7 @@
 	-->
 	<meta charset="utf-8">
 	<link rel="stylesheet" href="PageMessagerieCSS.css">
+	<link rel="website icon" type="png" href="UPHF_logo.png">
 	<title>Messagerie</title>
 </head>
 <body>

@@ -8,6 +8,7 @@
 	-->
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="website icon" type="png" href="UPHF_logo.png">
 	<title>Accueil</title>
 </head>
 <body>
