@@ -7,6 +7,7 @@
 */
 require("connexion_DB.php"); // importation de la base de données
 session_start(); // commencement de la session
+//importation de phpMailer
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\SMTP;
 use PHPMailer\PHPMailer\Exception;
@@ -20,6 +21,9 @@ require 'phpmailer/includes/Exception.php';
 * Fonction de connexion utilisateur
 * @version 1.0
 * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
+* @param string $mail Le mail de l'utilisateur qui se connecte
+* @param string $password Le mot de passe de l'utilisateur qui se connecte
+* @param pdo $db Base de données
 */
 function checkConnection($mail, $password, $db): void
 {
@@ -55,11 +59,14 @@ function checkConnection($mail, $password, $db): void
 * @version 2.5
 * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
 * @author Alexandre Delloue <alexandre.delloue@uphf.fr>
+* @param string $password Mot de passe
+* @param string $confirmPassword Confirmation du mot de passe
+* @return boolean Un booléen confirmant la sécurité du mot de passe
 */
 function checkPassword($password, $confirmPassword) {
-    $checkMajuscule = preg_match("/[ABCDEFGHIJKLMNOPQRSTUVWXYZ]/", $password);
-    $checkMinuscule = preg_match("/[abcdefghijklmnopqrstuvwxyz]/", $password);
-    $checkChiffre = preg_match("/[0123456789]/", $password);
+    $checkMajuscule = preg_match("/[ABCDEFGHIJKLMNOPQRSTUVWXYZ]/", $password); //Vérification d'une majucscule dans le mot de passe
+    $checkMinuscule = preg_match("/[abcdefghijklmnopqrstuvwxyz]/", $password); //Vérification d'une minuscule dans le mot de passe
+    $checkChiffre = preg_match("/[0123456789]/", $password); //Vérification d'un chiffre dans le mot de passe
 
     if ($checkMajuscule && $checkMinuscule && $checkChiffre && strlen($password) >= 8 && $password == $confirmPassword) {
         return true;
@@ -73,6 +80,9 @@ function checkPassword($password, $confirmPassword) {
 * @version 2.0
 * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
 * @author Alexandre Delloue <alexandre.delloue@uphf.fr>
+* @param string $mail Adresse mail
+* @param pdo $db Base de données
+* @return boolean Un booléen confirmant la non-existence d'un mail dans la base de données
 */
 function checkEmail($mail,$db) {
     $selectMail = $db->prepare("SELECT * FROM utilisateur where mail = ?");
@@ -89,6 +99,13 @@ function checkEmail($mail,$db) {
 * @version 3.0
 * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
 * @author Alexandre Delloue <alexandre.delloue@uphf.fr>
+* @param string $surname Prénom de l'utilisateur qui s'inscrit
+* @param string $name Nom de l'utilisateur qui s'inscrit
+* @param int $role Rôle de l'utilisateur (étudiant = 1, professeur = 2)
+* @param string $mail Mail de l'utilisateur
+* @param string $password Mot de passe de l'utilisateur
+* @param string $confirmPassword Confirmation du mot de passe de l'utilisateur
+* @param pdo $db Base de données
 */
 function inscription($surname, $name, $role, $mail, $password, $confirmPassword, $db): void
 {
@@ -119,6 +136,8 @@ function inscription($surname, $name, $role, $mail, $password, $confirmPassword,
 * Fonction d'envoie d'email pour réinitialiser le mot de passe utilisateur
 * @version 2.0
 * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
+* @param string $mail Mail de l'utilisateur
+* @param pdo $db Base de données
 */
 function sendReinitialisationMail($mail,$db) {
     if(checkEmail($mail, $db) == false) {
@@ -152,6 +171,15 @@ function sendReinitialisationMail($mail,$db) {
     }
 }
 
+/**
+* Fonction de changement de mot de passe
+* @version 2.0
+* @author Thomas Sandra <Thomas.Sandra@uphf.fr>
+* @author Anthony Williame <Anthony.Williame@uphf.fr>
+* @param pdo $db Base de données
+* @param string $mdp Mot de passe
+* @param string $confirm Confirmation du mot de passe
+*/
 function updatePassword($db, $mdp, $confirm) {
     if(checkPassword($mdp, $confirm)) {
         $selectMaile = $db->prepare("SELECT mail FROM mailtemp");
