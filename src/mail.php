@@ -13,7 +13,7 @@
 
 <?php 
 		/**
-		* @author SANDRA Thomas
+		* @author SANDRA Thomas <Thomas.Sandra@uphf.fr>
 		* @author WILLIAME Anthony
 		* @version 1.0
 		*/
@@ -26,6 +26,14 @@
 	
 	<div class="container">
 		<p class="p_objet"><?php echo $mail['objet']; ?></p>
+		<p>Expéditeur : <?php $idUtilD = $db->prepare("SELECT * FROM utilisateur where idUtil = ?");
+				$idUtilD->execute(array($mail['expediteur']));
+				$destinataire = $idUtilD->fetch();
+				echo $destinataire['mail'];?></p>
+		<p>À : <?php $idUtilD = $db->prepare("SELECT * FROM utilisateur where idUtil = ?");
+				$idUtilD->execute(array($mail['destinataire']));
+				$destinataire = $idUtilD->fetch();
+				echo $destinataire['mail']; ?></p>
 		<p><?php echo $mail['message']; ?></p>
 	</div>
 
