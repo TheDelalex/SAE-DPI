@@ -19,7 +19,7 @@ session_start();
 
 <div class="container main">
     <form method="post">
-        <p>Nom : </p><input type="text" name="nom" placeholder="Entrez votre prénom"><br>
+        <p>Nom : </p><input type="text" name="nom" placeholder="Entrez votre nom"><br>
         <p>Prénom : </p><input type="text" name="prenom" placeholder="Entrez votre prénom"><br>
         <p>Adresse email : </p><input type="text" name="email" placeholder="Entrez votre email">
         <p>Mot de passe : </p><input type="password" name="mdp" placeholder="Entrez votre mot de passe">
