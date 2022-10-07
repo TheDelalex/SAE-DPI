@@ -16,7 +16,9 @@
 	include 'Banniere.html';
 	?>
 	<h1>Messagerie</h1>
-	<a href="message.php">Nouveau message</a><br>
+	<form action="message.php" class="ligneBouton" >
+		<input type="submit" value="Nouveau Message" class="bouton">
+	</form>
 
 <?php 
 session_start();
@@ -45,21 +47,22 @@ $mails=$mail->fetchAll();
 ?>
 
 <!-- affichage d'un tableau qui contient les données du mail -->
-<table>
+<table	>
 	<tr>
 		<th><b>Objet</b></th>
 		<th><b>Date</b></th>
 		<?php if(isset($_POST['mail_envoye'])): ?>
 			<th><b>Destinataire</b></th>
-			<form>
-			<input type=submit value="Mails reçus" name="retour">
+			<form class="ligneBouton">
+			<input type=submit value="Mails reçus" name="retour" class="bouton">
 		</form>
+
 		<?php else: ?>
 
 			<th><b>Expéditeur</b></th>
 			</tr>
-			<form method="POST">
-<input type=submit value="Mails envoyés" name="mail_envoye">
+			<form method="POST" class="ligneBouton">
+<input type=submit value="Mails envoyés" name="mail_envoye" 	class="bouton">
 </form>
 		<?php endif; ?>
 	<?php foreach($mails as $maile): ?>
