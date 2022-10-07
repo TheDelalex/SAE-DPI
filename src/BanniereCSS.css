@@ -1,5 +1,4 @@
-
-@import url('https://fonts.googleapis.com/css2?family=Roboto&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Roboto&display=swap");
 
 h1 {
   top: 0;
@@ -17,7 +16,6 @@ h1 {
 
 .tete {
   display: flex;
-  float: top;
   height: 30%;
   text-align: center;
 }
@@ -39,7 +37,7 @@ ul {
 }
 
 img {
-  float:inline-start;
+  float: inline-start;
   vertical-align: top;
 }
 
@@ -70,12 +68,12 @@ li a:hover {
   cursor: help;
 }
 
-.logo{
-  width:240px;
+.logo {
+  width: 240px;
   height: 96px;
 }
 
-.img_logout{
+.img_logout {
   width: 30px;
   position: absolute;
 }
@@ -83,7 +81,6 @@ li a:hover {
 .img_support {
   width: 50px;
 }
-
 
 .logout {
   background-color: transparent;

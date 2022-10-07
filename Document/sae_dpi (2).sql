@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Sep 27, 2022 at 01:01 PM
+-- Generation Time: Oct 07, 2022 at 09:37 AM
 -- Server version: 5.7.24
 -- PHP Version: 8.0.1
 
@@ -48,6 +48,17 @@ INSERT INTO `mail` (`idMail`, `objet`, `message`, `date`, `expediteur`, `destina
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `mailtemp`
+--
+
+CREATE TABLE `mailtemp` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `mail` text NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `utilisateur`
 --
 
@@ -69,7 +80,8 @@ INSERT INTO `utilisateur` (`idUtil`, `prenom`, `nom`, `role`, `mail`, `mdp`) VAL
 (8, 'Anthony', 'Williame', 2, 'Anthony.williame90@gmail.com', '48702402390800348772c2161b6c1d0336e84122'),
 (9, 'Nathan', 'Lermigeaux', 1, 'scorrios@gmail.com', '64022ea6c38a335ea56c2c6b4666d4f901e343b8'),
 (12, 'Thomas', 'Sandra', 2, 'Thomas.Sandra@uphf.fr', '22f734cb29a085992374edd3cf2a7e2876777ae1'),
-(14, 'Anthony', 'WIlliame', 1, 'anthony.williame@uphf.fr', 'd311b1c8e5fe83187cf2d83c8e080dbcff9fc4ef');
+(14, 'Anthony', 'WIlliame', 1, 'anthony.williame@uphf.fr', 'd311b1c8e5fe83187cf2d83c8e080dbcff9fc4ef'),
+(15, 'Thomas', 'Sandra', 1, 'thomassandradu0059@gmail.com', 'd5c46c7bb1020d17368521e13dd59c54d5321e0d');
 
 --
 -- Indexes for dumped tables
@@ -80,6 +92,13 @@ INSERT INTO `utilisateur` (`idUtil`, `prenom`, `nom`, `role`, `mail`, `mdp`) VAL
 --
 ALTER TABLE `mail`
   ADD PRIMARY KEY (`idMail`);
+
+--
+-- Indexes for table `mailtemp`
+--
+ALTER TABLE `mailtemp`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `id` (`id`);
 
 --
 -- Indexes for table `utilisateur`
@@ -98,10 +117,16 @@ ALTER TABLE `mail`
   MODIFY `idMail` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
+-- AUTO_INCREMENT for table `mailtemp`
+--
+ALTER TABLE `mailtemp`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
 -- AUTO_INCREMENT for table `utilisateur`
 --
 ALTER TABLE `utilisateur`
-  MODIFY `idUtil` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
+  MODIFY `idUtil` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

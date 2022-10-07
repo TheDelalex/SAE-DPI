@@ -67,9 +67,19 @@ $mails=$mail->fetchAll();
 			<td><?php echo $maile['objet'];?></a></td>
 			<td><?php echo $maile['date']; ?></td>
 			<?php if(isset($_POST['mail_envoye'])): ?>
-				<td><?php echo $maile['destinataire'];?></td>
+				<td><?php
+$idUtilD = $db->prepare("SELECT * FROM utilisateur where idUtil = ?");
+				$idUtilD->execute(array($maile['destinataire']));
+				$destinataire = $idUtilD->fetch();
+				echo $destinataire['mail'];
+				?></td>
 			<?php else: ?>
-				<td><?php echo $maile['expediteur']; ?></td>
+				<td><?php
+				$idUtilD = $db->prepare("SELECT * FROM utilisateur where idUtil = ?");
+				$idUtilD->execute(array($maile['expediteur']));
+				$destinataire = $idUtilD->fetch();
+				echo $destinataire['mail'];
+				 ?></td>
 			<?php endif; ?>
 			<td><form method="POST">
 				<input type="hidden" name="id" value=<?php echo $maile['idMail'] ?> />
