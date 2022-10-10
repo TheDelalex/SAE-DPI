@@ -1,6 +1,12 @@
 <?php
 require("functions.php");
-session_start();
+//Initialise les variables, permet de les reset à chaque retour sur la page
+$_SESSION['idUtil'] = null;
+$_SESSION['prenom'] = null;
+$_SESSION['nom'] = null;
+$_SESSION['role'] = null;
+$_SESSION['mail'] = null;
+$_SESSION['mdp'] = null;
 ?>
 
 <!DOCTYPE html>
@@ -8,16 +14,25 @@ session_start();
 <head>
     <title>Page de connexion</title>
     <meta charset="UTF-8">
+    <link rel="stylesheet" href="connexion.css">
+
 </head>
 <body>
 
-<form method="post">
-    <p>Adresse email :  <input type="text" name="email"><br></p>
-    <p>Mot de passe: <input type="password" name="mdp"><br></p>
-    <a href="reinitialiser.php">Mot de passe oublié</a><br><br>
-    <input type="submit" value="Se connecter" name="connexion"><br>
-    <a href="inscription.php">S'inscrire</a>
-</form>
+<h1>Connexion</h1>
+
+<div class="container main">
+    <form method="post">
+        <p>Adresse email : </p><input type="text" name="email" placeholder="Entrez votre email"><br>
+        <p>Mot de passe: </p><input type="password" name="mdp" placeholder="Entrez votre mot de passe" class="input_margin_bottom"><br>
+        <a href="reinitialiser.php">Mot de passe oublié</a><br><br>
+        <input type="submit" value="Se connecter" name="connexion" class="button input_margin_bottom"><br>
+        <a href="inscription.php">S'inscrire</a>
+    </form>
+
+    <a href="support_technique.php" class="support"><img src="support_technique.png" alt="icon support technique"></a>
+
+</div>
 
 <?php
 if (isset($_POST['connexion'])) {

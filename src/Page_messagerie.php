@@ -1,26 +1,109 @@
 <!DOCTYPE html>
 <html>
 <head>
+	<!-- 
+*@author Nathan Lermigeaux
+*@version 1.0
+* Création du css
+	-->
 	<meta charset="utf-8">
+	<link rel="stylesheet" href="PageMessagerieCSS.css">
+	<link rel="website icon" href="UPHF_logo.png">
 	<title>Messagerie</title>
 </head>
 <body>
-<a href="">Nouveau message</a>
+	<?php
+	include 'Banniere.html';
+	?>
+	<h1>Messagerie</h1>
+	<form action="message.php" class="ligneBouton" >
+		<input type="submit" value="Nouveau Message" class="bouton">
+	</form>
+
 <?php 
 session_start();
+require('connexion_DB.php');
 
-//requête pour la liste déroulante
 
-$listederoulante =$db-> prepare("SELECT mail FROM Utilisateur");
-$listederoulante->execute();
-$liste = $listederoulante->fetch();
+/**
+* Requêtes sql pour la messagerie
+* @version 1.2
+* @author Anthony WILLIAME
+* @author Thomas SANDRA <Thomas.Sandra@uphf.fr>
+*/
 
 //requête pour voir les mails reçu et envoyé.
-$mail= $db-> prepare("SELECT DISTINCT idMail,Destinataire,Expediteur,date FROM Mail WHERE idUtil=Destinaire AND idUtil=Expediteur");
-$mail->execute();
-$mails=$mail->fetch();
+$mail= $db-> prepare("SELECT * FROM mail WHERE destinataire=?");
+$mail->execute(array($_SESSION['idUtil']));
+$mails=$mail->fetchAll();
+?>
+
+<?php 
+if(isset($_POST['mail_envoye'])){
+	$mail= $db-> prepare("SELECT * FROM mail WHERE expediteur=?");
+$mail->execute(array($_SESSION['idUtil']));
+$mails=$mail->fetchAll();
+}
+?>
+
+<!-- affichage d'un tableau qui contient les données du mail -->
+<table	>
+	<tr>
+		<th><b>Objet</b></th>
+		<th><b>Date</b></th>
+		<?php if(isset($_POST['mail_envoye'])): ?>
+			<th><b>Destinataire</b></th>
+			<form class="ligneBouton">
+			<input type=submit value="Mails reçus" name="retour" class="bouton">
+		</form>
+
+		<?php else: ?>
+
+			<th><b>Expéditeur</b></th>
+			</tr>
+			<form method="POST" class="ligneBouton">
+<input type=submit value="Mails envoyés" name="mail_envoye" 	class="bouton">
+</form>
+		<?php endif; ?>
+	<?php foreach($mails as $maile): ?>
+		<tr>
+			<td><?php echo $maile['objet'];?></a></td>
+			<td><?php echo $maile['date']; ?></td>
+			<?php if(isset($_POST['mail_envoye'])): ?>
+				<td><?php
+$idUtilD = $db->prepare("SELECT * FROM utilisateur where idUtil = ?");
+				$idUtilD->execute(array($maile['destinataire']));
+				$destinataire = $idUtilD->fetch();
+				echo $destinataire['mail'];
+				?></td>
+			<?php else: ?>
+				<td><?php
+				$idUtilD = $db->prepare("SELECT * FROM utilisateur where idUtil = ?");
+				$idUtilD->execute(array($maile['expediteur']));
+				$destinataire = $idUtilD->fetch();
+				echo $destinataire['mail'];
+				 ?></td>
+			<?php endif; ?>
+			<td><form method="POST">
+				<input type="hidden" name="id" value=<?php echo $maile['idMail'] ?> />
+				<input type="submit" name="submit" value="Afficher le mail" />
+			</form></td>
+		</tr>
+	<?php endforeach; ?>
+
+<?php 
+
+if(isset($_POST['retour'])){
+	header("Location: Page_messagerie.php");
+}
+if(isset($_POST['submit'])) {
+	$_SESSION['idMail'] = $_POST['id'];
+	header("Location: mail.php");
+}
+
 
  ?>
-
+ <a href="support_technique.php" class="support"><img src="support_technique.png" class="img_support"></a>
+</table>
 </body>
 </html>

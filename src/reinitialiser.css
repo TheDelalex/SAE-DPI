@@ -1,0 +1,48 @@
+@import url("https://fonts.googleapis.com/css2?family=Bitter&family=Delius&family=Open+Sans:wght@500&family=Raleway:wght@400;500&family=Roboto&display=swap");
+
+body {
+  font-family: "Roboto", sans-serif;
+  color: #24303d;
+  background-color: #fafafa;
+}
+
+.container {
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 50px;
+  width: 30%;
+  height: 120px;
+  border-radius: 3%;
+  background-color: white;
+  padding: 20px;
+}
+
+h1 {
+  color: #24303d;
+  font-size: 18px;
+  margin-right: auto;
+}
+
+input {
+  border: 0.5px solid #24303d;
+}
+
+.button {
+  background-color: #24303d;
+  color: white;
+  font-size: 16px;
+  width: 220px;
+}
+
+.button:hover {
+  background-color: #abbdff;
+  border: none;
+  color: #24303d;
+  font-weight: bold;
+  border: 1.5px solid #abbdff;
+}
+
+::placeholder {
+  font-size: 11px;
+  opacity: 0.6;
+}

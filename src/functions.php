@@ -3,14 +3,27 @@
 * Page contenant toutes les fonctions du site
 * @version 1.5
 * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
+* @author Delloue Alexandre <alexandre.delloue@uphf.fr>
 */
 require("connexion_DB.php"); // importation de la base de données
 session_start(); // commencement de la session
+//importation de phpMailer
+use PHPMailer\PHPMailer\PHPMailer;
+use PHPMailer\PHPMailer\SMTP;
+use PHPMailer\PHPMailer\Exception;
+error_reporting(0);
+
+require 'phpmailer/includes/PHPMailer.php';
+require 'phpmailer/includes/SMTP.php';
+require 'phpmailer/includes/Exception.php';
 
 /**
 * Fonction de connexion utilisateur
 * @version 1.0
 * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
+* @param string $mail Le mail de l'utilisateur qui se connecte
+* @param string $password Le mot de passe de l'utilisateur qui se connecte
+* @param pdo $db Base de données
 */
 function checkConnection($mail, $password, $db): void
 {
@@ -43,21 +56,23 @@ function checkConnection($mail, $password, $db): void
 
 /**
 * fonction de validation de mot de passe
-* @version 2.0
+* @version 2.5
 * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
 * @author Alexandre Delloue <alexandre.delloue@uphf.fr>
+* @param string $password Mot de passe
+* @param string $confirmPassword Confirmation du mot de passe
+* @return boolean Un booléen confirmant la sécurité du mot de passe
 */
 function checkPassword($password, $confirmPassword) {
-    $checkMajuscule = preg_match('@[A-Z]@', $password); //On vérifie si un caractère en maj entre a et z est present
-    $checkMinuscule = preg_match('@[a-z]@', $password);
-    $chiffre = preg_match('@[0-9]@', $password);
+    $checkMajuscule = preg_match("/[ABCDEFGHIJKLMNOPQRSTUVWXYZ]/", $password); //Vérification d'une majucscule dans le mot de passe
+    $checkMinuscule = preg_match("/[abcdefghijklmnopqrstuvwxyz]/", $password); //Vérification d'une minuscule dans le mot de passe
+    $checkChiffre = preg_match("/[0123456789]/", $password); //Vérification d'un chiffre dans le mot de passe
 
-    if (!$checkMajuscule || !$checkMinuscule || !$chiffre || strlen($password) < 8 || $password != $confirmPassword) {
-        return false;
-    }
-    else {
+    if ($checkMajuscule && $checkMinuscule && $checkChiffre && strlen($password) >= 8 && $password == $confirmPassword) {
         return true;
     }
+
+    return false;
 }
 
 /**
@@ -65,12 +80,14 @@ function checkPassword($password, $confirmPassword) {
 * @version 2.0
 * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
 * @author Alexandre Delloue <alexandre.delloue@uphf.fr>
+* @param string $mail Adresse mail
+* @param pdo $db Base de données
+* @return boolean Un booléen confirmant la non-existence d'un mail dans la base de données
 */
 function checkEmail($mail,$db) {
     $selectMail = $db->prepare("SELECT * FROM utilisateur where mail = ?");
     $selectMail->execute(array($mail));
     $mailExist = $selectMail->rowCount();
-    echo strpos($mail, "@");
     if ((strpos($mail, "@") !== false) && ($mailExist == 0)) {
         return true;     
     }
@@ -79,8 +96,16 @@ function checkEmail($mail,$db) {
 
 /**
 * fonction d'inscription utilisateur
-* @version 2.0
+* @version 3.0
 * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
+* @author Alexandre Delloue <alexandre.delloue@uphf.fr>
+* @param string $surname Prénom de l'utilisateur qui s'inscrit
+* @param string $name Nom de l'utilisateur qui s'inscrit
+* @param int $role Rôle de l'utilisateur (étudiant = 1, professeur = 2)
+* @param string $mail Mail de l'utilisateur
+* @param string $password Mot de passe de l'utilisateur
+* @param string $confirmPassword Confirmation du mot de passe de l'utilisateur
+* @param pdo $db Base de données
 */
 function inscription($surname, $name, $role, $mail, $password, $confirmPassword, $db): void
 {
@@ -88,31 +113,89 @@ function inscription($surname, $name, $role, $mail, $password, $confirmPassword,
     if ($surname != null && $name != null && $role != null && $mail != null && $password != null
         && $confirmPassword != null) {
         if (checkPassword($password, $confirmPassword) && checkEmail($mail, $db)) {
+            $password = sha1($_POST['mdp']); //On crypte le mot de passe après l'avoir fait vérifier
+            $confirmPassword = sha1($_POST['confirm_mdp']); //Idem
             $insertUser = $db->prepare("INSERT INTO utilisateur(prenom, nom, `role`, mail, mdp) VALUES (?,?,?,?,?)");
             $insertUser->execute(array($surname, $name, $role, $mail, $password));
 
             header("Location: connexion.php");
         } else {
             $errorMessage = "Une erreur est survenue. Faites attention à bien entrer les bonnes informations. N'oubliez
-            pas de mettre au moins une majuscule, une minuscule et un chiffre";
+            pas de mettre au moins une majuscule, une minuscule et un chiffre et surtout 8 caractères.";
         }
     } else {
         $errorMessage = "Une erreur est survenue. Faites attention à bien entrer les bonnes informations. N'oubliez pas
-        de mettre au moins une majuscule, une minuscule et un chiffre";
+        de mettre au moins une majuscule, une minuscule et un chiffre et surtout 8 caractères.";
     }
     echo $errorMessage;
 }
 
-function reinitialiser($mail,$password, $confirmPassword, $db): void {
-    $errorMessage = "";
-    if ($password != null && $confirmPassword != null && checkPassword($password, $confirmPassword)) {
-        $insertUser = $db->prepare("UPDATE utilisateur SET mdp = ? WHERE mail = ?");
-        $insertUser->execute(array($mail, $password));
 
+
+/**
+* Fonction d'envoie d'email pour réinitialiser le mot de passe utilisateur
+* @version 2.0
+* @author Thomas Sandra <Thomas.Sandra@uphf.fr>
+* @param string $mail Mail de l'utilisateur
+* @param pdo $db Base de données
+*/
+function sendReinitialisationMail($mail,$db) {
+    if(checkEmail($mail, $db) == false) {
+        $email = new PHPMailer();
+        try {
+            $email->SMTPDebug = 1;
+            $email->isSMTP();
+            $email->CharSet = "UTF-8";
+            $email->Host = "smtp.gmail.com";
+            $email->SMTPAuth = true;
+            $email->SMTPSecure = "tls";
+            $email->Port = "25";
+            $email->Username = "sae.dpi12345678@gmail.com";
+            $email->Password = "xxbvaabkkrccueqr";
+            $email->Subject = "Réinitialisation du mot de passe";
+            $email->setFrom("sae.dpi12345678@gmail.com", "Admin DPI");
+            $email->isHTML(true);
+            $message = "Si vous voulez réinitialiser votre mot de passe, merci de suivre ce lien : http://localhost/SAE-DPI/src/reinitialisation.php.\nSi vous n'êtes pas à l'origine de la demande, prévenez le support technique.";
+            $email->Body = $message;
+            $email->AltBody = $message;
+            $email->addAddress($mail);
+            $email->Send();
+            header("Location: connexion.php");
+            $setMail = $db->prepare("INSERT INTO mailtemp(mail) VALUES (?)");
+            $setMail->execute(array($mail));
+        } catch (Exception $e) {
+            echo "Un problème technique est survenu !" . $e;
+        }
+    } else {
+        echo "Compte inexistant.";
+    }
+}
+
+/**
+* Fonction de changement de mot de passe
+* @version 2.0
+* @author Thomas Sandra <Thomas.Sandra@uphf.fr>
+* @author Anthony Williame <Anthony.Williame@uphf.fr>
+* @param pdo $db Base de données
+* @param string $mdp Mot de passe
+* @param string $confirm Confirmation du mot de passe
+*/
+function updatePassword($db, $mdp, $confirm) {
+    if(checkPassword($mdp, $confirm)) {
+        $selectMaile = $db->prepare("SELECT mail FROM mailtemp");
+        $selectMaile->execute();
+        $mailes = $selectMaile->fetchAll();
+        foreach($mailes as $truc) {
+            $ema = $truc['mail'];
+        }
+        $updatePassword = $db->prepare("UPDATE utilisateur SET mdp = ? WHERE mail = ?");
+        $motdepasse = sha1($_POST['mdp']);
+        $updatePassword->execute(array($motdepasse,$ema));
+        $deleteMail = $db->prepare("DELETE FROM mailtemp WHERE mail = ?");
+        $deleteMail->execute(array($ema));
         header("Location: connexion.php");
     } else {
-        $errorMessage = "Veuillez remplir les informations demandées et/ou confirmer votre mot de passe.";
+        echo "Mot de passe invalide.";
     }
-    echo $errorMessage;
 }
 ?>
