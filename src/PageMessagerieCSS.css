@@ -4,13 +4,30 @@
 
   td, th{
     border: 1px solid black;
-    max-width: 300px;
+    max-width: 680px;
     word-wrap: break-word 
   }
 
-  th { 
+  th {
     width: 300px;
   }
 
+  .bouton {
+    background-color: #24303d;
+    color: white;
+    margin-top: 20px;
+    font-size: 16px;
+    width: 180px;
+  }
+  
+  .bouton:hover {
+    background-color: #abbdff;
+    border: none;
+    color: #24303d;
+    font-weight: bold;
+    border: 1.5px solid #abbdff;
+  }
 
- 
+  .ligneBouton {
+    display:inline-table;    
+  }

@@ -10,6 +10,12 @@
 	@version : 1.1
 	@author : Anthony WILLIAME
 -->
+<?php
+require('connexion_DB.php');
+$selectMail = $db->prepare("SELECT * FROM utilisateur");
+$selectMail->execute();
+$mails = $selectMail->fetchAll();
+?>
 
 <div class="haut">
 	<div class="tete">
@@ -31,7 +37,12 @@
 <div class="container main">
 
 <form method="post">
-	<input type="text" name="destinataire" placeholder="Destinataire" class="input_destinataire_objet">
+	<input type="text" name="destinataire" placeholder="Destinataire" class="input_destinataire_objet" list="items">
+	<datalist id="items">
+		<?php foreach($mails as $mail): ?>
+			<option value=<?php echo $mail['mail'] ?>>
+		<?php endforeach; ?>
+	</datalist>
 	<input type="text" name="objet" placeholder="Objet" class="input_destinataire_objet">
 	<textarea rows="4" cols="50" name="message" placeholder="Entrez votre message ..." class="input_message"></textarea>
 
@@ -44,7 +55,6 @@
 </div>
 
 <?php
-require('connexion_DB.php');
 session_start();
 if(isset($_POST['envoyer'])){
 	/*
