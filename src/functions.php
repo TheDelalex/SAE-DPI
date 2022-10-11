@@ -4,6 +4,7 @@
 * @version 1.5
 * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
 * @author Delloue Alexandre <alexandre.delloue@uphf.fr>
+* @author Williame Anthony <Anthony.Williame@uphf.fr>
 */
 require("connexion_DB.php"); // importation de la base de données
 session_start(); // commencement de la session
@@ -196,6 +197,26 @@ function updatePassword($db, $mdp, $confirm) {
         header("Location: connexion.php");
     } else {
         echo "Mot de passe invalide.";
+    }
+}
+
+function resetDestinataires() {
+    $_SESSION['destinataires'] = array();
+}
+
+/**
+ * Fonction d'ajout de destinataire
+ * @version 1.0
+ * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
+ * @param string $destinataire
+*/
+function addDestinataire($destinataire) {
+    array_push($_SESSION['destinataires'], $destinataire);
+}
+
+function afficheDestinataires() {
+    foreach($_SESSION['destinataires'] as $d) {
+        echo $d;
     }
 }
 ?>

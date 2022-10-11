@@ -12,6 +12,7 @@
 -->
 <?php
 require('connexion_DB.php');
+require('functions.php');
 $selectMail = $db->prepare("SELECT * FROM utilisateur");
 $selectMail->execute();
 $mails = $selectMail->fetchAll();
@@ -37,12 +38,14 @@ $mails = $selectMail->fetchAll();
 <div class="container main">
 
 <form method="post">
-	<input type="text" name="destinataire" placeholder="Destinataire" class="input_destinataire_objet" list="items">
+	<input type="text" name="destinataire" placeholder="Destinataire" class="input_destinataire_objet" list="items" />
 	<datalist id="items">
 		<?php foreach($mails as $mail): ?>
 			<option value=<?php echo $mail['mail'] ?>>
 		<?php endforeach; ?>
 	</datalist>
+	<p><?php afficheDestinataires(); ?></p>
+	<input type="submit" value="Enregistrer destinataire" name="enregistrer" class="button">
 	<input type="text" name="objet" placeholder="Objet" class="input_destinataire_objet">
 	<textarea rows="4" cols="50" name="message" placeholder="Entrez votre message ..." class="input_message"></textarea>
 
@@ -55,19 +58,23 @@ $mails = $selectMail->fetchAll();
 </div>
 
 <?php
-session_start();
+if(isset($_POST['enregistrer'])) {
+	addDestinataire($_POST['destinataire']);
+}
+
 if(isset($_POST['envoyer'])){
 	/*
 	Transformation du mail mit en destinataire en idUtilisateur.
 	*/
-	
-	$findIdDestinataire= $db->prepare("SELECT * FROM utilisateur WHERE mail=?");
-	$findIdDestinataire->execute(array($_POST['destinataire']));
-	$idDestinataire=$findIdDestinataire->fetch();
-	//Ajout des valeurs dans la base de donnée
-	$insertMail = $db->prepare("INSERT INTO mail(objet,message,expediteur,destinataire) VALUES (?,?,?,?)");
-     $insertMail->execute(array($_POST["objet"],$_POST["message"],$_SESSION["idUtil"],$idDestinataire["idUtil"]));
-	header("Location: Page_messagerie.php");
+	foreach($_SESSION['destinataires'] as $destinataire) {
+		$findIdDestinataire= $db->prepare("SELECT * FROM utilisateur WHERE mail=?");
+		$findIdDestinataire->execute(array($destinataire));
+		$idDestinataire=$findIdDestinataire->fetch();
+		//Ajout des valeurs dans la base de donnée
+		$insertMail = $db->prepare("INSERT INTO mail(objet,message,expediteur,destinataire) VALUES (?,?,?,?)");
+     	$insertMail->execute(array($_SESSION['reponse'] . $_POST["objet"],$_POST["message"],$_SESSION["idUtil"],$idDestinataire["idUtil"]));
+		header("Location: Page_messagerie.php");
+	}
 }
 ?>
 </body>
