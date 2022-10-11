@@ -34,6 +34,7 @@
 		?>
 		<form method="POST">
 			<input type="submit" value="Créer scénario" name="creer">
+			<!--Les 3 boutons doivent être affiché pour chaque scénarios -->
 			<input type="submit" value="Corriger scénario">
 			<input type="submit" value="Modifier scénario">
 			<input type="submit" value="Supprimer Scénario">
