@@ -16,5 +16,26 @@
 	include 'Banniere.html';
 	?>
 	<h1>Simulation</h1>
+	<?php 
+	require("connexion_DB.php"); // importation de la base de données
+	session_start(); // commencement de la session
+	
+	//affichage si l'utilisateur est un étudiant
+	if($_SESSION['role'] == '1') {
+		echo "1";
+	}
+
+
+	//affichage si l'utilisateur est un enseignant
+	if($_SESSION['role'] == '2') {
+		echo "2";
+		 ?>
+		<form>
+			<input type="submit" value="Corriger scénarios">
+			<input type="submit" value="Créer simulation">
+		</form>
+	<?php } ?>
+
+	?>
 </body>
 </html>
