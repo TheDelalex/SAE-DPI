@@ -22,20 +22,23 @@
 	
 	//affichage si l'utilisateur est un étudiant
 	if($_SESSION['role'] == '1') {
-		echo "1";
-	}
+		?>
+		<form>
+			<input type="submit" value="Lancer scénario">
+		</form>
+	<?php } 
 
 
 	//affichage si l'utilisateur est un enseignant
 	if($_SESSION['role'] == '2') {
-		echo "2";
-		 ?>
+		?>
 		<form>
-			<input type="submit" value="Corriger scénarios">
-			<input type="submit" value="Créer simulation">
+			<input type="submit" value="Créer scénario">
+			<input type="submit" value="Corriger scénario">
+			<input type="submit" value="Modifier scénario">
+			<input type="submit" value="Supprimer Scénario">
 		</form>
 	<?php } ?>
 
-	?>
 </body>
 </html>
