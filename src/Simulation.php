@@ -32,13 +32,18 @@
 	//affichage si l'utilisateur est un enseignant
 	if($_SESSION['role'] == '2') {
 		?>
-		<form>
-			<input type="submit" value="Créer scénario">
+		<form method="POST">
+			<input type="submit" value="Créer scénario" name="creer">
 			<input type="submit" value="Corriger scénario">
 			<input type="submit" value="Modifier scénario">
 			<input type="submit" value="Supprimer Scénario">
 		</form>
-	<?php } ?>
+	<?php } 
+	
+	if(isset($_POST['creer'])){
+		header("Location: creerSimu.php");
+	}
+	?>
 
 </body>
 </html>
