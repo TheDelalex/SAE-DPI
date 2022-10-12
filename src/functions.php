@@ -108,7 +108,7 @@ function checkEmail($mail,$db) {
 * @param string $confirmPassword Confirmation du mot de passe de l'utilisateur
 * @param pdo $db Base de données
 */
-function inscription($surname, $name, $role, $mail, $password, $confirmPassword, $db): void
+function sinscrire($surname, $name, $role, $mail, $password, $confirmPassword, $db): void
 {
     $errorMessage = "";
     if ($surname != null && $name != null && $role != null && $mail != null && $password != null
@@ -261,5 +261,21 @@ function demanderValidation($surname, $name, $role, $mail, $password, $confirmPa
         de mettre au moins une majuscule, une minuscule et un chiffre et surtout 8 caractères.";
     }
     echo $errorMessage;
+}
+
+/**
+ * Permet à l'admin de valider un utilisateur
+ * @version 1.0
+ * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
+ * @param string $mail Mail de l'utilisateur
+*/
+function validerUtilisateur($mail) {
+    $updateUser = $db->prepare("UPDATE checkUtilisateur SET valide = true WHERE mail = ?");
+    $updateUser->execute(array($mail));
+    $selectUser = $db->prepare("SELECT * FROM checkUtilisateur WHERE mail = ?");
+    $selectUser->execute(array($mail));
+    $user = $selectUser->fetch();
+    sinscrire($user['prenom'], $user['nom'], $user['role'], $user['mail'], $user['mdp'], $db);
+    sendMailAtPerson($mail);
 }
 ?>
