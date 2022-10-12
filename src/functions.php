@@ -200,10 +200,6 @@ function updatePassword($db, $mdp, $confirm) {
     }
 }
 
-function resetDestinataires() {
-    $_SESSION['destinataires'] = array();
-}
-
 /**
  * Fonction d'ajout de destinataire
  * @version 1.0
@@ -214,6 +210,11 @@ function addDestinataire($destinataire) {
     array_push($_SESSION['destinataires'], $destinataire);
 }
 
+/**
+ * Fonction d'affichage des destinataires d'un mail
+ * @version 1.0
+ * @author Thomas Sandra <THomas.Sandra@uphf.fr>
+*/
 function afficheDestinataires() {
     foreach($_SESSION['destinataires'] as $d) {
         echo $d;
