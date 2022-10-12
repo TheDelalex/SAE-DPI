@@ -27,21 +27,14 @@
 		$simulation = $selectSimulation->fetchAll();
 		?>
 
-		<form>			
-			<input type="submit" value="Lancer scénario">
-		</form>	
-
 		<?php
 		foreach($simulation as $s) {
 			echo "nom : " . $s['nom']; ?>
 			<!--Les 3 boutons doivent être affiché pour chaque scénarios -->
-		?>
 
 		<form>
 			<input type="hidden" name="id" value=<?php echo $s['idScenario'] ?> />
-				<input type="submit" name="corriger" value="Corriger scénario">
-				<input type="submit" name="modifier" value="Modifier scénario">
-				<input type="submit" name="supprimer" value="Supprimer Scénario">
+			<input type="submit" value="Lancer scénario">
 		</form>
 	<?php } 
 		
@@ -73,14 +66,12 @@
 		foreach($simulation as $s) {
 			echo "nom : " . $s['nom']; ?>
 			<!--Les 3 boutons doivent être affiché pour chaque scénarios -->
-		?>
-
 
 		<form>
 			<input type="hidden" name="id" value=<?php echo $s['idScenario'] ?> />
-				<input type="submit" name="corriger" value="Corriger scénario">
-				<input type="submit" name="modifier" value="Modifier scénario">
-				<input type="submit" name="supprimer" value="Supprimer Scénario">
+				<input type="submit" name="corriger" value="Corriger">
+				<input type="submit" name="modifier" value="Modifier">
+				<input type="submit" name="supprimer" value="Supprimer">
 		</form>
 	<?php } 
 		
