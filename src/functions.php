@@ -131,6 +131,12 @@ function inscription($surname, $name, $role, $mail, $password, $confirmPassword,
     echo $errorMessage;
 }
 
+/**
+ * Fonction permettant d'envoyer un mail à quelqu'un
+ * @version 1.0
+ * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
+ * @param string $mail Mail de l'utilisateur
+*/
 function sendMailAtPerson($mail) {
     $email = new PHPMailer();
     try {
@@ -165,7 +171,7 @@ function sendMailAtPerson($mail) {
 */
 function sendReinitialisationMail($mail,$db) {
     if(checkEmail($mail, $db) == false) {
-        sendMail($mail);
+        sendMailAtPerson($mail);
         $setMail = $db->prepare("INSERT INTO mailtemp(mail) VALUES (?)");
         $setMail->execute(array($mail));
         header("Location: connexion.php");
@@ -176,7 +182,7 @@ function sendReinitialisationMail($mail,$db) {
 
 /**
 * Fonction de changement de mot de passe
-* @version 2.0
+* @version 2.1
 * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
 * @author Anthony Williame <Anthony.Williame@uphf.fr>
 * @param pdo $db Base de données
@@ -221,5 +227,39 @@ function afficheDestinataires() {
     foreach($_SESSION['destinataires'] as $d) {
         echo $d;
     }
+}
+
+/**
+ * Fonction d'envoie de validation à l'admin
+ * @version 1.0
+ * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
+ * @param string $surname Prénom de l'utilisateur qui s'inscrit
+ * @param string $name Nom de l'utilisateur qui s'inscrit
+ * @param int $role Rôle de l'utilisateur (étudiant = 1, professeur = 2)
+ * @param string $mail Mail de l'utilisateur
+ * @param string $password Mot de passe de l'utilisateur
+ * @param string $confirmPassword Confirmation du mot de passe de l'utilisateur
+ * @param pdo $db Base de données
+*/
+function demanderValidation($surname, $name, $role, $mail, $password, $confirmPassword, $db) {
+    $errorMessage = "";
+    if ($surname != null && $name != null && $role != null && $mail != null && $password != null
+        && $confirmPassword != null) {
+        if (checkPassword($password, $confirmPassword) && checkEmail($mail, $db)) {
+            $password = sha1($_POST['mdp']); //On crypte le mot de passe après l'avoir fait vérifier
+            $confirmPassword = sha1($_POST['confirm_mdp']); //Idem
+            $insertUser = $db->prepare("INSERT INTO checkUtilisateur(prenom, nom, `role`, mail, mdp) VALUES (?,?,?,?,?)");
+            $insertUser->execute(array($surname, $name, $role, $mail, $password));
+
+            header("Location: connexion.php");
+        } else {
+            $errorMessage = "Une erreur est survenue. Faites attention à bien entrer les bonnes informations. N'oubliez
+            pas de mettre au moins une majuscule, une minuscule et un chiffre et surtout 8 caractères.";
+        }
+    } else {
+        $errorMessage = "Une erreur est survenue. Faites attention à bien entrer les bonnes informations. N'oubliez pas
+        de mettre au moins une majuscule, une minuscule et un chiffre et surtout 8 caractères.";
+    }
+    echo $errorMessage;
 }
 ?>
