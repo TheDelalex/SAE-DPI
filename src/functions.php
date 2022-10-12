@@ -131,7 +131,30 @@ function inscription($surname, $name, $role, $mail, $password, $confirmPassword,
     echo $errorMessage;
 }
 
-
+function sendMailAtPerson($mail) {
+    $email = new PHPMailer();
+    try {
+        $email->SMTPDebug = 1;
+        $email->isSMTP();
+        $email->CharSet = "UTF-8";
+        $email->Host = "smtp.gmail.com";
+        $email->SMTPAuth = true;
+        $email->SMTPSecure = "tls";
+        $email->Port = "25";
+        $email->Username = "sae.dpi12345678@gmail.com";
+        $email->Password = "xxbvaabkkrccueqr";
+        $email->Subject = "Réinitialisation du mot de passe";
+        $email->setFrom("sae.dpi12345678@gmail.com", "Admin DPI");
+        $email->isHTML(true);
+        $message = "Si vous voulez réinitialiser votre mot de passe, merci de suivre ce lien : http://localhost/SAE-DPI/src/reinitialisation.php.\nSi vous n'êtes pas à l'origine de la demande, prévenez le support technique.";
+        $email->Body = $message;
+        $email->AltBody = $message;
+        $email->addAddress($mail);
+        $email->Send();
+    } catch (Exception $e) {
+        echo "Un problème technique est survenu !" . $e;
+    }
+}
 
 /**
 * Fonction d'envoie d'email pour réinitialiser le mot de passe utilisateur
@@ -142,31 +165,10 @@ function inscription($surname, $name, $role, $mail, $password, $confirmPassword,
 */
 function sendReinitialisationMail($mail,$db) {
     if(checkEmail($mail, $db) == false) {
-        $email = new PHPMailer();
-        try {
-            $email->SMTPDebug = 1;
-            $email->isSMTP();
-            $email->CharSet = "UTF-8";
-            $email->Host = "smtp.gmail.com";
-            $email->SMTPAuth = true;
-            $email->SMTPSecure = "tls";
-            $email->Port = "25";
-            $email->Username = "sae.dpi12345678@gmail.com";
-            $email->Password = "xxbvaabkkrccueqr";
-            $email->Subject = "Réinitialisation du mot de passe";
-            $email->setFrom("sae.dpi12345678@gmail.com", "Admin DPI");
-            $email->isHTML(true);
-            $message = "Si vous voulez réinitialiser votre mot de passe, merci de suivre ce lien : http://localhost/SAE-DPI/src/reinitialisation.php.\nSi vous n'êtes pas à l'origine de la demande, prévenez le support technique.";
-            $email->Body = $message;
-            $email->AltBody = $message;
-            $email->addAddress($mail);
-            $email->Send();
-            header("Location: connexion.php");
-            $setMail = $db->prepare("INSERT INTO mailtemp(mail) VALUES (?)");
-            $setMail->execute(array($mail));
-        } catch (Exception $e) {
-            echo "Un problème technique est survenu !" . $e;
-        }
+        sendMail($mail);
+        $setMail = $db->prepare("INSERT INTO mailtemp(mail) VALUES (?)");
+        $setMail->execute(array($mail));
+        header("Location: connexion.php");
     } else {
         echo "Compte inexistant.";
     }
