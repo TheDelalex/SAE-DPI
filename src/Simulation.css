@@ -1,1 +1,48 @@
-@import url("https://fonts.googleapis.com/css2?family=Bitter&family=Delius&family=Open+Sans:wght@500&family=Raleway:wght@400;500&family=Roboto&display=swap");
+.container {
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container_button {
+  display: flex;
+  justify-content: center;
+}
+
+.button {
+  background-color: #24303d;
+  color: white;
+  margin-top: 20px;
+  font-size: 16px;
+  width: 180px;
+}
+
+.button:hover {
+  background-color: #abbdff;
+  border: none;
+  color: #24303d;
+  font-weight: bold;
+  border: 1.5px solid #abbdff;
+}
+
+.container_nom{
+	display:  flex;
+	justify-content:center;
+	position: absolute;
+	margin-bottom: 100px;
+}
+
+.create_scenario{
+	display:  flex;
+	justify-content:center;
+}
+
+.main {
+  width: 50%;
+  height: 150px;
+  border-radius: 5%;
+  text-align: center;
+  background-color: beige;
+}

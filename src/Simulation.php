@@ -3,12 +3,15 @@
 <head>
 	<!-- 
 *@author Nathan Lermigeaux
+*@author WILLIAME Anthony
 *@version 1.1
 *modification de la construction des pages
+*Ajout de modification pour le css
 	-->
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<link rel="website icon" href="UPHF_logo.png">
+	<link rel="stylesheet" href="Simulation.css">
 	<title>Simulation</title>
 </head>
 <body>
@@ -59,20 +62,29 @@
 		$simulation = $selectSimulation->fetchAll();
 
 		?>
+		<div class="create_scenario">
 		<form>			
-		<input type="submit" value="Créer scénario">
-	</form>	<?php
+		<input type="submit" value="Créer scénario" class="button">
+	</form>	
+	</div>
+	<div class="container main">
+		<!--possiblement mettre un tableau a la place pour pouvoir tout alligné-->
+	<div class="container_nom">
+		<?php
 
 		foreach($simulation as $s) {
 			echo "nom : " . $s['nom']; ?>
+	</div>
 			<!--Les 3 boutons doivent être affiché pour chaque scénarios -->
-
+	<div class="container_button">
 		<form>
 			<input type="hidden" name="id" value=<?php echo $s['idScenario'] ?> />
-				<input type="submit" name="corriger" value="Corriger">
-				<input type="submit" name="modifier" value="Modifier">
-				<input type="submit" name="supprimer" value="Supprimer">
+				<input type="submit" name="corriger" value="Corriger" class="button">
+				<input type="submit" name="modifier" value="Modifier" class="button">
+				<input type="submit" name="supprimer" value="Supprimer" class="button">
 		</form>
+	</div>
+</div>
 	<?php } 
 		
 	} 
