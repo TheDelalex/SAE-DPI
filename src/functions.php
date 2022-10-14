@@ -108,27 +108,10 @@ function checkEmail($mail,$db) {
 * @param string $confirmPassword Confirmation du mot de passe de l'utilisateur
 * @param pdo $db Base de données
 */
-function sinscrire($surname, $name, $role, $mail, $password, $confirmPassword, $db): void
+function sinscrire($surname, $name, $role, $mail, $password, $db): void
 {
-    $errorMessage = "";
-    if ($surname != null && $name != null && $role != null && $mail != null && $password != null
-        && $confirmPassword != null) {
-        if (checkPassword($password, $confirmPassword) && checkEmail($mail, $db)) {
-            $password = sha1($_POST['mdp']); //On crypte le mot de passe après l'avoir fait vérifier
-            $confirmPassword = sha1($_POST['confirm_mdp']); //Idem
-            $insertUser = $db->prepare("INSERT INTO utilisateur(prenom, nom, `role`, mail, mdp) VALUES (?,?,?,?,?)");
-            $insertUser->execute(array($surname, $name, $role, $mail, $password));
-
-            header("Location: connexion.php");
-        } else {
-            $errorMessage = "Une erreur est survenue. Faites attention à bien entrer les bonnes informations. N'oubliez
-            pas de mettre au moins une majuscule, une minuscule et un chiffre et surtout 8 caractères.";
-        }
-    } else {
-        $errorMessage = "Une erreur est survenue. Faites attention à bien entrer les bonnes informations. N'oubliez pas
-        de mettre au moins une majuscule, une minuscule et un chiffre et surtout 8 caractères.";
-    }
-    echo $errorMessage;
+    $insertUser = $db->prepare("INSERT INTO utilisateur(prenom, nom, `role`, mail, mdp) VALUES (?,?,?,?,?)");
+    $insertUser->execute(array($surname, $name, $role, $mail, $password));
 }
 
 /**
