@@ -13,7 +13,12 @@
 </head>
 <body>
 	<?php
-	include 'Banniere.html';
+	session_start();
+	if($_SESSION['role'] == 3) {
+		include 'BanniereAdmin.html';
+	} else {
+		include 'Banniere.html';
+	}
 	?>
 	<h1>Accueil</h1>
 

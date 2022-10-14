@@ -43,7 +43,7 @@ if(isset($_POST['inscrire'])) {
         $mail = htmlspecialchars($_POST['email']);
         $password = $_POST['mdp'];
         $confirmPassword = $_POST['confirm_mdp'];
-        inscription($surname, $name, $role, $mail, $password, $confirmPassword, $db);
+        demanderValidation($surname, $name, $role, $mail, $password, $confirmPassword, $db);
     }
 }
 ?>
