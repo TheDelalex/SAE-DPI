@@ -11,6 +11,7 @@
 	@author : Anthony WILLIAME
 -->
 <?php
+
 require('connexion_DB.php');
 require('functions.php');
 $selectMail = $db->prepare("SELECT * FROM utilisateur");
@@ -46,6 +47,7 @@ $mails = $selectMail->fetchAll();
 	</datalist>
 	<p><?php afficheDestinataires(); ?></p>
 	<input type="submit" value="Enregistrer destinataire" name="enregistrer" class="button">
+
 	<input type="text" name="objet" placeholder="Objet" class="input_destinataire_objet">
 	<textarea rows="4" cols="50" name="message" placeholder="Entrez votre message ..." class="input_message"></textarea>
 
@@ -60,6 +62,7 @@ $mails = $selectMail->fetchAll();
 <?php
 if(isset($_POST['enregistrer'])) {
 	addDestinataire($_POST['destinataire']);
+	echo $_POST['destinataire'];
 }
 
 if(isset($_POST['envoyer'])){
