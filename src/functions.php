@@ -246,6 +246,11 @@ function demanderValidation($surname, $name, $role, $mail, $password, $confirmPa
     echo $errorMessage;
 }
 
+function addScenario($name,$mdp,$etat,$db):void{
+    $insertSce=$db->prepare("INSERT INTO simulation(nom, cle, notation) VALUES (?,?,?)");
+    $insertSce->execute(array($name, $mdp,$etat));
+}
+
 /**
  * Permet à l'admin de valider un utilisateur
  * @version 1.0
