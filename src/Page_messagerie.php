@@ -43,7 +43,6 @@ $mail->execute(array($_SESSION['idUtil']));
 $mails=$mail->fetchAll();
 }
 
-	unset($_SESSION['destinataires']);
 ?>
 
 <!-- affichage d'un tableau qui contient les données du mail -->
@@ -111,6 +110,10 @@ if(isset($_POST['submitR'])) {
 	$_SESSION['reponse'] = "Re: ";
 	header("Location: message.php");
 }
+$test = array();
+array_push($test, ' ');
+$_SESSION['destinataires'] = $test;
+//unset($_SESSION['destinataires']);
 
 
  ?>
