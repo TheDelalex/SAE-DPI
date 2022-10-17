@@ -46,5 +46,6 @@ require('functions.php')
 		$mail = $selectMail->fetch();
 		validerUtilisateur($mail['mail']);
 	}
+?>
 </body>
 </html>
