@@ -198,7 +198,9 @@ function updatePassword($db, $mdp, $confirm) {
  * @param string $destinataire
 */
 function addDestinataire($destinataire) {
-    array_push($_SESSION['destinataires'], $destinataire);
+    if(!in_array($destinataire, $_SESSION['destinataires'])) {
+        array_push($_SESSION['destinataires'], $destinataire);
+    }
 }
 
 /**
