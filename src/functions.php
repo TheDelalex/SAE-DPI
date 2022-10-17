@@ -120,7 +120,7 @@ function sinscrire($surname, $name, $role, $mail, $password, $db): void
  * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
  * @param string $mail Mail de l'utilisateur
 */
-function sendMailAtPerson($mail) {
+function sendMailAtPerson($mail, $message) {
     $email = new PHPMailer();
     try {
         $email->SMTPDebug = 1;
@@ -135,7 +135,6 @@ function sendMailAtPerson($mail) {
         $email->Subject = "Réinitialisation du mot de passe";
         $email->setFrom("sae.dpi12345678@gmail.com", "Admin DPI");
         $email->isHTML(true);
-        $message = "Si vous voulez réinitialiser votre mot de passe, merci de suivre ce lien : http://localhost/SAE-DPI/src/reinitialisation.php.\nSi vous n'êtes pas à l'origine de la demande, prévenez le support technique.";
         $email->Body = $message;
         $email->AltBody = $message;
         $email->addAddress($mail);
@@ -154,7 +153,8 @@ function sendMailAtPerson($mail) {
 */
 function sendReinitialisationMail($mail,$db) {
     if(checkEmail($mail, $db) == false) {
-        sendMailAtPerson($mail);
+        $message = "Si vous voulez réinitialiser votre mot de passe, merci de suivre ce lien : http://localhost/SAE-DPI/src/reinitialisation.php.\nSi vous n'êtes pas à l'origine de la demande, prévenez le support technique.";
+        sendMailAtPerson($mail, $message);
         $setMail = $db->prepare("INSERT INTO mailtemp(mail) VALUES (?)");
         $setMail->execute(array($mail));
         header("Location: connexion.php");
@@ -264,8 +264,16 @@ function validerUtilisateur($mail) {
     $selectUser->execute(array($mail));
     $user = $selectUser->fetch();
     sinscrire($user['prenom'], $user['nom'], $user['role'], $user['mail'], $user['mdp'], $db);
-    sendMailAtPerson($mail);
+    $message = "Votre inscription a été accepté. Veuillez vous connecter grâce à l'adresse suivante : http://localhost/SAE-DPI/src/Valider.php";
+    sendMailAtPerson($mail, $message);
     $deleteMail = $db->prepare("DELETE FROM checkUtilisateur WHERE mail = ?");
     $deleteMail->execute(array($mail));
+}
+
+function effacerUtilisateur($mail) {
+    $deleteMail = $db->prepare("DELETE FROM checkUtilisateur WHERE mail = ?");
+    $deleteMail->execute(array($mail));
+    $message = "Votre inscription n'est pas légitimie et a donc été refusé."
+    sendMailAtPerson($mail, $message);
 }
 ?>

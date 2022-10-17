@@ -33,6 +33,7 @@ require('functions.php')
 				<td><form method="POST">
 					<input type="hidden" name="id" value=<?php echo $utilisateur['id'] ?> />
 					<input type="submit" name="submit" value="Valider l'utilisateur" />
+					<input type="submit" name="submitE" value="Effacer l'utilisateur" />
 				</form></td>
 			</tr>
 		<?php endforeach; ?>
