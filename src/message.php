@@ -47,7 +47,7 @@ $mails = $selectMail->fetchAll();
 	</datalist>
 	<p><?php afficheDestinataires(); ?></p>
 	<input type="submit" value="Enregistrer destinataire" name="enregistrer" class="button">
-
+	<input type="submit" value="Effacer le dernier destinataire" name="effacer" class="button">
 	<input type="text" name="objet" placeholder="Objet" class="input_destinataire_objet">
 	<textarea rows="4" cols="50" name="message" placeholder="Entrez votre message ..." class="input_message"></textarea>
 
@@ -63,6 +63,10 @@ $mails = $selectMail->fetchAll();
 if(isset($_POST['enregistrer'])) {
 	addDestinataire($_POST['destinataire']);
 	echo $_POST['destinataire'];
+}
+
+if(isset($_POST['effacer'])) {
+	deleteDestinataire();
 }
 
 if(isset($_POST['envoyer'])){
