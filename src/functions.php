@@ -275,7 +275,7 @@ function validerUtilisateur($mail) {
 function effacerUtilisateur($mail) {
     $deleteMail = $db->prepare("DELETE FROM checkUtilisateur WHERE mail = ?");
     $deleteMail->execute(array($mail));
-    $message = "Votre inscription n'est pas légitimie et a donc été refusé."
+    $message = "Votre inscription n'est pas légitimie et a donc été refusé.";
     sendMailAtPerson($mail, $message);
 }
 ?>
