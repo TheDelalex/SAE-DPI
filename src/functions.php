@@ -205,7 +205,7 @@ function addDestinataire($destinataire) {
 }
 
 function deleteDestinataire() {
-    unset($_SESSION['destinataires'][end(array_values($_SESSION['destinataires']))])
+    unset($_SESSION['destinataires'][end(array_values($_SESSION['destinataires']))]);
 }
 
 /**
