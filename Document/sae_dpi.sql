@@ -178,7 +178,7 @@ ALTER TABLE `utilisateur`
 -- AUTO_INCREMENT pour la table `checkutilisateur`
 --
 ALTER TABLE `checkutilisateur`
-  MODIFY `id` int (11) NOT NULL AUTO_INCREMENT=0;
+  MODIFY `id` int (11) NOT NULL AUTO_INCREMENT;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
