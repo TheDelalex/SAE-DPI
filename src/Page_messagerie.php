@@ -1,11 +1,21 @@
+<?php 
+/**
+ * Affichage des mails de l'utilisateur.
+ * 
+ * PHP version 5
+ * 
+ * @version 1.2
+ * 
+ * @author Anthony WILLIAME <Williame.anthony@uphf.fr>
+ * @author Thomas SANDRA <Thomas.Sandra@uphf.fr>
+ * @author Nathan LERMIGEAUX <Nathan.LERMIGEAUX@uphf.fr>
+ * 
+ */ 
+ ?>
+
 <!DOCTYPE html>
 <html>
 <head>
-	<!-- 
-*@author Nathan Lermigeaux
-*@version 1.0
-* Création du css
-	-->
 	<meta charset="utf-8">
 	<link rel="stylesheet" href="PageMessagerieCSS.css">
 	<link rel="website icon" href="UPHF_logo.png">

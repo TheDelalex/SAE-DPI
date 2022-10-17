@@ -1,11 +1,18 @@
+<?php
+/**
+ * Page d'acceuil qui recense les boutons pour naviguer ainsi que quelque information utile.
+ * 
+ * PHP version 5
+ * 
+*@author Nathan Lermigeaux
+*@version 1.1
+*
+*/
+?>
+
 <!DOCTYPE html>
 <html>
 <head>
-	<!-- 
-*@author Nathan Lermigeaux
-*@version 1.1
-*modification de la construction des pages
-	-->
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<link rel="website icon" href="UPHF_logo.png">
