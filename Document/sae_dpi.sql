@@ -97,6 +97,20 @@ INSERT INTO `utilisateur` (`idUtil`, `prenom`, `nom`, `role`, `mail`, `mdp`) VAL
 (14, 'Anthony', 'WIlliame', 1, 'anthony.williame@uphf.fr', 'd311b1c8e5fe83187cf2d83c8e080dbcff9fc4ef'),
 (15, 'Thomas', 'Sandra', 1, 'thomassandradu0059@gmail.com', 'd5c46c7bb1020d17368521e13dd59c54d5321e0d');
 
+-- --------------------------------------------------------
+
+--
+-- Structure de la table `checkutilisateur`
+--
+
+CREATE TABLE `checkutilisateur` (
+  `id` int(11) NOT NULL,
+  `prenom` text NOT NULL,
+  `nom` text NOT NULL,
+  `role` int(11) NOT NULL,
+  `mail` text NOT NULL
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
 --
 -- Index pour les tables déchargées
 --

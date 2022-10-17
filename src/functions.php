@@ -265,5 +265,7 @@ function validerUtilisateur($mail) {
     $user = $selectUser->fetch();
     sinscrire($user['prenom'], $user['nom'], $user['role'], $user['mail'], $user['mdp'], $db);
     sendMailAtPerson($mail);
+    $deleteMail = $db->prepare("DELETE FROM checkUtilisateur WHERE mail = ?");
+    $deleteMail->execute(array($mail));
 }
 ?>
