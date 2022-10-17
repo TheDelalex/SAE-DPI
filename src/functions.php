@@ -238,7 +238,7 @@ function demanderValidation($surname, $name, $role, $mail, $password, $confirmPa
         if (checkPassword($password, $confirmPassword) && checkEmail($mail, $db)) {
             $password = sha1($_POST['mdp']); //On crypte le mot de passe après l'avoir fait vérifier
             $confirmPassword = sha1($_POST['confirm_mdp']); //Idem
-            $insertUser = $db->prepare("INSERT INTO checkUtilisateur(prenom, nom, `role`, mail, mdp) VALUES (?,?,?,?,?)");
+            $insertUser = $db->prepare("INSERT INTO checkUtilisateur(prenom, nom, `role`, mail) VALUES (?,?,?,?)");
             $insertUser->execute(array($surname, $name, $role, $mail, $password));
 
             header("Location: connexion.php");
