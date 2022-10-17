@@ -33,7 +33,7 @@ require('functions.php')
 				<td><form method="POST">
 					<input type="hidden" name="id" value=<?php echo $utilisateur['id'] ?> />
 					<input type="submit" name="submit" value="Valider l'utilisateur" />
-					<input type="submit" name="submitE" value="Effacer l'utilisateur" />
+					<input type="submit" name="submitE" value="Refuser l'utilisateur" />
 				</form></td>
 			</tr>
 		<?php endforeach; ?>
@@ -46,6 +46,12 @@ require('functions.php')
 		$selectMail->execute(array($_POST['id']));
 		$mail = $selectMail->fetch();
 		validerUtilisateur($mail['mail']);
+	}
+	if(isset($_POST['submitE'])) {
+		$selectMail = $db->prepare("SELECT * FROM checkUtilisateur WHERE id = ?");
+		$selectMail->execute(array($_POST['id']));
+		$mail = $selectMail->fetch();
+		effacerUtilisateur($mail['mail']);
 	}
 ?>
 </body>
