@@ -13,7 +13,7 @@
         <input type="button" value="ajouter un dossier patient existant">
         <input type="button" value="supprimer un dossier patient">
         <input type="submit" value="retour" name="back">
-        <input type="button" value="sauvegarder" name="save">
+        <input type="submit" value="sauvegarder" name="save">
         <input type="submit" value="publier scenario" name="publier">
     </form>
 
@@ -26,10 +26,23 @@
 
     if(isset($_POST['publier'])){
         //permet l'acces au scénarios aux etudiants et renvoi le professeur vers la liste de scénarios
-        $mdp = $_POST['access'];
+        $mdp = $_POST['acces'];
         $name=$_POST['name'];
         $etat=1;
-        addScenario($name, $mdp, $etat, $db);
+        if ($name!=null){
+            addScenario($name, $mdp, $etat, $db);
+        }
+        header("Location: Simulation.php");
+    }
+
+    if(isset($_POST['save'])){
+        //permet l'acces au scénarios aux etudiants et renvoi le professeur vers la liste de scénarios
+        $mdp = $_POST['acces'];
+        $name=$_POST['name'];
+        $etat=0;
+        if ($name!=null){
+            addScenario($name, $mdp, $etat, $db);
+        }
         header("Location: Simulation.php");
     }
 	?>
