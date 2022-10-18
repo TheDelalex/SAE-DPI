@@ -67,26 +67,32 @@
 		<input type="submit" value="Créer scénario" class="button">
 	</form>	
 	</div>
-	<div class="container main">
-		<!--possiblement mettre un tableau a la place pour pouvoir tout alligné-->
-	<div class="container_nom">
-		<?php
+	<br><br> <!--Mets de l'espace entre le bouton "crée scénario" et les scénarios-->
 
-		foreach($simulation as $s) {
-			echo "nom : " . $s['nom']; ?>
-	</div>
-			<!--Les 3 boutons doivent être affiché pour chaque scénarios -->
-	<div class="container_button">
-		<form>
-			<input type="hidden" name="id" value=<?php echo $s['idScenario'] ?> />
-				<input type="submit" name="corriger" value="Corriger" class="button">
-				<input type="submit" name="modifier" value="Modifier" class="button">
-				<input type="submit" name="supprimer" value="Supprimer" class="button">
-		</form>
-	</div>
-</div>
-	<?php } 
-		
+
+	<div class="flexbox-container">
+        <!--Le nom des scénarios-->
+        <?php
+        foreach($simulation as $s) {
+        echo "<div class='item'> <p>" . $s['nom'] . "</p>"; 
+        ?>
+
+        <!--Les 3 boutons doivent être affiché pour chaque scénarios -->
+        <div class="container_button">
+            <form>
+                <input type="hidden" name="id" value=<?php echo $s['idScenario'] ?> />
+                <input type="submit" name="corriger" value="Corriger" class="button">
+                <input type="submit" name="modifier" value="Modifier" class="button">
+                <input type="submit" name="supprimer" value="Supprimer" class="button">
+            </form>
+        </div>
+		<br><br> <!--Mets de l'espace entre les items flexbox-->
+		</div>
+		<?php }?> <!--Ne laisse pas le temps à la flexbox de se fermer-->
+    </div>
+    
+
+	<?php
 	} 
 
 	if(isset($_POST['corriger'])) {
