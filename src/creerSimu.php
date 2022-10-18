@@ -10,6 +10,7 @@
     <form method="POST">
         <input type="text" placeholder="Nom du Scenario" name="name">
         <input type="text" placeholder="Mot de Passe" name="acces">
+        <input type="text" placeholder="Description" name="description">
         <input type="button" value="créer un dossier patient">
         <input type="button" value="ajouter un dossier patient existant">
         <input type="button" value="supprimer un dossier patient">
