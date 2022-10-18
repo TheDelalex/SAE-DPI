@@ -1,3 +1,7 @@
+<?php
+include 'Banniere.html';
+?>
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -7,21 +11,26 @@
     <title>Document</title>
 </head>
 <body>
+    <div class="container">
     <form method="POST">
-        <input type="text" placeholder="Nom du Scenario" name="name">
-        <input type="text" placeholder="Mot de Passe" name="acces">
-        <input type="text" placeholder="Description" name="description">
-        <input type="button" value="créer un dossier patient">
-        <input type="button" value="ajouter un dossier patient existant">
-        <input type="button" value="supprimer un dossier patient">
-        <input type="submit" value="Quitter et Sauvegarder" name="back">
-        Privé
-        <label class="switch">
-            <input type="checkbox" name="etat">
+            <input type="text" placeholder="Nom du Scenario" name="name" class="input_message">
+            <input type="text" placeholder="Mot de Passe" name="acces" class="input_mdp">
+            <textarea rows="4" cols="50" name="description" placeholder="Entrez votre description ..." class="input_description"></textarea>
+        <div class="center">
+            Privé
+            <label class="switch">
+                <input type="checkbox" name="etat">
             <span></span>
-        </label>Public
+            </label>Public
+        </div>
+        <div class="container_button">
+            <input type="button" value="créer un dossier patient" class="button">
+            <input type="button" value="ajouter un dossier patient existant" class="button">
+            <input type="button" value="supprimer un dossier patient" class="button">
+            <input type="submit" value="Quitter et Sauvegarder" name="back" class="button">
+        </div>
     </form>
-
+    </div>
     <?php
     require("functions.php");
     
