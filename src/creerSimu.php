@@ -14,11 +14,11 @@
         <input type="button" value="ajouter un dossier patient existant">
         <input type="button" value="supprimer un dossier patient">
         <input type="submit" value="Quitter et Sauvegarder" name="back">
-        Public
+        Privé
         <label class="switch">
             <input type="checkbox" name="etat">
             <span></span>
-        </label>Prive
+        </label>Public
     </form>
 
     <?php
