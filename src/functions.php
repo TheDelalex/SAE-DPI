@@ -275,6 +275,11 @@ function validerUtilisateur($mail, $db) {
     $deleteMail->execute(array($mail));
 }
 
+function deleteSimu($idScenario,$db) {
+    $deleteMail = $db->prepare("DELETE FROM simulation WHERE idScenario = ?");
+    $deleteMail->execute(array($idScenario));
+}
+
 function effacerUtilisateur($mail) {
     $deleteMail = $db->prepare("DELETE FROM checkUtilisateur WHERE mail = ?");
     $deleteMail->execute(array($mail));
