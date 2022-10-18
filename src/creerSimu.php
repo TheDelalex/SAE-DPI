@@ -1,37 +1,55 @@
+<?php
+include 'Banniere.html';
+?>
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="creerSimuCSS.css">
     <title>Document</title>
 </head>
 <body>
+    <div class="container">
     <form method="POST">
-        <input type="text" placeholder="Nom du Scenario" name="name">
-        <input type="text" placeholder="Mot de Passe" name="acces">
-        <input type="button" value="créer un dossier patient">
-        <input type="button" value="ajouter un dossier patient existant">
-        <input type="button" value="supprimer un dossier patient">
-        <input type="submit" value="retour" name="back">
-        <input type="button" value="sauvegarder" name="save">
-        <input type="submit" value="publier scenario" name="publier">
+            <input type="text" placeholder="Nom du Scenario" name="name" class="input_message">
+            <input type="text" placeholder="Mot de Passe" name="acces" class="input_mdp">
+            <textarea rows="4" cols="50" name="description" placeholder="Entrez votre description ..." class="input_description"></textarea>
+        <div class="center">
+            Privé
+            <label class="switch">
+                <input type="checkbox" name="etat">
+            <span></span>
+            </label>Public
+        </div>
+        <div class="container_button">
+            <input type="button" value="créer un dossier patient" class="button">
+            <input type="button" value="ajouter un dossier patient existant" class="button">
+            <input type="button" value="supprimer un dossier patient" class="button">
+            <input type="submit" value="Quitter et Sauvegarder" name="back" class="button">
+        </div>
     </form>
-
+    </div>
     <?php
-
-	if(isset($_POST['back'])){
-        //permet de revenir a la liste des scenarios
-		header("Location: Simulation.php");
-	}
-
-    if(isset($_POST['publier'])){
-        //permet l'acces au scénarios aux etudiants et renvoi le professeur vers la liste de scénarios
-        $mdp = $_POST['access'];
+    require("functions.php");
+    
+    if(isset($_POST['back'])){
+        $mdp = $_POST['acces'];
         $name=$_POST['name'];
-        $etat=1;
+        if($_POST['etat']=='on'){
+            $etat=1;
+        }
+        else{
+            $etat=0;
+        }
+        if ($name==null){
+            $name="ScenarioSansNom";
+        }
         addScenario($name, $mdp, $etat, $db);
         header("Location: Simulation.php");
     }
+
 	?>
-</body>
+</body> 
 </html>

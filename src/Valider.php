@@ -1,6 +1,6 @@
 <?php
 require('connexion_DB.php');
-require('functions.php')
+require('functions.php');
 ?>
 
 <!DOCTYPE html>
@@ -8,15 +8,19 @@ require('functions.php')
 <head>
 	<meta charset="UTF-8">
 	<title>Valider les inscriptions</title>
+	<link rel="stylesheet" href="Valider.css">
 </head>
 <body>
 	<?php
 	include 'BanniereAdmin.html';
-	$selectUtil = $db->prepare("SELECT * FROM checkUtilisateur");
-	$selectUtil->execute();
-	$utilisateurs = $selectUtil->fetch();
 	?>
+	<?php
 
+	$selectUtil = $db->prepare("SELECT * FROM checkutilisateur");
+	$selectUtil->execute();
+	$utilisateurs = $selectUtil->fetchAll();
+	?>
+<div class="container">
 	<table>
 		<tr>
 			<th><b>Prénom</b></th>
@@ -28,24 +32,30 @@ require('functions.php')
 			<tr>
 				<td><?php echo $utilisateur['prenom']; ?></td>
 				<td><?php echo $utilisateur['nom']; ?></td>
-				<td><?php echo $utilisateur['role']; ?></td>
+				<td><?php if($utilisateur['role'] == 1) {
+					echo "Étudiant";
+				} else {
+					echo "Professeur";
+				} ?></td>
 				<td><?php echo $utilisateur['mail']; ?></td>
+				<div class="container_button">
 				<td><form method="POST">
 					<input type="hidden" name="id" value=<?php echo $utilisateur['id'] ?> />
-					<input type="submit" name="submit" value="Valider l'utilisateur" />
-					<input type="submit" name="submitE" value="Refuser l'utilisateur" />
+					<input type="submit" name="submit" value="Valider l'utilisateur" class="button" />
+					<input type="submit" name="submitE" value="Refuser l'utilisateur" class="button" />
 				</form></td>
+				</div>
 			</tr>
 		<?php endforeach; ?>
 	</table>
-
+</div>
 	<?php
 
 	if(isset($_POST['submit'])) {
-		$selectMail = $db->prepare("SELECT * FROM checkUtilisateur WHERE id = ?");
+		$selectMail = $db->prepare("SELECT * FROM checkutilisateur WHERE id = ?");
 		$selectMail->execute(array($_POST['id']));
 		$mail = $selectMail->fetch();
-		validerUtilisateur($mail['mail']);
+		validerUtilisateur($mail['mail'], $db);
 	}
 	if(isset($_POST['submitE'])) {
 		$selectMail = $db->prepare("SELECT * FROM checkUtilisateur WHERE id = ?");

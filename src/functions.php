@@ -238,7 +238,7 @@ function demanderValidation($surname, $name, $role, $mail, $password, $confirmPa
         if (checkPassword($password, $confirmPassword) && checkEmail($mail, $db)) {
             $password = sha1($_POST['mdp']); //On crypte le mot de passe après l'avoir fait vérifier
             $confirmPassword = sha1($_POST['confirm_mdp']); //Idem
-            $insertUser = $db->prepare("INSERT INTO checkUtilisateur(prenom, nom, `role`, mail) VALUES (?,?,?,?)");
+            $insertUser = $db->prepare("INSERT INTO checkUtilisateur(prenom, nom, `role`, mail, mdp) VALUES (?,?,?,?,?)");
             $insertUser->execute(array($surname, $name, $role, $mail, $password));
 
             header("Location: connexion.php");
@@ -254,33 +254,36 @@ function demanderValidation($surname, $name, $role, $mail, $password, $confirmPa
 }
 
 function addScenario($name,$mdp,$etat,$db):void{
-    $insertSce=$db->prepare("INSERT INTO simulation(nom, cle, notation) VALUES (?,?,?)");
+    $insertSce=$db->prepare("INSERT INTO simulation(nom, cle, etat) VALUES (?,?,?)");
     $insertSce->execute(array($name, $mdp,$etat));
 }
 
 /**
  * Permet à l'admin de valider un utilisateur
- * @version 1.0
+ * @version 2.0
  * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
  * @param string $mail Mail de l'utilisateur
 */
-function validerUtilisateur($mail) {
-    $updateUser = $db->prepare("UPDATE checkUtilisateur SET valide = true WHERE mail = ?");
-    $updateUser->execute(array($mail));
-    $selectUser = $db->prepare("SELECT * FROM checkUtilisateur WHERE mail = ?");
+function validerUtilisateur($mail, $db) {
+    $selectUser = $db->prepare("SELECT * FROM checkutilisateur WHERE mail = ?");
     $selectUser->execute(array($mail));
     $user = $selectUser->fetch();
-    sinscrire($user['prenom'], $user['nom'], $user['role'], $user['mail'], $user['mdp'], $db);
+    sinscrire($user['prenom'], $user['nom'], $user['role'], $mail, $user['mdp'], $db);
     $message = "Votre inscription a été accepté. Veuillez vous connecter grâce à l'adresse suivante : http://localhost/SAE-DPI/src/Valider.php";
     sendMailAtPerson($mail, $message);
     $deleteMail = $db->prepare("DELETE FROM checkUtilisateur WHERE mail = ?");
     $deleteMail->execute(array($mail));
 }
 
+function deleteSimu($idScenario,$db) {
+    $deleteMail = $db->prepare("DELETE FROM simulation WHERE idScenario = ?");
+    $deleteMail->execute(array($idScenario));
+}
+
 function effacerUtilisateur($mail) {
     $deleteMail = $db->prepare("DELETE FROM checkUtilisateur WHERE mail = ?");
     $deleteMail->execute(array($mail));
-    $message = "Votre inscription n'est pas légitimie et a donc été refusé.";
+    $message = "Votre inscription n'est pas légitime et a donc été refusé.";
     sendMailAtPerson($mail, $message);
 }
 ?>
