@@ -8,6 +8,7 @@ require('functions.php');
 <head>
 	<meta charset="UTF-8">
 	<title>Valider les inscriptions</title>
+	<link rel="stylesheet" href="Valider.css">
 </head>
 <body>
 	<?php
@@ -19,7 +20,7 @@ require('functions.php');
 	$selectUtil->execute();
 	$utilisateurs = $selectUtil->fetchAll();
 	?>
-
+<div class="container">
 	<table>
 		<tr>
 			<th><b>Prénom</b></th>
@@ -37,15 +38,17 @@ require('functions.php');
 					echo "Professeur";
 				} ?></td>
 				<td><?php echo $utilisateur['mail']; ?></td>
+				<div class="container_button">
 				<td><form method="POST">
 					<input type="hidden" name="id" value=<?php echo $utilisateur['id'] ?> />
-					<input type="submit" name="submit" value="Valider l'utilisateur" />
-					<input type="submit" name="submitE" value="Refuser l'utilisateur" />
+					<input type="submit" name="submit" value="Valider l'utilisateur" class="button" />
+					<input type="submit" name="submitE" value="Refuser l'utilisateur" class="button" />
 				</form></td>
+				</div>
 			</tr>
 		<?php endforeach; ?>
 	</table>
-
+</div>
 	<?php
 
 	if(isset($_POST['submit'])) {
