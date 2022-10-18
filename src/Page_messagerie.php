@@ -97,10 +97,6 @@ $idUtilD = $db->prepare("SELECT * FROM utilisateur where idUtil = ?");
 				<input type="hidden" name="id" value=<?php echo $maile['idMail'] ?> />
 				<input type="submit" name="submit" value="Afficher le mail" />
 			</form></td>
-			<td><form method="POST">
-				<input type="hidden" name="id" value=<?php echo $maile['idMail'] ?> />
-				<input type="submit" name="submitR" value="Répondre au mail" />
-			</form></td>
 		</tr>
 	<?php endforeach; ?>
 
@@ -112,13 +108,7 @@ if(isset($_POST['retour'])){
 if(isset($_POST['submit'])) {
 	$_SESSION['idMail'] = $_POST['id'];
 	$_SESSION['destinataires'] = array();
-	$_SESSION['reponse'] = "";
 	header("Location: mail.php");
-}
-if(isset($_POST['submitR'])) {
-	$_SESSION['idMail'] = $_POST['id'];
-	$_SESSION['reponse'] = "Re: ";
-	header("Location: message.php");
 }
 $test = array();
 array_push($test, ' ');

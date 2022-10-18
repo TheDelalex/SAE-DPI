@@ -20,8 +20,11 @@
 	?>
 	<h1>Simulation</h1>
 	<?php 
+	require("functions.php");
 	require("connexion_DB.php"); // importation de la base de données
 	session_start(); // commencement de la session
+	error_reporting(E_ALL);
+	ini_set("display_errors", 1);
 	
 	//affichage si l'utilisateur est un étudiant
 	if($_SESSION['role'] == '1') {
@@ -77,7 +80,7 @@
 	</div>
 			<!--Les 3 boutons doivent être affiché pour chaque scénarios -->
 	<div class="container_button">
-		<form>
+		<form method='POST'>
 			<input type="hidden" name="id" value=<?php echo $s['idScenario'] ?> />
 				<input type="submit" name="corriger" value="Corriger" class="button">
 				<input type="submit" name="modifier" value="Modifier" class="button">
@@ -97,6 +100,12 @@
 	if(isset($_POST['modifier'])) {
 		$_SESSION['idScenario'] = $_POST['id'];
 		header("Location: modification.php");
+	}
+	
+	if(isset($_POST['supprimer'])) {
+		$id=$_POST['id'];
+		deleteSimu($id,$db);
+		header("Location: Simulation.php");
 	}
 	?>	
 
