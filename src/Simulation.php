@@ -66,8 +66,8 @@
 
 		?>
 		<div class="create_scenario">
-		<form>			
-		<input type="submit" value="Créer scénario" class="button">
+		<form method='POST'>			
+		<input type="submit" name='creer' value="Créer scénario" class="button">
 	</form>	
 	</div>
 	<div class="container main">
@@ -91,6 +91,10 @@
 	<?php } 
 		
 	} 
+
+	if(isset($_POST['creer'])) {
+		header("Location: creerSimu.php");
+	}
 
 	if(isset($_POST['corriger'])) {
 		$_SESSION['idScenario'] = $_POST['id'];
