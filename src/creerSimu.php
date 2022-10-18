@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="creerSimuCSS.css">
     <title>Document</title>
 </head>
 <body>
@@ -12,39 +13,33 @@
         <input type="button" value="créer un dossier patient">
         <input type="button" value="ajouter un dossier patient existant">
         <input type="button" value="supprimer un dossier patient">
-        <input type="submit" value="retour" name="back">
-        <input type="submit" value="sauvegarder" name="save">
-        <input type="submit" value="publier scenario" name="publier">
+        <input type="submit" value="Quitter et Sauvegarder" name="back">
+        Public
+        <label class="switch">
+            <input type="checkbox" name="etat">
+            <span></span>
+        </label>Prive
     </form>
 
     <?php
-
-	if(isset($_POST['back'])){
-        //permet de revenir a la liste des scenarios
-		header("Location: Simulation.php");
-	}
-
-    if(isset($_POST['publier'])){
-        //permet l'acces au scénarios aux etudiants et renvoi le professeur vers la liste de scénarios
+    require("functions.php");
+    
+    if(isset($_POST['back'])){
         $mdp = $_POST['acces'];
         $name=$_POST['name'];
-        $etat=1;
-        if ($name!=null){
-            addScenario($name, $mdp, $etat, $db);
+        if($_POST['etat']=='on'){
+            $etat=1;
         }
+        else{
+            $etat=0;
+        }
+        if ($name==null){
+            $name="ScenarioSansNom";
+        }
+        addScenario($name, $mdp, $etat, $db);
         header("Location: Simulation.php");
     }
 
-    if(isset($_POST['save'])){
-        //permet l'acces au scénarios aux etudiants et renvoi le professeur vers la liste de scénarios
-        $mdp = $_POST['acces'];
-        $name=$_POST['name'];
-        $etat=0;
-        if ($name!=null){
-            addScenario($name, $mdp, $etat, $db);
-        }
-        header("Location: Simulation.php");
-    }
 	?>
-</body>
+</body> 
 </html>

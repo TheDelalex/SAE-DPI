@@ -43,15 +43,17 @@ $mails = $selectMail->fetchAll();
 <div class="container main">
 
 <form method="post">
-	<input type="text" name="destinataire" placeholder="Destinataire" class="input_destinataire_objet" list="items" />
-	<datalist id="items">
-		<?php foreach($mails as $mail): ?>
-			<option value=<?php echo $mail['mail'] ?>>
-		<?php endforeach; ?>
-	</datalist>
-	<p><?php afficheDestinataires(); ?></p>
-	<input type="submit" value="Enregistrer destinataire" name="enregistrer" class="button">
-	<input type="submit" value="Effacer le dernier destinataire" name="effacer" class="button">
+	<div>
+		<input type="text" name="destinataire" placeholder="Destinataire" class="input_destinataire" list="items" />
+		<datalist id="items">
+			<?php foreach($mails as $mail): ?>
+				<option value=<?php echo $mail['mail'] ?>>
+			<?php endforeach; ?>
+		</datalist>
+		<p class="p_destinataire"><?php afficheDestinataires(); ?></p>
+		<input type="submit" value="Ajouter destinataire" name="enregistrer" class="button1">
+		<input type="submit" value="Effacer destinataire" name="effacer" class="button2">
+	</div>
 	<input type="text" name="objet" placeholder="Objet" class="input_destinataire_objet">
 	<textarea rows="4" cols="50" name="message" placeholder="Entrez votre message ..." class="input_message"></textarea>
 
