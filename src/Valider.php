@@ -56,6 +56,9 @@ require('functions.php');
 				</div>
 			</tr>
 		<?php endforeach; ?>
+		<form method="POST">
+			<input type="submit" name="reset" value="Reinitialiser" class="button"/>
+		</form>
 	</table>
 </div>
 	<?php
@@ -71,6 +74,11 @@ require('functions.php');
 		$selectMail->execute(array($_POST['id']));
 		$mail = $selectMail->fetch();
 		effacerUtilisateur($mail['mail']);
+	}
+	
+	if(isset($_POST['reset'])){
+		resetIns($db);
+		header('BanniereAdmin.html');
 	}
 ?>
 </body>

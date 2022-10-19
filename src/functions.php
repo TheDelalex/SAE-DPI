@@ -286,6 +286,11 @@ function deleteSimu($idScenario,$db) {
     $deleteMail->execute(array($idScenario));
 }
 
+function resetIns($db){
+    $resetI=$db-> prepare("DELETE FROM utilisateur WHERE role=1");
+    $resetI->execute();
+}
+
 function effacerUtilisateur($mail) {
     $deleteMail = $db->prepare("DELETE FROM checkUtilisateur WHERE mail = ?");
     $deleteMail->execute(array($mail));
