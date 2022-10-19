@@ -1,19 +1,13 @@
-<?php 
-/**
- * Affiche les différentes simulations disponible
- * Le prof peut les éditer et les Etudiant peut seulement les lancer
- * 
- * PHP version 8
- * 
- * @version 1.3
- * @author Theo Vesque <theo.vesque@uphf.fr>
- * @author Alexandre Delloue <alexandre.delloue@uphf.fr>
- * @author Anthony Williame <anthony.williame@uphf.fr>
- */
-?>
 <!DOCTYPE html>
 <html>
 <head>
+	<!-- 
+*@author Nathan Lermigeaux
+*@author WILLIAME Anthony
+*@version 1.1
+*modification de la construction des pages
+*Ajout de modification pour le css
+	-->
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<link rel="website icon" href="UPHF_logo.png">
@@ -34,28 +28,22 @@
 	
 	//affichage si l'utilisateur est un étudiant
 	if($_SESSION['role'] == '1') {
-		$selectSimulation = $db->prepare("SELECT * FROM simulation");
+		$selectSimulation = $db->prepare("SELECT * FROM simulation WHERE etat=1");
 		$selectSimulation->execute();
 		$simulation = $selectSimulation->fetchAll();
 		?>
 
-	<div class="flexbox-container">
 		<?php
-			foreach($simulation as $s) {
-				echo "<div class='item'> <p>" . $s['nom'] . "</p>"; ?>
+		foreach($simulation as $s) {
+			echo "nom : " . $s['nom']; 
+			echo "auteur : " . $s['idCreateur']?>
+			<!--Les 3 boutons doivent être affiché pour chaque scénarios -->
 
-		<div class="container_button">
 		<form>
 			<input type="hidden" name="id" value=<?php echo $s['idScenario'] ?> />
-			<input type="submit" value="Lancer scénario" class="button">
+			<input type="submit" value="Lancer scénario">
 		</form>
-		</div>
-		<br><br>
-		</div>
-	<?php }?>
-	</div>
-
-	<?php 
+	<?php } 
 		
 	} 
 
@@ -73,8 +61,8 @@
 
 	//affichage si l'utilisateur est un enseignant
 	if($_SESSION['role'] == '2') {
-		$selectSimulation = $db->prepare("SELECT * FROM simulation");
-		$selectSimulation->execute();
+		$selectSimulation = $db->prepare("SELECT * FROM simulation WHERE etat=1 or idCreateur=?");
+		$selectSimulation->execute(array($_SESSION['idUtil']));
 		$simulation = $selectSimulation->fetchAll();
 
 		?>
