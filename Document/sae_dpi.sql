@@ -81,7 +81,7 @@ CREATE TABLE `simulation` (
   `idScenario` int(11) NOT NULL,
   `nom` text,
   `cle` text,
-  `notation` int(11) NOT NULL
+  `etat` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 -- --------------------------------------------------------

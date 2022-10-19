@@ -19,7 +19,7 @@ include 'Banniere.html';
         <div class="center">
             Privé
             <label class="switch">
-                <input type="checkbox" name="etat">
+                <input type="checkbox" name="etat" value="on">
             <span></span>
             </label>Public
         </div>
