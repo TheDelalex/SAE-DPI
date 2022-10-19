@@ -2,11 +2,10 @@
 /**
  * Page d'acceuil qui recense les boutons pour naviguer ainsi que quelque information utile.
  * 
- * PHP version 5
+ * PHP version 8
  * 
 *@author Nathan Lermigeaux
 *@version 1.1
-*
 */
 ?>
 

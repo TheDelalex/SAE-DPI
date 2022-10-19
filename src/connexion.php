@@ -1,4 +1,14 @@
 <?php
+/**
+ * Permet au utilisateurs de se connecter à leur compte
+ * 
+ * PHP version 8
+ * 
+ * @version 1
+ * @author Thomas Sandra <thomas.sandra@uphf.fr>
+ * @author Alexandre Delloue <alexandre.delloue@uphf.fr>
+ */
+
 require("functions.php");
 //Initialise les variables, permet de les reset à chaque retour sur la page
 $_SESSION['idUtil'] = null;

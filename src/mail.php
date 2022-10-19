@@ -1,4 +1,8 @@
-
+<?php
+/**
+ * 
+ */
+?>
 <!DOCTYPE html>
 <html>
 <head>
@@ -12,12 +16,9 @@
 <body>
 
 <?php 
-		/**
-		* @author SANDRA Thomas <Thomas.Sandra@uphf.fr>
-		* @author WILLIAME Anthony
-		* @version 1.0
-		*/
+		
 		session_start();
+		require("Banniere.php");
 		require('connexion_DB.php');
 		$query = $db->prepare("SELECT * FROM mail WHERE idMail = ?");
 		$query->execute(array($_SESSION['idMail']));

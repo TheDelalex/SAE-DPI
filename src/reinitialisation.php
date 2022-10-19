@@ -1,4 +1,12 @@
 <?php
+/**
+ * Permet de réinitialiser son mot de passe en cas d'oublie en envoyant un mail à l'utilisateur
+ * 
+ * PHP version 8
+ * 
+ * @version 1.3
+ * @author Thomas Sandra <thomas.sandra@uphf.fr>
+ */
 require("functions.php");
 require("connexion_DB.php");
 session_start();

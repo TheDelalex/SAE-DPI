@@ -1,4 +1,14 @@
 <?php
+/**
+ * Permet, en tant qu'utilisateur, de s'inscrire dans la base de données
+ * Il doit entrer un nom, prenom, une adresse email, un mot de passe et son rôle (un code sera demandé si c'est un prof)
+ * 
+ * PHP version 8
+ * 
+ * @version 1.2
+ * @author Alexandre Delloue <alexandre.delloue@uphf.fr>
+ * @author Thomas Sandra <thomas.sandra@uphf.fr>
+ */
 require("functions.php");
 session_start();
 ?>
