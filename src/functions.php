@@ -193,7 +193,7 @@ function updatePassword($db, $mdp, $confirm) {
 
 /**
  * Fonction d'ajout de destinataire
- * @version 1.0
+ * @version 2.0
  * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
  * @author Théo Vesque <Theo.Vesque@uphf.fr>
  * @param string $destinataire
@@ -204,6 +204,11 @@ function addDestinataire($destinataire) {
     }
 }
 
+/**
+ * Fonction de retrait de destinataire
+ * @version 1.0
+ * @author Thomas Sandra
+*/
 function deleteDestinataire() {
     unset($_SESSION['destinataires'][end(array_values($_SESSION['destinataires']))]);
 }
