@@ -18,7 +18,7 @@
 <?php 
 		
 		session_start();
-		require("Banniere.php");
+		include("Banniere.html");
 		require('connexion_DB.php');
 		$query = $db->prepare("SELECT * FROM mail WHERE idMail = ?");
 		$query->execute(array($_SESSION['idMail']));

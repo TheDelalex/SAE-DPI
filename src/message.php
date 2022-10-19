@@ -56,6 +56,7 @@ $mails = $selectMail->fetchAll();
 
 <?php
 if(isset($_POST['enregistrer'])) {
+	echo var_dump($_SESSION);
 	addDestinataire($_POST['destinataire']);
 	echo $_POST['destinataire'];
 }
