@@ -1,3 +1,16 @@
+<?php 
+/**
+ * Affiche les différentes simulations disponible
+ * Le prof peut les éditer et les Etudiant peut seulement les lancer
+ * 
+ * PHP version 8
+ * 
+ * @version 1.3
+ * @author Theo Vesque <theo.vesque@uphf.fr>
+ * @author Alexandre Delloue <alexandre.delloue@uphf.fr>
+ * @author Anthony Williame <anthony.williame@uphf.fr>
+ */
+?>
 <!DOCTYPE html>
 <html>
 <head>
@@ -81,11 +94,7 @@
 
         <!--Les 3 boutons doivent être affiché pour chaque scénarios -->
         <div class="container_button">
-<<<<<<< Updated upstream
             <form method='POST'>
-=======
-            <form method="POST>
->>>>>>> Stashed changes
                 <input type="hidden" name="id" value=<?php echo $s['idScenario'] ?> />
                 <input type="submit" name="corriger" value="Corriger" class="button">
                 <input type="submit" name="modifier" value="Modifier" class="button">
