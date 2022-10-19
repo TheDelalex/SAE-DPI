@@ -1,13 +1,14 @@
 -- phpMyAdmin SQL Dump
--- version 5.1.2
+-- version 4.9.5
 -- https://www.phpmyadmin.net/
 --
--- Host: localhost:3306
--- Generation Time: Oct 19, 2022 at 08:39 AM
--- Server version: 5.7.24
--- PHP Version: 8.0.1
+-- Hôte : localhost:3306
+-- Généré le : mer. 19 oct. 2022 à 09:26
+-- Version du serveur :  5.7.24
+-- Version de PHP : 7.4.1
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+SET AUTOCOMMIT = 0;
 START TRANSACTION;
 SET time_zone = "+00:00";
 
@@ -18,13 +19,13 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Database: `sae dpi`
+-- Base de données : `sae dpi`
 --
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `checkutilisateur`
+-- Structure de la table `checkutilisateur`
 --
 
 CREATE TABLE `checkutilisateur` (
@@ -39,7 +40,7 @@ CREATE TABLE `checkutilisateur` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `mail`
+-- Structure de la table `mail`
 --
 
 CREATE TABLE `mail` (
@@ -52,7 +53,7 @@ CREATE TABLE `mail` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
--- Dumping data for table `mail`
+-- Déchargement des données de la table `mail`
 --
 
 INSERT INTO `mail` (`idMail`, `objet`, `message`, `date`, `expediteur`, `destinataire`) VALUES
@@ -63,7 +64,7 @@ INSERT INTO `mail` (`idMail`, `objet`, `message`, `date`, `expediteur`, `destina
 -- --------------------------------------------------------
 
 --
--- Table structure for table `mailtemp`
+-- Structure de la table `mailtemp`
 --
 
 CREATE TABLE `mailtemp` (
@@ -74,7 +75,7 @@ CREATE TABLE `mailtemp` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `simulation`
+-- Structure de la table `simulation`
 --
 
 CREATE TABLE `simulation` (
@@ -87,7 +88,7 @@ CREATE TABLE `simulation` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
--- Dumping data for table `simulation`
+-- Déchargement des données de la table `simulation`
 --
 
 INSERT INTO `simulation` (`idScenario`, `nom`, `cle`, `etat`, `description`, `idCreateur`) VALUES
@@ -97,7 +98,7 @@ INSERT INTO `simulation` (`idScenario`, `nom`, `cle`, `etat`, `description`, `id
 -- --------------------------------------------------------
 
 --
--- Table structure for table `utilisateur`
+-- Structure de la table `utilisateur`
 --
 
 CREATE TABLE `utilisateur` (
@@ -110,7 +111,7 @@ CREATE TABLE `utilisateur` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
--- Dumping data for table `utilisateur`
+-- Déchargement des données de la table `utilisateur`
 --
 
 INSERT INTO `utilisateur` (`idUtil`, `prenom`, `nom`, `role`, `mail`, `mdp`) VALUES
@@ -120,76 +121,77 @@ INSERT INTO `utilisateur` (`idUtil`, `prenom`, `nom`, `role`, `mail`, `mdp`) VAL
 (9, 'Nathan', 'Lermigeaux', 1, 'scorrios@gmail.com', '64022ea6c38a335ea56c2c6b4666d4f901e343b8'),
 (12, 'Thomas', 'Sandra', 2, 'Thomas.Sandra@uphf.fr', '22f734cb29a085992374edd3cf2a7e2876777ae1'),
 (14, 'Anthony', 'WIlliame', 1, 'anthony.williame@uphf.fr', 'd311b1c8e5fe83187cf2d83c8e080dbcff9fc4ef'),
-(18, 'Thomas', 'Sandra', 2, 'thomassandradu0059@gmail.com', '22f734cb29a085992374edd3cf2a7e2876777ae1');
+(18, 'Thomas', 'Sandra', 2, 'thomassandradu0059@gmail.com', '22f734cb29a085992374edd3cf2a7e2876777ae1'),
+(19, 'Theo', 'Vesque', 1, 'theo@gmail.com', '15035ea2261c520ccabda771d17fe522667d7dd5');
 
 --
--- Indexes for dumped tables
+-- Index pour les tables déchargées
 --
 
 --
--- Indexes for table `checkutilisateur`
+-- Index pour la table `checkutilisateur`
 --
 ALTER TABLE `checkutilisateur`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexes for table `mail`
+-- Index pour la table `mail`
 --
 ALTER TABLE `mail`
   ADD PRIMARY KEY (`idMail`);
 
 --
--- Indexes for table `mailtemp`
+-- Index pour la table `mailtemp`
 --
 ALTER TABLE `mailtemp`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `id` (`id`);
 
 --
--- Indexes for table `simulation`
+-- Index pour la table `simulation`
 --
 ALTER TABLE `simulation`
   ADD PRIMARY KEY (`idScenario`);
 
 --
--- Indexes for table `utilisateur`
+-- Index pour la table `utilisateur`
 --
 ALTER TABLE `utilisateur`
   ADD PRIMARY KEY (`idUtil`);
 
 --
--- AUTO_INCREMENT for dumped tables
+-- AUTO_INCREMENT pour les tables déchargées
 --
 
 --
--- AUTO_INCREMENT for table `checkutilisateur`
+-- AUTO_INCREMENT pour la table `checkutilisateur`
 --
 ALTER TABLE `checkutilisateur`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
--- AUTO_INCREMENT for table `mail`
+-- AUTO_INCREMENT pour la table `mail`
 --
 ALTER TABLE `mail`
   MODIFY `idMail` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
--- AUTO_INCREMENT for table `mailtemp`
+-- AUTO_INCREMENT pour la table `mailtemp`
 --
 ALTER TABLE `mailtemp`
   MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT for table `simulation`
+-- AUTO_INCREMENT pour la table `simulation`
 --
 ALTER TABLE `simulation`
   MODIFY `idScenario` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
--- AUTO_INCREMENT for table `utilisateur`
+-- AUTO_INCREMENT pour la table `utilisateur`
 --
 ALTER TABLE `utilisateur`
-  MODIFY `idUtil` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
+  MODIFY `idUtil` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=20;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
