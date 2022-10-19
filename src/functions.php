@@ -201,6 +201,7 @@ function updatePassword($db, $mdp, $confirm) {
 function addDestinataire($destinataire) {
     if(!in_array($destinataire, $_SESSION['destinataires'])) {
         array_push($_SESSION['destinataires'], $destinataire);
+        header("Location: message.php");
     }
 }
 
