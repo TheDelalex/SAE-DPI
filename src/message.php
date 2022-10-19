@@ -70,13 +70,19 @@ if(isset($_POST['envoyer'])){
 	Transformation du mail mit en destinataire en idUtilisateur.
 	*/
 	foreach($_SESSION['destinataires'] as $destinataire) {
-		$findIdDestinataire= $db->prepare("SELECT * FROM utilisateur WHERE mail=?");
-		$findIdDestinataire->execute(array($destinataire));
-		$idDestinataire=$findIdDestinataire->fetch();
-		//Ajout des valeurs dans la base de donnée
-		$insertMail = $db->prepare("INSERT INTO mail(objet,message,expediteur,destinataire) VALUES (?,?,?,?)");
-     	$insertMail->execute(array($_SESSION['reponse'] . $_POST["objet"],$_POST["message"],$_SESSION["idUtil"],$idDestinataire["idUtil"]));
-		header("Location: Page_messagerie.php");
+		echo strlen($destinataire);
+		if (strlen($destinataire) == 1) {
+			echo "";
+		}
+		else {
+			$findIdDestinataire= $db->prepare("SELECT * FROM utilisateur WHERE mail=?");
+			$findIdDestinataire->execute(array($destinataire));
+			$idDestinataire=$findIdDestinataire->fetch();
+			//Ajout des valeurs dans la base de donnée
+			$insertMail = $db->prepare("INSERT INTO mail(objet,message,expediteur,destinataire) VALUES (?,?,?,?)");
+     		$insertMail->execute(array($_POST["objet"],$_POST["message"],$_SESSION["idUtil"],$idDestinataire["idUtil"]));
+			header("Location: Page_messagerie.php");
+		}
 	}
 }
 ?>
