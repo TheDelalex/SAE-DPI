@@ -1,9 +1,9 @@
 -- phpMyAdmin SQL Dump
--- version 5.0.4
+-- version 5.1.2
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Oct 17, 2022 at 08:10 PM
+-- Generation Time: Oct 19, 2022 at 08:39 AM
 -- Server version: 5.7.24
 -- PHP Version: 8.0.1
 
@@ -81,8 +81,18 @@ CREATE TABLE `simulation` (
   `idScenario` int(11) NOT NULL,
   `nom` text,
   `cle` text,
-  `etat` int(11) NOT NULL
+  `etat` int(11) NOT NULL,
+  `description` text,
+  `idCreateur` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+--
+-- Dumping data for table `simulation`
+--
+
+INSERT INTO `simulation` (`idScenario`, `nom`, `cle`, `etat`, `description`, `idCreateur`) VALUES
+(3, 'test', '1234', 0, 'dqrdgfhjklmù*', 19),
+(4, 'test', 'defrgthjklm', 0, 'dzefgrthyjukomùp^*', 19);
 
 -- --------------------------------------------------------
 
@@ -173,7 +183,7 @@ ALTER TABLE `mailtemp`
 -- AUTO_INCREMENT for table `simulation`
 --
 ALTER TABLE `simulation`
-  MODIFY `idScenario` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `idScenario` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `utilisateur`

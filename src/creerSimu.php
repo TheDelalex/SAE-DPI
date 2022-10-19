@@ -1,7 +1,3 @@
-<?php
-include 'Banniere.html';
-?>
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -11,6 +7,7 @@ include 'Banniere.html';
     <title>Document</title>
 </head>
 <body>
+    <?php include ('Banniere.html'); ?>
     <div class="container">
     <form method="POST">
             <input type="text" placeholder="Nom du Scenario" name="name" class="input_message">
@@ -32,11 +29,15 @@ include 'Banniere.html';
     </form>
     </div>
     <?php
+    
     require("functions.php");
+    session_start();
     
     if(isset($_POST['back'])){
         $mdp = $_POST['acces'];
         $name=$_POST['name'];
+        $idC=$_SESSION['idUtil'];
+        $desc=$_POST['description'];
         if($_POST['etat']=='on'){
             $etat=1;
         }
@@ -46,7 +47,7 @@ include 'Banniere.html';
         if ($name==null){
             $name="ScenarioSansNom";
         }
-        addScenario($name, $mdp, $etat, $db);
+        addScenario($name, $mdp, $etat, $desc, $idC, $db);
         header("Location: Simulation.php");
     }
 

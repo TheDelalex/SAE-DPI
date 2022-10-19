@@ -258,9 +258,9 @@ function demanderValidation($surname, $name, $role, $mail, $password, $confirmPa
     echo $errorMessage;
 }
 
-function addScenario($name,$mdp,$etat,$db):void{
-    $insertSce=$db->prepare("INSERT INTO simulation(nom, cle, etat) VALUES (?,?,?)");
-    $insertSce->execute(array($name, $mdp,$etat));
+function addScenario($name,$mdp,$etat,$desc,$idC,$db):void{
+    $insertSce=$db->prepare("INSERT INTO simulation(nom, cle, etat, description, idCreateur) VALUES (?,?,?,?,?)");
+    $insertSce->execute(array($name, $mdp,$etat,$desc, $idC));
 }
 
 /**
