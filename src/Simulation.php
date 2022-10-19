@@ -1,13 +1,6 @@
 <!DOCTYPE html>
 <html>
 <head>
-	<!-- 
-*@author Nathan Lermigeaux
-*@author WILLIAME Anthony
-*@version 1.1
-*modification de la construction des pages
-*Ajout de modification pour le css
-	-->
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<link rel="website icon" href="UPHF_logo.png">
@@ -33,16 +26,23 @@
 		$simulation = $selectSimulation->fetchAll();
 		?>
 
+	<div class="flexbox-container">
 		<?php
-		foreach($simulation as $s) {
-			echo "nom : " . $s['nom']; ?>
-			<!--Les 3 boutons doivent être affiché pour chaque scénarios -->
+			foreach($simulation as $s) {
+				echo "<div class='item'> <p>" . $s['nom'] . "</p>"; ?>
 
+		<div class="container_button">
 		<form>
 			<input type="hidden" name="id" value=<?php echo $s['idScenario'] ?> />
-			<input type="submit" value="Lancer scénario">
+			<input type="submit" value="Lancer scénario" class="button">
 		</form>
-	<?php } 
+		</div>
+		<br><br>
+		</div>
+	<?php }?>
+	</div>
+
+	<?php 
 		
 	} 
 
@@ -81,7 +81,11 @@
 
         <!--Les 3 boutons doivent être affiché pour chaque scénarios -->
         <div class="container_button">
+<<<<<<< Updated upstream
             <form method='POST'>
+=======
+            <form method="POST>
+>>>>>>> Stashed changes
                 <input type="hidden" name="id" value=<?php echo $s['idScenario'] ?> />
                 <input type="submit" name="corriger" value="Corriger" class="button">
                 <input type="submit" name="modifier" value="Modifier" class="button">
