@@ -81,12 +81,19 @@ h1 {
   margin-left: -250px;
 }
 
-.button:hover, .button1:hover, .button2:hover {
+.button:hover {
   background-color: #abbdff;
   border: none;
   color: #24303d;
   font-weight: bold;
-  font-size: 11px;
+  border: 1.5px solid #abbdff;
+}
+
+.button1:hover, .button2:hover {
+  background-color: #abbdff;
+  border: none;
+  color: #24303d;
+  font-weight: bold;
   border: 1.5px solid #abbdff;
 }
 

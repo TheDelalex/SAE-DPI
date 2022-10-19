@@ -81,7 +81,7 @@
 
         <!--Les 3 boutons doivent être affiché pour chaque scénarios -->
         <div class="container_button">
-            <form>
+            <form method='POST'>
                 <input type="hidden" name="id" value=<?php echo $s['idScenario'] ?> />
                 <input type="submit" name="corriger" value="Corriger" class="button">
                 <input type="submit" name="modifier" value="Modifier" class="button">
