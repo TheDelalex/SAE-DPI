@@ -13,7 +13,7 @@
 <?php
 
 
-
+include('Banniere.html');
 require('connexion_DB.php');
 require('functions.php');
 error_reporting(E_ALL);
@@ -23,18 +23,7 @@ $selectMail->execute();
 $mails = $selectMail->fetchAll();
 ?>
 
-<div class="haut">
-	<div class="tete">
-		<img src="UPHF_logo.png" alt="logo UPHF" width="240" height="96">
-		<h1>Nouveau Message</h1>
-	</div>
-	<ul>
-		<li><a href="Accueil.php">Accueil</a></li>
-  		<li><a href="fichier.php">DPI</a></li>
-  		<li><a href="fichier.php">Simulation</a></li>
-  		<li><a href="Page_messagerie.php">Messagerie</a></li>
-	</ul>
-</div>
+<h1>Nouveau Message</h1>
 
 <div class="container2">
 	<a href="Page_messagerie.php"><img src="fleche_retour.png" class="fleche" alt="icon pour le bouton retour"></a>
