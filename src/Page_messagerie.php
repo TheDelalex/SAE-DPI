@@ -43,12 +43,12 @@ require('connexion_DB.php');
 */
 
 //requête pour voir les mails reçu et envoyé.
-$mail= $db-> prepare("SELECT * FROM mail WHERE destinataire=?");
+$mail= $db-> prepare("SELECT * FROM mail WHERE destinataire=? ORDER BY `date` DESC");
 $mail->execute(array($_SESSION['idUtil']));
 $mails=$mail->fetchAll();
 
 if(isset($_POST['mail_envoye'])){
-	$mail= $db-> prepare("SELECT * FROM mail WHERE expediteur=?");
+	$mail= $db-> prepare("SELECT * FROM mail WHERE expediteur=? ORDER BY `date` DESC ");
 $mail->execute(array($_SESSION['idUtil']));
 $mails=$mail->fetchAll();
 }
@@ -95,7 +95,7 @@ $idUtilD = $db->prepare("SELECT * FROM utilisateur where idUtil = ?");
 			<?php endif; ?>
 			<td><form method="POST">
 				<input type="hidden" name="id" value=<?php echo $maile['idMail'] ?> />
-				<input type="submit" name="submit" value="Afficher le mail" />
+				<input type="submit" name="submit" value="Afficher le mail" class="bouton_tableau"/>
 			</form></td>
 		</tr>
 	<?php endforeach; ?>

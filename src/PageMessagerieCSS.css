@@ -15,7 +15,8 @@
   .bouton {
     background-color: #24303d;
     color: white;
-    margin-top: 20px;
+    margin-top: 10px;
+    margin-bottom: 20px;
     font-size: 16px;
     width: 180px;
   }
@@ -30,4 +31,19 @@
 
   .ligneBouton {
     display:inline-table;    
+  }
+
+  .bouton_tableau {
+    background-color: #24303d;
+    color: white;
+    font-size: 16px;
+    width: 180px;
+  }
+
+  .bouton_tableau:hover {
+    background-color: #abbdff;
+    border: none;
+    color: #24303d;
+    font-weight: bold;
+    border: 1.5px solid #abbdff;
   }
