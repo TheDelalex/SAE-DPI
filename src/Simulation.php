@@ -33,18 +33,25 @@
 		$simulation = $selectSimulation->fetchAll();
 		?>
 
-		<?php
-		foreach($simulation as $s) {
-			echo "nom : " . $s['nom']; 
-			echo "auteur : " . $s['idCreateur']?>
+		<div class="flexbox-container">
+			<?php
+			foreach($simulation as $s) {
+				echo "<div class='item'> <p>" . $s['nom'] . "</p>"; 
+				echo "<p>auteur : " . $s['idCreateur'] . "</p>"
+			?>
 			<!--Les 3 boutons doivent être affiché pour chaque scénarios -->
+			<div class="container_button">
+				<form>
+					<input type="hidden" name="id" value=<?php echo $s['idScenario'] ?> />
+					<input type="submit" value="Lancer scénario" class="button">
+				</form>
+			</div>
+		<br><br>
+		</div>
+		<?php }?>
+		</div> 
 
-		<form>
-			<input type="hidden" name="id" value=<?php echo $s['idScenario'] ?> />
-			<input type="submit" value="Lancer scénario">
-		</form>
-	<?php } 
-		
+	<?php 	
 	} 
 
 	if(isset($_POST['corriger'])) {
