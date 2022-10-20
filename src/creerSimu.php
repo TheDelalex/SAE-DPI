@@ -14,11 +14,11 @@
             <input type="text" placeholder="Mot de Passe" name="acces" class="input_mdp">
             <textarea rows="4" cols="50" name="description" placeholder="Entrez votre description ..." class="input_description"></textarea>
         <div class="center">
-            Privé
+            Non publié
             <label class="switch">
                 <input type="checkbox" name="etat" value="on">
             <span></span>
-            </label>Public
+            </label>Publié
         </div>
         <div class="container_button">
             <input type="button" value="créer un dossier patient" class="button">
