@@ -56,33 +56,35 @@ $mails = $selectMail->fetchAll();
 
 <?php
 if(isset($_POST['enregistrer'])) {
-	echo var_dump($_SESSION);
-	addDestinataire($_POST['destinataire']);
-	echo $_POST['destinataire'];
-}
-
-if(isset($_POST['effacer'])) {
-	deleteDestinataire();
+	if($_POST['destinataire'] != null) {
+		addDestinataire($_POST['destinataire'], $db);
+	} else {
+		echo "N'oubliez pas d'entrer un destinataire avant de l'ajouter";
+	}
 }
 
 if(isset($_POST['envoyer'])){
 	/*
 	Transformation du mail mit en destinataire en idUtilisateur.
 	*/
-	foreach($_SESSION['destinataires'] as $destinataire) {
-		echo strlen($destinataire);
-		if (strlen($destinataire) == 1) { //Condition permettant 
-			echo "";
+	if(strlen($_POST['message']) <= 5000) {
+		foreach($_SESSION['destinataires'] as $destinataire) {
+			echo strlen($destinataire);
+			if (strlen($destinataire) == 1) { //Condition permettant 
+				echo "";
+			}
+			else {
+				$findIdDestinataire= $db->prepare("SELECT * FROM utilisateur WHERE mail=?");
+				$findIdDestinataire->execute(array($destinataire));
+				$idDestinataire=$findIdDestinataire->fetch();
+				//Ajout des valeurs dans la base de donnée
+				$insertMail = $db->prepare("INSERT INTO mail(objet,message,expediteur,destinataire) VALUES (?,?,?,?)");
+     			$insertMail->execute(array($_POST["objet"],$_POST["message"],$_SESSION["idUtil"],$idDestinataire["idUtil"]));
+				header("Location: Page_messagerie.php");
+			}
 		}
-		else {
-			$findIdDestinataire= $db->prepare("SELECT * FROM utilisateur WHERE mail=?");
-			$findIdDestinataire->execute(array($destinataire));
-			$idDestinataire=$findIdDestinataire->fetch();
-			//Ajout des valeurs dans la base de donnée
-			$insertMail = $db->prepare("INSERT INTO mail(objet,message,expediteur,destinataire) VALUES (?,?,?,?)");
-     		$insertMail->execute(array($_POST["objet"],$_POST["message"],$_SESSION["idUtil"],$idDestinataire["idUtil"]));
-			header("Location: Page_messagerie.php");
-		}
+	} else {
+		echo "Votre message dépasse les 5000 caractères. Veuillez entrez un message moins long.";
 	}
 }
 ?>

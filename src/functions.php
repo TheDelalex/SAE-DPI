@@ -193,25 +193,33 @@ function updatePassword($db, $mdp, $confirm) {
 
 /**
  * Fonction d'ajout de destinataire
- * @version 2.0
+ * @version 2.1
  * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
  * @author Théo Vesque <Theo.Vesque@uphf.fr>
  * @param string $destinataire
 */
-function addDestinataire($destinataire) {
-    if(!in_array($destinataire, $_SESSION['destinataires'])) {
-        array_push($_SESSION['destinataires'], $destinataire);
+function addDestinataire($destinataire, $db) {
+    if($destinataire == "etu" || $destinataire == "prof") {
+        $selectEtu = $db->prepare("SELECT * FROM utilisateur WHERE `role` = ?");
+        $selectEtu->execute(array("3"));
+        if($destinataire == "etu") {
+            $selectEtu->execute(array("1"));
+        } else {
+            $selectEtu->execute(array("2"));
+        }
+        $mailsEtu = $selectEtu->fetchAll();
+        foreach($mailsEtu as $mailEtu) {
+            if(!in_array($mailEtu['mail'], $_SESSION['destinataires'])) {
+                array_push($_SESSION['destinataires'], $mailEtu['mail']);
+            }
+        }
         header("Location: message.php");
+    } else {
+        if(!in_array($destinataire, $_SESSION['destinataires'])) {
+            array_push($_SESSION['destinataires'], $destinataire);
+            header("Location: message.php");
+        }
     }
-}
-
-/**
- * Fonction de retrait de destinataire
- * @version 1.0
- * @author Thomas Sandra
-*/
-function deleteDestinataire() {
-    unset($_SESSION['destinataires'][end(array_values($_SESSION['destinataires']))]);
 }
 
 /**
@@ -221,8 +229,10 @@ function deleteDestinataire() {
 */
 function afficheDestinataires() {
     foreach($_SESSION['destinataires'] as $d) {
-        echo $d;
-    }
+        if(strlen($d) != 1) {
+            echo $d . " || ";
+        }
+    } 
 }
 
 /**
