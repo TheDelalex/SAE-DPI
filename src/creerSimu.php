@@ -26,6 +26,10 @@
             <input type="button" value="supprimer un dossier patient" class="button">
             <input type="submit" value="Quitter et Sauvegarder" name="back" class="button">
         </div>
+        <div class="center">
+            <input type="button" value="Ajouter une Question" name="addQ" class="button">
+            <input type="submit" value="Annuler" name="cancel" class="button">
+        </div>
     </form>
     </div>
     <?php
@@ -51,6 +55,17 @@
         header("Location: Simulation.php");
     }
 
+    if(isset($_POST['cancel'])){
+        header("Location: Simulation.php"); 
+    }
+
+    if(isset($_POST['addQ'])){
+        ?>
+        <form method='POST'>
+            <textarea name="question" placeholder="Entrez une question"></textarea>
+        </form>
+    <?php
+    }
 	?>
 </body> 
 </html>

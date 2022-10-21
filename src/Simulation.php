@@ -36,8 +36,11 @@
 		<div class="flexbox-container">
 			<?php
 			foreach($simulation as $s) {
-				echo "<div class='item'> <p>" . $s['nom'] . "</p>"; 
-				echo "<p>auteur : " . $s['idCreateur'] . "</p>"
+				echo "<div class='item'> <p>" . $s['nom'] . "</p>";
+				$util= $db->prepare("SELECT * FROM utilisateur WHERE idUtil=?");
+				$util-> execute(array($s['idCreateur'])); 
+				$autor=$util-> fetch();
+				echo "<p>auteur : ". $autor['nom']." ". $autor['prenom'] . "</p>"
 			?>
 			<!--Les 3 boutons doivent être affiché pour chaque scénarios -->
 			<div class="container_button">
