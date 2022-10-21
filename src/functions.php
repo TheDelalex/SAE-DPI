@@ -228,7 +228,7 @@ function addDestinataire($destinataire, $db) {
  * @author Thomas Sandra
 */
 function deleteDestinataire() {
-    unset($_SESSION['destinataires'][end(array_values($_SESSION['destinataires']))]);
+    array_pop($_SESSION['destinataires']);
     header("Location: message.php");
 }
 
