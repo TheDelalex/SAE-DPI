@@ -71,7 +71,7 @@ if(isset($_POST['envoyer'])){
 	*/
 	foreach($_SESSION['destinataires'] as $destinataire) {
 		echo strlen($destinataire);
-		if (strlen($destinataire) == 1) {
+		if (strlen($destinataire) == 1) { //Condition permettant 
 			echo "";
 		}
 		else {
