@@ -229,6 +229,7 @@ function addDestinataire($destinataire, $db) {
 */
 function deleteDestinataire() {
     unset($_SESSION['destinataires'][end(array_values($_SESSION['destinataires']))]);
+    header("Location: message.php");
 }
 
 /**
