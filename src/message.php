@@ -63,6 +63,10 @@ if(isset($_POST['enregistrer'])) {
 	}
 }
 
+if(isset($_POST['effacer'])) {
+	deleteDestinataire();
+}
+
 if(isset($_POST['envoyer'])){
 	/*
 	Transformation du mail mit en destinataire en idUtilisateur.

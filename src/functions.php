@@ -223,6 +223,15 @@ function addDestinataire($destinataire, $db) {
 }
 
 /**
+ * Fonction de retrait de destinataire
+ * @version 1.0
+ * @author Thomas Sandra
+*/
+function deleteDestinataire() {
+    unset($_SESSION['destinataires'][end(array_values($_SESSION['destinataires']))]);
+}
+
+/**
  * Fonction d'affichage des destinataires d'un mail
  * @version 1.0
  * @author Thomas Sandra <THomas.Sandra@uphf.fr>
