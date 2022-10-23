@@ -45,6 +45,7 @@ $mails = $selectMail->fetchAll();
 	</div>
 	<input type="text" name="objet" placeholder="Objet" class="input_destinataire_objet">
 	<textarea rows="4" cols="50" name="message" placeholder="Entrez votre message ..." class="input_message"></textarea>
+	<input type="file" id="piece_jointe" name="piece_jointe" />
 
 	<input type=submit value="Envoyer" name="envoyer" class="button">
 </form>
@@ -81,9 +82,19 @@ if(isset($_POST['envoyer'])){
 				$findIdDestinataire= $db->prepare("SELECT * FROM utilisateur WHERE mail=?");
 				$findIdDestinataire->execute(array($destinataire));
 				$idDestinataire=$findIdDestinataire->fetch();
-				//Ajout des valeurs dans la base de donnée
-				$insertMail = $db->prepare("INSERT INTO mail(objet,message,expediteur,destinataire) VALUES (?,?,?,?)");
-     			$insertMail->execute(array($_POST["objet"],$_POST["message"],$_SESSION["idUtil"],$idDestinataire["idUtil"]));
+				
+				if(is_uploaded_file($_FILES['piece_jointe']['tmp_name'])) {
+					$fichier = $_FILES['piece_jointe']['tmp_name'];
+					$nom = basename($_FILES['piece_jointe']['name']);
+					$nomDestination = "Fichiers/".$nom;
+					move_uploaded_file($fichier, $nomDestination);
+					$insertMail = $db->prepare("INSERT INTO mail(objet,message,expediteur,destinataire,pj) VALUES (?,?,?,?,?)");
+					$insertMail->execute(array($_POST["objet"],$_POST["message"],$_SESSION["idUtil"],$idDestinataire["idUtil"], $nom));
+				} else {
+					//Ajout des valeurs dans la base de donnée
+					$insertMail = $db->prepare("INSERT INTO mail(objet,message,expediteur,destinataire) VALUES (?,?,?,?)");
+     				$insertMail->execute(array($_POST["objet"],$_POST["message"],$_SESSION["idUtil"],$idDestinataire["idUtil"]));
+				}
 				header("Location: Page_messagerie.php");
 			}
 		}

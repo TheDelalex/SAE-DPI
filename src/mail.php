@@ -35,6 +35,7 @@
 				$idUtilD->execute(array($mail['destinataire']));
 				$destinataire = $idUtilD->fetch();
 				echo $destinataire['mail']; ?></p>
+		<p><a href=<?php echo $mail['pj']; ?>><?php echo $mail['pj']; ?></a></p>
 		<p><?php echo $mail['message']; ?></p>
 	</div>
 
