@@ -71,6 +71,11 @@ Search.appendIndex(
             "summary": "",
             "url": "namespaces/default.html#function_deleteSimu"
         },                {
+            "fqsen": "\\resetIns\u0028\u0029",
+            "name": "resetIns",
+            "summary": "",
+            "url": "namespaces/default.html#function_resetIns"
+        },                {
             "fqsen": "\\effacerUtilisateur\u0028\u0029",
             "name": "effacerUtilisateur",
             "summary": "",

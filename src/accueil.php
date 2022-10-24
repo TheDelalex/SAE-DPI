@@ -4,8 +4,8 @@
  * 
  * PHP version 8
  * 
-*@author Nathan Lermigeaux
-*@version 1.1
+ * @author Nathan Lermigeaux
+ * @version 1.1
 */
 ?>
 

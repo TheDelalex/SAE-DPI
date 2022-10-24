@@ -1,13 +1,19 @@
+<?php
+/**
+ * Page permettant d'afficher les simulations au utilisateur et permettant au prof d'entrer dans la création d'un scénario
+ * 
+ * PHP version 8
+ * 
+ * @version 1.0
+ * @author Théo Vesque <theo.vesque@uphf.fr>
+ * @author Alexandre Delloue <alexandre.delloue@uphf.fr>
+ */
+?>
+
+
 <!DOCTYPE html>
 <html>
 <head>
-	<!-- 
-*@author Nathan Lermigeaux
-*@author WILLIAME Anthony
-*@version 1.1
-*modification de la construction des pages
-*Ajout de modification pour le css
-	-->
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<link rel="website icon" href="UPHF_logo.png">

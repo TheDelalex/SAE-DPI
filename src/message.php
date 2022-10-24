@@ -1,3 +1,16 @@
+<?php
+/**
+ * Page permettant au utilisateur d'envoyer un mail. Il peut choisir plusieurs destinaires et joindre 
+ * des pièces jointes, écrire sur + de 6000 caractère
+ * 
+ * PHP version 8
+ * 
+ * @version 1.4
+ * @author Thomas Sandra <thomas.sandra@uphf.fr>
+ * @author Anthony Williame <anthony.williame@uphf.fr>
+ */
+?>
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -6,13 +19,8 @@
 	<link rel="stylesheet" href="message.css">
 </head>
 <body>
-<!-- 
-	@version : 1.1
-	@author : Anthony WILLIAME
--->
+
 <?php
-
-
 include('Banniere.html');
 require('connexion_DB.php');
 require('functions.php');

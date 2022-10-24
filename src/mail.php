@@ -1,6 +1,12 @@
 <?php
 /**
+ * Page affichant le message selectionné par l'utilisateur
  * 
+ * PHP version 8
+ * 
+ * @version 1.0
+ * @author Anthony Williame <anthony.williame@uphf.fr>
+ * @author Thomas Sandra <thomas.sandra@uphf.fr>
  */
 ?>
 <!DOCTYPE html>

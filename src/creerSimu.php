@@ -1,3 +1,15 @@
+<?php 
+/**
+ * Page permettant au professeur de crée une simulation pour les étudiants
+ * 
+ * PHP version 8
+ * 
+ * @version 1.0
+ * @author Thomas Sandra <thomas.sandra@uphf.fr>
+ * @author Théo Vesque <theo.vesque@uphf.fr>
+ */
+?>
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>

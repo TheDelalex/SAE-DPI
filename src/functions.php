@@ -6,6 +6,7 @@
 * @author Delloue Alexandre <alexandre.delloue@uphf.fr>
 * @author Williame Anthony <Anthony.Williame@uphf.fr>
 */
+
 require("connexion_DB.php"); // importation de la base de données
 session_start(); // commencement de la session
 //importation de phpMailer

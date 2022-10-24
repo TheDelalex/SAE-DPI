@@ -4,7 +4,7 @@
  * 
  * PHP version 8
  * 
- * @version 1
+ * @version 1.0
  * @author Thomas Sandra <thomas.sandra@uphf.fr>
  * @author Alexandre Delloue <alexandre.delloue@uphf.fr>
  */
