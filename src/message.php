@@ -39,7 +39,7 @@ $mails = $selectMail->fetchAll();
 
 <div class="container main">
 
-<form method="post">
+<form method="post" enctype="multipart/form-data">
 	<div>
 		<input type="text" name="destinataire" placeholder="Destinataire" class="input_destinataire" list="items" />
 		<datalist id="items">
@@ -53,6 +53,7 @@ $mails = $selectMail->fetchAll();
 	</div>
 	<input type="text" name="objet" placeholder="Objet" class="input_destinataire_objet">
 	<textarea rows="4" cols="50" name="message" placeholder="Entrez votre message ..." class="input_message"></textarea>
+	<input type="hidden" name="MAX_FILE_SIZE" value="10000" />
 	<input type="file" id="piece_jointe" name="piece_jointe" />
 
 	<input type=submit value="Envoyer" name="envoyer" class="button">
