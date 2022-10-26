@@ -5,6 +5,7 @@
   td, th{
     max-width: 680px;
     word-wrap: break-word;
+    text-align: center;
   }
 
   tr:nth-child(even) {background-color: #c4bebe;}
