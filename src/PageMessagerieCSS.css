@@ -3,11 +3,10 @@
   }
 
   td, th{
+    border: 1px solid black;
     max-width: 680px;
-    word-wrap: break-word;
+    word-wrap: break-word 
   }
-
-  tr:nth-child(even) {background-color: #c4bebe;}
 
   th {
     width: 300px;
@@ -20,12 +19,6 @@
     margin-bottom: 20px;
     font-size: 16px;
     width: 180px;
-    margin-right: 10px;
-  }
-
-  .b {
-    display: flex;
-    justify-content: center;
   }
   
   .bouton:hover {
@@ -53,9 +46,4 @@
     color: #24303d;
     font-weight: bold;
     border: 1.5px solid #abbdff;
-  }
-
-  .table {
-    display: flex;
-    justify-content: center;
   }
