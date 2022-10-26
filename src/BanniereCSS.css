@@ -62,7 +62,7 @@ li a:hover {
   margin-right: 30px;
   background-color: transparent;
   border: none;
-  position: absolute;
+  position: fixed;
   right: 0;
   bottom: 0;
   cursor: help;

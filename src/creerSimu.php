@@ -7,6 +7,7 @@
  * @version 1.0
  * @author Thomas Sandra <thomas.sandra@uphf.fr>
  * @author Théo Vesque <theo.vesque@uphf.fr>
+ * @author Anthony Williame <anthony.williame@uphf.fr>
  */
 ?>
 
@@ -16,7 +17,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="creerSimuCSS.css">
-    <title>Document</title>
+    <title>Créer Simulation</title>
 </head>
 <body>
     <?php include ('Banniere.html'); ?>

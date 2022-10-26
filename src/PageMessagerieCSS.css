@@ -3,10 +3,11 @@
   }
 
   td, th{
-    border: 1px solid black;
     max-width: 680px;
-    word-wrap: break-word 
+    word-wrap: break-word;
   }
+
+  tr:nth-child(even) {background-color: #c4bebe;}
 
   th {
     width: 300px;
