@@ -72,7 +72,7 @@
         $sql_requete=$db->prepare("SELECT max(idScenario) FROM simulation");
         $sql_requete->execute();
         $idscenario=$sql_requete->fetch()[0];
-        addQuestion(`? `, $idscenario, $db);
+        addQuestions(`?`, $idscenario, $db);
         //header("Location: Simulation.php");
     }
 

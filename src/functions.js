@@ -24,7 +24,9 @@ function addQuestion(){
           input.name="question" +i.toString(); 
           input.classList.add('input_question');
           i+=1;
-    doc.appendChild(input);
-    
-    
+    doc.appendChild(input); 
+}
+
+function valueI(){
+  return i;
 }
