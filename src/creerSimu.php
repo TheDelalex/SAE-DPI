@@ -17,6 +17,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="creerSimuCSS.css">
+    <script src="functions.js"></script>
     <title>Créer Simulation</title>
 </head>
 <body>
@@ -26,6 +27,9 @@
             <input type="text" placeholder="Nom du Scenario" name="name" class="input_message">
             <input type="text" placeholder="Mot de Passe" name="acces" class="input_mdp">
             <textarea rows="4" cols="50" name="description" placeholder="Entrez votre description ..." class="input_description"></textarea>
+            <div id="newQ">
+                <!-- Ajout des nouvelles quesitons dans cette div-->
+            </div>
         <div class="center">
             Non publié
             <label class="switch">
@@ -40,7 +44,7 @@
             <input type="submit" value="Quitter et Sauvegarder" name="back" class="button">
         </div>
         <div class="center">
-            <input type="button" value="Ajouter une Question" name="addQ" class="button">
+            <input type="button" value="Ajouter une Question" name="addQ" class="button" onclick="addQuestion()">
             <input type="submit" value="Annuler" name="cancel" class="button">
         </div>
     </form>
@@ -65,6 +69,10 @@
             $name="ScenarioSansNom";
         }
         addScenario($name, $mdp, $etat, $desc, $idC, $db);
+        $sql_requete=$db->pepare("SELECT max(idScenario) FROM simulation");
+        $sql_requete->execute();
+        $idscenario=$sql_requete->fetch();
+        addQuestion($_POST['question'], $idscenario, $db);
         header("Location: Simulation.php");
     }
 
@@ -72,13 +80,6 @@
         header("Location: Simulation.php"); 
     }
 
-    if(isset($_POST['addQ'])){
-        ?>
-        <form method='POST'>
-            <textarea name="question" placeholder="Entrez une question"></textarea>
-        </form>
-    <?php
-    }
 	?>
 </body> 
 </html>

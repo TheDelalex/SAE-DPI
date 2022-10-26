@@ -123,6 +123,10 @@ body {
   margin-right: 90px;
 }
 
+.input_question{
+  width: 100%;
+  height: auto;
+}
 textarea{
   resize: none;
 }

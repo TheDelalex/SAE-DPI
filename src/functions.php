@@ -286,6 +286,20 @@ function addScenario($name,$mdp,$etat,$desc,$idC,$db):void{
 }
 
 /**
+ * 
+ * @version 1.0
+ * @author Anthony Williame <Anthony.williame@uphf.fr>
+ * @param string
+ */
+
+function addQuestion($question,$idScenario, $db):void{
+    for (j=0 ; j=<100 ; j++){
+        $insertQuestion=$db->prepare("INSERT INTO question(question_scenario,idScenario) VALUES (?,?)");
+        $insertQuestion->execute(array($question_scenario, $idScenario));
+    }
+}
+
+/**
  * Permet à l'admin de valider un utilisateur
  * @version 2.0
  * @author Thomas Sandra <Thomas.Sandra@uphf.fr>

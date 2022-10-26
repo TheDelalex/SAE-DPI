@@ -20,7 +20,7 @@ session_start();
     <title>Page d'inscription</title>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="inscription.css">
-    <script src="inscription.js"></script>
+    <script src="functions.js"></script>
 
 </head>
 <body>
