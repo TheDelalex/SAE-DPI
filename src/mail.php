@@ -7,11 +7,19 @@
  * @version 1.0
  * @author Anthony Williame <anthony.williame@uphf.fr>
  * @author Thomas Sandra <thomas.sandra@uphf.fr>
- */
+ */ 
+		
+		session_start();
+		
+		require('connexion_DB.php');
+		$query = $db->prepare("SELECT * FROM mail WHERE idMail = ?");
+		$query->execute(array($_SESSION['idMail']));
+		$mail = $query->fetch();
 ?>
 <!DOCTYPE html>
 <html>
 <head>
+
 	<meta charset="utf-8">
 	<title><?php echo $mail['objet']; ?></title>
 	<link rel="stylesheet" href="mail.css">
@@ -20,16 +28,10 @@
 </head>
 
 <body>
+<?php
+include("Banniere.html");
+?>
 
-<?php 
-		
-		session_start();
-		include("Banniere.html");
-		require('connexion_DB.php');
-		$query = $db->prepare("SELECT * FROM mail WHERE idMail = ?");
-		$query->execute(array($_SESSION['idMail']));
-		$mail = $query->fetch();
-	?>
 	
 	<div class="container">
 		<p class="p_objet"><?php echo $mail['objet']; ?></p>
@@ -41,7 +43,7 @@
 				$idUtilD->execute(array($mail['destinataire']));
 				$destinataire = $idUtilD->fetch();
 				echo $destinataire['mail']; ?></p>
-		<p><a href=<?php echo $mail['pj']; ?>><?php echo $mail['pj']; ?></a></p>
+		<p><a href="download.php?path=Fichiers/<?php echo $mail['pj']; ?>"><?php echo $mail['pj']; ?></a></p>
 		<p><?php echo $mail['message']; ?></p>
 	</div>
 
@@ -62,7 +64,7 @@
 if(isset($_POST['retour'])){
 	header('Location: Page_messagerie.php');
 }
- ?>
+?>
 
 </body>
 </html>
