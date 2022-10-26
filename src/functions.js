@@ -26,4 +26,5 @@ function addQuestion(){
           i+=1;
     doc.appendChild(input);
     
+    
 }

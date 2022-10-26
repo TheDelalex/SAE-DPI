@@ -69,11 +69,11 @@
             $name="ScenarioSansNom";
         }
         addScenario($name, $mdp, $etat, $desc, $idC, $db);
-        $sql_requete=$db->pepare("SELECT max(idScenario) FROM simulation");
+        $sql_requete=$db->prepare("SELECT max(idScenario) FROM simulation");
         $sql_requete->execute();
-        $idscenario=$sql_requete->fetch();
-        addQuestion($_POST['question'], $idscenario, $db);
-        header("Location: Simulation.php");
+        $idscenario=$sql_requete->fetch()[0];
+        addQuestion(`? `, $idscenario, $db);
+        //header("Location: Simulation.php");
     }
 
     if(isset($_POST['cancel'])){

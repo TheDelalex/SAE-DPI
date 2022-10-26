@@ -293,7 +293,8 @@ function addScenario($name,$mdp,$etat,$desc,$idC,$db):void{
  */
 
 function addQuestion($question,$idScenario, $db):void{
-    for (j=0 ; j=<100 ; j++){
+
+    for ($j=0; $j<=250; $j++) {
         $insertQuestion=$db->prepare("INSERT INTO question(question_scenario,idScenario) VALUES (?,?)");
         $insertQuestion->execute(array($question_scenario, $idScenario));
     }
