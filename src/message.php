@@ -53,7 +53,7 @@ $mails = $selectMail->fetchAll();
 	</div>
 	<input type="text" name="objet" placeholder="Objet" class="input_destinataire_objet">
 	<textarea rows="4" cols="50" name="message" placeholder="Entrez votre message ..." class="input_message"></textarea>
-	<input type="hidden" name="MAX_FILE_SIZE" value="10000" />
+	<input type="hidden" name="MAX_FILE_SIZE" value="10000000000000" />
 	<input type="file" id="piece_jointe" name="piece_jointe" />
 
 	<input type=submit value="Envoyer" name="envoyer" class="button">
