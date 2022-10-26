@@ -300,6 +300,7 @@ function validerUtilisateur($mail, $db) {
     sendMailAtPerson($mail, $message);
     $deleteMail = $db->prepare("DELETE FROM checkUtilisateur WHERE mail = ?");
     $deleteMail->execute(array($mail));
+    header("Location: Valider.php");
 }
 
 function deleteSimu($idScenario,$db) {
@@ -317,5 +318,6 @@ function effacerUtilisateur($mail) {
     $deleteMail->execute(array($mail));
     $message = "Votre inscription n'est pas légitime et a donc été refusé.";
     sendMailAtPerson($mail, $message);
+    header("Location: Valider.php");
 }
 ?>
