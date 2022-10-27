@@ -76,29 +76,29 @@ $mails=$mail->fetchAll();
 		<?php endif; ?>
 	<?php foreach($mails as $maile): ?>
 		<?php if($maile['lu'] == 0 && $maile['destinataire'] == $_SESSION['idUtil']): ?>
-			<b><tr>
-				<td><?php echo $maile['objet'];?></a></td>
-				<td><?php echo $maile['date']; ?></td>
+			<tr>
+				<td><b><?php echo $maile['objet'];?></b></td>
+				<td><b><?php echo $maile['date']; ?></b></td>
 				<?php if(isset($_POST['mail_envoye'])): ?>
-					<td><?php
+					<td><b><?php
 					$idUtilD = $db->prepare("SELECT * FROM utilisateur where idUtil = ?");
 					$idUtilD->execute(array($maile['destinataire']));
 					$destinataire = $idUtilD->fetch();
 					echo $destinataire['mail'];
-					?></td>
+					?></b></td>
 				<?php else: ?>
-					<td><?php
+					<td><b><?php
 					$idUtilD = $db->prepare("SELECT * FROM utilisateur where idUtil = ?");
 					$idUtilD->execute(array($maile['expediteur']));
 					$destinataire = $idUtilD->fetch();
 					echo $destinataire['mail'];
-				 	?></td>
+				 	?></b></td>
 				<?php endif; ?>
 				<td><form method="POST">
 					<input type="hidden" name="id" value=<?php echo $maile['idMail'] ?> />
 					<input type="submit" name="submit" value="Afficher le mail" class="bouton_tableau"/>
 				</form></td>
-			</tr></b>
+			</tr>
 		<?php else: ?>
 			<tr>
 				<td><?php echo $maile['objet'];?></a></td>
