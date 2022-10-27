@@ -75,29 +75,55 @@ $mails=$mail->fetchAll();
 </form>
 		<?php endif; ?>
 	<?php foreach($mails as $maile): ?>
-		<tr>
-			<td><?php echo $maile['objet'];?></a></td>
-			<td><?php echo $maile['date']; ?></td>
-			<?php if(isset($_POST['mail_envoye'])): ?>
-				<td><?php
-$idUtilD = $db->prepare("SELECT * FROM utilisateur where idUtil = ?");
-				$idUtilD->execute(array($maile['destinataire']));
-				$destinataire = $idUtilD->fetch();
-				echo $destinataire['mail'];
-				?></td>
-			<?php else: ?>
-				<td><?php
-				$idUtilD = $db->prepare("SELECT * FROM utilisateur where idUtil = ?");
-				$idUtilD->execute(array($maile['expediteur']));
-				$destinataire = $idUtilD->fetch();
-				echo $destinataire['mail'];
-				 ?></td>
-			<?php endif; ?>
-			<td><form method="POST">
-				<input type="hidden" name="id" value=<?php echo $maile['idMail'] ?> />
-				<input type="submit" name="submit" value="Afficher le mail" class="bouton_tableau"/>
-			</form></td>
-		</tr>
+		<?php if($maile['lu'] == 0 && $maile['destinataire'] == $_SESSION['idUtil']): ?>
+			<b><tr>
+				<td><?php echo $maile['objet'];?></a></td>
+				<td><?php echo $maile['date']; ?></td>
+				<?php if(isset($_POST['mail_envoye'])): ?>
+					<td><?php
+					$idUtilD = $db->prepare("SELECT * FROM utilisateur where idUtil = ?");
+					$idUtilD->execute(array($maile['destinataire']));
+					$destinataire = $idUtilD->fetch();
+					echo $destinataire['mail'];
+					?></td>
+				<?php else: ?>
+					<td><?php
+					$idUtilD = $db->prepare("SELECT * FROM utilisateur where idUtil = ?");
+					$idUtilD->execute(array($maile['expediteur']));
+					$destinataire = $idUtilD->fetch();
+					echo $destinataire['mail'];
+				 	?></td>
+				<?php endif; ?>
+				<td><form method="POST">
+					<input type="hidden" name="id" value=<?php echo $maile['idMail'] ?> />
+					<input type="submit" name="submit" value="Afficher le mail" class="bouton_tableau"/>
+				</form></td>
+			</tr></b>
+		<?php else: ?>
+			<tr>
+				<td><?php echo $maile['objet'];?></a></td>
+				<td><?php echo $maile['date']; ?></td>
+				<?php if(isset($_POST['mail_envoye'])): ?>
+					<td><?php
+					$idUtilD = $db->prepare("SELECT * FROM utilisateur where idUtil = ?");
+					$idUtilD->execute(array($maile['destinataire']));
+					$destinataire = $idUtilD->fetch();
+					echo $destinataire['mail'];
+					?></td>
+				<?php else: ?>
+					<td><?php
+					$idUtilD = $db->prepare("SELECT * FROM utilisateur where idUtil = ?");
+					$idUtilD->execute(array($maile['expediteur']));
+					$destinataire = $idUtilD->fetch();
+					echo $destinataire['mail'];
+				 	?></td>
+				<?php endif; ?>
+				<td><form method="POST">
+					<input type="hidden" name="id" value=<?php echo $maile['idMail'] ?> />
+					<input type="submit" name="submit" value="Afficher le mail" class="bouton_tableau"/>
+				</form></td>
+			</tr>
+		<?php endif; ?>
 	<?php endforeach; ?>
 
 <?php 
@@ -108,8 +134,13 @@ if(isset($_POST['retour'])){
 if(isset($_POST['submit'])) {
 	$_SESSION['idMail'] = $_POST['id'];
 	$_SESSION['destinataires'] = array();
-	$update = $db->prepare("UPDATE mail SET lu = 1 WHERE idMail = ?");
-	$update->execute(array($_POST['id']));
+	$selectMailNonLu = $db->prepare("SELECT * FROM mail where destinataire = ? and idMail = ?");
+	$selectMailNonLu->execute(array($_SESSION['idUtil'], $_POST['id']));
+	$maileNonLu = $selectMailNonLu->fetch();
+	if($_SESSION['idUtil'] == $maileNonLu['destinataire']) {
+		$update = $db->prepare("UPDATE mail SET lu = 1 WHERE idMail = ?");
+		$update->execute(array($_POST['id']));
+	}
 	header("Location: mail.php");
 }
 $test = array();
