@@ -108,6 +108,8 @@ if(isset($_POST['retour'])){
 if(isset($_POST['submit'])) {
 	$_SESSION['idMail'] = $_POST['id'];
 	$_SESSION['destinataires'] = array();
+	$update = $db->prepare("UPDATE mail SET lu = 1 WHERE idMail = ?");
+	$update->execute(array($_POST['id']));
 	header("Location: mail.php");
 }
 $test = array();
