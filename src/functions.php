@@ -336,4 +336,10 @@ function effacerUtilisateur($mail) {
     sendMailAtPerson($mail, $message);
     header("Location: Valider.php");
 }
+
+function number($db) {
+    $selectMailsNonLus = $db->prepare("SELECT * FROM mail WHERE lu = ? AND destinataire = ?");
+    $selectMailsNonLus->execute(array(0, $_SESSION['idUtil']));
+    return $selectMailsNonLus->rowCount();
+}
 ?>

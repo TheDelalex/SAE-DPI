@@ -26,9 +26,10 @@
 		include 'Banniere.html';
 	}
 	require('functions.php');
+	require("connexion_DB.php");
 	?>
 	<h1>Accueil</h1>
 
-<div id="inclusion">Vous avez <?php echo number(); ?> messages.</div>
+<div id="inclusion">Vous avez <?php echo number($db);  if(number($db) == 1) { echo " nouveau message."; } else { echo " nouveaux messages."; } ?><br><a href="Page_messagerie.php">Accéder à la messagerie</a></div>
 </body>
 </html>
