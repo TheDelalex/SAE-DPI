@@ -25,9 +25,10 @@
 	} else {
 		include 'Banniere.html';
 	}
+	require('functions.php');
 	?>
 	<h1>Accueil</h1>
 
-<div id="inclusion"></div>
+<div id="inclusion">Vous avez <?php echo number(); ?> messages.</div>
 </body>
 </html>
