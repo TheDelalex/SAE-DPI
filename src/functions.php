@@ -292,13 +292,16 @@ function addScenario($name,$mdp,$etat,$desc,$idC,$db):void{
  * @param string
  */
 
-function addQuestions($question,$idScenario, $db):void{
+function addQuestions($j, $question,$idScenario, $db):void{
 
-    for ($j=0; $j<2; $j++) {
-        $questions="Question $j : $question";
+    /*foreach ($listeQuestion as $question) {
         $insertQuestion=$db->prepare("INSERT INTO questions(idQuestion,idScenario,Qscenario) VALUES (?,?,?)");
-        $insertQuestion->execute(array($j,$idScenario,$questions));
-    }
+        $insertQuestion->execute(array($j,$idScenario,$question));
+    }*/
+
+        //$questions="question$j : $question";
+    $insertQuestion=$db->prepare("INSERT INTO questions(idQuestion,idScenario,Qscenario) VALUES (?,?,?)");
+    $insertQuestion->execute(array($j,$idScenario,$question));
 }
 
 /**
