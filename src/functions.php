@@ -298,7 +298,7 @@ function addScenario($name,$mdp,$etat,$desc,$idC,$db):void{
 
 function updateScenario($name,$mdp,$etat,$desc,$db):void {
     $updateSce=$db->prepare("UPDATE simulation SET nom = ?, cle = ?, etat = ?, description = ? WHERE idScenario = ?");
-    ^$updateSce->execute(array($name, $mdp, $etat, $desc, $_SESSION['idScenario']));
+    $updateSce->execute(array($name, $mdp, $etat, $desc, $_SESSION['idScenario']));
 }
 
 /**
