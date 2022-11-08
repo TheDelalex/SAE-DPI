@@ -72,8 +72,20 @@
         $sql_requete=$db->prepare("SELECT max(idScenario) FROM simulation");
         $sql_requete->execute();
         $idscenario=$sql_requete->fetch()[0];
-        addQuestions(`?`, $idscenario, $db);
-        //header("Location: Simulation.php");
+        $ok = true;
+        $j=0;
+        while ($ok) {
+            $question=$_POST["question".$j];
+            if($question != NULL){
+                addQuestions($j, $question, $idscenario, $db);
+                $j=$j+1;
+            }
+            else {
+                $ok = false;
+            }
+        
+        header("Location: Simulation.php");
+    }
     }
 
     if(isset($_POST['cancel'])){
