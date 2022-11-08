@@ -316,8 +316,20 @@ function addQuestions($j, $question,$idScenario, $db):void{
     }*/
 
         //$questions="question$j : $question";
-    $insertQuestion=$db->prepare("INSERT INTO questions(idQuestion,idScenario,Qscenario) VALUES (?,?,?)");
-    $insertQuestion->execute(array($j,$idScenario,$question));
+    $query = $db->prepare("SELECT * FROM questions WHERE idScenario = ? AND idQuestion = ?");
+    $query->execute(array($idScenario, $j));
+    $exist = $query->rowCount();
+    if($exist != 0) {
+        updateQuestions($j, $question, $idScenario, $db);
+    } else {
+        $insertQuestion=$db->prepare("INSERT INTO questions(idQuestion,idScenario,Qscenario) VALUES (?,?,?)");
+        $insertQuestion->execute(array($j,$idScenario,$question));
+    }
+}
+
+function updateQuestions($j, $question, $idScenario, $db) {
+    $updateQuestion = $db->prepare("UPDATE questions SET Qscenario = ? WHERE idQuestion = ? AND idScenario = ?");
+    $updateQuestion->execute(array($question, $j, $idScenario));
 }
 
 /**
