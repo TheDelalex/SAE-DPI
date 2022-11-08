@@ -36,22 +36,22 @@
             <input type="text" placeholder="<?php echo $scenario['nom']; ?>"name="name" class="input_message">
             <input type="text" placeholder="<?php echo $scenario['cle']; ?>" name="acces" class="input_mdp">
             <textarea rows="4" cols="50" name="description" placeholder="<?php echo $scenario['description']; ?>" class="input_description"></textarea>
-            <form method="POST">
             <div id="newQ">
            		<?php $k=0?>
                	<?php foreach($questions as $question): ?>
-               		<input type="text" placeholder=<?php echo $question['Qscenario']; ?> name=<?php echo "question".$k; ?> />
+               		<input type="hidden" name="idQuestion" value=<?php echo $question['idQuestion']; ?> />
+               		<input type="text" placeholder="<?php echo $question['Qscenario']; ?>" name=<?php echo "question".$k; ?> />
+               		<input type="submit" name="supprimerQuestion" value="Supprimer la question" /><br>
                		<?php $k=$k+1; ?>
                 <?php endforeach; ?>
             </div>
-        	</form>
         <div class="center">
             Non publié
             <label class="switch">
             	<?php if($scenario['etat'] == 0): ?>
                 	<input type="checkbox" name="etat" value="on">
                 <?php else: ?>
-                	<input type="checkbox" name="etat" value="off">
+                	<input type="checkbox" name="etat" value="off" checked>
                 <?php endif; ?>
             <span></span>
             </label>Publié
@@ -73,16 +73,22 @@
     
     require("functions.php");
     session_start();
+
+    if(isset($_POST['supprimerQuestion'])) {
+    	$query = $db->prepare("DELETE FROM questions WHERE idQuestion = ? AND idScenario = ?");
+    	$query->execute(array($_POST['idQuestion'], $_SESSION['idScenario']));
+    	$query = $db->prepare("UPDATE questions SET idQuestion");
+    }
     
     if(isset($_POST['back'])){
     	$mdp = $_POST['acces'];
     	if($_POST['access'] == null) {
     		$mdp = $scenario['cle'];
     	}
+		$desc=$_POST['description'];
         if($_POST['description'] == null) {
         	$desc=$scenario['description'];
         }
-        $desc=$_POST['description'];
         if($_POST['etat']=='on'){
             $etat=1;
         }
@@ -93,7 +99,7 @@
         if ($name==null){
             $name=$scenario['nom'];
         }
-        updateScenario($name, $mdp, $etat, $desc, $idC, $db);
+        updateScenario($name, $mdp, $etat, $desc, $db);
         $idscenario=$_SESSION['idScenario'];
         $ok = true;
         $j=0;
