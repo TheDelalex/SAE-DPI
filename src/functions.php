@@ -286,6 +286,22 @@ function addScenario($name,$mdp,$etat,$desc,$idC,$db):void{
 }
 
 /**
+ * Fonction permettant de modifier les grandes lignes d'un scénario
+ * @version 1.0
+ * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
+ * @param string $name nom du scénario
+ * @param string $mdp clé du scénario
+ * @param int $etat publié ou non publié
+ * @param string $desc description du scénario
+ * @param pdo $db base de donnée
+*/
+
+function updateScenario($name,$mdp,$etat,$desc,$db):void {
+    $updateSce=$db->prepare("UPDATE simulation SET nom = ?, cle = ?, etat = ?, description = ? WHERE idScenario = ?");
+    ^$updateSce->execute(array($name, $mdp, $etat, $desc, $_SESSION['idScenario']));
+}
+
+/**
  * 
  * @version 1.0
  * @author Anthony Williame <Anthony.williame@uphf.fr>
