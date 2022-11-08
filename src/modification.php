@@ -40,6 +40,7 @@
             <div id="newQ">
                 <?php foreach($questions as $question): ?>
                 	<input type="text" placeholder="<?php echo $question['Qscenario']; ?>" name="<?php echo $question['idQuestion']; ?>" />
+                <?php endforeach; ?>
             </div>
         <div class="center">
             Non publié
