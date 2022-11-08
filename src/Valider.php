@@ -73,7 +73,7 @@ require('functions.php');
 		$selectMail = $db->prepare("SELECT * FROM checkUtilisateur WHERE id = ?");
 		$selectMail->execute(array($_POST['id']));
 		$mail = $selectMail->fetch();
-		effacerUtilisateur($mail['mail']);
+		effacerUtilisateur($mail['mail'], $db);
 	}
 	
 	if(isset($_POST['reset'])){
