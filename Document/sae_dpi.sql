@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : localhost:3306
--- Généré le : mar. 08 nov. 2022 à 09:57
+-- Généré le : mar. 08 nov. 2022 à 15:07
 -- Version du serveur :  5.7.24
 -- Version de PHP : 7.4.1
 
@@ -97,6 +97,70 @@ CREATE TABLE `donnees_sociales` (
 -- --------------------------------------------------------
 
 --
+-- Structure de la table `images`
+--
+
+CREATE TABLE `images` (
+  `idimage` int(11) NOT NULL,
+  `chemibn` text
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- --------------------------------------------------------
+
+--
+-- Structure de la table `informationsmedicale`
+--
+
+CREATE TABLE `informationsmedicale` (
+  `ipp` text NOT NULL,
+  `medecin_traitant` text NOT NULL,
+  `adresse` text NOT NULL,
+  `medecin_spe` text NOT NULL,
+  `medecin_referent` text NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- --------------------------------------------------------
+
+--
+-- Structure de la table `intervenant`
+--
+
+CREATE TABLE `intervenant` (
+  `date` date NOT NULL,
+  `professionnel` text NOT NULL,
+  `compterendu` text NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- --------------------------------------------------------
+
+--
+-- Structure de la table `macrocible`
+--
+
+CREATE TABLE `macrocible` (
+  `historique` text NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- --------------------------------------------------------
+
+--
+-- Structure de la table `macrocibleentree`
+--
+
+CREATE TABLE `macrocibleentree` (
+  `ipp` text NOT NULL,
+  `syntheseentree` text NOT NULL,
+  `hygienecorpo` tinyint(1) NOT NULL,
+  `habillage` tinyint(1) NOT NULL,
+  `toilette` tinyint(1) NOT NULL,
+  `locomotion` tinyint(1) NOT NULL,
+  `continence` tinyint(1) NOT NULL,
+  `repas` tinyint(1) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- --------------------------------------------------------
+
+--
 -- Structure de la table `mail`
 --
 
@@ -137,6 +201,22 @@ INSERT INTO `mail` (`idMail`, `objet`, `message`, `date`, `expediteur`, `destina
 CREATE TABLE `mailtemp` (
   `id` bigint(20) UNSIGNED NOT NULL,
   `mail` text NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- --------------------------------------------------------
+
+--
+-- Structure de la table `observetrans`
+--
+
+CREATE TABLE `observetrans` (
+  `observationmedic` text NOT NULL,
+  `date` date NOT NULL,
+  `initiales` text NOT NULL,
+  `cible` text NOT NULL,
+  `donnees` text NOT NULL,
+  `action` text NOT NULL,
+  `resultat` text NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 -- --------------------------------------------------------
@@ -192,6 +272,16 @@ CREATE TABLE `simulation` (
 
 INSERT INTO `simulation` (`idScenario`, `nom`, `cle`, `etat`, `description`, `idCreateur`) VALUES
 (1, 'test1', '1234', 0, 'dsqfsdg', 20);
+
+-- --------------------------------------------------------
+
+--
+-- Structure de la table `traitementdomicile`
+--
+
+CREATE TABLE `traitementdomicile` (
+  `traitement` text NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 -- --------------------------------------------------------
 
