@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : localhost:3306
--- Généré le : mar. 08 nov. 2022 à 15:07
+-- Généré le : mer. 09 nov. 2022 à 07:59
 -- Version du serveur :  5.7.24
 -- Version de PHP : 7.4.1
 
@@ -242,6 +242,23 @@ CREATE TABLE `patient` (
 -- --------------------------------------------------------
 
 --
+-- Structure de la table `prescription`
+--
+
+CREATE TABLE `prescription` (
+  `ipp` mediumint(9) NOT NULL,
+  `medicament` text,
+  `date` date NOT NULL,
+  `heure1` text NOT NULL,
+  `heure2` text NOT NULL,
+  `heure3` text NOT NULL,
+  `plan_administration` text,
+  `voie_administration` text
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- --------------------------------------------------------
+
+--
 -- Structure de la table `questions`
 --
 
@@ -311,7 +328,9 @@ INSERT INTO `utilisateur` (`idUtil`, `prenom`, `nom`, `role`, `mail`, `mdp`) VAL
 (14, 'Anthony', 'WIlliame', 1, 'anthony.williame@uphf.fr', 'd311b1c8e5fe83187cf2d83c8e080dbcff9fc4ef'),
 (18, 'Thomas', 'Sandra', 2, 'thomassandradu0059@gmail.com', '22f734cb29a085992374edd3cf2a7e2876777ae1'),
 (19, 'Anthony', 'Williame', 1, 'anthony.williame@gmail.com', '48702402390800348772c2161b6c1d0336e84122'),
-(20, 'Nathan', 'Lermigeaux', 2, 'nathanlermigeaux@gmail.com', '64022ea6c38a335ea56c2c6b4666d4f901e343b8');
+(20, 'Nathan', 'Lermigeaux', 2, 'nathanlermigeaux@gmail.com', '64022ea6c38a335ea56c2c6b4666d4f901e343b8'),
+(21, 'Theo', 'Vesque', 1, 'theo@gmail.com', '15035ea2261c520ccabda771d17fe522667d7dd5'),
+(22, 'Theo', 'Vesque', 2, 'theo1@gmail.com', '15035ea2261c520ccabda771d17fe522667d7dd5');
 
 --
 -- Index pour les tables déchargées
@@ -386,7 +405,7 @@ ALTER TABLE `simulation`
 -- AUTO_INCREMENT pour la table `utilisateur`
 --
 ALTER TABLE `utilisateur`
-  MODIFY `idUtil` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
+  MODIFY `idUtil` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=23;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

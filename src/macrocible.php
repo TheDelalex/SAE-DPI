@@ -53,6 +53,36 @@ require('functions.php');
     <div class="donne physique et psycho">
         <input type="text" name="infos" placeholder="informations">
     </div>
+
+    <div class="information medicale">
+        <input type="text" name="medecintraitent" placeholder="medecin traitant">
+        <input type="text" name="adresse" placeholder="adresse">
+        <input type="text" name="medecinSpe" placeholder="Médecin spécialisé">
+        <input type="text" name="medecinReferent" placeholder="Médecin référent">
+    </div>
+
+    <div class="donnee medicales">
+        <input type="text" name="allergies" placeholder="allergie">
+        <input type="text" name="antecedents" placeholder="antecedents">
+        <input type="text" name="obstericaux" placeholder="obstericaux">
+        <input type="text" name="medicaux" placeholder="Médicaux">
+        <input type="text" name="chirugicaux" placeholder="Chirugicaux">
+    </div>
+
+    <div class="traitement a domicile">
+        <input type="text" name="traitement" placeholder="Traitement">
+    </div>
+
+
+    <div class="macrocible d entree">
+        <input type="text" name="syntheseentree" placeholder="Sythèse">
+        <input type="text" name="hygienecorpo" placeholder="Hygiène corporelle">
+        <input type="text" name="habillage" placeholder="habillage">
+        <input type="text" name="toilette" placeholder="toilette">
+        <input type="text" name="locomotion" placeholder="locomotion">
+        <input type="text" name="continence" placeholder="continence">
+        <input type="text" name="repas" placeholder="repas">
+    </div>
     <input type="submit" name="valider" value="Valider">
 </form>
 
