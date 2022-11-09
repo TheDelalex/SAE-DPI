@@ -308,7 +308,7 @@ function updateScenario($name,$mdp,$etat,$desc,$db):void {
  * @param string
  */
 
-function addQuestions($j, $question,$idScenario, $db):void{
+function addQuestions($question,$idScenario, $db):void{
 
     /*foreach ($listeQuestion as $question) {
         $insertQuestion=$db->prepare("INSERT INTO questions(idQuestion,idScenario,Qscenario) VALUES (?,?,?)");
@@ -316,15 +316,8 @@ function addQuestions($j, $question,$idScenario, $db):void{
     }*/
 
         //$questions="question$j : $question";
-    $query = $db->prepare("SELECT * FROM questions WHERE idScenario = ? AND idQuestion = ?");
-    $query->execute(array($idScenario, $j));
-    $exist = $query->rowCount();
-    if($exist != 0) {
-        updateQuestions($j, $question, $idScenario, $db);
-    } else {
-        $insertQuestion=$db->prepare("INSERT INTO questions(idQuestion,idScenario,Qscenario) VALUES (?,?,?)");
-        $insertQuestion->execute(array($j,$idScenario,$question));
-    }
+    $insertQuestion=$db->prepare("INSERT INTO questions(idScenario,Qscenario) VALUES (?,?)");
+    $insertQuestion->execute(array($idScenario,$question));
 }
 
 function updateQuestions($j, $question, $idScenario, $db) {

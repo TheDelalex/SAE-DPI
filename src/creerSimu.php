@@ -77,7 +77,7 @@
         while ($ok) {
             $question=$_POST["question".$j];
             if($question != NULL){
-                addQuestions($j, $question, $idscenario, $db);
+                addQuestions($question, $idscenario, $db);
                 $j=$j+1;
             }
             else {
