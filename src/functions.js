@@ -13,20 +13,15 @@ function afficherCheckboxEnseignant(e) {
       console.log("Checkbox is checked");
     } else document.getElementById("p_code").hidden = false;
   }
-  
-var i=0;
-function addQuestion(){
 
+var i = 0;
+function addQuestion(k){
     var doc = document.getElementById('newQ');
     const input = document.createElement('input');
           input.type="text";
-          input.placeholder="Question";
+          input.placeholder="Question...";
           input.name="question" +i.toString(); 
           input.classList.add('input_question');
-          i+=1;
-    doc.appendChild(input); 
-}
-
-function valueI(){
-  return i;
+    doc.appendChild(input);
+    i = i + 1;
 }

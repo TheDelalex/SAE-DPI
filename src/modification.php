@@ -37,12 +37,10 @@
             <input type="text" placeholder="<?php echo $scenario['cle']; ?>" name="acces" class="input_mdp">
             <textarea rows="4" cols="50" name="description" placeholder="<?php echo $scenario['description']; ?>" class="input_description"></textarea>
             <div id="newQ">
-           		<?php $k=0?>
                	<?php foreach($questions as $question): ?>
                		<input type="hidden" name="idQuestion" value=<?php echo $question['idQuestion']; ?> />
-               		<input type="text" placeholder="<?php echo $question['Qscenario']; ?>" name=<?php echo "question".$k; ?> />
+               		<input type="text" placeholder="<?php echo $question['Qscenario']; ?>" name=<?php echo "aquestion" . $question['idQuestion']; ?> />
                		<input type="submit" name="supprimerQuestion" value="Supprimer la question" /><br>
-               		<?php $k=$k+1; ?>
                 <?php endforeach; ?>
             </div>
         <div class="center">
@@ -63,7 +61,6 @@
             <input type="submit" value="Quitter et Sauvegarder" name="back" class="button">
         </div>
         <div class="center">
-
             <input type="button" value="Ajouter une Question" name="addQ" class="button" onclick="addQuestion()">
             <input type="submit" value="Annuler" name="cancel" class="button">
         </div>
@@ -77,7 +74,46 @@
     if(isset($_POST['supprimerQuestion'])) {
     	$query = $db->prepare("DELETE FROM questions WHERE idQuestion = ? AND idScenario = ?");
     	$query->execute(array($_POST['idQuestion'], $_SESSION['idScenario']));
-    	$query = $db->prepare("UPDATE questions SET idQuestion");
+
+        $mdp = $_POST['acces'];
+        if($_POST['access'] == null) {
+            $mdp = $scenario['cle'];
+        }
+        $desc=$_POST['description'];
+        if($_POST['description'] == null) {
+            $desc=$scenario['description'];
+        }
+        if($_POST['etat']=='on'){
+            $etat=1;
+        }
+        else{
+            $etat=0;
+        }
+        $name=$_POST['name'];
+        if ($name==null){
+            $name=$scenario['nom'];
+        }
+        updateScenario($name, $mdp, $etat, $desc, $db);
+        $idscenario=$_SESSION['idScenario'];
+        $ok = true;
+        foreach($questions as $question) {
+            $j=$question['idQuestion'];
+            $q = $_POST['aquestion'.$j];
+            if($q != null) {
+                updateQuestions($j, $q, $idscenario, $db);
+            }
+        }
+        $j = 0;
+        while ($ok) {
+            $question=$_POST["question".$j];
+            if($question != NULL){
+                addQuestions($question, $idscenario, $db);
+                $j=$j+1;
+            } else {
+                $ok = false;
+            }
+        }
+        header("Location: modification.php");
     }
     
     if(isset($_POST['back'])){
@@ -102,15 +138,22 @@
         updateScenario($name, $mdp, $etat, $desc, $db);
         $idscenario=$_SESSION['idScenario'];
         $ok = true;
-        $j=0;
+        foreach($questions as $question) {
+            $j=$question['idQuestion'];
+            $q = $_POST['aquestion'.$j];
+            if($q != null) {
+                updateQuestions($j, $q, $idscenario, $db);
+            }
+        }
+        $j = 0;
         while ($ok) {
-        	$question=$_POST["question".$j];
-        	if($question != NULL){
-                addQuestions($j, $question, $idscenario, $db);
-               	$j=$j+1;
+            $question=$_POST["question".$j];
+            if($question != NULL){
+                addQuestions($question, $idscenario, $db);
+                $j=$j+1;
             } else {
-              	$ok = false;
-           	}
+                $ok = false;
+            }
         }	
         header("Location: Simulation.php");
     }
