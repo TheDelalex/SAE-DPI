@@ -17,51 +17,61 @@ require('functions.php');
 <head>
 	<meta charset="utf-8">
 	<title>Macrocible</title>
-	<link rel="stylesheet" href="message.css">
+	<link rel="stylesheet" href="macrocible.css">
 </head>
 <body>
+<?php include("Banniere.html")?>
+<h1>Création de DPI</h1>
 <form method="POST">
-    <input type="text" name="nom" placeholder="nom">
-    <input type="text" name="prenom" placeholder="prenom">
-    <input type="text" name="age" placeholder="age">
-    <input type="text" name="poids" placeholder="poids">
-    <input type="text" name="taille" placeholder="taille">
-    <input type="date" name="ddn" placeholder="date de naissance">
-    <input type="text" name="ipp" placeholder="ipp">
-    <input type="text" name="iep" placeholder="iep">
-    <input type="date" name="dde" placeholder="date d'entrer">
-    <input type="date" name="dds" placeholder="date de sortie">
-    <input type="text" name="lieuHP" placeholder="Lieu Hopital">
+    <div class="donnee perso">
+        <h2>Données Personnel</h2>
+        <input type="text" name="nom" placeholder="nom">
+        <input type="text" name="prenom" placeholder="prenom">
+        <input type="text" name="age" placeholder="age">
+        <input type="text" name="poids" placeholder="poids">
+        <input type="text" name="taille" placeholder="taille">
+        <input type="date" name="ddn" placeholder="date de naissance">
+        <input type="text" name="ipp" placeholder="ipp">
+        <input type="text" name="iep" placeholder="iep">
+        <input type="date" name="dde" placeholder="date d'entrer">
+        <input type="date" name="dds" placeholder="date de sortie">
+        <input type="text" name="lieuHP" placeholder="Lieu Hopital">
+    </div>
 
     <div class="donnee admin">
+        <h2>Données Administratif</h2>
         <input type="text" name="adresse" placeholder="adresse">
         <input type="text" name="tel_perso" placeholder="téléphone personnel">
         <input type="text" name="tel_pro" placeholder="téléphone professionnel">
         <input type="text" name="pap" placeholder="Personne à prévenir">
-        Numéro de téléphone de la personne a prévenir : <input type="text" name="pap_tel" placeholder="Numéro de téléphone">
-        Personne a prévenir : <input type="text" name="pc" placeholder="nom prénom">
-        Lien de parenté : <input type="text" name="lien_p" placeholder="Lien de parenté">
-        Formulaire signé : <input type="boolean" name="formulaire_signe" placeholder="formulaire signé">
+        <p>Numéro de téléphone de la personne a prévenir : </p> <input type="text" name="pap_tel" placeholder="Numéro de téléphone">
+        <p>Personne a prévenir : </p> <input type="text" name="pc" placeholder="nom prénom">
+        <p>Lien de parenté : </p><input type="text" name="lien_p" placeholder="Lien de parenté">
+        <p>Formulaire signé : </p><input type="boolean" name="formulaire_signe" placeholder="formulaire signé">
     </div>
 
     <div class="donnee sociale">
+        <h2>Données Sociale</h2>
         <input type="text" name="mesure_protection" placeholder="mesure de protection">
-        Suivi assistant sociale : <input type="text" name="suivi_assistant_sociale">
-        Mode de vie : <input type="text" name="mode_vie">
+        <p>Suivi assistant sociale : </p><input type="text" name="suivi_assistant_sociale">
+        <p>Mode de vie : </p><input type="text" name="mode_vie">
     </div>
 
-    <div class="donne physique et psycho">
+    <div class="donnee physique">
+        <h2>Données Physique et Psychologique</h2>
         <input type="text" name="infos" placeholder="informations">
     </div>
 
-    <div class="information medicale">
+    <div class="donnee medicale">
+        <h2>Information Médicale</h2>
         <input type="text" name="medecintraitent" placeholder="medecin traitant">
         <input type="text" name="adresse" placeholder="adresse">
         <input type="text" name="medecinSpe" placeholder="Médecin spécialisé">
         <input type="text" name="medecinReferent" placeholder="Médecin référent">
     </div>
 
-    <div class="donnee medicales">
+    <div class="donnee medicale2">
+        <h2>Données Médicale</h2>
         <input type="text" name="allergies" placeholder="allergie">
         <input type="text" name="antecedents" placeholder="antecedents">
         <input type="text" name="obstericaux" placeholder="obstericaux">
@@ -69,12 +79,14 @@ require('functions.php');
         <input type="text" name="chirugicaux" placeholder="Chirugicaux">
     </div>
 
-    <div class="traitement a domicile">
+    <div class="donnee domicile">
+        <h2>Traitement à domicile</h2>
         <input type="text" name="traitement" placeholder="Traitement">
     </div>
 
 
-    <div class="macrocible d entree">
+    <div class="donnee dentree">
+        <h2>Information d'entrée</h2>
         <input type="text" name="syntheseentree" placeholder="Sythèse">
         <input type="text" name="hygienecorpo" placeholder="Hygiène corporelle">
         <input type="text" name="habillage" placeholder="habillage">
@@ -83,7 +95,9 @@ require('functions.php');
         <input type="text" name="continence" placeholder="continence">
         <input type="text" name="repas" placeholder="repas">
     </div>
+    <div class="valider">
     <input type="submit" name="valider" value="Valider">
+    </div>
 </form>
 
 

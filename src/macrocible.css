@@ -1,0 +1,64 @@
+.donnee {
+    display: inline-block;
+    width: 50%;
+    border: 5px solid black;
+    text-align: center;
+    margin-left: 25%;
+    margin-right: 25%;
+    margin-top: 5px;
+    margin-bottom: 5px;
+    
+}
+
+.donnee input {
+    margin: 5px;
+}
+
+.perso {
+    background-color: red;
+}
+
+.admin {
+    background-color: beige;
+}
+
+.sociale {
+    background-color: red;
+}
+
+.physique {
+    background-color: red;
+}
+
+.medicale {
+    background-color: red;
+}
+
+.medicale2 {
+    background-color: red;
+}
+
+.domicile {
+    background-color: red;
+}
+
+.dentree {
+    background-color: red;
+}
+
+.valider {
+    background-color: #24303d;
+    color: white;
+    margin: 8px;
+    font-size: 16px;
+    width: 180px;
+}
+
+.valider:hover {
+    background-color: #abbdff;
+    border: none;
+    color: #24303d;
+    font-weight: bold;
+    border: 1.5px solid #abbdff;
+}
+
