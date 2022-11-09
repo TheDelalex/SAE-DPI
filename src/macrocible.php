@@ -105,13 +105,43 @@ require('functions.php');
 
 <?php
 if(isset($_POST['valider'])){
-    $requete=$db->prepare("INSERT INTO patient (ipp,nom,prenom,ddn,poids,age,taille,iep,dde,dds,lieuHP)
-    VALUES (?,?,?,?,?,?,?,?,?,?,?)");
-    $requete->execute(array($_POST['ipp'],$_POST['nom'],$_POST['prenom'],$_POST['ddn'],$_POST['poids'],
-    $_POST['age'],$_POST['taille'],$_POST['iep'],$_POST['dde'],$_POST['dds'],$_POST['lieuHP']));
+    //valeur pour insérer dans la table patient
+    $ipp=$_POST['ipp'];
+    $nom=$_POST['nom'];
+    $prenom=$_POST['prenom'];
+    $ddn=$_POST['ddn'];
+    $poids=$_POST['poids'];
+    $age=$_POST['age'];
+    $taille=$_POST['taille'];
+    $iep=$_POST['iep'];
+    $dde=$_POST['dde'];
+    $dds=$_POST['dds'];
+    $lieuHP=$_POST['lieuHP'];
+    insertPatient($ipp,$nom,$prenom,$ddn,$poids,$age,$taille,$iep,$dde,$dds,$lieuHP,$db);
 
+    //valeur pour insérer dans la table donnée administrative
+    $adresse=$_POST['adresse'];
+    $tel_perso=$_POST['tel_perso'];
+    $tel_pro=$_POST['tel_pro'];
+    $pap=$_POST['pap'];
+    $pap_tel=$_POST['pap_tel'];
+    $pc=$_POST['pc'];
+    $lien_p=$_POST['lien_p'];
+    $formulaire_signe=$_POST['formulaire_signe'];
+    insertDonneAdmin($ipp,$adresse,$tel_perso,$tel_pro,$pap,$pap_tel,$pc,$lien_p,$formulaire_signe,$db);
+
+    insertDonneSociale($ipp,$_POST['mesure_protection'],$_POST['suivi_assistant_sociale'],$_POST['mode_vie'],$db);
+
+    insertDonneePhysiqueEtSociale(ipp,$_POST['infos'],$db);
+
+    insertInfoMedical($ipp,$_POST['medecintraitent'],$_POST['adressemed'],$_POST['medecinSpe'],$_POST['medecinReferent'],$db);
+
+    insertDonneMedicale($ipp,$_POST['allergies'],$_POST['antecedents'],$_POST['obstericaux'],$_POST['medicaux'],$_POST['chirigicaux'],$db);
+
+    insertTraitementaDomicile($ipp,$_POST['traitement'],$db);
+
+    insertMacrocibleEntre($ipp,$_POST['syntheseentree'],$_POST['hygienecorpo'],$_POST['habillage'],$_POST['toilette'],$_POST['locomotion'],$_POST['continence'],$_POST['repas'],$db);
 }
-
 
 ?>
 
