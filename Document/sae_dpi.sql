@@ -1,14 +1,13 @@
 -- phpMyAdmin SQL Dump
--- version 4.9.5
+-- version 5.1.2
 -- https://www.phpmyadmin.net/
 --
--- Hôte : localhost:3306
--- Généré le : mer. 09 nov. 2022 à 07:59
--- Version du serveur :  5.7.24
--- Version de PHP : 7.4.1
+-- Host: localhost:3306
+-- Generation Time: Nov 10, 2022 at 07:26 AM
+-- Server version: 5.7.24
+-- PHP Version: 8.0.1
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
-SET AUTOCOMMIT = 0;
 START TRANSACTION;
 SET time_zone = "+00:00";
 
@@ -19,13 +18,13 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Base de données : `sae dpi`
+-- Database: `sae dpi`
 --
 
 -- --------------------------------------------------------
 
 --
--- Structure de la table `checkutilisateur`
+-- Table structure for table `checkutilisateur`
 --
 
 CREATE TABLE `checkutilisateur` (
@@ -40,7 +39,7 @@ CREATE TABLE `checkutilisateur` (
 -- --------------------------------------------------------
 
 --
--- Structure de la table `donneesadministratives`
+-- Table structure for table `donneesadministratives`
 --
 
 CREATE TABLE `donneesadministratives` (
@@ -52,13 +51,21 @@ CREATE TABLE `donneesadministratives` (
   `pap_tel` text NOT NULL,
   `pc` text NOT NULL,
   `lien_p` text NOT NULL,
-  `formulaire_signe` tinyint(1) NOT NULL
+  `formulaire_signe` text NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+--
+-- Dumping data for table `donneesadministratives`
+--
+
+INSERT INTO `donneesadministratives` (`ipp`, `adresse`, `tel_perso`, `tel_pro`, `pap`, `pap_tel`, `pc`, `lien_p`, `formulaire_signe`) VALUES
+('n', 'n', 'n', 'n', 'n', 'n', 'n', 'n', 'n'),
+('a', 'a', 'a', 'a', 'a', 'a', 'a', 'a', 'a');
 
 -- --------------------------------------------------------
 
 --
--- Structure de la table `donneesmedicales`
+-- Table structure for table `donneesmedicales`
 --
 
 CREATE TABLE `donneesmedicales` (
@@ -73,7 +80,7 @@ CREATE TABLE `donneesmedicales` (
 -- --------------------------------------------------------
 
 --
--- Structure de la table `donneesphysiquespsychologiques`
+-- Table structure for table `donneesphysiquespsychologiques`
 --
 
 CREATE TABLE `donneesphysiquespsychologiques` (
@@ -84,7 +91,7 @@ CREATE TABLE `donneesphysiquespsychologiques` (
 -- --------------------------------------------------------
 
 --
--- Structure de la table `donnees_sociales`
+-- Table structure for table `donnees_sociales`
 --
 
 CREATE TABLE `donnees_sociales` (
@@ -97,7 +104,7 @@ CREATE TABLE `donnees_sociales` (
 -- --------------------------------------------------------
 
 --
--- Structure de la table `images`
+-- Table structure for table `images`
 --
 
 CREATE TABLE `images` (
@@ -108,7 +115,7 @@ CREATE TABLE `images` (
 -- --------------------------------------------------------
 
 --
--- Structure de la table `informationsmedicale`
+-- Table structure for table `informationsmedicale`
 --
 
 CREATE TABLE `informationsmedicale` (
@@ -122,7 +129,7 @@ CREATE TABLE `informationsmedicale` (
 -- --------------------------------------------------------
 
 --
--- Structure de la table `intervenant`
+-- Table structure for table `intervenant`
 --
 
 CREATE TABLE `intervenant` (
@@ -134,7 +141,7 @@ CREATE TABLE `intervenant` (
 -- --------------------------------------------------------
 
 --
--- Structure de la table `macrocible`
+-- Table structure for table `macrocible`
 --
 
 CREATE TABLE `macrocible` (
@@ -144,7 +151,7 @@ CREATE TABLE `macrocible` (
 -- --------------------------------------------------------
 
 --
--- Structure de la table `macrocibleentree`
+-- Table structure for table `macrocibleentree`
 --
 
 CREATE TABLE `macrocibleentree` (
@@ -161,7 +168,7 @@ CREATE TABLE `macrocibleentree` (
 -- --------------------------------------------------------
 
 --
--- Structure de la table `mail`
+-- Table structure for table `mail`
 --
 
 CREATE TABLE `mail` (
@@ -176,7 +183,7 @@ CREATE TABLE `mail` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
--- Déchargement des données de la table `mail`
+-- Dumping data for table `mail`
 --
 
 INSERT INTO `mail` (`idMail`, `objet`, `message`, `date`, `expediteur`, `destinataire`, `pj`, `lu`) VALUES
@@ -195,7 +202,7 @@ INSERT INTO `mail` (`idMail`, `objet`, `message`, `date`, `expediteur`, `destina
 -- --------------------------------------------------------
 
 --
--- Structure de la table `mailtemp`
+-- Table structure for table `mailtemp`
 --
 
 CREATE TABLE `mailtemp` (
@@ -206,7 +213,7 @@ CREATE TABLE `mailtemp` (
 -- --------------------------------------------------------
 
 --
--- Structure de la table `observetrans`
+-- Table structure for table `observetrans`
 --
 
 CREATE TABLE `observetrans` (
@@ -222,7 +229,7 @@ CREATE TABLE `observetrans` (
 -- --------------------------------------------------------
 
 --
--- Structure de la table `patient`
+-- Table structure for table `patient`
 --
 
 CREATE TABLE `patient` (
@@ -239,27 +246,19 @@ CREATE TABLE `patient` (
   `lieuHP` text
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
--- --------------------------------------------------------
-
 --
--- Structure de la table `prescription`
+-- Dumping data for table `patient`
 --
 
-CREATE TABLE `prescription` (
-  `ipp` mediumint(9) NOT NULL,
-  `medicament` text,
-  `date` date NOT NULL,
-  `heure1` text NOT NULL,
-  `heure2` text NOT NULL,
-  `heure3` text NOT NULL,
-  `plan_administration` text,
-  `voie_administration` text
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+INSERT INTO `patient` (`ipp`, `nom`, `prenom`, `ddn`, `poids`, `age`, `taille`, `iep`, `dde`, `dds`, `lieuHP`) VALUES
+('1515151', 'o\'zugh', 'rzeiuog', '2000-04-03', 50, 18, 150, '2132.1.21', '2015-01-01', '2018-03-04', 'Fourmies'),
+('151', 'zegb', 'zrgfb', '2022-01-01', 10, 10, 10, '512.2', '2019-01-01', '2018-01-01', 'Fourmies'),
+('151', 'zegb', 'zrgfb', '2022-01-01', 10, 10, 10, '512.2', '2019-01-01', '2018-01-01', 'Fourmies');
 
 -- --------------------------------------------------------
 
 --
--- Structure de la table `questions`
+-- Table structure for table `questions`
 --
 
 CREATE TABLE `questions` (
@@ -271,7 +270,7 @@ CREATE TABLE `questions` (
 -- --------------------------------------------------------
 
 --
--- Structure de la table `simulation`
+-- Table structure for table `simulation`
 --
 
 CREATE TABLE `simulation` (
@@ -284,7 +283,7 @@ CREATE TABLE `simulation` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
--- Déchargement des données de la table `simulation`
+-- Dumping data for table `simulation`
 --
 
 INSERT INTO `simulation` (`idScenario`, `nom`, `cle`, `etat`, `description`, `idCreateur`) VALUES
@@ -293,17 +292,18 @@ INSERT INTO `simulation` (`idScenario`, `nom`, `cle`, `etat`, `description`, `id
 -- --------------------------------------------------------
 
 --
--- Structure de la table `traitementdomicile`
+-- Table structure for table `traitementdomicile`
 --
 
 CREATE TABLE `traitementdomicile` (
-  `traitement` text NOT NULL
+  `traitement` text NOT NULL,
+  `ipp` text NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 -- --------------------------------------------------------
 
 --
--- Structure de la table `utilisateur`
+-- Table structure for table `utilisateur`
 --
 
 CREATE TABLE `utilisateur` (
@@ -316,7 +316,7 @@ CREATE TABLE `utilisateur` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
--- Déchargement des données de la table `utilisateur`
+-- Dumping data for table `utilisateur`
 --
 
 INSERT INTO `utilisateur` (`idUtil`, `prenom`, `nom`, `role`, `mail`, `mdp`) VALUES
@@ -328,84 +328,88 @@ INSERT INTO `utilisateur` (`idUtil`, `prenom`, `nom`, `role`, `mail`, `mdp`) VAL
 (14, 'Anthony', 'WIlliame', 1, 'anthony.williame@uphf.fr', 'd311b1c8e5fe83187cf2d83c8e080dbcff9fc4ef'),
 (18, 'Thomas', 'Sandra', 2, 'thomassandradu0059@gmail.com', '22f734cb29a085992374edd3cf2a7e2876777ae1'),
 (19, 'Anthony', 'Williame', 1, 'anthony.williame@gmail.com', '48702402390800348772c2161b6c1d0336e84122'),
-(20, 'Nathan', 'Lermigeaux', 2, 'nathanlermigeaux@gmail.com', '64022ea6c38a335ea56c2c6b4666d4f901e343b8'),
-(21, 'Theo', 'Vesque', 1, 'theo@gmail.com', '15035ea2261c520ccabda771d17fe522667d7dd5'),
-(22, 'Theo', 'Vesque', 2, 'theo1@gmail.com', '15035ea2261c520ccabda771d17fe522667d7dd5');
+(20, 'Nathan', 'Lermigeaux', 2, 'nathanlermigeaux@gmail.com', '64022ea6c38a335ea56c2c6b4666d4f901e343b8');
 
 --
--- Index pour les tables déchargées
+-- Indexes for dumped tables
 --
 
 --
--- Index pour la table `checkutilisateur`
+-- Indexes for table `checkutilisateur`
 --
 ALTER TABLE `checkutilisateur`
   ADD PRIMARY KEY (`id`);
 
 --
--- Index pour la table `mail`
+-- Indexes for table `mail`
 --
 ALTER TABLE `mail`
   ADD PRIMARY KEY (`idMail`);
 
 --
--- Index pour la table `mailtemp`
+-- Indexes for table `mailtemp`
 --
 ALTER TABLE `mailtemp`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `id` (`id`);
 
 --
--- Index pour la table `questions`
+-- Indexes for table `questions`
 --
 ALTER TABLE `questions`
-  ADD PRIMARY KEY (`idQuestion`,`idScenario`);
+  ADD PRIMARY KEY (`idQuestion`);
 
 --
--- Index pour la table `simulation`
+-- Indexes for table `simulation`
 --
 ALTER TABLE `simulation`
   ADD PRIMARY KEY (`idScenario`);
 
 --
--- Index pour la table `utilisateur`
+-- Indexes for table `utilisateur`
 --
 ALTER TABLE `utilisateur`
   ADD PRIMARY KEY (`idUtil`);
 
 --
--- AUTO_INCREMENT pour les tables déchargées
+-- AUTO_INCREMENT for dumped tables
 --
 
 --
--- AUTO_INCREMENT pour la table `checkutilisateur`
+-- AUTO_INCREMENT for table `checkutilisateur`
 --
 ALTER TABLE `checkutilisateur`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT pour la table `mail`
+-- AUTO_INCREMENT for table `mail`
 --
 ALTER TABLE `mail`
   MODIFY `idMail` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
 
 --
--- AUTO_INCREMENT pour la table `mailtemp`
+-- AUTO_INCREMENT for table `mailtemp`
 --
 ALTER TABLE `mailtemp`
   MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT pour la table `simulation`
+-- AUTO_INCREMENT for table `questions`
+--
+ALTER TABLE `questions`
+  MODIFY `idQuestion` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `simulation`
 --
 ALTER TABLE `simulation`
   MODIFY `idScenario` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
--- AUTO_INCREMENT pour la table `utilisateur`
+-- AUTO_INCREMENT for table `utilisateur`
 --
 ALTER TABLE `utilisateur`
-  MODIFY `idUtil` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=23;
+  MODIFY `idUtil` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
