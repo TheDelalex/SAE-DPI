@@ -15,34 +15,62 @@
     $prescription= $db->prepare("SELECT * FROM prescription");
     $prescription->execute();
     $prescriptions =$prescription->fetchAll();
+
+    $horaires= $db->prepare("SELECT * FROM jours_prescriptions");
+    $horaires->execute();
+    $heures= $horaires->fetchAll();
+
 ?>
+    <form>
+      <label for="jours">Combien de jours voulez vous dans le tableau ? </label>
+      <input type="text" name="jours" placeholder="nombre jours">
+      <br><br>
+
+      <label for="date">Entrez la date du premier jour :</label>
+      <input type="date" name="date">
+      <br><br>
+    </form>
+
     <table width="100%" class="table" id="_addFiveTable">
     <thead>
       <tr>
         <th>Médicaments</th>
 
     <?php    
-    foreach ($prescriptions as $pr):
-    { ?>
-    		<th><b><?php echo $pr['heure1'];?></b></th>
-    		<th><b><?php echo $pr['heure2'];?></b></th>
-    		<th><b><?php echo $pr['heure3'];?></b></th>
-<?php } endforeach; ?>      
+    foreach ($heures as $h):
+     ?>
+    		<th><b><?php echo $h['heure1'];?></b></th>
+    		<th><b><?php echo $h['heure2'];?></b></th>
+    		<th><b><?php echo $h['heure3'];?></b></th>
+<?php  endforeach; ?>      
       </tr>
     </thead>
 
-    <tbody> 
-    <tr> 
-      <?php    
-      foreach ($prescriptions as $pr):
-      { ?>
-          <td contenteditable="true"></td>
-          <td contenteditable="true"> </td>
-          <td contenteditable="true"> </td>
-          <td contenteditable="true"> </td>
+    <tbody>
+      <?php 
+      $v1=0;
+      $v2=10000;
+      $v3=20000;
+      foreach ($prescriptions as $p): ?> 
+        <tr> 
+          <td><input type="text" name="medicament"></td>    
+          <?php
+            
+            foreach ($heures as $h):
+             ?>
+              <form method="POST">
+                <td><input type="text" name=<?php echo $v1; ?>></td>
+                <td><input type="text" name=<?php echo $v2; ?>></td>
+                <td><input type="text" name=<?php echo $v3; ?>></td>
+              </form>
 
-        <?php } endforeach; ?>      
-        </tr>
+            <?php 
+            $v1 = $v1+1;
+            $v2 = $v2+1;
+            $v3 = $v3+1;
+          endforeach; ?>      
+            </tr>
+        <?php endforeach; ?>
       </tbody>
     </table>
 
@@ -50,32 +78,11 @@
 
 
 
-<!-- Modifier la BDD pour créer une table jours au lieu de prescriptions -->
 
 
 
 
 
-<script>
-   // Load content onload if it exists in localStorage
-window.onload = function() {
-	if(localStorage.getItem('table')) {
-		document.querySelector('.table').innerHTML = localStorage.getItem('table');
-  }
-}
 
-let editBtn = document.querySelector('#edit_content');
-let table = document.querySelector('.table');
-
-editBtn.addEventListener('click', () => {
-  // Toggle contentEditable on button click
-  table.contentEditable = !table.isContentEditable;
-  
-  // If disabled, save text
-  if(table.contentEditable === 'false') {
-  	localStorage.setItem('table', table.innerHTML);
-  }
-});
-</script>
 </body>
 </html>
