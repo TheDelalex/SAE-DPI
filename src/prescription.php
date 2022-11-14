@@ -10,6 +10,15 @@
 <body>
 <?php 
     require('connexion_DB.php');
+    require('functions.php');
+
+
+  //faire en sorte que le tableau s'affiche seulement pour 1 patient 
+  // donc faire une requete IPP
+
+
+
+
 
 
     $prescription= $db->prepare("SELECT * FROM prescription");
@@ -21,7 +30,7 @@
     $heures= $horaires->fetchAll();
 
 ?>
-    <form>
+    <form method="POST">
       <label for="jours">Combien de jours voulez vous dans le tableau ? </label>
       <input type="text" name="jours" placeholder="nombre jours">
       <br><br>
@@ -29,7 +38,49 @@
       <label for="date">Entrez la date du premier jour :</label>
       <input type="date" name="date">
       <br><br>
-    </form>
+
+      <label for="heures">Entrez les horaires :</label>
+      <input type="text" name="heure1" placeholder="horaire 1">
+      <input type="text" name="heure2" placeholder="horaire 2">
+      <input type="text" name="heure3" placeholder="horaire 3">
+      <br><br>
+
+
+      <input type="submit" name="valider" value="Valider" >
+
+      </form>
+
+    <?php
+
+
+          if(isset($_POST['valider'])){
+          $jours = $_POST['jours'];
+          $joursInt = intval($jours);
+          $date = $_POST['date']; 
+        
+  
+          $h1 = $_POST['heure1'];
+          
+          $h2 = $_POST['heure2'];
+          $h3 = $_POST['heure3'];
+
+          $insert = $db->prepare("INSERT INTO jours_prescriptions(`date`, heure1, heure2, heure3) VALUES(?, ?, ?, ?)");
+          $insert->execute(array($date, $h1, $h2, $h3));
+
+
+        $i = 1;
+        while($i < $joursInt){
+          $date = strtotime("1 day", strtotime($date));
+          $newDate = date("Y-m-d", $date);
+          $date = $newDate;
+          $insert = $db->prepare("INSERT INTO jours_prescriptions(`date`, heure1, heure2, heure3) VALUES(?, ?, ?, ?)");
+          $insert->execute(array($date, $h1, $h2, $h3));
+          $i+=1;
+        }    
+  }
+    
+    ?>
+
 
     <table width="100%" class="table" id="_addFiveTable">
     <thead>
@@ -37,6 +88,7 @@
         <th>Médicaments</th>
 
     <?php    
+
     foreach ($heures as $h):
      ?>
     		<th><b><?php echo $h['heure1'];?></b></th>
@@ -73,13 +125,18 @@
         <?php endforeach; ?>
       </tbody>
     </table>
+    <form method="POST">
+      <input type="submit" name="ajout" value="Ajouter prescriptions">
+    </form>
 
-    <button id="edit_content">Edit</button>
+    <?php
+      if(isset($_POST['ajout'])){
+          insertDPI("prescription(ipp, medicament, plan_administration, voie_administration)","(?,?,?,?)",array(null, null, null, null),$db);
+      }
+    ?>
 
-
-
-
-
+    <button id="edit_content">Valider</button>
+    
 
 
 
