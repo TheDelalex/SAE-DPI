@@ -44,7 +44,6 @@
                 <?php endforeach; ?>
             </div>
         <div class="center">
-            Non publié
             <label class="switch">
             	<?php if($scenario['etat'] == 0): ?>
                 	<input type="checkbox" name="etat" value="on">
@@ -52,7 +51,8 @@
                 	<input type="checkbox" name="etat" value="off" checked>
                 <?php endif; ?>
             <span></span>
-            </label>Publié
+            </label>
+            <p>Publier ?</p>
         </div>
         <div class="container_button">
             <input type="button" value="créer un dossier patient" class="button">
@@ -60,7 +60,7 @@
             <input type="button" value="supprimer un dossier patient" class="button">
             <input type="submit" value="Quitter et Sauvegarder" name="back" class="button">
         </div>
-        <div class="center">
+        <div class="centerbutton">
             <input type="button" value="Ajouter une Question" name="addQ" class="button" onclick="addQuestion()">
             <input type="submit" value="Annuler" name="cancel" class="button">
         </div>

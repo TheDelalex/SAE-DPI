@@ -8,7 +8,7 @@ require('functions.php');
  * 
  * @version 1.0
  * @author Anthony WILLIAME <anthony.williame@uphf.fr
- * 
+ * @author Alexandre DELLOUE <alexandre.delloue@uphf.fr>
  */
 ?>
 
@@ -22,7 +22,7 @@ require('functions.php');
 <body>
 <?php include("Banniere.html")?>
 <h1>Création de DPI</h1>
-<form method="POST">
+<form class="formulaire" method="POST">
     <div class="donnee perso">
         <h2>Données Personnel</h2>
         <input type="text" name="nom" placeholder="nom">
@@ -30,12 +30,12 @@ require('functions.php');
         <input type="text" name="age" placeholder="age">
         <input type="text" name="poids" placeholder="poids">
         <input type="text" name="taille" placeholder="taille">
-        <input type="date" name="ddn" placeholder="date de naissance">
         <input type="text" name="ipp" placeholder="ipp">
         <input type="text" name="iep" placeholder="iep">
-        <input type="date" name="dde" placeholder="date d'entrer">
-        <input type="date" name="dds" placeholder="date de sortie">
         <input type="text" name="lieuHP" placeholder="Lieu Hopital">
+        <p>Date d'entrée</p><input type="date" name="dde" placeholder="date d'entrer">
+        <p>Date de sortie</p><input type="date" name="dds" placeholder="date de sortie">
+        <p>Date de naissance</p><input type="date" name="ddn" placeholder="date de naissance">
     </div>
 
     <div class="donnee admin">
@@ -84,7 +84,6 @@ require('functions.php');
         <input type="text" name="traitement" placeholder="Traitement">
     </div>
 
-
     <div class="donnee dentree">
         <h2>Information d'entrée</h2>
         <input type="text" name="syntheseentree" placeholder="Sythèse">
@@ -95,9 +94,7 @@ require('functions.php');
         <input type="text" name="continence" placeholder="continence">
         <input type="text" name="repas" placeholder="repas">
     </div>
-    <div class="valider">
-    <input type="submit" name="valider" value="Valider">
-    </div>
+    <input type="submit" name="valider" value="Valider" class="bouton">
 </form>
 
 
@@ -142,7 +139,6 @@ if(isset($_POST['valider'])){
 
     insertMacrocibleEntre($ipp,$_POST['syntheseentree'],$_POST['hygienecorpo'],$_POST['habillage'],$_POST['toilette'],$_POST['locomotion'],$_POST['continence'],$_POST['repas'],$db);
 }
-
 ?>
 
 </html>

@@ -49,16 +49,15 @@ form {
     background-color: red;
 }
 
-.button {
+.bouton {
+    
     background-color: #24303d;
     color: white;
-    margin: 8px;
     font-size: 16px;
-    width: 180px;
     margin: auto
 }
 
-.button:hover {
+.bouton:hover {
     background-color: #abbdff;
     border: none;
     color: #24303d;
