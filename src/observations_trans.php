@@ -38,7 +38,7 @@ require('functions.php');
 <?php
 if(isset($_POST['valider'])){
 $ipp=selectPatient($db);
-insertObservationsTrans($ipp,$_POST['observationeMedic'],$_POST['date'],$_POST['initiales'],$_POST['cibles'],$_POST['donnees'],$_POST['action'],$_POST['resultat'],$db);
+insertDPI("observetrans(ipp,observationmedic,`date`,initiales,cible,donnees,`action`,resultat)","(?,?,?,?,?,?,?,?)",array($ipp,$observationmedic,$date,$initiales,$cible,$donnees,$action,$resultat));
 header("Location: observation_medicales.php");
 }
 ?>

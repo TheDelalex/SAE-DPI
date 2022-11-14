@@ -114,7 +114,8 @@ if(isset($_POST['valider'])){
     $dde=$_POST['dde'];
     $dds=$_POST['dds'];
     $lieuHP=$_POST['lieuHP'];
-    insertPatient($ipp,$nom,$prenom,$ddn,$poids,$age,$taille,$iep,$dde,$dds,$lieuHP,$db);
+
+    insertDPI("patient(ipp,nom,prenom,ddn,poids,age,taille,iep,dde,dds,lieuHP)","(?,?,?,?,?,?,?,?,?,?,?)",array($ipp,$nom,$prenom,$ddn,$poids,$age,$taille,$iep,$dde,$dds,$lieuHP),$db);
 
     //valeur pour insérer dans la table donnée administrative
     $adresse=$_POST['adresse'];
@@ -125,19 +126,30 @@ if(isset($_POST['valider'])){
     $pc=$_POST['pc'];
     $lien_p=$_POST['lien_p'];
     $formulaire_signe=$_POST['formulaire_signe'];
-    insertDonneAdmin($ipp,$adresse,$tel_perso,$tel_pro,$pap,$pap_tel,$pc,$lien_p,$formulaire_signe,$db);
+    
+    //Insère les valeurs dans la table donnees administrative
+    insertDPI("donneesadministratives (ipp,adresse,tel_perso,tel_pro,pap,pap_tel,pc,lien_p,formulaire_signe)","(?,?,?,?,?,?,?,?,?)",array($ipp,$adresse,$tel_perso,$tel_pro,$pap,$pap_tel,$pc,$lien_p,$formulaire_signe),$db);
 
-    insertDonneSociale($ipp,$_POST['mesure_protection'],$_POST['suivi_assistant_sociale'],$_POST['mode_vie'],$db);
+    //Sinère les valeurs dans la table donnees sociales
+    insertDPI("donnees_sociales(ipp,mesure_protection,suivi_assistant_sociale,mode_vie)","(?,?,?,?)",array($ipp,$_POST['mesure_protection'],$_POST['suivi_assistant_sociale'],$_POST['mode_vie']),$db);
 
-    insertDonneePhysiqueEtSociale(ipp,$_POST['infos'],$db);
+    //Insère les valeurs dans la table donnees physiques et psychologiques
+    insertDPI("donneesphysiquespsychologiques(ipp,infos)","(?,?)",array($ipp,$_POST['infos']),$db);
 
-    insertInfoMedical($ipp,$_POST['medecintraitent'],$_POST['adressemed'],$_POST['medecinSpe'],$_POST['medecinReferent'],$db);
+    //Insère les valeurs dans la table information medicales
+    insertDPI("informationsmedicale(ipp,medecin_traitant,adresse,medecin_spe,medecin_referent)","(?,?,?,?,?)",array($ipp,$_POST['medecin_traitant'],$_POST['adresse'],$_POST['medecin_spe'],$_POST['medecin_referent']),$db);
 
-    insertDonneMedicale($ipp,$_POST['allergies'],$_POST['antecedents'],$_POST['obstericaux'],$_POST['medicaux'],$_POST['chirigicaux'],$db);
+    //Insère les valeurs dans la table donnees medicales
+    insertDPI("donneesmedicales(ipp,allergies,antecedents,obstericaux,medicaux,chirurgicaux)","(?,?,?,?,?,?)",array($ipp,$_POST['allergies'],$_POST['antecedents'],$_POST['obstericaux'],$_POS['Tmedicaux'],$_POST['chirurgicaux']),$db);
 
-    insertTraitementaDomicile($ipp,$_POST['traitement'],$db);
+    //Insère les valeurs dans la table traitement domicile
+    insertDPI("traitementdomicile(traitement,ipp)","(?,?)",array($_POST['traitements'],$ipp),$db);
 
-    insertMacrocibleEntre($ipp,$_POST['syntheseentree'],$_POST['hygienecorpo'],$_POST['habillage'],$_POST['toilette'],$_POST['locomotion'],$_POST['continence'],$_POST['repas'],$db);
+    //Insére les valeurs dans la table macricible d'entree
+    insertDPI("macrocibleentree(ipp,synthese,hygienecorpo,habillage,toilette,locomotion,continence,repas)","(?,?,?,?,?,?,?,?)",array($ipp,$_POST['synthese'],$_POST['hygienecorpo'],$_POST['habillage'],$_POST['toilette'],$_POST['locomotion'],$_POST['continence'],$_POST['repas']),$db);
+
+    
+    
 }
 ?>
 

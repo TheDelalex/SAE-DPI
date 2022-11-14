@@ -34,7 +34,8 @@ require('functions.php');
 
 $ipp=selectPatient($db);
 if(isset($_POST["Valider"])){
-inputIntervenants($ipp,$_POST['date'],$_POST['professionnel'],$_POST['compteRendu'],$db);
+
+insertDPI("intervenant(ipp,`date`,professionnel,compterendu)","(?,?,?,?)",array($ipp,$_POST['date'],$_POST['professionnel'],$_POST['compterendu']));
 }
 ?>
 </html>

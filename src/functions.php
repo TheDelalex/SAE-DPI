@@ -326,64 +326,20 @@ function updateQuestions($j, $question, $idScenario, $db) {
 }
 
 /**
- * Fonction pour inséré les valeurs dans le DPI 
+ * Fonction pour inséré les valeurs dans le DPI peut importe la table
  * 
  * PHP version 8
  * 
- * @version 1.0
+ * @version 2.0
  * @author Anthony WILLIAME <anthony.williame@uphf.fr>
- * 
+ * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
  * 
  */
 
-
-function insertPatient($ipp,$nom,$prenom,$ddn,$poids,$age,$taille,$iep,$dde,$dds,$lieuHP,$db){
-    $sql=$db->prepare("INSERT INTO patient (ipp,nom,prenom,ddn,poids,age,taille,iep,dde,dds,lieuHP)
-    VALUES (?,?,?,?,?,?,?,?,?,?,?)");
-    $sql->execute(array($ipp,$nom,$prenom,$ddn,$poids,$age,$taille,$iep,$dde,$dds,$lieuHP));
- }
-
- function insertDonneAdmin($ipp,$adresse,$tel_perso,$tel_pro,$pap,$pap_tel,$pc,$lien_p,$formulaire_signe,$db){
-    $sql2=$db->prepare("INSERT INTO donneesadministratives (ipp,adresse,tel_perso,tel_pro,pap,pap_tel,pc,lien_p,formulaire_signe)
-    VALUES (?,?,?,?,?,?,?,?,?)");
-    $sql2->execute(array($ipp,$adresse,$tel_perso,$tel_pro,$pap,$pap_tel,$pc,$lien_p,$formulaire_signe));
-
- }
-function insertDonneSociale($ipp,$mesure_protection,$suivi_assistant_sociale,$mode_vie,$db){
-    $sql3=$db->prepare("INSERT INTO donnees_sociales(ipp,mesure_protection,suivi_assistant_sociale,mode_vie) VALUES (?,?,?,?)");
-    $sql3->execute(array($ipp,$mesure_protection,$suivi_assistant_sociale,$mode_vie));
+function insertDPI($insert, $nbValues, $values,$db){
+    $sql=$db->prepare("INSERT INTO " . $insert . " VALUES " . $nbValues);
+    $sql->execute($values);
 }
-
-function insertDonneePhysiqueEtSociale($ipp,$infos,$db){
-    $sql4=$db->prepare("INSERT INTO donneesphysiquespsychologiques(ipp,infos)VALUES (?,?)");
-    $sql4->execute(array($ipp,$infos));
-}
-
-function insertInfoMedical($ipp,$medecin_traitant,$adresse,$medecin_spe,$medecin_referent,$db){
-    $sql5=$db->prepare("INSERT INTO informationsmedicale(ipp,medecin_traitant,adresse,medecin_spe,medecin_referent)
-    VALUES(?,?,?,?,?)");
-    $sql5->execute(array($ipp,$medecin_traitant,$adresse,$medecin_spe,$medecin_referent));
-
-}
-
-function insertDonneMedicale($ipp,$allergies,$antecedents,$obstericaux,$medicaux,$chirurgicaux,$db){
-    $sql6=$db->prepare("INSERT INTO donneesmedicales(ipp,allergies,antecedents,obstericaux,medicaux,chirurgicaux) VALUES (?,?,?,?,?,?)");
-    $sql6->execute(array($ipp,$allergies,$antecedents,$obstericaux,$medicaux,$chirurgicaux));
-}
-
-function insertTraitementaDomicile($ipp,$traitements,$db){
-    $sql7=$db->prepare("INSERT INTO traitementdomicile(traitement,ipp) VALUES (?,?)");
-    $sql7->execute(array($traitements,$ipp));
-
-}
-
-function insertMacrocibleEntre($ipp,$synthese,$hygienecorpo,$habillage,$toilette,$locomotion,$continence,$repas,$db){
-    $sql8=$db->prepare("INSERT INTO macrocibleentree(ipp,synthese,hygienecorpo,habillage,toilette,locomotion,continence,repas)
-    VALUES (?,?,?,?,?,?,?,?)");
-    $sql8->execute(array($ipp,$synthese,$hygienecorpo,$habillage,$toilette,$locomotion,$continence,$repas));
-
-}
-
 
 function inputIntervenants($ipp,$date,$professionnel,$compterendu,$db){
     $sql=$db->prepare("INSERT INTO intervenant(ipp,`date`,professionnel,compterendu) VALUES (?,?,?,?)");
@@ -396,6 +352,18 @@ function insertObservationsTrans($ipp,$observationmedic,$date,$initiales,$cible,
     $sql->execute(array($ipp,$observationmedic,$date,$initiales,$cible,$donnees,$action,$resultat));
 }
 
+
+/**
+ * 
+ * Permet de récuperer le dernier patient entré dans la base de donnée
+ * 
+ * PHP version 8
+ * 
+ * @version 1.0
+ * @author Anthony Williame <anthony.williame@uphf.fr>
+ * @param string $db connection a la base de donnée
+ * 
+ */
 function selectPatient($db){
     $sql=$db->prepare("SELECT max(ipp) as ipp FROM patient");
     $sql->execute();
