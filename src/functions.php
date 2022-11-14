@@ -380,10 +380,28 @@ function insertTraitementaDomicile($ipp,$traitements,$db){
 function insertMacrocibleEntre($ipp,$synthese,$hygienecorpo,$habillage,$toilette,$locomotion,$continence,$repas,$db){
     $sql8=$db->prepare("INSERT INTO macrocibleentree(ipp,synthese,hygienecorpo,habillage,toilette,locomotion,continence,repas)
     VALUES (?,?,?,?,?,?,?,?)");
-    $sql8->execute($ipp,$synthese,$hygienecorpo,$habillage,$toilette,$locomotion,$continence,$repas);
+    $sql8->execute(array($ipp,$synthese,$hygienecorpo,$habillage,$toilette,$locomotion,$continence,$repas));
 
 }
 
+
+function inputIntervenants($ipp,$date,$professionnel,$compterendu,$db){
+    $sql=$db->prepare("INSERT INTO intervenant(ipp,`date`,professionnel,compterendu) VALUES (?,?,?,?)");
+    $sql->execute(array($ipp,$date,$professionnel,$compterendu));
+}
+
+function insertObservationsTrans($ipp,$observationmedic,$date,$initiales,$cible,$donnees,$action,$resultat,$db){
+    $sql=$db->prepare("INSERT INTO observetrans(ipp,observationmedic,`date`,initiales,cible,donnees,`action`,resultat)
+    VALUES (?,?,?,?,?,?,?,?)");
+    $sql->execute(array($ipp,$observationmedic,$date,$initiales,$cible,$donnees,$action,$resultat));
+}
+
+function selectPatient($db){
+    $sql=$db->prepare("SELECT max(ipp) as ipp FROM patient");
+    $sql->execute();
+    $ipp=$sql->fetch();
+    return $ipp['ipp'];
+}
 
 /**
  * Permet à l'admin de valider un utilisateur

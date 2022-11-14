@@ -1,3 +1,17 @@
+<?php
+require('functions.php');
+/**
+ * Page pour les intervenants
+ * 
+ * 
+ *PHP version 8
+ * 
+ * @version 1.0
+ * @author Theo Vesque
+ * @author Anthony Williame <anthony.williame@uphf.fr>
+ */
+?>
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -15,7 +29,17 @@
         <input type="text" name="donnees" placeholder="Données">
         <input type="text" name="action" placeholder="Action">
         <input type="text" name="resultat" placeholder="Résultat">
+
+        <input type="submit" name="valider" value="Valider">
     </form>    
 
 </body>
+
+<?php
+if(isset($_POST['valider'])){
+$ipp=selectPatient($db);
+insertObservationsTrans($ipp,$_POST['observationeMedic'],$_POST['date'],$_POST['initiales'],$_POST['cibles'],$_POST['donnees'],$_POST['action'],$_POST['resultat'],$db);
+header("Location: observation_medicales.php");
+}
+?>
 </html>

@@ -1,3 +1,17 @@
+<?php
+require('functions.php');
+/**
+ * Page pour les intervenants
+ * 
+ * 
+ *PHP version 8
+ * 
+ * @version 1.0
+ * @author Theo Vesque
+ * @author Anthony Williame <anthony.williame@uphf.fr>
+ */
+?>
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -11,6 +25,16 @@
         <input type="date" name="date">
         <input type="text" name="professionnel" placeholder="Professionnel">
         <input type="text" name="compteRendu" placeholder="Compte rendu">
+
+        <input type="submit" name="Valider" value="valider">
     </form>
 </body>
+
+<?php
+
+$ipp=selectPatient($db);
+if(isset($_POST["Valider"])){
+inputIntervenants($ipp,$_POST['date'],$_POST['professionnel'],$_POST['compteRendu'],$db);
+}
+?>
 </html>
