@@ -94,7 +94,7 @@ require('functions.php');
         <input type="text" name="continence" placeholder="continence">
         <input type="text" name="repas" placeholder="repas">
     </div>
-    <input type="submit" name="valider" value="Valider" class="bouton">
+    <input type="submit" name="valider" value="Valider" class="donnee bouton">
 </form>
 
 
