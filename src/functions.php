@@ -351,11 +351,11 @@ function insertDPI($insert, $nbValues, $values,$db){
  * @author anthony williame <anthony.williame@uphf.fr>
  * 
  */
-function selectMaxIdscenar(){
+function selectMaxIdscenar($db){
         $sql_requete=$db->prepare("SELECT max(idScenario) FROM simulation");
         $sql_requete->execute();
-        $idscenario=$sql_requete->fetch()[0];
-        return $idscenario;
+        $idscenario=$sql_requete->fetch();
+        return $idscenario[0];
 }
 
 /**
@@ -373,7 +373,7 @@ function selectPatient($db){
     $sql=$db->prepare("SELECT max(ipp) as ipp FROM patient");
     $sql->execute();
     $ipp=$sql->fetch();
-    return $ipp['ipp'];
+    return $ipp[0];
 }
 
 /**

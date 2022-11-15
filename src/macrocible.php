@@ -102,8 +102,9 @@ require('functions.php');
 
 <?php
 if(isset($_POST['valider'])){
-
+    echo("1");
     $idscenario=selectMaxIdscenar();
+    echo("id Scenario : ". $idscenario);
     //valeur pour insérer dans la table patient
     $ipp=$_POST['ipp'];
     $nom=$_POST['nom'];
@@ -130,7 +131,7 @@ if(isset($_POST['valider'])){
     $formulaire_signe=$_POST['formulaire_signe'];
     
     //Insère les valeurs dans la table donnees administrative
-    insertDPI("donneesadministratives (ipp,idScenario,adresse,tel_perso,tel_pro,pap,pap_tel,pc,lien_p,formulaire_signe)","(?,,??,?,?,?,?,?,?,?)",array($ipp,$idscenario,$adresse,$tel_perso,$tel_pro,$pap,$pap_tel,$pc,$lien_p,$formulaire_signe),$db);
+    insertDPI("donneesadministratives (ipp,idScenario,adresse,tel_perso,tel_pro,pap,pap_tel,pc,lien_p,formulaire_signe)","(?,?,?,?,?,?,?,?,?,?)",array($ipp,$idscenario,$adresse,$tel_perso,$tel_pro,$pap,$pap_tel,$pc,$lien_p,$formulaire_signe),$db);
 
     //Sinère les valeurs dans la table donnees sociales
     insertDPI("donnees_sociales(ipp,idScenario,mesure_protection,suivi_assistant_sociale,mode_vie)","(?,?,?,?,?)",array($ipp,$idscenario,$_POST['mesure_protection'],$_POST['suivi_assistant_sociale'],$_POST['mode_vie']),$db);
