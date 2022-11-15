@@ -103,7 +103,7 @@ require('functions.php');
 <?php
 if(isset($_POST['valider'])){
     echo("1");
-    $idscenario=selectMaxIdscenar();
+    $idscenario=selectMaxIdscenar($db);
     echo("id Scenario : ". $idscenario);
     //valeur pour insérer dans la table patient
     $ipp=$_POST['ipp'];

@@ -25,25 +25,29 @@ require('functions.php');
 
     <form method="POST">
         <input type="text" name="observationeMedic" placeholder="Observations médicales">
-        <div class="head">
-                <b>Dates</b>
-                <b>initiales</b>
-                <b>Cibles</b>
-                <b>Donnees</b>
-                <b>Actions</b>
-                <b>Resultat</b>
-        </div>
-        <div>
-                <input type="date" name="date">
-                <input type="text" name="initiales">
-                <input type="text" name="cibles">
-                <input type="text" name="donnees">
-                <input type="text" name="action">
-                <input type="text" name="resultat">
-        </div>
-        <div id="idk">
-
-        </div>
+    <table id="tableau">
+        <thead>
+            <tr>
+                <th>Dates</th>
+                <th>Initiales</th>
+                <th>Cibles</th>
+                <th>Donnees</th>
+                <th>Actions</th>
+                <th>Resultats</th>
+            </tr>
+        </thead>
+        
+        <tbody>
+            <tr>
+                <td><input type="date" name="date" value="Date"></td>
+                <td><input type="text" name="initiales" value="Initiales"></td>
+                <td><input type="text" name="cibles" value="Cibles"></td>
+                <td><input type="text" name="donnees" value="Données"></td>
+                <td><input type="text" name="actions" value="Actions"></td>
+                <td><input type="text" name="resultats" value="Resultats"></td>
+            </tr>
+        </tbody>
+    </table>
         <input type="button" value="Ajouter une action" name="addAction" onclick="addLigneObserv()">
         <input type="submit" name="valider" value="Valider">
     </form>    
