@@ -26,6 +26,22 @@ function addQuestion(){
     i = i + 1;
 }
 
+j=1;
 function addLigneObserv(){
-  
+    j++;
+    var table = document.getElementById("tableau");
+    var row = table.insertRow(-1);
+    var cell1 = row.insertCell(0);
+    var cell2 = row.insertCell(1);
+    var cell3= row.insertCell(2);
+    var cell4= row.insertCell(3);
+    var cell5= row.insertCell(4);
+    var cell6= row.insertCell(5);
+
+    cell1.innerHTML = '<input type="date" name="date'+j+'" value="date">';
+    cell2.innerHTML = '<input type="text" name="Initiales'+j+'" " value="Initiales">';
+    cell3.innerHTML = '<input type="text" name="Cibles'+j+'" " value="Cibles">';
+    cell4.innerHTML = '<input type="text" name="Donnees'+j+'" " value="Données">';
+    cell5.innerHTML = '<input type="text" name="Actions'+j+'" " value="Actions">';
+    cell6.innerHTML = '<input type="text" name="Resultats'+j+'" " value="Résultat">';
 }
