@@ -33,9 +33,10 @@ require('functions.php');
 <?php
 
 $ipp=selectPatient($db);
+$idscenario=selectMaxIdscenar();
 if(isset($_POST["Valider"])){
 
-insertDPI("intervenant(ipp,`date`,professionnel,compterendu)","(?,?,?,?)",array($ipp,$_POST['date'],$_POST['professionnel'],$_POST['compterendu']));
+insertDPI("intervenant(ipp,idScenario,`date`,professionnel,compterendu)","(?,?,?,?)",array($ipp,$idscenario,$_POST['date'],$_POST['professionnel'],$_POST['compterendu']));
 }
 ?>
 </html>

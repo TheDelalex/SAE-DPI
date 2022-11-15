@@ -20,7 +20,7 @@ require('functions.php');
 	<link rel="stylesheet" href="macrocible.css">
 </head>
 <body>
-<?php include("Banniere.html")?>
+<?php include("BanniereDPI.html")?>
 <h1>Création de DPI</h1>
 <form class="formulaire" method="POST">
     <div class="donnee perso">
@@ -94,7 +94,7 @@ require('functions.php');
         <input type="text" name="continence" placeholder="continence">
         <input type="text" name="repas" placeholder="repas">
     </div>
-    <input type="submit" name="valider" value="Valider" class="bouton">
+    <input type="submit" name="valider" value="Valider" class="donnee bouton">
 </form>
 
 
@@ -102,6 +102,9 @@ require('functions.php');
 
 <?php
 if(isset($_POST['valider'])){
+    echo("1");
+    $idscenario=selectMaxIdscenar($db);
+    echo("id Scenario : ". $idscenario);
     //valeur pour insérer dans la table patient
     $ipp=$_POST['ipp'];
     $nom=$_POST['nom'];
@@ -115,7 +118,7 @@ if(isset($_POST['valider'])){
     $dds=$_POST['dds'];
     $lieuHP=$_POST['lieuHP'];
 
-    insertDPI("patient(ipp,nom,prenom,ddn,poids,age,taille,iep,dde,dds,lieuHP)","(?,?,?,?,?,?,?,?,?,?,?)",array($ipp,$nom,$prenom,$ddn,$poids,$age,$taille,$iep,$dde,$dds,$lieuHP),$db);
+    insertDPI("patient(ipp,idScenario,nom,prenom,ddn,poids,age,taille,iep,dde,dds,lieuHP)","(?,?,?,?,?,?,?,?,?,?,?,?)",array($ipp,$idscenario,$nom,$prenom,$ddn,$poids,$age,$taille,$iep,$dde,$dds,$lieuHP),$db);
 
     //valeur pour insérer dans la table donnée administrative
     $adresse=$_POST['adresse'];
@@ -128,25 +131,25 @@ if(isset($_POST['valider'])){
     $formulaire_signe=$_POST['formulaire_signe'];
     
     //Insère les valeurs dans la table donnees administrative
-    insertDPI("donneesadministratives (ipp,adresse,tel_perso,tel_pro,pap,pap_tel,pc,lien_p,formulaire_signe)","(?,?,?,?,?,?,?,?,?)",array($ipp,$adresse,$tel_perso,$tel_pro,$pap,$pap_tel,$pc,$lien_p,$formulaire_signe),$db);
+    insertDPI("donneesadministratives (ipp,idScenario,adresse,tel_perso,tel_pro,pap,pap_tel,pc,lien_p,formulaire_signe)","(?,?,?,?,?,?,?,?,?,?)",array($ipp,$idscenario,$adresse,$tel_perso,$tel_pro,$pap,$pap_tel,$pc,$lien_p,$formulaire_signe),$db);
 
     //Sinère les valeurs dans la table donnees sociales
-    insertDPI("donnees_sociales(ipp,mesure_protection,suivi_assistant_sociale,mode_vie)","(?,?,?,?)",array($ipp,$_POST['mesure_protection'],$_POST['suivi_assistant_sociale'],$_POST['mode_vie']),$db);
+    insertDPI("donnees_sociales(ipp,idScenario,mesure_protection,suivi_assistant_sociale,mode_vie)","(?,?,?,?,?)",array($ipp,$idscenario,$_POST['mesure_protection'],$_POST['suivi_assistant_sociale'],$_POST['mode_vie']),$db);
 
     //Insère les valeurs dans la table donnees physiques et psychologiques
-    insertDPI("donneesphysiquespsychologiques(ipp,infos)","(?,?)",array($ipp,$_POST['infos']),$db);
+    insertDPI("donneesphysiquespsychologiques(ipp,idScenario,infos)","(?,?,?)",array($ipp,$idscenario,$_POST['infos']),$db);
 
     //Insère les valeurs dans la table information medicales
-    insertDPI("informationsmedicale(ipp,medecin_traitant,adresse,medecin_spe,medecin_referent)","(?,?,?,?,?)",array($ipp,$_POST['medecin_traitant'],$_POST['adresse'],$_POST['medecin_spe'],$_POST['medecin_referent']),$db);
+    insertDPI("informationsmedicale(ipp,idScenario,medecin_traitant,adresse,medecin_spe,medecin_referent)","(?,?,?,?,?,?)",array($ipp,$idscenario,$_POST['medecin_traitant'],$_POST['adresse'],$_POST['medecin_spe'],$_POST['medecin_referent']),$db);
 
     //Insère les valeurs dans la table donnees medicales
-    insertDPI("donneesmedicales(ipp,allergies,antecedents,obstericaux,medicaux,chirurgicaux)","(?,?,?,?,?,?)",array($ipp,$_POST['allergies'],$_POST['antecedents'],$_POST['obstericaux'],$_POS['Tmedicaux'],$_POST['chirurgicaux']),$db);
+    insertDPI("donneesmedicales(ipp,idScenario,allergies,antecedents,obstericaux,medicaux,chirurgicaux)","(?,?,?,?,?,?,?)",array($ipp,$idscenario,$_POST['allergies'],$_POST['antecedents'],$_POST['obstericaux'],$_POS['Tmedicaux'],$_POST['chirurgicaux']),$db);
 
     //Insère les valeurs dans la table traitement domicile
-    insertDPI("traitementdomicile(traitement,ipp)","(?,?)",array($_POST['traitements'],$ipp),$db);
+    insertDPI("traitementdomicile(traitement,ipp,idScenario)","(?,?,?)",array($_POST['traitements'],$ipp,$idscenario),$db);
 
     //Insére les valeurs dans la table macricible d'entree
-    insertDPI("macrocibleentree(ipp,synthese,hygienecorpo,habillage,toilette,locomotion,continence,repas)","(?,?,?,?,?,?,?,?)",array($ipp,$_POST['synthese'],$_POST['hygienecorpo'],$_POST['habillage'],$_POST['toilette'],$_POST['locomotion'],$_POST['continence'],$_POST['repas']),$db);
+    insertDPI("macrocibleentree(ipp,idScenario,synthese,hygienecorpo,habillage,toilette,locomotion,continence,repas)","(,??,?,?,?,?,?,?,?)",array($ipp,$idscenario,$_POST['synthese'],$_POST['hygienecorpo'],$_POST['habillage'],$_POST['toilette'],$_POST['locomotion'],$_POST['continence'],$_POST['repas']),$db);
 
     
     

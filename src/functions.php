@@ -341,17 +341,22 @@ function insertDPI($insert, $nbValues, $values,$db){
     $sql->execute($values);
 }
 
-function inputIntervenants($ipp,$date,$professionnel,$compterendu,$db){
-    $sql=$db->prepare("INSERT INTO intervenant(ipp,`date`,professionnel,compterendu) VALUES (?,?,?,?)");
-    $sql->execute(array($ipp,$date,$professionnel,$compterendu));
+/**
+ * 
+ * Permet de récuperer le dernier scénario créer
+ * 
+ * PHP version 8
+ * 
+ * @version 1.0
+ * @author anthony williame <anthony.williame@uphf.fr>
+ * 
+ */
+function selectMaxIdscenar($db){
+        $sql_requete=$db->prepare("SELECT max(idScenario) FROM simulation");
+        $sql_requete->execute();
+        $idscenario=$sql_requete->fetch();
+        return $idscenario[0];
 }
-
-function insertObservationsTrans($ipp,$observationmedic,$date,$initiales,$cible,$donnees,$action,$resultat,$db){
-    $sql=$db->prepare("INSERT INTO observetrans(ipp,observationmedic,`date`,initiales,cible,donnees,`action`,resultat)
-    VALUES (?,?,?,?,?,?,?,?)");
-    $sql->execute(array($ipp,$observationmedic,$date,$initiales,$cible,$donnees,$action,$resultat));
-}
-
 
 /**
  * 
@@ -368,7 +373,7 @@ function selectPatient($db){
     $sql=$db->prepare("SELECT max(ipp) as ipp FROM patient");
     $sql->execute();
     $ipp=$sql->fetch();
-    return $ipp['ipp'];
+    return $ipp[0];
 }
 
 /**
