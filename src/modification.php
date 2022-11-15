@@ -55,13 +55,12 @@
             <p>Publier ?</p>
         </div>
         <div class="container_button">
-            <input type="button" value="créer un dossier patient" class="button">
-            <input type="button" value="ajouter un dossier patient existant" class="button">
-            <input type="button" value="supprimer un dossier patient" class="button">
+            <input type="submit" value="ajouter un dossier patient" name="addPatient" class="button">
+            <input type="submit" value="supprimer un dossier patient" class="button">
             <input type="submit" value="Quitter et Sauvegarder" name="back" class="button">
         </div>
         <div class="centerbutton">
-            <input type="button" value="Ajouter une Question" name="addQ" class="button" onclick="addQuestion()">
+            <input type="submit" value="Ajouter une Question" name="addQ" class="button" onclick="addQuestion()">
             <input type="submit" value="Annuler" name="cancel" class="button">
         </div>
     </form>
@@ -156,6 +155,11 @@
             }
         }	
         header("Location: Simulation.php");
+    }
+
+    if(isset($_POST['addPatient'])){
+        header("Location: selectionDPI.php");
+        
     }
 
     if(isset($_POST['cancel'])){

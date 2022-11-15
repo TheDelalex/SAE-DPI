@@ -341,17 +341,22 @@ function insertDPI($insert, $nbValues, $values,$db){
     $sql->execute($values);
 }
 
-function inputIntervenants($ipp,$date,$professionnel,$compterendu,$db){
-    $sql=$db->prepare("INSERT INTO intervenant(ipp,`date`,professionnel,compterendu) VALUES (?,?,?,?)");
-    $sql->execute(array($ipp,$date,$professionnel,$compterendu));
+/**
+ * 
+ * Permet de récuperer le dernier scénario créer
+ * 
+ * PHP version 8
+ * 
+ * @version 1.0
+ * @author anthony williame <anthony.williame@uphf.fr>
+ * 
+ */
+function selectMaxIdscenar(){
+        $sql_requete=$db->prepare("SELECT max(idScenario) FROM simulation");
+        $sql_requete->execute();
+        $idscenario=$sql_requete->fetch()[0];
+        return $idscenario;
 }
-
-function insertObservationsTrans($ipp,$observationmedic,$date,$initiales,$cible,$donnees,$action,$resultat,$db){
-    $sql=$db->prepare("INSERT INTO observetrans(ipp,observationmedic,`date`,initiales,cible,donnees,`action`,resultat)
-    VALUES (?,?,?,?,?,?,?,?)");
-    $sql->execute(array($ipp,$observationmedic,$date,$initiales,$cible,$donnees,$action,$resultat));
-}
-
 
 /**
  * 

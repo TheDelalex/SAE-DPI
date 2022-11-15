@@ -24,12 +24,13 @@ require('functions.php');
     <form method="POST">
         <input type="text" name="observationeMedic" placeholder="Observations médicales">
         <input type="date" name="date">
+        <div class="idk">
         <input type="text" name="initiales" placeholder="Initiales">
         <input type="text" name="cibles" placeholder="Cibles">
         <input type="text" name="donnees" placeholder="Données">
         <input type="text" name="action" placeholder="Action">
         <input type="text" name="resultat" placeholder="Résultat">
-
+        </div>
         <input type="submit" name="valider" value="Valider">
     </form>    
 
@@ -38,7 +39,8 @@ require('functions.php');
 <?php
 if(isset($_POST['valider'])){
 $ipp=selectPatient($db);
-insertDPI("observetrans(ipp,observationmedic,`date`,initiales,cible,donnees,`action`,resultat)","(?,?,?,?,?,?,?,?)",array($ipp,$observationmedic,$date,$initiales,$cible,$donnees,$action,$resultat));
+$idscenario=selectMaxIdscenar();
+insertDPI("observetrans(ipp,idScenario,observationmedic,`date`,initiales,cible,donnees,`action`,resultat)","(?,?,?,?,?,?,?,?,?)",array($ipp,$idscenario,$observationmedic,$date,$initiales,$cible,$donnees,$action,$resultat));
 header("Location: observation_medicales.php");
 }
 ?>

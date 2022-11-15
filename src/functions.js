@@ -15,7 +15,7 @@ function afficherCheckboxEnseignant(e) {
   }
 
 var i = 0;
-function addQuestion(k){
+function addQuestion(){
     var doc = document.getElementById('newQ');
     const input = document.createElement('input');
           input.type="text";
@@ -24,4 +24,8 @@ function addQuestion(k){
           input.classList.add('input_question');
     doc.appendChild(input);
     i = i + 1;
+}
+
+function addLigneObserv(){
+  
 }

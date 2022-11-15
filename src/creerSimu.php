@@ -38,8 +38,7 @@
             </label>Publié
         </div>
         <div class="container_button">
-            <input type="button" value="créer un dossier patient" class="button">
-            <input type="button" value="ajouter un dossier patient existant" class="button">
+            <input type="submit" value="ajouter un dossier patient" class="button" name="addPatient">
             <input type="button" value="supprimer un dossier patient" class="button">
             <input type="submit" value="Quitter et Sauvegarder" name="back" class="button">
         </div>
@@ -77,7 +76,7 @@
         while ($ok) {
             $question=$_POST["question".$j];
             if($question != NULL){
-                addQuestions($question, $idscenario, $db);
+                addQuestions($j, $question, $idscenario, $db);
                 $j=$j+1;
             }
             else {
@@ -88,9 +87,31 @@
     }
     }
 
+    if(isset($_POST['addPatient'])){
+        addScenario($name, $mdp, $etat, $desc, $idC, $db);
+        $sql_requete=$db->prepare("SELECT max(idScenario) FROM simulation");
+        $sql_requete->execute();
+        $idscenario=$sql_requete->fetch()[0];
+        $ok = true;
+        $j=0;
+        while ($ok) {
+            $question=$_POST["question".$j];
+            if($question != NULL){
+                addQuestions($j, $question, $idscenario, $db);
+                $j=$j+1;
+            }
+            else {
+                $ok = false;
+            }
+        header("Location: selectionDPI.php");
+        
+    }
+    }
+
     if(isset($_POST['cancel'])){
         header("Location: Simulation.php"); 
     }
+
 
 	?>
 </body> 
