@@ -12,15 +12,6 @@
     require('connexion_DB.php');
     require('functions.php');
 
-
-  //faire en sorte que le tableau s'affiche seulement pour 1 patient 
-  // donc faire une requete IPP
-
-
-
-
-
-
     $prescription= $db->prepare("SELECT * FROM prescription");
     $prescription->execute();
     $prescriptions =$prescription->fetchAll();
@@ -98,31 +89,53 @@
       </tr>
     </thead>
 
+    <form method="POST">
+      <input type="submit" name="valider2" value="Valider tableau">
+    </form>
+
     <tbody>
       <?php 
-      $v1=0;
+      $v1="0";
       $v2=10000;
       $v3=20000;
       foreach ($prescriptions as $p): ?> 
         <tr> 
           <td><input type="text" name="medicament"></td>    
           <?php
+
+          $ipp = selectPatient($db);
             
             foreach ($heures as $h):
+
              ?>
               <form method="POST">
                 <td><input type="text" name=<?php echo $v1; ?>></td>
                 <td><input type="text" name=<?php echo $v2; ?>></td>
                 <td><input type="text" name=<?php echo $v3; ?>></td>
               </form>
-
             <?php 
-            $v1 = $v1+1;
+
+              
+              $tmp=(string)$v1;
+              echo $_POST[$v1];
+              $valeur1 = $_POST[(string)$v1];
+              $valeur2 = $_POST['$v2'];
+              $valeur3 = $_POST['$v3'];
+              
+
+            if(isset($_POST['valider2'])){
+              echo $_POST[$valeur1];
+              insertDPI("valeur_medicament(id, valeur1, valeur2, valeur3)","(?,?,?,?)", array(null, $valeur1, $valeur2,$valeur3), $db);
+            } 
+
+            $v1 = (string)((int)$v1+1);
             $v2 = $v2+1;
             $v3 = $v3+1;
           endforeach; ?>      
             </tr>
-        <?php endforeach; ?>
+        <?php endforeach; 
+        ?>
+  
       </tbody>
     </table>
     <form method="POST">
@@ -131,11 +144,10 @@
 
     <?php
       if(isset($_POST['ajout'])){
-          insertDPI("prescription(ipp, medicament, plan_administration, voie_administration)","(?,?,?,?)",array(null, null, null, null),$db);
-      }
+          insertDPI("prescription(idMedicament, ipp, medicament, valeur1, valeur2, valeur3, plan_administration, voie_administration)","(?,?,?,?,?,?,?,?)",array($null, $ipp, null, null, null, null, null, null),$db);
+        }
     ?>
 
-    <button id="edit_content">Valider</button>
     
 
 
