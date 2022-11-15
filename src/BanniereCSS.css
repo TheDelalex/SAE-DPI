@@ -33,7 +33,11 @@ ul {
   padding: 0;
   overflow: hidden;
   background-color: cornflowerblue;
+  margin-top: 10px;
   margin-bottom: 18px;
+  border:double;
+  border-width: thin;
+  border-color: cadetblue
 }
 
 img {
@@ -74,7 +78,7 @@ li a:hover {
 }
 
 .img_logout {
-  width: 30px;
+  width: 40px;
   position: absolute;
 }
 
@@ -86,7 +90,6 @@ li a:hover {
   background-color: transparent;
   border: none;
   position: absolute;
-  width: 30px;
-  height: 30px;
-  right: 25px;
+  right: 58px;
+  bottom: 76%
 }

@@ -20,7 +20,7 @@ require('functions.php');
 	<link rel="stylesheet" href="macrocible.css">
 </head>
 <body>
-<?php include("Banniere.html")?>
+<?php include("BanniereDPI.html")?>
 <h1>Création de DPI</h1>
 <form class="formulaire" method="POST">
     <div class="donnee perso">
