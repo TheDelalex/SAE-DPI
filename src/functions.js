@@ -38,10 +38,10 @@ function addLigneObserv(){
     var cell5= row.insertCell(4);
     var cell6= row.insertCell(5);
 
-    cell1.innerHTML = '<input type="date" name="date'+j+'" value="date">';
-    cell2.innerHTML = '<input type="text" name="Initiales'+j+'" " value="Initiales">';
-    cell3.innerHTML = '<input type="text" name="Cibles'+j+'" " value="Cibles">';
-    cell4.innerHTML = '<input type="text" name="Donnees'+j+'" " value="Données">';
-    cell5.innerHTML = '<input type="text" name="Actions'+j+'" " value="Actions">';
-    cell6.innerHTML = '<input type="text" name="Resultats'+j+'" " value="Résultat">';
+    cell1.innerHTML = '<input type="date" name="date'+j+'" placeholder="date">';
+    cell2.innerHTML = '<input type="text" name="Initiales'+j+'" " placeholder="Initiales">';
+    cell3.innerHTML = '<input type="text" name="Cibles'+j+'" " placeholder="Cibles">';
+    cell4.innerHTML = '<input type="text" name="Donnees'+j+'" " placeholder="Données">';
+    cell5.innerHTML = '<input type="text" name="Actions'+j+'" " placeholder="Actions">';
+    cell6.innerHTML = '<input type="text" name="Resultats'+j+'" " placeholder="Résultat">';
 }
