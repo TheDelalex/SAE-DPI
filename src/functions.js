@@ -45,3 +45,9 @@ function addLigneObserv(){
     cell5.innerHTML = '<input type="text" name="Actions'+j+'" " placeholder="Actions">';
     cell6.innerHTML = '<input type="text" name="Resultats'+j+'" " placeholder="Résultat">';
 }
+
+function AgrandirTailleTextarea(textarea) {
+  /* On dit au textarea de se mettre à la taille de son contenu */
+  textarea.style.height = 'auto'; 
+  textarea.style.height = textarea.scrollHeight + "px"; 
+}

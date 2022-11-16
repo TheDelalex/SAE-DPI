@@ -20,36 +20,43 @@ require('functions.php');
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Observations</title>
     <script src="functions.js"></script>
+    <link rel="stylesheet" href="observations_trans.css">
 </head>
 <body>
-
+    <?php include("BanniereDPI.html");?>
     <form method="POST">
-        <input type="text" name="observationeMedic" placeholder="Observations médicales">
-    <table id="tableau">
-        <thead>
-            <tr>
-                <th>Dates</th>
-                <th>Initiales</th>
-                <th>Cibles</th>
-                <th>Donnees</th>
-                <th>Actions</th>
-                <th>Resultats</th>
-            </tr>
-        </thead>
-        
-        <tbody>
-            <tr>
-                <td><input type="date" name="date" value="Date"></td>
-                <td><input type="text" name="initiales" value="Initiales"></td>
-                <td><input type="text" name="cibles" value="Cibles"></td>
-                <td><input type="text" name="donnees" value="Données"></td>
-                <td><input type="text" name="actions" value="Actions"></td>
-                <td><input type="text" name="resultats" value="Resultats"></td>
-            </tr>
-        </tbody>
-    </table>
-        <input type="button" value="Ajouter une action" name="addAction" onclick="addLigneObserv()">
-        <input type="submit" name="valider" value="Valider">
+    <div class="observation block">
+        <textarea rows="5" cols="80" type="text" name="observationeTrans" placeholder="Observations transport" oninput="AgrandirTailleTextarea(this);"></textarea>
+    </div>
+    <div class="table block">
+        <table id="tableau">
+            <thead>
+                <tr>
+                    <th>Dates</th>
+                    <th>Initiales</th>
+                    <th>Cibles</th>
+                    <th>Donnees</th>
+                    <th>Actions</th>
+                    <th>Resultats</th>
+                </tr>
+            </thead>
+            
+            <tbody>
+                <tr>
+                    <td><input type="date" name="date" placeholder="Date"></td>
+                    <td><input type="text" name="initiales" placeholder="Initiales"></td>
+                    <td><input type="text" name="cibles" placeholder="Cibles"></td>
+                    <td><input type="text" name="donnees" placeholder="Données"></td>
+                    <td><input type="text" name="actions" placeholder="Actions"></td>
+                    <td><input type="text" name="resultats" placeholder="Resultats"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="block_bouton">
+        <input class="bouton" type="button" value="Ajouter une action" name="addAction" onclick="addLigneObserv()">
+        <input class="bouton" type="button" name="valider" value="Valider">
+    </div>
     </form>    
 
 </body>
@@ -86,4 +93,5 @@ $ok = true;
 //header("Location: observation_medicales.php");
 }
 ?>
+
 </html>
