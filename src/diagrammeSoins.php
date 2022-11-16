@@ -17,6 +17,13 @@ $soins = $selectHistorique->fetchAll();
 $selectVal = $db->prepare("SELECT * FROM diagrammesoins WHERE ipp = ? AND idScenario = ? ORDER BY `date`");
 $selectVal->execute(array($_SESSION['ipp'], $_SESSION['idScenario']));
 $heures = $selectVal->fetchAll();
+
+$selectNbDates = $db->prepare("SELECT * FROM diagrammesoins WHERE ipp = ? AND idScenario = ? AND `date` = ?");
+
+$selectDate = $db->prepare("SELECT dde FROM patient WHERE ipp = ?");
+$selectDate->execute(array($_SESSION['ipp']));
+$_SESSION['dde'] = $selectDate->fetch();
+$_SESSION['dde'] = date("Y-m-d", strtotime("1 June 2019"));
 ?>
 
 <table>
@@ -39,7 +46,9 @@ $heures = $selectVal->fetchAll();
 	<tr>
 		<th rowspan = "2">SOINS ET SURVEILLANCES</th>
 		<?php for($i = 0; $i < $selectVal->rowCount(); $i += 3): ?>
-			<td colspan = "3"><?php echo $heures[$i]['date']; ?></td>
+			<?php $selectNbDates->execute(array($_SESSION['ipp'], $_SESSION['idScenario'], $_SESSION['dde'])); ?>
+			<td colspan = <?php echo $selectNbDates->rowCount(); ?>><?php echo $heures[$i]['date']; ?></td>
+			<?php $_SESSION['dde'] = date('Y-m-d', strtotime($_SESSION['dde']. ' + 1 day')); ?>
 		<?php endfor; ?>
 	</tr>
 	<tr>
@@ -342,11 +351,12 @@ $heures = $selectVal->fetchAll();
 		<?php endforeach; ?>
 	</tr>
 	<tr>
-		<td>INITIALES</td>
+		<th>INITIALES</th>
 		<?php foreach($heures as $heure): ?>
-			<td><?php echo $heure['Initiales']; ?></td>
+			<th><?php echo $heure['Initiales']; ?></th>
 		<?php endforeach; ?>
 	</tr>
+
 </table>
 
 <form method="POST">
@@ -359,6 +369,7 @@ if(isset($_POST['addHisto'])) {
 } 
 
 if(isset($_POST['addCol'])) {
+	$_SESSION['heure'] = "08:00";
 	header('Location: addCol.php');
 }
 ?>
