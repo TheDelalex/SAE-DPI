@@ -9,6 +9,8 @@
  * @author Théo Vesque <theo.vesque@uphf.fr>
  * @author Anthony Williame <anthony.williame@uphf.fr>
  */
+error_reporting(E_ALL);
+ini_set("display_errors", 1);
 ?>
 
 <!DOCTYPE html>
@@ -52,8 +54,8 @@
     
     require("functions.php");
     session_start();
-    
-    if(isset($_POST['back'])){
+
+    if(isset($_POST['back']) || isset($_POST['addPatient'])){
         $mdp = $_POST['acces'];
         $name=$_POST['name'];
         $idC=$_SESSION['idUtil'];
@@ -74,39 +76,27 @@
         $ok = true;
         $j=0;
         while ($ok) {
+            echo("1");
             $question=$_POST["question".$j];
+            echo("2");
             if($question != NULL){
-                addQuestions($j, $question, $idscenario, $db);
+                echo("3");
+                addQuestions($question, $idscenario, $db);
+                echo("4");
                 $j=$j+1;
             }
             else {
                 $ok = false;
             }
-        
-        header("Location: Simulation.php");
+        if (isset($_POST['addPatient'])){
+            header("Location: selectionDPI.php");
+        }
+        else{
+            header("Location: Simulation.php");
+        }
     }
     }
 
-    if(isset($_POST['addPatient'])){
-        addScenario($name, $mdp, $etat, $desc, $idC, $db);
-        $sql_requete=$db->prepare("SELECT max(idScenario) FROM simulation");
-        $sql_requete->execute();
-        $idscenario=$sql_requete->fetch()[0];
-        $ok = true;
-        $j=0;
-        while ($ok) {
-            $question=$_POST["question".$j];
-            if($question != NULL){
-                addQuestions($j, $question, $idscenario, $db);
-                $j=$j+1;
-            }
-            else {
-                $ok = false;
-            }
-        header("Location: selectionDPI.php");
-        
-    }
-    }
 
     if(isset($_POST['cancel'])){
         header("Location: Simulation.php"); 

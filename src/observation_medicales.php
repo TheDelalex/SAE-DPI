@@ -28,7 +28,7 @@ require('functions.php');
 <?php
 $ipp=selectPatient($db);
 if(isset($_POST["Valider"])){
-header("Location: observations_trans");
+header("Location: observations_trans.php");
 }
 ?>
 </html>

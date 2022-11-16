@@ -10,6 +10,8 @@ require('functions.php');
  * @author Anthony WILLIAME <anthony.williame@uphf.fr
  * @author Alexandre DELLOUE <alexandre.delloue@uphf.fr>
  */
+error_reporting(E_ALL);
+ini_set("display_errors", 1);
 ?>
 
 <!DOCTYPE html>
@@ -140,18 +142,18 @@ if(isset($_POST['valider'])){
     insertDPI("donneesphysiquespsychologiques(ipp,idScenario,infos)","(?,?,?)",array($ipp,$idscenario,$_POST['infos']),$db);
 
     //Insère les valeurs dans la table information medicales
-    insertDPI("informationsmedicale(ipp,idScenario,medecin_traitant,adresse,medecin_spe,medecin_referent)","(?,?,?,?,?,?)",array($ipp,$idscenario,$_POST['medecin_traitant'],$_POST['adresse'],$_POST['medecin_spe'],$_POST['medecin_referent']),$db);
+    insertDPI("informationsmedicale(ipp,idScenario,medecin_traitant,adresse,medecin_spe,medecin_referent)","(?,?,?,?,?,?)",array($ipp,$idscenario,$_POST['medecintraitent'],$_POST['adresse'],$_POST['medecinSpe'],$_POST['medecinReferent']),$db);
 
     //Insère les valeurs dans la table donnees medicales
-    insertDPI("donneesmedicales(ipp,idScenario,allergies,antecedents,obstericaux,medicaux,chirurgicaux)","(?,?,?,?,?,?,?)",array($ipp,$idscenario,$_POST['allergies'],$_POST['antecedents'],$_POST['obstericaux'],$_POS['Tmedicaux'],$_POST['chirurgicaux']),$db);
+    insertDPI("donneesmedicales(ipp,idScenario,allergies,antecedents,obstetricaux,medicaux,chirurgicaux)","(?,?,?,?,?,?,?)",array($ipp,$idscenario,$_POST['allergies'],$_POST['antecedents'],$_POST['obstericaux'],$_POST['medicaux'],$_POST['chirugicaux']),$db);
 
     //Insère les valeurs dans la table traitement domicile
-    insertDPI("traitementdomicile(traitement,ipp,idScenario)","(?,?,?)",array($_POST['traitements'],$ipp,$idscenario),$db);
+    insertDPI("traitementdomicile(traitement,ipp,idScenario)","(?,?,?)",array($_POST['traitement'],$ipp,$idscenario),$db);
 
     //Insére les valeurs dans la table macricible d'entree
-    insertDPI("macrocibleentree(ipp,idScenario,synthese,hygienecorpo,habillage,toilette,locomotion,continence,repas)","(,??,?,?,?,?,?,?,?)",array($ipp,$idscenario,$_POST['synthese'],$_POST['hygienecorpo'],$_POST['habillage'],$_POST['toilette'],$_POST['locomotion'],$_POST['continence'],$_POST['repas']),$db);
+    insertDPI("macrocibleentree(ipp,idScenario,syntheseentree,hygienecorpo,habillage,toilette,locomotion,continence,repas)","(?,?,?,?,?,?,?,?,?)",array($ipp,$idscenario,$_POST['syntheseentree'],$_POST['hygienecorpo'],$_POST['habillage'],$_POST['toilette'],$_POST['locomotion'],$_POST['continence'],$_POST['repas']),$db);
 
-    
+    header("Location: observation_medicales.php");
     
 }
 ?>
