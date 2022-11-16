@@ -99,86 +99,44 @@
         <tr> 
           <td><input type="text" name="medicament"></td>    
           <?php
-
-          $v1="0";
-          $v2="10000";
-          $v3="20000";
-          $ipp = selectPatient($db);
             
             foreach ($heures as $h):
 
              ?>
               <form method="POST">
                 <td>
-                  <form method="POST">
-                    <input type="text" name="<?php echo $v1; ?>">
-                  </form>
+                  <input type="text" name="test[]">
                 </td>
                 <td>
-                  <form method="POST">
-                    <input type="text" name=<?php echo $v2; ?>>
-                  </form>
+                  <input type="text" name="test[]">
                 </td>
                 <td>
-                  <form method="POST">
-                    <input type="text" name=<?php echo $v3; ?>>
-                  </form>
+                  <input type="text" name="test[]">
                 </td>
-              </form>
+                
             <?php 
-
-    
-              
-
-              //if(isset($_POST['valider2'])){
-                //echo $v1;
-                //insertDPI("valeur_medicament(id, valeur1, valeur2, valeur3)","(?,?,?,?)", array(null, $valeur1, $valeur2,$valeur3), $db);
-              //} 
-
-              
-            $v1 = $v1+1;
-            $v2 = $v2+1;
-            $v3 = $v3+1;
             
           endforeach; ?>      
             </tr>
         <?php endforeach; 
+        
+        
+        foreach($heures as $h)
+
         ?>
 
 
-        <form method="POST">
-          <input type="submit" name="ajout_bdd" value="valider le tableau">
+
+          <input type="submit" name="add" value="test">
         </form>
           
 
         <?php 
         
-        //foreach ($heures as $h):
-          //foreach ($prescriptions as $p):
-              
-
-            $v1="0";
-          $v2="10000";
-          $v3="20000";
-
-           
-            
-            if(isset($_POST['ajout_bdd'])){
-              echo $v1;
-              $a =   htmlspecialchars($_POST[$v1]); 
-              echo $a;
-              if (empty($a)) {
-                echo "<p>String is Empty</p>";
-              }
-            }
-
-
-            $v1 = $v1+1;
-            $v2 = $v2+1;
-            $v3 = $v3+1;
-
-          //endforeach;
-        //endforeach;
+          foreach($_POST['test'] as $t) {
+            echo $t;
+            insertDPI("valeur_medicament(id, valeur1)","(?,?)",array($null, $t), $db);
+          }
         ?>
 
   
