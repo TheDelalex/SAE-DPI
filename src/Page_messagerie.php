@@ -125,6 +125,7 @@ $mails=$mail->fetchAll();
 			</tr>
 		<?php endif; ?>
 	<?php endforeach; ?>
+	</table>
 
 <?php 
 

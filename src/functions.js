@@ -13,20 +13,35 @@ function afficherCheckboxEnseignant(e) {
       console.log("Checkbox is checked");
     } else document.getElementById("p_code").hidden = false;
   }
-  
-var i=0;
-function addQuestion(){
 
+var i = 0;
+function addQuestion(){
     var doc = document.getElementById('newQ');
     const input = document.createElement('input');
           input.type="text";
-          input.placeholder="Question";
+          input.placeholder="Question...";
           input.name="question" +i.toString(); 
           input.classList.add('input_question');
-          i+=1;
-    doc.appendChild(input); 
+    doc.appendChild(input);
+    i = i + 1;
 }
 
-function valueI(){
-  return i;
+j=1;
+function addLigneObserv(){
+    j++;
+    var table = document.getElementById("tableau");
+    var row = table.insertRow(-1);
+    var cell1 = row.insertCell(0);
+    var cell2 = row.insertCell(1);
+    var cell3= row.insertCell(2);
+    var cell4= row.insertCell(3);
+    var cell5= row.insertCell(4);
+    var cell6= row.insertCell(5);
+
+    cell1.innerHTML = '<input type="date" name="date'+j+'" placeholder="date">';
+    cell2.innerHTML = '<input type="text" name="Initiales'+j+'" " placeholder="Initiales">';
+    cell3.innerHTML = '<input type="text" name="Cibles'+j+'" " placeholder="Cibles">';
+    cell4.innerHTML = '<input type="text" name="Donnees'+j+'" " placeholder="Données">';
+    cell5.innerHTML = '<input type="text" name="Actions'+j+'" " placeholder="Actions">';
+    cell6.innerHTML = '<input type="text" name="Resultats'+j+'" " placeholder="Résultat">';
 }

@@ -308,7 +308,7 @@ function updateScenario($name,$mdp,$etat,$desc,$db):void {
  * @param string
  */
 
-function addQuestions($j, $question,$idScenario, $db):void{
+function addQuestions($question,$idScenario, $db):void{
 
     /*foreach ($listeQuestion as $question) {
         $insertQuestion=$db->prepare("INSERT INTO questions(idQuestion,idScenario,Qscenario) VALUES (?,?,?)");
@@ -316,20 +316,64 @@ function addQuestions($j, $question,$idScenario, $db):void{
     }*/
 
         //$questions="question$j : $question";
-    $query = $db->prepare("SELECT * FROM questions WHERE idScenario = ? AND idQuestion = ?");
-    $query->execute(array($idScenario, $j));
-    $exist = $query->rowCount();
-    if($exist != 0) {
-        updateQuestions($j, $question, $idScenario, $db);
-    } else {
-        $insertQuestion=$db->prepare("INSERT INTO questions(idQuestion,idScenario,Qscenario) VALUES (?,?,?)");
-        $insertQuestion->execute(array($j,$idScenario,$question));
-    }
+    $insertQuestion=$db->prepare("INSERT INTO questions(idScenario,Qscenario) VALUES (?,?)");
+    $insertQuestion->execute(array($idScenario,$question));
 }
 
 function updateQuestions($j, $question, $idScenario, $db) {
     $updateQuestion = $db->prepare("UPDATE questions SET Qscenario = ? WHERE idQuestion = ? AND idScenario = ?");
     $updateQuestion->execute(array($question, $j, $idScenario));
+}
+
+/**
+ * Fonction pour inséré les valeurs dans le DPI peut importe la table
+ * 
+ * PHP version 8
+ * 
+ * @version 2.0
+ * @author Anthony WILLIAME <anthony.williame@uphf.fr>
+ * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
+ * 
+ */
+
+function insertDPI($insert, $nbValues, $values,$db){
+    $sql=$db->prepare("INSERT INTO " . $insert . " VALUES " . $nbValues);
+    $sql->execute($values);
+}
+
+/**
+ * 
+ * Permet de récuperer le dernier scénario créer
+ * 
+ * PHP version 8
+ * 
+ * @version 1.0
+ * @author anthony williame <anthony.williame@uphf.fr>
+ * 
+ */
+function selectMaxIdscenar($db){
+        $sql_requete=$db->prepare("SELECT max(idScenario) FROM simulation");
+        $sql_requete->execute();
+        $idscenario=$sql_requete->fetch();
+        return $idscenario[0];
+}
+
+/**
+ * 
+ * Permet de récuperer le dernier patient entré dans la base de donnée
+ * 
+ * PHP version 8
+ * 
+ * @version 1.0
+ * @author Anthony Williame <anthony.williame@uphf.fr>
+ * @param string $db connection a la base de donnée
+ * 
+ */
+function selectPatient($db){
+    $sql=$db->prepare("SELECT max(ipp) as ipp FROM patient");
+    $sql->execute();
+    $ipp=$sql->fetch();
+    return $ipp[0];
 }
 
 /**
