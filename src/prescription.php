@@ -72,7 +72,8 @@
     
     ?>
 
-
+    
+    
     <table width="100%" class="table" id="_addFiveTable">
     <thead>
       <tr>
@@ -89,52 +90,97 @@
       </tr>
     </thead>
 
-    <form method="POST">
-      <input type="submit" name="valider2" value="Valider tableau">
-    </form>
+    
 
     <tbody>
       <?php 
-      $v1="0";
-      $v2=10000;
-      $v3=20000;
+      
       foreach ($prescriptions as $p): ?> 
         <tr> 
           <td><input type="text" name="medicament"></td>    
           <?php
 
+          $v1="0";
+          $v2="10000";
+          $v3="20000";
           $ipp = selectPatient($db);
             
             foreach ($heures as $h):
 
              ?>
               <form method="POST">
-                <td><input type="text" name=<?php echo $v1; ?>></td>
-                <td><input type="text" name=<?php echo $v2; ?>></td>
-                <td><input type="text" name=<?php echo $v3; ?>></td>
+                <td>
+                  <form method="POST">
+                    <input type="text" name="<?php echo $v1; ?>">
+                  </form>
+                </td>
+                <td>
+                  <form method="POST">
+                    <input type="text" name=<?php echo $v2; ?>>
+                  </form>
+                </td>
+                <td>
+                  <form method="POST">
+                    <input type="text" name=<?php echo $v3; ?>>
+                  </form>
+                </td>
               </form>
             <?php 
 
-              
-              $tmp=(string)$v1;
-              echo $_POST[$v1];
-              $valeur1 = $_POST[(string)$v1];
-              $valeur2 = $_POST['$v2'];
-              $valeur3 = $_POST['$v3'];
+    
               
 
-            if(isset($_POST['valider2'])){
-              echo $_POST[$valeur1];
-              insertDPI("valeur_medicament(id, valeur1, valeur2, valeur3)","(?,?,?,?)", array(null, $valeur1, $valeur2,$valeur3), $db);
-            } 
+              //if(isset($_POST['valider2'])){
+                //echo $v1;
+                //insertDPI("valeur_medicament(id, valeur1, valeur2, valeur3)","(?,?,?,?)", array(null, $valeur1, $valeur2,$valeur3), $db);
+              //} 
 
-            $v1 = (string)((int)$v1+1);
+              
+            $v1 = $v1+1;
             $v2 = $v2+1;
             $v3 = $v3+1;
+            
           endforeach; ?>      
             </tr>
         <?php endforeach; 
         ?>
+
+
+        <form method="POST">
+          <input type="submit" name="ajout_bdd" value="valider le tableau">
+        </form>
+          
+
+        <?php 
+        
+        //foreach ($heures as $h):
+          //foreach ($prescriptions as $p):
+              
+
+            $v1="0";
+          $v2="10000";
+          $v3="20000";
+
+           
+            
+            if(isset($_POST['ajout_bdd'])){
+              echo $v1;
+              $a =   htmlspecialchars($_POST[$v1]); 
+              echo $a;
+              if (empty($a)) {
+                echo "<p>String is Empty</p>";
+              }
+            }
+
+
+            $v1 = $v1+1;
+            $v2 = $v2+1;
+            $v3 = $v3+1;
+
+          //endforeach;
+        //endforeach;
+        ?>
+
   
       </tbody>
     </table>
@@ -147,10 +193,6 @@
           insertDPI("prescription(idMedicament, ipp, medicament, valeur1, valeur2, valeur3, plan_administration, voie_administration)","(?,?,?,?,?,?,?,?)",array($null, $ipp, null, null, null, null, null, null),$db);
         }
     ?>
-
-    
-
-
 
 
 </body>
