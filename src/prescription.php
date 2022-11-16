@@ -12,10 +12,12 @@
     require('connexion_DB.php');
     require('functions.php');
 
+    //récupère les lignes de la table prescription (nombre de lignes du tableau)
     $prescription= $db->prepare("SELECT * FROM prescription");
     $prescription->execute();
     $prescriptions =$prescription->fetchAll();
 
+    //récupère les lignes de la table jours_prescriptions (colonnes du tableau)
     $horaires= $db->prepare("SELECT * FROM jours_prescriptions");
     $horaires->execute();
     $heures= $horaires->fetchAll();
@@ -61,6 +63,7 @@
 
         $i = 1;
         while($i < $joursInt){
+          //permet d'incrémenter la date saisie par l'utilisateur
           $date = strtotime("1 day", strtotime($date));
           $newDate = date("Y-m-d", $date);
           $date = $newDate;
@@ -81,6 +84,7 @@
 
     <?php    
 
+  //pour chaque jours ajoute le nombre de colonnes nécessaires dans le tableau
     foreach ($heures as $h):
      ?>
     		<th><b><?php echo $h['heure1'];?></b></th>
@@ -97,7 +101,7 @@
       
       foreach ($prescriptions as $p): ?> 
         <tr> 
-          <td><input type="text" name="medicament"></td>    
+          <td onclick="changeColor(this)"><input type="text" name="medicament"></td>    
           <?php
             
             foreach ($heures as $h):
@@ -127,7 +131,7 @@
 
 
 
-          <input type="submit" name="add" value="test">
+          <input type="submit" name="add" value="Valider les informations du tableau">
         </form>
           
 
@@ -144,13 +148,41 @@
     </table>
     <form method="POST">
       <input type="submit" name="ajout" value="Ajouter prescriptions">
+      <input type="submit" name="supprimer" value="Réinitialiser la page">
     </form>
 
     <?php
+    //permet d'ajouter une ligne au tableau
       if(isset($_POST['ajout'])){
+          //insert une ligne vide dans la table prescription
           insertDPI("prescription(idMedicament, ipp, medicament, valeur1, valeur2, valeur3, plan_administration, voie_administration)","(?,?,?,?,?,?,?,?)",array($null, $ipp, null, null, null, null, null, null),$db);
         }
+
+      if(isset($_POST['supprimer'])){
+
+        //supprime la table valeur_medicament
+        $delete_valeurMedicament = $db->prepare("DELETE FROM valeur_medicament");
+        $delete_valeurMedicament->execute();
+
+        //supprime la table prescription
+        $delete_prescription = $db->prepare("DELETE FROM prescription");
+        $delete_prescription->execute();
+
+        //supprime la table jours_prescriptions
+        $delete_joursPrescriptions = $db->prepare("DELETE FROM jours_prescriptions");
+        $delete_joursPrescriptions->execute();
+      }
     ?>
+
+      <form method="POST">
+        <input type="submit" name="afficher" value="Afficher le tableau">
+      </form> 
+
+      <?php
+        if(isset($_POST['afficher'])){
+          header("Location: tab_prescription.php");
+        }
+      ?>
 
 
 </body>
