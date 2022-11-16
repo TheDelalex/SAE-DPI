@@ -417,4 +417,12 @@ function number($db) {
     $selectMailsNonLus->execute(array(0, $_SESSION['idUtil']));
     return $selectMailsNonLus->rowCount();
 }
+
+function showRadio ($db){
+    $donnees=$db->prepare("SELECT `chemin`, idImage FROM `imagerie` WHERE idPatient = ? ORDER BY chemin, idImage DESC");
+    $donnees->execute(array(1));
+    $donnees=$donnees->fetchAll();
+    return $donnees;
+}
+
 ?>
