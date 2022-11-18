@@ -9,6 +9,7 @@ require('functions.php');
  * @version 1.0
  * @author Theo Vesque
  * @author Anthony Williame <anthony.williame@uphf.fr>
+ * @author Alexandre Delloue <alexandre.delloue@uphf.fr>
  */
 ?>
 
@@ -19,24 +20,61 @@ require('functions.php');
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Intervenants</title>
+    <script src="functions.js"></script>
+    <link rel="stylesheet" href="intervenants.css">
 </head>
 <body>
+    <?php include("BanniereDPI.html");?>
     <form method="POST">
-        <input type="date" name="date">
-        <input type="text" name="professionnel" placeholder="Professionnel">
-        <input type="text" name="compteRendu" placeholder="Compte rendu">
-
-        <input type="submit" name="Valider" value="valider">
+    <div class="table block">
+        <table id="tableau">
+            <thead>
+                <tr>
+                    <th>Dates</th>
+                    <th>Profession</th></th>
+                    <th>Compte-rendu</th>
+                </tr>
+            </thead>
+            
+            <tbody>
+                <tr>
+                    <td><input type="date" name="date0" placeholder="Date"></td>
+                    <td><input type="text" name="profession0" placeholder="Initiales"></td>
+                    <td><textarea rows="5" cols="80" type="text" name="compte-rendu0" placeholder="Compte-rendu" oninput="AgrandirTailleTextarea(this);"></textarea></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="block_bouton">
+        <input class="bouton" type="button" value="Ajouter un intervenant" name="addAction" onclick="addLigneIntervants()">
+        <input class="bouton" type="submit" name="valider" value="Valider">
+    </div>
     </form>
 </body>
 
 <?php
 
-$ipp=selectPatient($db);
-$idscenario=selectMaxIdscenar();
-if(isset($_POST["Valider"])){
-
-insertDPI("intervenant(ipp,idScenario,`date`,professionnel,compterendu)","(?,?,?,?)",array($ipp,$idscenario,$_POST['date'],$_POST['professionnel'],$_POST['compterendu']));
+if(isset($_POST['valider'])){
+    $ipp=selectPatient($db);
+    $idscenario=selectMaxIdscenar($db);
+    $ok=true;
+    $j=0;
+    while ($ok) {
+        if(isset($_POST["date".$j])){
+            $date=$_POST["date".$j];
+            $profession=$_POST["profession".$j];
+            $compteRendu=$_POST["compte-rendu".$j];
+            insertDPI("intervenant(ipp,idScenario,`date`,professionnel,compterendu)","(?,?,?,?,?)", 
+                array($ipp,$idscenario,$date,$profession,$compteRendu), $db);
+            $j=$j+1;
+            echo $j;
+            }
+        else {
+            $ok = false;
+        }
+            
+    }
 }
 ?>
+
 </html>

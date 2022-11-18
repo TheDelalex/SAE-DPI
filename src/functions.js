@@ -46,6 +46,19 @@ function addLigneObserv(){
     cell6.innerHTML = '<input type="text" name="Resultats'+j+'" " placeholder="Résultat">';
 }
 
+j=1;
+function addLigneIntervants() {
+    var table = document.getElementById("tableau");
+    var row = table.insertRow(-1);
+    var cell1 = row.insertCell(0);
+    var cell2 = row.insertCell(1);
+    var cell3 = row.insertCell(2);
+    cell1.innerHTML = '<input type="date" name="date'+j+'" placeholder="Date">';
+    cell2.innerHTML = '<input type="text" name="profession'+j+'" placeholder="Profession">';
+    cell3.innerHTML = '<textarea rows="5" cols="80" type="text" name="compte-rendu'+j+'" placeholder="Compte-rendu" oninput="AgrandirTailleTextarea(this);"></textarea>';
+    j++;
+}
+
 function AgrandirTailleTextarea(textarea) {
   /* On dit au textarea de se mettre à la taille de son contenu */
   textarea.style.height = 'auto'; 
