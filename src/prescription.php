@@ -173,7 +173,17 @@
         }
         ?>
 
-  
+      <h2>Plan d'administration : </h2>
+      <?php
+      $date2 = $_POST['date'];
+      
+
+      echo "du : ". $date2;
+      
+      $date2 = strtotime($jours. " day", strtotime($date2));
+      $newDate = date("Y-m-d", $date2);
+      $date2 = $newDate;
+      ?>
       </tbody>
     </table>
     <form method="POST">

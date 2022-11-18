@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : localhost:3306
--- Généré le : ven. 18 nov. 2022 à 13:13
+-- Généré le : ven. 18 nov. 2022 à 13:30
 -- Version du serveur :  5.7.24
 -- Version de PHP : 7.4.1
 
@@ -326,8 +326,8 @@ INSERT INTO `informationsmedicale` (`ipp`, `idScenario`, `medecin_traitant`, `ad
 --
 
 CREATE TABLE `intervenant` (
-  `ipp` int(11) NOT NULL,
-  `idScenario` int(11) NOT NULL,
+  `ipp` text NOT NULL,
+  `idScenario` text NOT NULL,
   `date` date NOT NULL,
   `professionnel` text NOT NULL,
   `compterendu` text NOT NULL
@@ -338,7 +338,7 @@ CREATE TABLE `intervenant` (
 --
 
 INSERT INTO `intervenant` (`ipp`, `idScenario`, `date`, `professionnel`, `compterendu`) VALUES
-(0, 0, '2022-11-10', 'zegdb', 'refdsb');
+('0', '0', '2022-11-10', 'zegdb', 'refdsb');
 
 -- --------------------------------------------------------
 
@@ -353,6 +353,20 @@ CREATE TABLE `jours_prescriptions` (
   `heure2` text NOT NULL,
   `heure3` text NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+--
+-- Déchargement des données de la table `jours_prescriptions`
+--
+
+INSERT INTO `jours_prescriptions` (`id`, `date`, `heure1`, `heure2`, `heure3`) VALUES
+(7, '2022-11-18', '', '', ''),
+(8, '2022-11-19', '', '', ''),
+(9, '2022-11-18', '', '', ''),
+(10, '2022-11-19', '', '', ''),
+(11, '2022-11-18', '', '', ''),
+(12, '2022-11-19', '', '', ''),
+(13, '2022-11-18', '', '', ''),
+(14, '2022-11-19', '', '', '');
 
 -- --------------------------------------------------------
 
@@ -732,7 +746,7 @@ ALTER TABLE `historiquesoins`
 -- AUTO_INCREMENT pour la table `jours_prescriptions`
 --
 ALTER TABLE `jours_prescriptions`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
 
 --
 -- AUTO_INCREMENT pour la table `mail`
@@ -750,7 +764,7 @@ ALTER TABLE `mailtemp`
 -- AUTO_INCREMENT pour la table `prescription`
 --
 ALTER TABLE `prescription`
-  MODIFY `idMedicament` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+  MODIFY `idMedicament` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
 -- AUTO_INCREMENT pour la table `questions`
