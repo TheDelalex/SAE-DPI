@@ -5,10 +5,12 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href="tab_prescription.css">
 </head>
 <body>
 
 <?php 
+    include('BanniereDPI.html'); 
     require('connexion_DB.php');
     require('functions.php');
 
@@ -26,9 +28,26 @@
     $valeurs= $db->prepare("SELECT valeur1 FROM valeur_medicament");
     $valeurs->execute();
     $v= $valeurs->fetchAll();
+
+    $nb_jours = 0;
+    foreach($heures as $heure):
+      $nb_jours += 1;
+    endforeach;
 ?>
 
 <table width="100%" class="table" id="_addFiveTable">
+    <thead>
+      <tr>
+        <td></td>
+        <?php  
+        $j=0;
+        foreach($heures as $he): ?>
+            <td colspan="3"><?php echo $heures[$j][1]; ?></td>
+        <?php
+        $j+=1;
+        endforeach; ?>
+      </tr>
+    </thead>
     <thead>
       <tr>
         <th>Médicaments</th>
@@ -49,24 +68,26 @@
 
     <tbody>
       <?php 
-    
-      foreach ($prescriptions as $p): ?> 
+      $i=0;
+
+      foreach ($prescriptions as $p):
+
+      ?>
         <tr> 
           <td onclick="changeColor(this)">
         </td>    
           <?php
             foreach ($heures as $h):
-
              ?>
               <form method="POST">
-                <td onclick="changeColor(this)"><?php echo $v[0]; ?>
+                <td onclick="changeColor(this)"><?php echo $v[$i][0];?>
                 </td>
-                <td onclick="changeColor(this)"><?php echo $v; ?>
+                <td onclick="changeColor(this)"><?php echo $v[$i+1][0];?>
                 </td>
-                <td onclick="changeColor(this)"><?php echo $v; ?>
+                <td onclick="changeColor(this)"><?php echo $v[$i+2][0];?>
                 </td>
             <?php 
-
+            $i+=3;
           endforeach; ?>      
             </tr>
         <?php endforeach; 
@@ -85,6 +106,17 @@
     </table>
 
 
+    <form method="POST">
+        <input type="submit" name="retour" value="Retour">
+      </form> 
+
+      <?php
+        if(isset($_POST['retour'])){
+          header("Location: prescription.php");
+        }
+      ?>
+
+
     <script>
 
     //fonction qui permet de changer la couleur de la cellule du tableau quand on clique dessus (un 2ème clique permet de la remettre à la couleur initiale) 
@@ -97,6 +129,9 @@
         el.backgroundColor = '#ffffff';
       }
     }
+
+    sessionStorage.setItem("el","vert")
+
 
   </script>
 
