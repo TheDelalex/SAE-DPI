@@ -104,9 +104,7 @@ ini_set("display_errors", 1);
 
 <?php
 if(isset($_POST['valider'])){
-    echo("1");
     $idscenario=selectMaxIdscenar($db);
-    echo("id Scenario : ". $idscenario);
     //valeur pour insérer dans la table patient
     $ipp=$_POST['ipp'];
     $nom=$_POST['nom'];
@@ -152,6 +150,11 @@ if(isset($_POST['valider'])){
 
     //Insére les valeurs dans la table macricible d'entree
     insertDPI("macrocibleentree(ipp,idScenario,syntheseentree,hygienecorpo,habillage,toilette,locomotion,continence,repas)","(?,?,?,?,?,?,?,?,?)",array($ipp,$idscenario,$_POST['syntheseentree'],$_POST['hygienecorpo'],$_POST['habillage'],$_POST['toilette'],$_POST['locomotion'],$_POST['continence'],$_POST['repas']),$db);
+
+    //Ajout de l'ipp dans le scenario
+
+    $sql=$db->prepare("UPDATE simulation SET ipp=? WHERE idScenario=?");
+    $sql->execute(array($ipp,$idscenario));
 
     header("Location: observation_medicales.php");
     

@@ -114,6 +114,11 @@
 	} 
 
 	if(isset($_POST['creer'])) {
+		$mdp = $_POST['acces'];
+        $name=$_POST['name'];
+        $idC=$_SESSION['idUtil'];
+        $desc=$_POST['description'];
+		addScenario($name, $mdp, $etat, $desc, $idC, $db);
 		header("Location: creerSimu.php");
 	}
 

@@ -10,6 +10,8 @@ require('functions.php');
  * @author Theo Vesque
  * @author Anthony Williame <anthony.williame@uphf.fr>
  */
+error_reporting(E_ALL);
+ini_set("display_errors", 1);
 ?>
 
 <!DOCTYPE html>
@@ -43,19 +45,19 @@ require('functions.php');
             
             <tbody>
                 <tr>
-                    <td><input type="date" name="date" placeholder="Date"></td>
-                    <td><input type="text" name="initiales" placeholder="Initiales"></td>
-                    <td><input type="text" name="cibles" placeholder="Cibles"></td>
-                    <td><input type="text" name="donnees" placeholder="Données"></td>
-                    <td><input type="text" name="actions" placeholder="Actions"></td>
-                    <td><input type="text" name="resultats" placeholder="Resultats"></td>
+                    <td><input type="date" name="date0" placeholder="Date"></td>
+                    <td><input type="text" name="initiales0" placeholder="Initiales"></td>
+                    <td><input type="text" name="cibles0" placeholder="Cibles"></td>
+                    <td><input type="text" name="donnees0" placeholder="Données"></td>
+                    <td><input type="text" name="actions0" placeholder="Actions"></td>
+                    <td><input type="text" name="resultats0" placeholder="Resultats"></td>
                 </tr>
             </tbody>
         </table>
     </div>
     <div class="block_bouton">
         <input class="bouton" type="button" value="Ajouter une action" name="addAction" onclick="addLigneObserv()">
-        <input class="bouton" type="button" name="valider" value="Valider">
+        <input class="bouton" type="submit" name="valider" value="Valider">
     </div>
     </form>    
 
@@ -65,24 +67,18 @@ require('functions.php');
 if(isset($_POST['valider'])){
 $ipp=selectPatient($db);
 $idscenario=selectMaxIdscenar($db);
-insertDPI("observetrans(ipp,idScenario,observationmedic,`date`,initiales,cible,donnees,`action`,resultat)",("?,?,?,?,?,?,?,?,?,?"),
-    array($ipp,$idscenario,$_POST['observationeMedic'],$_POST['$date'],$_POST['initiales'],$_POST['cibles'],$_POST['donnees'],$_POST['action'],$_POST['resultat'],$db));
-echo("2");
 $ok = true;
  $j=0;
     while ($ok) {
-        echo("3");
-        $date=$_POST["date".$j];
-        $initiales=$_POST["initiales".$j];
-        $cibles=$_POST["cibles".$j];
-        $donnees=$_POST["donnees".$j];
-        $action=$_POST["action".$j];
-        $resultat=$_POST["resultat".$j];
-        echo("4");
-        if($date != NULL){
-            echo("5");
-            insertDPI("observetrans(ipp,idScenario,observationmedic,`date`,initiales,cible,donnees,`action`,resultat)",("?,?,?,?,?,?,?,?,?,?"),
-            array($ipp,$idscenario,$_POST['observationeMedic'],$date,$initiales,$cibles,$donnees,$action,$resultat,$db));
+        if(isset($_POST['date'.$j])){
+            $date=$_POST["date".$j];
+            $initiales=$_POST["initiales".$j];
+            $cibles=$_POST["cibles".$j];
+            $donnees=$_POST["donnees".$j];
+            $action=$_POST["action".$j];
+            $resultat=$_POST["resultat".$j];
+            insertDPI("observetrans(ipp,idScenario,observationmedic,`date`,initiales,cible,donnees,`action`,resultat)","(?,?,?,?,?,?,?,?,?)",
+            array($ipp,$idscenario,$_POST['observationeMedic'],$date,$initiales,$cibles,$donnees,$action,$resultat),$db);
                $j=$j+1;
             }
         else {
