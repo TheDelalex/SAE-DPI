@@ -69,25 +69,25 @@ ini_set("display_errors", 1);
         if ($name==null){
             $name="ScenarioSansNom";
         }
-        addScenario($name, $mdp, $etat, $desc, $idC, $db);
         $sql_requete=$db->prepare("SELECT max(idScenario) FROM simulation");
         $sql_requete->execute();
         $idscenario=$sql_requete->fetch()[0];
+        echo("1");
+        $sql=$db->prepare("UPDATE simulation SET nom=?,cle=?,etat=?,`description`=? WHERE idScenario=?");
+        $sql->execute(array($name,$mdp,$etat,$desc,$idscenario));
+        echo("2");
         $ok = true;
         $j=0;
         while ($ok) {
-            echo("1");
             $question=$_POST["question".$j];
-            echo("2");
             if($question != NULL){
-                echo("3");
                 addQuestions($question, $idscenario, $db);
-                echo("4");
                 $j=$j+1;
             }
             else {
                 $ok = false;
             }
+
         if (isset($_POST['addPatient'])){
             header("Location: selectionDPI.php");
         }
