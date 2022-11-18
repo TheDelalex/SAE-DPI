@@ -404,7 +404,7 @@ function resetIns($db){
     $resetI->execute();
 }
 
-function effacerUtilisateur($mail) {
+function effacerUtilisateur($mail,$db) {
     $deleteMail = $db->prepare("DELETE FROM checkUtilisateur WHERE mail = ?");
     $deleteMail->execute(array($mail));
     $message = "Votre inscription n'est pas légitime et a donc été refusé.";
@@ -419,10 +419,10 @@ function number($db) {
 }
 
 function showRadio ($db){
-    $donnees=$db->prepare("SELECT `chemin`, idImage FROM `imagerie` WHERE idPatient = ? ORDER BY chemin, idImage DESC");
+    $donnees=$db->prepare("SELECT `chemin`, idImage FROM `imagerie` WHERE idPatient = ? ORDER BY idImage  DESC");
     $donnees->execute(array(1));
     $donnees=$donnees->fetchAll();
     return $donnees;
 }
 
-?>
+
