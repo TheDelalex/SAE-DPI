@@ -90,7 +90,7 @@ $ok = true;
         }
         
     }
-//header("Location: observation_medicales.php");
+header("Location: observation_medicales.php");
 }
 ?>
 
