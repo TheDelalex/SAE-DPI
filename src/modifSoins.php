@@ -9,8 +9,7 @@
 <?php include('Banniere.html');
 require('functions.php');
 error_reporting(E_ALL);
-ini_set("display_errors", 1);
-echo $_SESSION['idSoins']; ?>
+ini_set("display_errors", 1); ?>
 
 <form method="POST">
 	<input type="text" placeholder="TA" name="TA" /><br>

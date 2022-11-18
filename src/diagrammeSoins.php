@@ -358,12 +358,12 @@ $_SESSION['dde'] = date("Y-m-d", strtotime("1 June 2019"));
 	</tr>
 	<tr>
 		<td></td>
-		<form method="POST">
-			<?php foreach($heures as $heure): ?>
+		<?php foreach($heures as $heure): ?>
+			<form method="POST">
+				<input type="hidden" name="id" value=<?php echo $heure['id']; ?> />
 				<td><input type="submit" name="modif" value="Modifier colonne" /></td>
-					<input type="hidden" name="id" value=<?php echo $heure['id']; ?> />
-			<?php endforeach; ?>
-		</form>
+			</form>
+		<?php endforeach; ?>
 	</tr>
 </table>
 
