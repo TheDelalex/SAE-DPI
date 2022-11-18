@@ -9,6 +9,9 @@
 </head>
 <body>
 
+</style>
+
+
 <?php 
     include('BanniereDPI.html'); 
     require('connexion_DB.php');
@@ -124,10 +127,24 @@
 
     //fonction qui permet de changer la couleur de la cellule du tableau quand on clique dessus (un 2ème clique permet de la remettre à la couleur initiale) 
     function changeColor(elm){
-      var el = elm.style;
-      content = window.prompt("Input the Cell color");  
-      elm.style.backgroundColor = content;
-     
+      //var el = elm.style;
+      //content = window.prompt("Input the Cell color");  
+      //elm.style.backgroundColor = content;
+
+      const stylesheet = document.styleSheets[0];
+      console.log(stylesheet);
+      let elementRules;
+
+      // looping through all its rules and getting your rule
+      for(let i = 0; i < stylesheet.cssRules.length; i++) {
+        if(stylesheet.cssRules[i].selectorText === '.element') {
+          elementRules = stylesheet.cssRules[i];
+        }
+      }
+
+      // modifying the rule in the stylesheet
+      elementRules.style.setProperty('backgroundColor', 'blue');
+          
     }
   </script>
 
