@@ -179,10 +179,12 @@
       
 
       echo "du : ". $date2;
-      
-      $date2 = strtotime($jours. " day", strtotime($date2));
+      $jours-=1;
+      $date2 = strtotime($jours. " days", strtotime($date2));
       $newDate = date("Y-m-d", $date2);
       $date2 = $newDate;
+
+      echo " au : " . $date2;
       ?>
       </tbody>
     </table>
