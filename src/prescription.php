@@ -9,8 +9,11 @@
     <link rel="stylesheet" href="prescription.css">
 <body>
 <?php 
+    include('BanniereDPI.html'); 
     require('connexion_DB.php');
     require('functions.php');
+
+
 
     //récupère les lignes de la table prescription (nombre de lignes du tableau)
     $prescription= $db->prepare("SELECT * FROM prescription");
@@ -21,6 +24,12 @@
     $horaires= $db->prepare("SELECT * FROM jours_prescriptions");
     $horaires->execute();
     $heures= $horaires->fetchAll();
+
+    
+    $nb_jours = 0;
+    foreach($heures as $heure):
+      $nb_jours += 1;
+    endforeach;
 
 ?>
     <form method="POST">
@@ -53,7 +62,6 @@
         
   
           $h1 = $_POST['heure1'];
-          
           $h2 = $_POST['heure2'];
           $h3 = $_POST['heure3'];
 
@@ -72,12 +80,24 @@
           $i+=1;
         }    
   }
-    
+  
     ?>
 
     
     
-    <table width="100%" class="table" id="_addFiveTable">
+    <table width="100%" class="table">
+    <thead>
+      <tr>
+        <td></td>
+        <?php  
+        $j=0;
+        foreach($heures as $he): ?>
+            <td colspan="3"><?php echo $heures[$j][1]; ?></td>
+        <?php
+        $j+=1;
+        endforeach; ?>
+      </tr>
+    </thead>
     <thead>
       <tr>
         <th>Médicaments</th>
@@ -101,13 +121,13 @@
       
       foreach ($prescriptions as $p): ?> 
         <tr> 
-          <td onclick="changeColor(this)"><input type="text" name="medicament"></td>    
+          <form method="POST">
+              <td><input type="text" name="medicament[]"></td>    
           <?php
             
             foreach ($heures as $h):
 
              ?>
-              <form method="POST">
                 <td>
                   <input type="text" name="test[]">
                 </td>
@@ -132,15 +152,25 @@
 
 
           <input type="submit" name="add" value="Valider les informations du tableau">
-        </form>
           
-
+        </form>
         <?php 
         
+          if(isset($_POST['add'])){
           foreach($_POST['test'] as $t) {
             echo $t;
-            insertDPI("valeur_medicament(id, valeur1)","(?,?)",array($null, $t), $db);
+            insertDPI("valeur_medicament(id, valeur1)","(?,?)",array(null, $t), $db);
           }
+
+          $p = 0;
+          foreach($_POST['medicament'] as $m) {
+            echo $m;
+            echo $prescriptions[$p][0];
+            $update_medicament = $db->prepare("UPDATE prescription SET medicament = ? WHERE idMedicament = ?");
+            $update_medicament->execute(array($m, $prescriptions[$p][0]));
+            $p+=1;
+          }
+        }
         ?>
 
   
@@ -148,7 +178,7 @@
     </table>
     <form method="POST">
       <input type="submit" name="ajout" value="Ajouter prescriptions">
-      <input type="submit" name="supprimer" value="Réinitialiser la page">
+      <input type="submit" name="supprimer" value="Réinitialiser la page" onclick="confirmerReinitialisation()">
     </form>
 
     <?php
@@ -184,6 +214,16 @@
         }
       ?>
 
+
+        <script>
+          function confirmerReinitialisation()
+          {
+            if(confirm("Souhaitez vous réinitialiser le tableau ?"))
+            {
+              formulaire.submit();
+            }
+          }
+        </script>
 
 </body>
 </html>

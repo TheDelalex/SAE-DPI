@@ -356,7 +356,15 @@ $_SESSION['dde'] = date("Y-m-d", strtotime("1 June 2019"));
 			<th><?php echo $heure['Initiales']; ?></th>
 		<?php endforeach; ?>
 	</tr>
-
+	<tr>
+		<td></td>
+		<form method="POST">
+			<?php foreach($heures as $heure): ?>
+				<td><input type="submit" name="modif" value="Modifier colonne" /></td>
+					<input type="hidden" name="id" value=<?php echo $heure['id']; ?> />
+			<?php endforeach; ?>
+		</form>
+	</tr>
 </table>
 
 <form method="POST">
@@ -370,7 +378,13 @@ if(isset($_POST['addHisto'])) {
 
 if(isset($_POST['addCol'])) {
 	$_SESSION['heure'] = "08:00";
+	$_SESSION['i'] = 1;
 	header('Location: addCol.php');
+}
+
+if(isset($_POST['modif'])) {
+	$_SESSION['idSoins'] = $_POST['id'];
+	header("Location: modifSoins.php");
 }
 ?>
 

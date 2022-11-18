@@ -20,11 +20,13 @@ ini_set("display_errors", 1);
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="observations_trans.css">
     <title>Observations</title>
     <script src="functions.js"></script>
     <link rel="stylesheet" href="observations_trans.css">
 </head>
 <body>
+<<<<<<< Updated upstream
     <?php include("BanniereDPI.html");?>
     <form method="POST">
     <div class="observation block">
@@ -59,9 +61,42 @@ ini_set("display_errors", 1);
         <input class="bouton" type="button" value="Ajouter une action" name="addAction" onclick="addLigneObserv()">
         <input class="bouton" type="submit" name="valider" value="Valider">
     </div>
+=======
+    <?php include("BanniereDPI.html")?>
+    <form method="POST">
+        <table id="main_table">
+            <thead>
+                <tr>
+                    <td>Date</td>
+                    <td>Heure</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><input type="date" name="date_observation" value="date_1"></td>
+                    <td><input type="time" name="heure_observation" value="time_1"></td>
+                </tr>
+            </tbody>
+        </table>
+        <input class="bouton" type="button" value="Ajouter une action" name="addAction" onclick="addLigneObserv()">
+        <input class="bouton" type="submit" name="valider" value="Valider">
+>>>>>>> Stashed changes
     </form>    
 
 </body>
+
+<script>
+    j = 1;
+    function addLigneObserv(){
+        j++;
+        var table = document.getElementById("main_table");
+        var row = table.insertRow(-1);
+        var cell1 = row.insertCell(0);
+        var cell2 = row.insertCell(1);
+        cell1.innerHTML = '<input type="date" name="date_observation" value="date_'+j+'">';
+        cell2.innerHTML = '<input type="time" name="heure_observation" value="time_'+j+'">';
+    }
+</script>
 
 <?php
 if(isset($_POST['valider'])){
