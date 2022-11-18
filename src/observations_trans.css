@@ -1,4 +1,5 @@
 .bouton {
+<<<<<<< Updated upstream
     background-color: #24303d;
     color: white;
     font-size: 16px;
@@ -6,6 +7,13 @@
     margin-right: auto;
     margin-top: 5px;
     margin-bottom: 5px;
+=======
+    
+    background-color: #24303d;
+    color: white;
+    font-size: 16px;
+    margin: auto
+>>>>>>> Stashed changes
 }
 
 .bouton:hover {
@@ -16,6 +24,7 @@
     border: 1.5px solid #abbdff;
 }
 
+<<<<<<< Updated upstream
 .block {
     border: 5px solid black;
     text-align: center;
@@ -51,4 +60,8 @@ textarea {
 
 .observation {
     background-color: #cccccc;
+=======
+table {
+    background-color: red;
+>>>>>>> Stashed changes
 }
