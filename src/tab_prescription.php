@@ -125,12 +125,9 @@
     //fonction qui permet de changer la couleur de la cellule du tableau quand on clique dessus (un 2ème clique permet de la remettre à la couleur initiale) 
     function changeColor(elm){
       var el = elm.style;
-      if(el.backgroundColor == '' || el.backgroundColor == '#ffffff')
-      {
-        el.backgroundColor = '#ff0000';
-      }else{
-        el.backgroundColor = '#ffffff';
-      }
+      content = window.prompt("Input the Cell color");  
+      elm.style.backgroundColor = content;
+     
     }
   </script>
 
