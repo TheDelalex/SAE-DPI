@@ -78,7 +78,8 @@
           $insert = $db->prepare("INSERT INTO jours_prescriptions(`date`, heure1, heure2, heure3) VALUES(?, ?, ?, ?)");
           $insert->execute(array($date, $h1, $h2, $h3));
           $i+=1;
-        }    
+        }
+        header("Location: prescription.php");    
   }
   
     ?>
@@ -170,10 +171,23 @@
             $update_medicament->execute(array($m, $prescriptions[$p][0]));
             $p+=1;
           }
+          header("Location: prescription.php");    
         }
         ?>
 
-  
+      <h2>Plan d'administration : </h2>
+      <?php
+      $date2 = $_POST['date'];
+      
+
+      echo "du : ". $date2;
+      $jours-=1;
+      $date2 = strtotime($jours. " days", strtotime($date2));
+      $newDate = date("Y-m-d", $date2);
+      $date2 = $newDate;
+
+      echo " au : " . $date2;
+      ?>
       </tbody>
     </table>
     <form method="POST">
@@ -201,6 +215,7 @@
         //supprime la table jours_prescriptions
         $delete_joursPrescriptions = $db->prepare("DELETE FROM jours_prescriptions");
         $delete_joursPrescriptions->execute();
+        header("Location: prescription.php");    
       }
     ?>
 
