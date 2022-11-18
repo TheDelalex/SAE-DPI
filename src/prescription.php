@@ -185,7 +185,7 @@
     //permet d'ajouter une ligne au tableau
       if(isset($_POST['ajout'])){
           //insert une ligne vide dans la table prescription
-          insertDPI("prescription(idMedicament, ipp, medicament, valeur1, valeur2, valeur3, plan_administration, voie_administration)","(?,?,?,?,?,?,?,?)",array($null, $ipp, null, null, null, null, null, null),$db);
+          insertDPI("prescription(idMedicament, ipp, medicament)","(?,?,?)",array($null, $ipp, null),$db);
         }
 
       if(isset($_POST['supprimer'])){

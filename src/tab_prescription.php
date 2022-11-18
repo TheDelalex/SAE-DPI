@@ -69,12 +69,13 @@
     <tbody>
       <?php 
       $i=0;
-
+      $a = 0;
       foreach ($prescriptions as $p):
 
       ?>
         <tr> 
           <td onclick="changeColor(this)">
+          <?php echo $prescriptions[$a][2]; ?>
         </td>    
           <?php
             foreach ($heures as $h):
@@ -88,7 +89,9 @@
                 </td>
             <?php 
             $i+=3;
-          endforeach; ?>      
+          endforeach;             
+          $a+=1;
+          ?>      
             </tr>
         <?php endforeach; 
         
@@ -129,10 +132,6 @@
         el.backgroundColor = '#ffffff';
       }
     }
-
-    sessionStorage.setItem("el","vert")
-
-
   </script>
 
     
