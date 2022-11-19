@@ -27,7 +27,7 @@
         <?php $donnees = showRadio($db); ?>
         let donnees = <?php echo json_encode($donnees) ?>;
         for (let i = 0; i < donnees.length; i++) {
-            document.write('<img src="' + donnees[i][0] + '" alt="img_not_found" />');
+            document.write('<img src="' + donnees[i][0] + '" alt="img_not_found"/>');
             document.write('<button onclick="deleteImg(' + i + ')" >supprimer</button>');
         }
 
