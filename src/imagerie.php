@@ -24,7 +24,7 @@
 
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <script>
-        <?php $donnees = showRadio($db); ?>
+        <?php $donnees = showImagerie($db); ?>
         let donnees = <?php echo json_encode($donnees) ?>;
         for (let i = 0; i < donnees.length; i++) {
             document.write('<img src="' + donnees[i][0] + '" alt="img_not_found"/>');
@@ -48,14 +48,17 @@
     </script>
 
     <?php
-
     if (isset($_POST['submit'])) {
         if (is_uploaded_file($_FILES['fichier']['tmp_name'])) {
             $fichier = $_FILES['fichier']['tmp_name'];
             $nom = basename($_FILES['fichier']['name']);
-            $nomDestination = "Fichiers/" . $nom;
-            if (file_exists($nomDestination) == false) {
+            $nomDir = "Fichiers/1/Imagerie/";
+            $nomDestination = $nomDir.$nom;
+            if (!file_exists($nomDestination)) {
                 $idIma = $donnees[0][1] + 1;
+                if (!is_dir($nomDir)){
+                    mkdir($nomDir,0750,true);
+                }
                 $insert = $db->prepare("INSERT INTO imagerie(idPatient,idImage,`chemin`) VALUES (?,?,?)");
                 $insert->execute(array(1, $idIma, $nomDestination));
                 move_uploaded_file($fichier, $nomDestination);

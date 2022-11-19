@@ -418,8 +418,22 @@ function number($db) {
     return $selectMailsNonLus->rowCount();
 }
 
-function showRadio ($db){
+function showImagerie ($db){
     $donnees=$db->prepare("SELECT `chemin`, idImage FROM `imagerie` WHERE idPatient = ? ORDER BY idImage  DESC");
+    $donnees->execute(array(1));
+    $donnees=$donnees->fetchAll();
+    return $donnees;
+}
+
+function showBiologie ($db){
+    $donnees=$db->prepare("SELECT `chemin`, idImage FROM `biologie` WHERE idPatient = ? ORDER BY idImage  DESC");
+    $donnees->execute(array(1));
+    $donnees=$donnees->fetchAll();
+    return $donnees;
+}
+
+function showCourriers ($db){
+    $donnees=$db->prepare("SELECT `chemin`, idImage FROM `courriers` WHERE idPatient = ? ORDER BY idImage  DESC");
     $donnees->execute(array(1));
     $donnees=$donnees->fetchAll();
     return $donnees;
