@@ -1,14 +1,13 @@
 -- phpMyAdmin SQL Dump
--- version 4.9.5
+-- version 5.1.2
 -- https://www.phpmyadmin.net/
 --
--- Hôte : localhost:3306
--- Généré le : lun. 21 nov. 2022 à 09:00
--- Version du serveur :  5.7.24
--- Version de PHP : 7.4.1
+-- Host: localhost:3306
+-- Generation Time: Nov 21, 2022 at 09:07 AM
+-- Server version: 5.7.24
+-- PHP Version: 8.1.0
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
-SET AUTOCOMMIT = 0;
 START TRANSACTION;
 SET time_zone = "+00:00";
 
@@ -19,13 +18,25 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Base de données : `sae dpi`
+-- Database: `sae dpi`
 --
 
 -- --------------------------------------------------------
 
 --
--- Structure de la table `checkutilisateur`
+-- Table structure for table `biologie`
+--
+
+CREATE TABLE `biologie` (
+  `idPatient` int(11) NOT NULL,
+  `idImage` int(11) NOT NULL,
+  `chemin` text
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `checkutilisateur`
 --
 
 CREATE TABLE `checkutilisateur` (
@@ -40,7 +51,19 @@ CREATE TABLE `checkutilisateur` (
 -- --------------------------------------------------------
 
 --
--- Structure de la table `diagrammesoins`
+-- Table structure for table `courriers`
+--
+
+CREATE TABLE `courriers` (
+  `idPatient` int(11) NOT NULL,
+  `idImage` int(11) NOT NULL,
+  `chemin` text
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `diagrammesoins`
 --
 
 CREATE TABLE `diagrammesoins` (
@@ -97,7 +120,7 @@ CREATE TABLE `diagrammesoins` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
--- Déchargement des données de la table `diagrammesoins`
+-- Dumping data for table `diagrammesoins`
 --
 
 INSERT INTO `diagrammesoins` (`id`, `ipp`, `idScenario`, `date`, `heure`, `TA`, `Pls`, `ECG`, `SaO2`, `FR`, `O2`, `T_C`, `Glasgow`, `EVA`, `Algoplus`, `CatheterVeineuxPeriph`, `SurveillancePerfusion`, `Pansement`, `SondageUrinaire`, `SurveillanceGlycemique`, `BasDeContention`, `Autre`, `Selles`, `Gaz`, `Urines`, `ToiletteLavaboLit_P_C`, `Douche`, `Bain`, `RefectionLit_P_C`, `Change_P_C`, `SoinBouche`, `PreventionEscarre`, `ChangementPosition`, `Matelas`, `AJeun`, `SurveillanceHydratation`, `SurveillanceAlimentation`, `Regime`, `AideRepas`, `AideMarche`, `AideLever`, `AideCoucher`, `MiseAuFeuteuil`, `BarriereLit_P_T`, `BarriereLitConfort`, `SurveillanceContention`, `AccueilInformation`, `EntretienInfirmier`, `ToucherMassage`, `Initiales`) VALUES
@@ -110,7 +133,7 @@ INSERT INTO `diagrammesoins` (`id`, `ipp`, `idScenario`, `date`, `heure`, `TA`, 
 -- --------------------------------------------------------
 
 --
--- Structure de la table `donneesadministratives`
+-- Table structure for table `donneesadministratives`
 --
 
 CREATE TABLE `donneesadministratives` (
@@ -127,7 +150,7 @@ CREATE TABLE `donneesadministratives` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
--- Déchargement des données de la table `donneesadministratives`
+-- Dumping data for table `donneesadministratives`
 --
 
 INSERT INTO `donneesadministratives` (`ipp`, `idScenario`, `adresse`, `tel_perso`, `tel_pro`, `pap`, `pap_tel`, `pc`, `lien_p`, `formulaire_signe`) VALUES
@@ -155,7 +178,7 @@ INSERT INTO `donneesadministratives` (`ipp`, `idScenario`, `adresse`, `tel_perso
 -- --------------------------------------------------------
 
 --
--- Structure de la table `donneesmedicales`
+-- Table structure for table `donneesmedicales`
 --
 
 CREATE TABLE `donneesmedicales` (
@@ -169,7 +192,7 @@ CREATE TABLE `donneesmedicales` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
--- Déchargement des données de la table `donneesmedicales`
+-- Dumping data for table `donneesmedicales`
 --
 
 INSERT INTO `donneesmedicales` (`ipp`, `idScenario`, `allergies`, `antecedents`, `obstetricaux`, `medicaux`, `chirurgicaux`) VALUES
@@ -186,7 +209,7 @@ INSERT INTO `donneesmedicales` (`ipp`, `idScenario`, `allergies`, `antecedents`,
 -- --------------------------------------------------------
 
 --
--- Structure de la table `donneesphysiquespsychologiques`
+-- Table structure for table `donneesphysiquespsychologiques`
 --
 
 CREATE TABLE `donneesphysiquespsychologiques` (
@@ -196,7 +219,7 @@ CREATE TABLE `donneesphysiquespsychologiques` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
--- Déchargement des données de la table `donneesphysiquespsychologiques`
+-- Dumping data for table `donneesphysiquespsychologiques`
 --
 
 INSERT INTO `donneesphysiquespsychologiques` (`ipp`, `idScenario`, `infos`) VALUES
@@ -220,7 +243,7 @@ INSERT INTO `donneesphysiquespsychologiques` (`ipp`, `idScenario`, `infos`) VALU
 -- --------------------------------------------------------
 
 --
--- Structure de la table `donnees_sociales`
+-- Table structure for table `donnees_sociales`
 --
 
 CREATE TABLE `donnees_sociales` (
@@ -232,7 +255,7 @@ CREATE TABLE `donnees_sociales` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
--- Déchargement des données de la table `donnees_sociales`
+-- Dumping data for table `donnees_sociales`
 --
 
 INSERT INTO `donnees_sociales` (`ipp`, `idScenario`, `mesure_protection`, `suivi_assistant_sociale`, `mode_vie`) VALUES
@@ -256,7 +279,7 @@ INSERT INTO `donnees_sociales` (`ipp`, `idScenario`, `mesure_protection`, `suivi
 -- --------------------------------------------------------
 
 --
--- Structure de la table `historiquesoins`
+-- Table structure for table `historiquesoins`
 --
 
 CREATE TABLE `historiquesoins` (
@@ -267,7 +290,7 @@ CREATE TABLE `historiquesoins` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
--- Déchargement des données de la table `historiquesoins`
+-- Dumping data for table `historiquesoins`
 --
 
 INSERT INTO `historiquesoins` (`idSoin`, `soin`, `ipp`, `idScenario`) VALUES
@@ -277,18 +300,19 @@ INSERT INTO `historiquesoins` (`idSoin`, `soin`, `ipp`, `idScenario`) VALUES
 -- --------------------------------------------------------
 
 --
--- Structure de la table `images`
+-- Table structure for table `imagerie`
 --
 
-CREATE TABLE `images` (
-  `idimage` int(11) NOT NULL,
-  `chemibn` text
+CREATE TABLE `imagerie` (
+  `idPatient` int(11) NOT NULL,
+  `idImage` int(11) NOT NULL,
+  `chemin` text
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 -- --------------------------------------------------------
 
 --
--- Structure de la table `informationsmedicale`
+-- Table structure for table `informationsmedicale`
 --
 
 CREATE TABLE `informationsmedicale` (
@@ -301,7 +325,7 @@ CREATE TABLE `informationsmedicale` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
--- Déchargement des données de la table `informationsmedicale`
+-- Dumping data for table `informationsmedicale`
 --
 
 INSERT INTO `informationsmedicale` (`ipp`, `idScenario`, `medecin_traitant`, `adresse`, `medecin_spe`, `medecin_referent`) VALUES
@@ -322,7 +346,7 @@ INSERT INTO `informationsmedicale` (`ipp`, `idScenario`, `medecin_traitant`, `ad
 -- --------------------------------------------------------
 
 --
--- Structure de la table `intervenant`
+-- Table structure for table `intervenant`
 --
 
 CREATE TABLE `intervenant` (
@@ -334,7 +358,7 @@ CREATE TABLE `intervenant` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
--- Déchargement des données de la table `intervenant`
+-- Dumping data for table `intervenant`
 --
 
 INSERT INTO `intervenant` (`ipp`, `idScenario`, `date`, `professionnel`, `compterendu`) VALUES
@@ -344,7 +368,7 @@ INSERT INTO `intervenant` (`ipp`, `idScenario`, `date`, `professionnel`, `compte
 -- --------------------------------------------------------
 
 --
--- Structure de la table `jours_prescriptions`
+-- Table structure for table `jours_prescriptions`
 --
 
 CREATE TABLE `jours_prescriptions` (
@@ -359,7 +383,7 @@ CREATE TABLE `jours_prescriptions` (
 -- --------------------------------------------------------
 
 --
--- Structure de la table `macrocible`
+-- Table structure for table `macrocible`
 --
 
 CREATE TABLE `macrocible` (
@@ -369,7 +393,7 @@ CREATE TABLE `macrocible` (
 -- --------------------------------------------------------
 
 --
--- Structure de la table `macrocibleentree`
+-- Table structure for table `macrocibleentree`
 --
 
 CREATE TABLE `macrocibleentree` (
@@ -385,7 +409,7 @@ CREATE TABLE `macrocibleentree` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
--- Déchargement des données de la table `macrocibleentree`
+-- Dumping data for table `macrocibleentree`
 --
 
 INSERT INTO `macrocibleentree` (`ipp`, `idScenario`, `syntheseentree`, `hygienecorpo`, `habillage`, `toilette`, `locomotion`, `continence`, `repas`) VALUES
@@ -395,7 +419,7 @@ INSERT INTO `macrocibleentree` (`ipp`, `idScenario`, `syntheseentree`, `hygienec
 -- --------------------------------------------------------
 
 --
--- Structure de la table `mail`
+-- Table structure for table `mail`
 --
 
 CREATE TABLE `mail` (
@@ -410,7 +434,7 @@ CREATE TABLE `mail` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
--- Déchargement des données de la table `mail`
+-- Dumping data for table `mail`
 --
 
 INSERT INTO `mail` (`idMail`, `objet`, `message`, `date`, `expediteur`, `destinataire`, `pj`, `lu`) VALUES
@@ -429,7 +453,7 @@ INSERT INTO `mail` (`idMail`, `objet`, `message`, `date`, `expediteur`, `destina
 -- --------------------------------------------------------
 
 --
--- Structure de la table `mailtemp`
+-- Table structure for table `mailtemp`
 --
 
 CREATE TABLE `mailtemp` (
@@ -440,7 +464,7 @@ CREATE TABLE `mailtemp` (
 -- --------------------------------------------------------
 
 --
--- Structure de la table `observetrans`
+-- Table structure for table `observetrans`
 --
 
 CREATE TABLE `observetrans` (
@@ -456,7 +480,7 @@ CREATE TABLE `observetrans` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
--- Déchargement des données de la table `observetrans`
+-- Dumping data for table `observetrans`
 --
 
 INSERT INTO `observetrans` (`ipp`, `idScenario`, `observationmedic`, `date`, `initiales`, `cible`, `donnees`, `action`, `resultat`) VALUES
@@ -466,7 +490,7 @@ INSERT INTO `observetrans` (`ipp`, `idScenario`, `observationmedic`, `date`, `in
 -- --------------------------------------------------------
 
 --
--- Structure de la table `patient`
+-- Table structure for table `patient`
 --
 
 CREATE TABLE `patient` (
@@ -485,7 +509,7 @@ CREATE TABLE `patient` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
--- Déchargement des données de la table `patient`
+-- Dumping data for table `patient`
 --
 
 INSERT INTO `patient` (`ipp`, `idScenario`, `nom`, `prenom`, `ddn`, `poids`, `age`, `taille`, `iep`, `dde`, `dds`, `lieuHP`) VALUES
@@ -494,7 +518,7 @@ INSERT INTO `patient` (`ipp`, `idScenario`, `nom`, `prenom`, `ddn`, `poids`, `ag
 -- --------------------------------------------------------
 
 --
--- Structure de la table `prescription`
+-- Table structure for table `prescription`
 --
 
 CREATE TABLE `prescription` (
@@ -506,7 +530,7 @@ CREATE TABLE `prescription` (
 -- --------------------------------------------------------
 
 --
--- Structure de la table `questions`
+-- Table structure for table `questions`
 --
 
 CREATE TABLE `questions` (
@@ -516,7 +540,7 @@ CREATE TABLE `questions` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
--- Déchargement des données de la table `questions`
+-- Dumping data for table `questions`
 --
 
 INSERT INTO `questions` (`idQuestion`, `idScenario`, `Qscenario`) VALUES
@@ -527,7 +551,7 @@ INSERT INTO `questions` (`idQuestion`, `idScenario`, `Qscenario`) VALUES
 -- --------------------------------------------------------
 
 --
--- Structure de la table `simulation`
+-- Table structure for table `simulation`
 --
 
 CREATE TABLE `simulation` (
@@ -540,7 +564,7 @@ CREATE TABLE `simulation` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
--- Déchargement des données de la table `simulation`
+-- Dumping data for table `simulation`
 --
 
 INSERT INTO `simulation` (`idScenario`, `nom`, `cle`, `etat`, `description`, `idCreateur`) VALUES
@@ -553,7 +577,7 @@ INSERT INTO `simulation` (`idScenario`, `nom`, `cle`, `etat`, `description`, `id
 -- --------------------------------------------------------
 
 --
--- Structure de la table `traitementdomicile`
+-- Table structure for table `traitementdomicile`
 --
 
 CREATE TABLE `traitementdomicile` (
@@ -563,7 +587,7 @@ CREATE TABLE `traitementdomicile` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
--- Déchargement des données de la table `traitementdomicile`
+-- Dumping data for table `traitementdomicile`
 --
 
 INSERT INTO `traitementdomicile` (`traitement`, `ipp`, `idScenario`) VALUES
@@ -577,7 +601,7 @@ INSERT INTO `traitementdomicile` (`traitement`, `ipp`, `idScenario`) VALUES
 -- --------------------------------------------------------
 
 --
--- Structure de la table `utilisateur`
+-- Table structure for table `utilisateur`
 --
 
 CREATE TABLE `utilisateur` (
@@ -590,7 +614,7 @@ CREATE TABLE `utilisateur` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
--- Déchargement des données de la table `utilisateur`
+-- Dumping data for table `utilisateur`
 --
 
 INSERT INTO `utilisateur` (`idUtil`, `prenom`, `nom`, `role`, `mail`, `mdp`) VALUES
@@ -607,7 +631,7 @@ INSERT INTO `utilisateur` (`idUtil`, `prenom`, `nom`, `role`, `mail`, `mdp`) VAL
 -- --------------------------------------------------------
 
 --
--- Structure de la table `valeur_medicament`
+-- Table structure for table `valeur_medicament`
 --
 
 CREATE TABLE `valeur_medicament` (
@@ -617,149 +641,167 @@ CREATE TABLE `valeur_medicament` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
--- Index pour les tables déchargées
+-- Indexes for dumped tables
 --
 
 --
--- Index pour la table `checkutilisateur`
+-- Indexes for table `biologie`
+--
+ALTER TABLE `biologie`
+  ADD PRIMARY KEY (`idPatient`,`idImage`);
+
+--
+-- Indexes for table `checkutilisateur`
 --
 ALTER TABLE `checkutilisateur`
   ADD PRIMARY KEY (`id`);
 
 --
--- Index pour la table `diagrammesoins`
+-- Indexes for table `courriers`
+--
+ALTER TABLE `courriers`
+  ADD PRIMARY KEY (`idPatient`,`idImage`);
+
+--
+-- Indexes for table `diagrammesoins`
 --
 ALTER TABLE `diagrammesoins`
   ADD PRIMARY KEY (`id`);
 
 --
--- Index pour la table `historiquesoins`
+-- Indexes for table `historiquesoins`
 --
 ALTER TABLE `historiquesoins`
   ADD PRIMARY KEY (`idSoin`);
 
 --
--- Index pour la table `jours_prescriptions`
+-- Indexes for table `imagerie`
+--
+ALTER TABLE `imagerie`
+  ADD PRIMARY KEY (`idPatient`,`idImage`);
+
+--
+-- Indexes for table `jours_prescriptions`
 --
 ALTER TABLE `jours_prescriptions`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `date` (`id`);
 
 --
--- Index pour la table `mail`
+-- Indexes for table `mail`
 --
 ALTER TABLE `mail`
   ADD PRIMARY KEY (`idMail`);
 
 --
--- Index pour la table `mailtemp`
+-- Indexes for table `mailtemp`
 --
 ALTER TABLE `mailtemp`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `id` (`id`);
 
 --
--- Index pour la table `patient`
+-- Indexes for table `patient`
 --
 ALTER TABLE `patient`
   ADD PRIMARY KEY (`ipp`(50));
 
 --
--- Index pour la table `prescription`
+-- Indexes for table `prescription`
 --
 ALTER TABLE `prescription`
   ADD PRIMARY KEY (`idMedicament`);
 
 --
--- Index pour la table `questions`
+-- Indexes for table `questions`
 --
 ALTER TABLE `questions`
   ADD PRIMARY KEY (`idQuestion`);
 
 --
--- Index pour la table `simulation`
+-- Indexes for table `simulation`
 --
 ALTER TABLE `simulation`
   ADD PRIMARY KEY (`idScenario`);
 
 --
--- Index pour la table `utilisateur`
+-- Indexes for table `utilisateur`
 --
 ALTER TABLE `utilisateur`
   ADD PRIMARY KEY (`idUtil`);
 
 --
--- Index pour la table `valeur_medicament`
+-- Indexes for table `valeur_medicament`
 --
 ALTER TABLE `valeur_medicament`
   ADD PRIMARY KEY (`id`);
 
 --
--- AUTO_INCREMENT pour les tables déchargées
+-- AUTO_INCREMENT for dumped tables
 --
 
 --
--- AUTO_INCREMENT pour la table `checkutilisateur`
+-- AUTO_INCREMENT for table `checkutilisateur`
 --
 ALTER TABLE `checkutilisateur`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT pour la table `diagrammesoins`
+-- AUTO_INCREMENT for table `diagrammesoins`
 --
 ALTER TABLE `diagrammesoins`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
--- AUTO_INCREMENT pour la table `historiquesoins`
+-- AUTO_INCREMENT for table `historiquesoins`
 --
 ALTER TABLE `historiquesoins`
   MODIFY `idSoin` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
--- AUTO_INCREMENT pour la table `jours_prescriptions`
+-- AUTO_INCREMENT for table `jours_prescriptions`
 --
 ALTER TABLE `jours_prescriptions`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=41;
 
 --
--- AUTO_INCREMENT pour la table `mail`
+-- AUTO_INCREMENT for table `mail`
 --
 ALTER TABLE `mail`
   MODIFY `idMail` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
 
 --
--- AUTO_INCREMENT pour la table `mailtemp`
+-- AUTO_INCREMENT for table `mailtemp`
 --
 ALTER TABLE `mailtemp`
   MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT pour la table `prescription`
+-- AUTO_INCREMENT for table `prescription`
 --
 ALTER TABLE `prescription`
   MODIFY `idMedicament` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
 
 --
--- AUTO_INCREMENT pour la table `questions`
+-- AUTO_INCREMENT for table `questions`
 --
 ALTER TABLE `questions`
   MODIFY `idQuestion` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
--- AUTO_INCREMENT pour la table `simulation`
+-- AUTO_INCREMENT for table `simulation`
 --
 ALTER TABLE `simulation`
   MODIFY `idScenario` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
--- AUTO_INCREMENT pour la table `utilisateur`
+-- AUTO_INCREMENT for table `utilisateur`
 --
 ALTER TABLE `utilisateur`
   MODIFY `idUtil` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
 
 --
--- AUTO_INCREMENT pour la table `valeur_medicament`
+-- AUTO_INCREMENT for table `valeur_medicament`
 --
 ALTER TABLE `valeur_medicament`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=97;
