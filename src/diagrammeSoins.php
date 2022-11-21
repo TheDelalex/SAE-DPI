@@ -35,11 +35,13 @@ $_SESSION['dde'] = date("Y-m-d", strtotime("1 June 2019"));
 			<td><?php echo $soin['soin']; ?></td>
 		</tr>
 	<?php endforeach; ?>
+	<?php if($_SESSION['visu'] == 'off'): ?>
 	<form method="POST">
 		<tr>
 			<td><input type="submit" name="addHisto" value="Ajouter un historique" /></td>
 		</tr>
 	</form>
+<?php endif; ?>
 </table>
 
 <table>
@@ -356,6 +358,7 @@ $_SESSION['dde'] = date("Y-m-d", strtotime("1 June 2019"));
 			<th><?php echo $heure['Initiales']; ?></th>
 		<?php endforeach; ?>
 	</tr>
+	<?php if($_SESSION['visu'] == 'off'): ?>
 	<tr>
 		<td></td>
 		<?php foreach($heures as $heure): ?>
@@ -365,11 +368,14 @@ $_SESSION['dde'] = date("Y-m-d", strtotime("1 June 2019"));
 			</form>
 		<?php endforeach; ?>
 	</tr>
+<?php endif; ?>
 </table>
 
+<?php if($_SESSION['visu']): ?>
 <form method="POST">
 	<input type="submit" name="addCol" value="Ajouter une date / colonne" />
 </form>
+<?php endif; ?>
 
 <?php 
 if(isset($_POST['addHisto'])) {
