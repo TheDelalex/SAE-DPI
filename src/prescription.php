@@ -70,8 +70,8 @@
           $h2 = $_POST['heure2'];
           $h3 = $_POST['heure3'];
 
-          $insert = $db->prepare("INSERT INTO jours_prescriptions(`date`, heure1, heure2, heure3) VALUES(?, ?, ?, ?)");
-          $insert->execute(array($date, $h1, $h2, $h3));
+          $insert = $db->prepare("INSERT INTO jours_prescriptions(`date`, ipp, heure1, heure2, heure3) VALUES(?, ?, ?, ?, ?)");
+          $insert->execute(array($date, $_SESSION['ipp'], $h1, $h2, $h3));
 
 
         $i = 1;
@@ -167,7 +167,7 @@
         
           if(isset($_POST['add'])){
             foreach($_POST['test'] as $t) {
-              insertDPI("valeur_medicament(id, valeur1)","(?,?)",array(null, $t), $db);
+              insertDPI("valeur_medicament(id, ipp, valeur1)","(?,?, .)",array(null, $_SESSION['ipp'], $t), $db);
           }
 
           
@@ -175,8 +175,8 @@
           $p = 0;
           foreach($_POST['medicament'] as $m) {
             echo $prescriptions[$p][0];
-            $update_medicament = $db->prepare("UPDATE prescription SET medicament = ? WHERE idMedicament = ?");
-            $update_medicament->execute(array($m, $prescriptions[$p][0]));
+            $update_medicament = $db->prepare("UPDATE prescription SET medicament = ? WHERE idMedicament = ? && ipp = ?");
+            $update_medicament->execute(array($m, $prescriptions[$p][0], $_SESSION['ipp']));
             $p+=1;
           }
           header("Location: prescription.php");    
@@ -211,7 +211,7 @@
     //permet d'ajouter une ligne au tableau
       if(isset($_POST['ajout'])){
           //insert une ligne vide dans la table prescription
-          insertDPI("prescription(idMedicament, ipp, medicament)","(?,?,?)",array($null, $ipp, null),$db);
+          insertDPI("prescription(idMedicament, ipp, medicament)","(?,?,?)",array($null, $_SESSION['ipp'], null),$db);
         }
 
       if(isset($_POST['supprimer'])){
@@ -247,14 +247,14 @@
             $v1=0;
             if(isset($_POST['update'])) {
               foreach($_POST['test'] as $t) {
-                $update_valeurs = $db->prepare("UPDATE valeur_medicament SET valeur1 = ? WHERE id = ?");
-                $update_valeurs->execute(array($t, $valeurs[$v][0]));
+                $update_valeurs = $db->prepare("UPDATE valeur_medicament SET valeur1 = ? WHERE id = ? && ipp = ?");
+                $update_valeurs->execute(array($t, $valeurs[$v][0], $_SESSION['ipp']));
                 $v+=1;
             }
 
               foreach($_POST['medicament'] as $m) {
-                  $update_medicament2 = $db->prepare("UPDATE prescription SET medicament = ? WHERE idMedicament = ?");
-                  $update_medicament2->execute(array($m, $prescriptions[$v1][0]));
+                  $update_medicament2 = $db->prepare("UPDATE prescription SET medicament = ? WHERE idMedicament = ? && ipp = ?");
+                  $update_medicament2->execute(array($m, $prescriptions[$v1][0], $_SESSION['ipp']));
                   $v1+=1;
               }
             header("Location: prescription.php");
