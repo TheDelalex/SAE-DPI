@@ -12,7 +12,8 @@
     include('BanniereDPI.html'); 
     require('connexion_DB.php');
     require('functions.php');
-
+    error_reporting(E_ALL);
+    ini_set("display_errors", 1);
 
 
     //récupère les lignes de la table prescription (nombre de lignes du tableau)
@@ -24,6 +25,10 @@
     $horaires= $db->prepare("SELECT * FROM jours_prescriptions");
     $horaires->execute();
     $heures= $horaires->fetchAll();
+
+    $valeur = $db->prepare("SELECT * FROM valeur_medicament");
+    $valeur->execute();
+    $valeurs = $valeur->fetchAll();
 
     
     $nb_jours = 0;
@@ -153,19 +158,22 @@
 
 
           <input type="submit" name="add" value="Valider les informations du tableau">
-          
+          <input type="submit" name="update" value="Mettre à jour les informations du tableau">
         </form>
+
+          
+
         <?php 
         
           if(isset($_POST['add'])){
-          foreach($_POST['test'] as $t) {
-            echo $t;
-            insertDPI("valeur_medicament(id, valeur1)","(?,?)",array(null, $t), $db);
+            foreach($_POST['test'] as $t) {
+              insertDPI("valeur_medicament(id, valeur1)","(?,?)",array(null, $t), $db);
           }
+
+          
 
           $p = 0;
           foreach($_POST['medicament'] as $m) {
-            echo $m;
             echo $prescriptions[$p][0];
             $update_medicament = $db->prepare("UPDATE prescription SET medicament = ? WHERE idMedicament = ?");
             $update_medicament->execute(array($m, $prescriptions[$p][0]));
@@ -173,6 +181,8 @@
           }
           header("Location: prescription.php");    
         }
+
+        
         ?>
 
       <h2>Plan d'administration : </h2>
@@ -196,6 +206,8 @@
     </form>
 
     <?php
+
+    
     //permet d'ajouter une ligne au tableau
       if(isset($_POST['ajout'])){
           //insert une ligne vide dans la table prescription
@@ -217,6 +229,7 @@
         $delete_joursPrescriptions->execute();
         header("Location: prescription.php");    
       }
+      
     ?>
 
       <form method="POST">
@@ -228,6 +241,25 @@
           header("Location: tab_prescription.php");
         }
       ?>
+
+<?php 
+            $v=0;
+            $v1=0;
+            if(isset($_POST['update'])) {
+              foreach($_POST['test'] as $t) {
+                $update_valeurs = $db->prepare("UPDATE valeur_medicament SET valeur1 = ? WHERE id = ?");
+                $update_valeurs->execute(array($t, $valeurs[$v][0]));
+                $v+=1;
+            }
+
+              foreach($_POST['medicament'] as $m) {
+                  $update_medicament2 = $db->prepare("UPDATE prescription SET medicament = ? WHERE idMedicament = ?");
+                  $update_medicament2->execute(array($m, $prescriptions[$v1][0]));
+                  $v1+=1;
+              }
+            header("Location: prescription.php");
+          }
+        ?>
 
 
         <script>
