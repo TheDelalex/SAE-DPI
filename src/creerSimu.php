@@ -72,10 +72,8 @@ ini_set("display_errors", 1);
         $sql_requete=$db->prepare("SELECT max(idScenario) FROM simulation");
         $sql_requete->execute();
         $idscenario=$sql_requete->fetch()[0];
-        echo("1");
         $sql=$db->prepare("UPDATE simulation SET nom=?,cle=?,etat=?,`description`=? WHERE idScenario=?");
         $sql->execute(array($name,$mdp,$etat,$desc,$idscenario));
-        echo("2");
         $ok = true;
         $j=0;
         while ($ok) {
@@ -89,6 +87,7 @@ ini_set("display_errors", 1);
             }
 
         if (isset($_POST['addPatient'])){
+            $_SESSION['idScenario'] = $idscenario;
             header("Location: selectionDPI.php");
         }
         else{

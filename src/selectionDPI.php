@@ -24,6 +24,7 @@ require("functions.php");
 $sql=$db->prepare("SELECT * from patient");
 $sql->execute();
 $patient=$sql->fetchAll();
+$_SESSION['visu'] = "off";
 ?>
 <form method="POST">
     <input type="submit" value="Créer un DPI" name="creerDPI">
@@ -41,7 +42,8 @@ $patient=$sql->fetchAll();
             <td><?php echo $patients['prenom'] ?></td>
             <td><?php echo $patients['dateNaissance'] ?></td>
             <td><?php echo $patients['ipp'] ?></td>
-            <form class="button">
+            <form method="POST" class="button">
+                <input type="hidden" name="id" value=<?php echo $patients['ipp']; ?> />
                 <td><input type="submit" value="Visualiser DPI" name="visuDPI"></td>
                 <td><input type="submit" value="Ajouter un DPI" name="addDPI"></td>
                 <td><input type="submit" value="modifier un DPI" name="modifDPI"></td>
@@ -58,9 +60,9 @@ if(isset($_POST['creerDPI'])){
 }
 if(isset($_POST['visuDPI'])){
     $_SESSION['visu']="on";
+    $_SESSION['ipp'] = $_POST['id'];
 }
 else{
-    $_SESSION['visu']="off";
 }
 ?>
 </body>
