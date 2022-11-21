@@ -1,0 +1,19 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto&display=swap");
+
+.div1 {
+    display: flex;
+}
+.div1 p {
+    margin-top: -10px;
+    margin-right: 70px;
+}
+
+.div2 {
+    display: flex;
+}
+
+.div2 p {
+    margin-top: -2px;
+    margin-right: 70px;
+}
+
