@@ -42,6 +42,7 @@ $patient=$sql->fetchAll();
             <td><?php echo $patients['dateNaissance'] ?></td>
             <td><?php echo $patients['ipp'] ?></td>
             <form class="button">
+                <td><input type="submit" value="Visualiser DPI" name="visuDPI"></td>
                 <td><input type="submit" value="Ajouter un DPI" name="addDPI"></td>
                 <td><input type="submit" value="modifier un DPI" name="modifDPI"></td>
             </form>
@@ -54,6 +55,12 @@ $patient=$sql->fetchAll();
 
 if(isset($_POST['creerDPI'])){
     header("Location: macrocible.php");
+}
+if(isset($_POST['visuDPI'])){
+    $_SESSION['visu']="on";
+}
+else{
+    $_SESSION['visu']="off";
 }
 ?>
 </body>
