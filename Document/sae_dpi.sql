@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : localhost:3306
--- Généré le : ven. 18 nov. 2022 à 13:30
+-- Généré le : lun. 21 nov. 2022 à 09:00
 -- Version du serveur :  5.7.24
 -- Version de PHP : 7.4.1
 
@@ -338,7 +338,8 @@ CREATE TABLE `intervenant` (
 --
 
 INSERT INTO `intervenant` (`ipp`, `idScenario`, `date`, `professionnel`, `compterendu`) VALUES
-('0', '0', '2022-11-10', 'zegdb', 'refdsb');
+('0', '0', '2022-11-10', 'zegdb', 'refdsb'),
+('p', '10', '2022-11-18', 'A', 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaa');
 
 -- --------------------------------------------------------
 
@@ -348,25 +349,12 @@ INSERT INTO `intervenant` (`ipp`, `idScenario`, `date`, `professionnel`, `compte
 
 CREATE TABLE `jours_prescriptions` (
   `id` int(11) NOT NULL,
+  `ipp` text NOT NULL,
   `date` date NOT NULL,
   `heure1` text NOT NULL,
   `heure2` text NOT NULL,
   `heure3` text NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-
---
--- Déchargement des données de la table `jours_prescriptions`
---
-
-INSERT INTO `jours_prescriptions` (`id`, `date`, `heure1`, `heure2`, `heure3`) VALUES
-(7, '2022-11-18', '', '', ''),
-(8, '2022-11-19', '', '', ''),
-(9, '2022-11-18', '', '', ''),
-(10, '2022-11-19', '', '', ''),
-(11, '2022-11-18', '', '', ''),
-(12, '2022-11-19', '', '', ''),
-(13, '2022-11-18', '', '', ''),
-(14, '2022-11-19', '', '', '');
 
 -- --------------------------------------------------------
 
@@ -501,28 +489,7 @@ CREATE TABLE `patient` (
 --
 
 INSERT INTO `patient` (`ipp`, `idScenario`, `nom`, `prenom`, `ddn`, `poids`, `age`, `taille`, `iep`, `dde`, `dds`, `lieuHP`) VALUES
-('1515151', 0, 'o\'zugh', 'rzeiuog', '2000-04-03', '50', '18', '150', '2132.1.21', '2015-01-01', '2018-03-04', 'Fourmies'),
-('151', 0, 'zegb', 'zrgfb', '2022-01-01', '10', '10', '10', '512.2', '2019-01-01', '2018-01-01', 'Fourmies'),
-('151', 0, 'zegb', 'zrgfb', '2022-01-01', '10', '10', '10', '512.2', '2019-01-01', '2018-01-01', 'Fourmies'),
-('100000', 0, 'z', 'z', '2016-01-05', '150', '150', '150', '1100000', '2022-11-07', '2022-11-14', 'z'),
-('12000000', 0, 'idk', 'idk', '2016-01-07', '20', '15', '160', '13000000', '2022-11-01', '2022-11-03', 'idk'),
-('1', 1, '1', '1', '2022-11-15', '1', '1', '1', '1', '2022-11-16', '2022-11-16', '1'),
-('1', 1, '1', '1', '2022-11-15', '1', '1', '1', '1', '2022-11-16', '2022-11-16', '1'),
-('h', 10, 'h', 'h', '2022-11-03', 'h', 'h', 'h', 'h', '2022-11-01', '2022-11-10', 'h'),
-('h', 10, 'h', 'h', '2022-11-03', 'h', 'h', 'h', 'h', '2022-11-01', '2022-11-10', 'h'),
-('h', 10, 'h', 'h', '2022-11-03', 'h', 'h', 'h', 'h', '2022-11-01', '2022-11-10', 'h'),
-('h', 10, 'h', 'h', '2022-11-03', 'h', 'h', 'h', 'h', '2022-11-01', '2022-11-10', 'h'),
-('h', 10, 'h', 'h', '2022-11-03', 'h', 'h', 'h', 'h', '2022-11-01', '2022-11-10', 'h'),
-('h', 10, 'h', 'h', '2022-11-03', 'h', 'h', 'h', 'h', '2022-11-01', '2022-11-10', 'h'),
-('h', 10, 'h', 'h', '2022-11-03', 'h', 'h', 'h', 'h', '2022-11-01', '2022-11-10', 'h'),
-('h', 10, 'h', 'h', '2022-11-03', 'h', 'h', 'h', 'h', '2022-11-01', '2022-11-10', 'h'),
-('h', 10, 'h', 'h', '2022-11-03', 'h', 'h', 'h', 'h', '2022-11-01', '2022-11-10', 'h'),
-('h', 10, 'h', 'h', '2022-11-03', 'h', 'h', 'h', 'h', '2022-11-01', '2022-11-10', 'h'),
-('h', 10, 'h', 'h', '2022-11-03', 'h', 'h', 'h', 'h', '2022-11-01', '2022-11-10', 'h'),
-('h', 10, 'h', 'h', '2022-11-03', 'h', 'h', 'h', 'h', '2022-11-01', '2022-11-10', 'h'),
-('h', 10, 'h', 'h', '2022-11-03', 'h', 'h', 'h', 'h', '2022-11-01', '2022-11-10', 'h'),
-('h', 10, 'h', 'h', '2022-11-03', 'h', 'h', 'h', 'h', '2022-11-01', '2022-11-10', 'h'),
-('p', 10, 'p', 'p', '2022-11-01', 'p', 'p', 'p', 'p', '2022-11-17', '2022-11-01', 'p');
+('1', 0, 'nom...', 'prenom...', NULL, '50', '30', '1m75', '...', NULL, NULL, 'Maubeuge');
 
 -- --------------------------------------------------------
 
@@ -645,6 +612,7 @@ INSERT INTO `utilisateur` (`idUtil`, `prenom`, `nom`, `role`, `mail`, `mdp`) VAL
 
 CREATE TABLE `valeur_medicament` (
   `id` int(11) NOT NULL,
+  `ipp` text NOT NULL,
   `valeur1` text NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
@@ -691,6 +659,12 @@ ALTER TABLE `mailtemp`
   ADD UNIQUE KEY `id` (`id`);
 
 --
+-- Index pour la table `patient`
+--
+ALTER TABLE `patient`
+  ADD PRIMARY KEY (`ipp`(50));
+
+--
 -- Index pour la table `prescription`
 --
 ALTER TABLE `prescription`
@@ -734,7 +708,7 @@ ALTER TABLE `checkutilisateur`
 -- AUTO_INCREMENT pour la table `diagrammesoins`
 --
 ALTER TABLE `diagrammesoins`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT pour la table `historiquesoins`
@@ -746,7 +720,7 @@ ALTER TABLE `historiquesoins`
 -- AUTO_INCREMENT pour la table `jours_prescriptions`
 --
 ALTER TABLE `jours_prescriptions`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=41;
 
 --
 -- AUTO_INCREMENT pour la table `mail`
@@ -764,7 +738,7 @@ ALTER TABLE `mailtemp`
 -- AUTO_INCREMENT pour la table `prescription`
 --
 ALTER TABLE `prescription`
-  MODIFY `idMedicament` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+  MODIFY `idMedicament` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
 
 --
 -- AUTO_INCREMENT pour la table `questions`
@@ -788,7 +762,7 @@ ALTER TABLE `utilisateur`
 -- AUTO_INCREMENT pour la table `valeur_medicament`
 --
 ALTER TABLE `valeur_medicament`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=37;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=97;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

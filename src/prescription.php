@@ -12,8 +12,6 @@
     include('BanniereDPI.html'); 
     require('connexion_DB.php');
     require('functions.php');
-    error_reporting(E_ALL);
-    ini_set("display_errors", 1);
 
 
     //récupère les lignes de la table prescription (nombre de lignes du tableau)
@@ -181,23 +179,8 @@
           }
           header("Location: prescription.php");    
         }
-
-        
         ?>
 
-      <h2>Plan d'administration : </h2>
-      <?php
-      $date2 = $_POST['date'];
-      
-
-      echo "du : ". $date2;
-      $jours-=1;
-      $date2 = strtotime($jours. " days", strtotime($date2));
-      $newDate = date("Y-m-d", $date2);
-      $date2 = $newDate;
-
-      echo " au : " . $date2;
-      ?>
       </tbody>
     </table>
     <form method="POST">
