@@ -104,6 +104,7 @@ if(isset($_POST['valider'])){
     $idscenario=selectMaxIdscenar($db);
     //valeur pour insérer dans la table patient
     $ipp=$_POST['ipp'];
+    $_SESSION['ipp']=$ipp;
     $nom=$_POST['nom'];
     $prenom=$_POST['prenom'];
     $ddn=$_POST['ddn'];

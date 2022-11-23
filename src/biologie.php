@@ -40,7 +40,9 @@
             for (let i = 0; i < donnees.length; i++) {
                 document.write('<div class="doc_child">');
                 document.write('<img class="img" src="' + donnees[i][0] + '" alt="img_not_found"/>');
-                document.write('<button onclick="deleteImg(' + i + ')" >supprimer</button>');
+                if ($_SESSION['visu']=="off"){
+                    document.write('<button onclick="deleteImg(' + i + ')" >supprimer</button>');
+                }
                 document.write('</div>');
             }
             document.write('</div>');
@@ -62,17 +64,19 @@
         }
     </script>
 
+    <?php if ($_SESSION['visu']=="off"){?>
     <form class="ajout_doc" method="POST" enctype="multipart/form-data">
         <input class="bouton" type="file" id="fichier" name="fichier" />
         <input class="bouton" type="submit" name="submit" value="Valider">
     </form>
+    <?php } ?>
 
     <?php
     if (isset($_POST['submit'])) {
         if (is_uploaded_file($_FILES['fichier']['tmp_name'])) {
             $fichier = $_FILES['fichier']['tmp_name'];
             $nom = basename($_FILES['fichier']['name']);
-            $nomDir = "Fichiers/1/Biologie/";
+            $nomDir = "Fichiers/".$_SESSION['ipp']."/"."Biologie/";
             $nomDestination = $nomDir.$nom;
             if (!file_exists($nomDestination)) {
                 $idIma = $donnees[0][1] + 1;
@@ -80,7 +84,7 @@
                     mkdir($nomDir,0750,true);
                 }
                 $insert = $db->prepare("INSERT INTO biologie(idPatient,idImage,`chemin`) VALUES (?,?,?)");
-                $insert->execute(array(1, $idIma, $nomDestination));
+                $insert->execute(array((double)$_SESSION['ipp'], $idIma, $nomDestination));
                 move_uploaded_file($fichier, $nomDestination);
                 $_FILES['fichier'] = null;
                 header("location:biologie.php");
