@@ -1,3 +1,15 @@
+<?php 
+/**
+ * Fichier permettant d'inserer les images attendu dans courriers
+ * 
+ * PHP version 8
+ * 
+ * @author Nathan Lermigeaux <nathan.lermigeaux@uphf.fr>
+ * @author Alexandre Delloue <alexandre.delloue@uphf.fr>
+ * @version 1.0
+ */
+?>
+
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -12,12 +24,8 @@
 
 <body>
 
-    <?php include_once('Banniere.html'); ?>
+    <?php include_once('BanniereDPi.html'); ?>
     <h1>Courriers</h1>
-    <form method="POST" enctype="multipart/form-data">
-        <input type="file" id="fichier" name="fichier" />
-        <input type="submit" name="submit" value="valider">
-    </form>
     <?php
     require('functions.php');
     require('connexion_DB.php');
@@ -27,9 +35,15 @@
     <script>
         <?php $donnees = showCourriers($db); ?>
         let donnees = <?php echo json_encode($donnees) ?>;
-        for (let i = 0; i < donnees.length; i++) {
-            document.write('<img src="' + donnees[i][0] + '" alt="img_not_found" class="doc"/>');
-            document.write('<button onclick="deleteImg(' + i + ')" >supprimer</button>');
+        if (donnees.length != 0) {
+            document.write('<div class="doc">');
+            for (let i = 0; i < donnees.length; i++) {
+                document.write('<div class="doc_child">');
+                document.write('<img class="img" src="' + donnees[i][0] + '" alt="img_not_found"/>');
+                document.write('<button onclick="deleteImg(' + i + ')" >supprimer</button>');
+                document.write('</div>');
+            }
+            document.write('</div>');
         }
 
         function deleteImg(i) {
@@ -44,12 +58,16 @@
             <?php
             deleteImage($db, $_POST['value']);
             ?>
-            window.location.replace("courriers.php");
+            setTimeout(() => {window.location.replace("courriers.php"); }, 500);
         }
     </script>
 
-    <?php
+    <form class="ajout_doc" method="POST" enctype="multipart/form-data">
+        <input class="bouton" type="file" id="fichier" name="fichier" />
+        <input class="bouton" type="submit" name="submit" value="Valider">
+    </form>
 
+    <?php
     if (isset($_POST['submit'])) {
         if (is_uploaded_file($_FILES['fichier']['tmp_name'])) {
             $fichier = $_FILES['fichier']['tmp_name'];
@@ -63,6 +81,7 @@
                 }
                 $insert = $db->prepare("INSERT INTO courriers(idPatient,idImage,`chemin`) VALUES (?,?,?)");
                 $insert->execute(array(1, $idIma, $nomDestination));
+                move_uploaded_file($fichier, $nomDestination);
                 $_FILES['fichier'] = null;
                 header("location:courriers.php");
             }
