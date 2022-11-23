@@ -100,7 +100,7 @@ header("Location: observation_medicales.php");
             for (let i = 0; i < donnees.length; i++) {
                 document.write('<div class="doc_child">');
                 document.write('<img class="img" src="' + donnees[i][0] + '" alt="img_not_found"/>');
-                if ($_SESSION['visu']=="on"){
+                if ($_SESSION['visu']=="off"){
                     document.write('<button onclick="deleteImg(' + i + ')" >supprimer</button>');
                 }
                 document.write('</div>');
@@ -124,7 +124,7 @@ header("Location: observation_medicales.php");
         }
     </script>
 
-    <?php if ($_SESSION['visu']=="on"){?>
+    <?php if ($_SESSION['visu']=="off"){?>
     <form class="ajout_doc" method="POST" enctype="multipart/form-data">
         <input class="bouton" type="file" id="fichier" name="fichier" />
         <input class="bouton" type="submit" name="submit" value="Valider">
