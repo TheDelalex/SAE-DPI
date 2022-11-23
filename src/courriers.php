@@ -1,3 +1,15 @@
+<?php 
+/**
+ * Fichier permettant d'inserer les images attendu dans courriers
+ * 
+ * PHP version 8
+ * 
+ * @author Nathan Lermigeaux <nathan.lermigeaux@uphf.fr>
+ * @author Alexandre Delloue <alexandre.delloue@uphf.fr>
+ * @version 1.0
+ */
+?>
+
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -46,7 +58,7 @@
             <?php
             deleteImage($db, $_POST['value']);
             ?>
-            window.location.replace("courriers.php");
+            setTimeout(() => {window.location.replace("courriers.php"); }, 500);
         }
     </script>
 
