@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Nov 21, 2022 at 09:07 AM
+-- Generation Time: Nov 23, 2022 at 01:45 PM
 -- Server version: 5.7.24
--- PHP Version: 8.1.0
+-- PHP Version: 8.0.1
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -20,18 +20,6 @@ SET time_zone = "+00:00";
 --
 -- Database: `sae dpi`
 --
-
--- --------------------------------------------------------
-
---
--- Table structure for table `biologie`
---
-
-CREATE TABLE `biologie` (
-  `idPatient` int(11) NOT NULL,
-  `idImage` int(11) NOT NULL,
-  `chemin` text
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 -- --------------------------------------------------------
 
@@ -51,24 +39,12 @@ CREATE TABLE `checkutilisateur` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `courriers`
---
-
-CREATE TABLE `courriers` (
-  `idPatient` int(11) NOT NULL,
-  `idImage` int(11) NOT NULL,
-  `chemin` text
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-
--- --------------------------------------------------------
-
---
 -- Table structure for table `diagrammesoins`
 --
 
 CREATE TABLE `diagrammesoins` (
   `id` int(11) NOT NULL,
-  `ipp` int(11) NOT NULL,
+  `ipp` text NOT NULL,
   `idScenario` int(11) NOT NULL,
   `date` date NOT NULL,
   `heure` text NOT NULL,
@@ -124,11 +100,14 @@ CREATE TABLE `diagrammesoins` (
 --
 
 INSERT INTO `diagrammesoins` (`id`, `ipp`, `idScenario`, `date`, `heure`, `TA`, `Pls`, `ECG`, `SaO2`, `FR`, `O2`, `T_C`, `Glasgow`, `EVA`, `Algoplus`, `CatheterVeineuxPeriph`, `SurveillancePerfusion`, `Pansement`, `SondageUrinaire`, `SurveillanceGlycemique`, `BasDeContention`, `Autre`, `Selles`, `Gaz`, `Urines`, `ToiletteLavaboLit_P_C`, `Douche`, `Bain`, `RefectionLit_P_C`, `Change_P_C`, `SoinBouche`, `PreventionEscarre`, `ChangementPosition`, `Matelas`, `AJeun`, `SurveillanceHydratation`, `SurveillanceAlimentation`, `Regime`, `AideRepas`, `AideMarche`, `AideLever`, `AideCoucher`, `MiseAuFeuteuil`, `BarriereLit_P_T`, `BarriereLitConfort`, `SurveillanceContention`, `AccueilInformation`, `EntretienInfirmier`, `ToucherMassage`, `Initiales`) VALUES
-(4, 9068, 1, '2019-06-01', '14:00', '17/10', '83', '', '94 %', '20', '', '37°2', '', '6', '', '', '', '', '', '1,12', '', '', '', '', 'X', '', '', '', '', '', '', '', '', '', '', '', 'X', 'X', '', 'X', '', '', 'X', '', '', '', 'X', 'X', '', 'TS/MM'),
-(5, 9068, 1, '2019-06-01', '20:00', '14/8', '76', '', '95 %', '19', '', '37°', '', '6', '', '', '', '', '', '1,28', '', '', '', 'X', '', '', '', '', '', '', '', '', '', '', '', 'X', 'X', 'X', '', '', '', 'X', '', '', '', '', '', '', '', 'TS/MM'),
-(6, 9068, 1, '2019-06-02', '08:00', '13/8', '72', '', '96 %', '17', '-', '36°9', '-', '4', '-', '', '', 'X', '', '1,39', 'X', '', '', 'X', 'X', 'P', '', '', 'X', '', '', 'X', '', '', '', '', '', 'X', '', '', 'X', '', '', '', '', '', '', '', '', 'AB/AL'),
-(7, 9068, 1, '2019-06-02', '12:00', '', '', '', '', '', '', '', '', '1', '', '', '', '', '', '1,28', '', '', 'X', '', 'X', '', '', '', '', '', '', '', '', '', '', 'X', 'X', 'X', '', 'X', '', '', 'X', '', '', '', '', '', '', 'AB/AL'),
-(8, 9068, 1, '2019-06-02', '20:00', '13/7', '70', '', '', '', '', '', '', '3', '', '', '', '', '', '1,15', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', 'X', 'X', '', '', '', 'X', '', '', '', '', '', '', '', 'ER/MM');
+(4, '9068', 1, '2019-06-01', '14:00', '17/10', '83', '', '94 %', '20', '', '37°2', '', '6', '', '', '', '', '', '1,12', '', '', '', '', 'X', '', '', '', '', '', '', '', '', '', '', '', 'X', 'X', '', 'X', '', '', 'X', '', '', '', 'X', 'X', '', 'TS/MM'),
+(5, '9068', 1, '2019-06-01', '20:00', '14/8', '76', '', '95 %', '19', '', '37°', '', '6', '', '', '', '', '', '1,28', '', '', '', 'X', '', '', '', '', '', '', '', '', '', '', '', 'X', 'X', 'X', '', '', '', 'X', '', '', '', '', '', '', '', 'TS/MM'),
+(6, '9068', 1, '2019-06-02', '08:00', '13/8', '72', '', '96 %', '17', '-', '36°9', '-', '4', '-', '', '', 'X', '', '1,39', 'X', '', '', 'X', 'X', 'P', '', '', 'X', '', '', 'X', '', '', '', '', '', 'X', '', '', 'X', '', '', '', '', '', '', '', '', 'AB/AL'),
+(7, '9068', 1, '2019-06-02', '12:00', '', '', '', '', '', '', '', '', '1', '', '', '', '', '', '1,28', '', '', 'X', '', 'X', '', '', '', '', '', '', '', '', '', '', 'X', 'X', 'X', '', 'X', '', '', 'X', '', '', '', '', '', '', 'AB/AL'),
+(8, '9068', 1, '2019-06-02', '20:00', '13/7', '70', '', '', '', '', '', '', '3', '', '', '', '', '', '1,15', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', 'X', 'X', '', '', '', 'X', '', '', '', '', '', '', '', 'ER/MM'),
+(9, '9068', 1, '2019-06-03', '08:00', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', ''),
+(10, '9068', 1, '2019-06-03', '12:00', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(11, '9068', 1, '2019-06-03', '20:00', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -154,26 +133,7 @@ CREATE TABLE `donneesadministratives` (
 --
 
 INSERT INTO `donneesadministratives` (`ipp`, `idScenario`, `adresse`, `tel_perso`, `tel_pro`, `pap`, `pap_tel`, `pc`, `lien_p`, `formulaire_signe`) VALUES
-('n', 0, 'n', 'n', 'n', 'n', 'n', 'n', 'n', 'n'),
-('a', 0, 'a', 'a', 'a', 'a', 'a', 'a', 'a', 'a'),
-('12000000', 0, 'idk', 'idk', 'idk', 'idk', 'idk', 'idk', 'idk', '1'),
-('1', 1, '1', '1', '1', '1', '1', '1', '1', '1'),
-('1', 1, '1', '1', '1', '1', '1', '1', '1', '1'),
-('h', 10, 'h', 'h', 'h', 'h', 'h', 'h', 'h', 'h'),
-('h', 10, 'h', 'h', 'h', 'h', 'h', 'h', 'h', 'h'),
-('h', 10, 'h', 'h', 'h', 'h', 'h', 'h', 'h', 'h'),
-('h', 10, 'h', 'h', 'h', 'h', 'h', 'h', 'h', 'h'),
-('h', 10, 'h', 'h', 'h', 'h', 'h', 'h', 'h', 'h'),
-('h', 10, 'h', 'h', 'h', 'h', 'h', 'h', 'h', 'h'),
-('h', 10, 'h', 'h', 'h', 'h', 'h', 'h', 'h', 'h'),
-('h', 10, 'h', 'h', 'h', 'h', 'h', 'h', 'h', 'h'),
-('h', 10, 'h', 'h', 'h', 'h', 'h', 'h', 'h', 'h'),
-('h', 10, 'h', 'h', 'h', 'h', 'h', 'h', 'h', 'h'),
-('h', 10, 'h', 'h', 'h', 'h', 'h', 'h', 'h', 'h'),
-('h', 10, 'h', 'h', 'h', 'h', 'h', 'h', 'h', 'h'),
-('h', 10, 'h', 'h', 'h', 'h', 'h', 'h', 'h', 'h'),
-('h', 10, 'h', 'h', 'h', 'h', 'h', 'h', 'h', 'h'),
-('p', 10, 'p', 'p', 'p', 'p', 'p', 'p', 'p', 'p');
+('a', 14, 'a', 'a', 'a', 'a', 'a', 'a', 'a', 'a');
 
 -- --------------------------------------------------------
 
@@ -196,15 +156,7 @@ CREATE TABLE `donneesmedicales` (
 --
 
 INSERT INTO `donneesmedicales` (`ipp`, `idScenario`, `allergies`, `antecedents`, `obstetricaux`, `medicaux`, `chirurgicaux`) VALUES
-('h', 10, 'h', 'h', 'h', 'h', 'h'),
-('h', 10, 'h', 'h', 'h', 'h', 'h'),
-('h', 10, 'h', 'h', 'h', 'h', 'h'),
-('h', 10, 'h', 'h', 'h', 'h', 'h'),
-('h', 10, 'h', 'h', 'h', 'h', 'h'),
-('h', 10, 'h', 'h', 'h', 'h', 'h'),
-('h', 10, 'h', 'h', 'h', 'h', 'h'),
-('h', 10, 'h', 'h', 'h', 'h', 'h'),
-('p', 10, 'p', 'p', 'p', 'p', 'p');
+('a', 14, 'a', 'a', 'a', 'a', 'a');
 
 -- --------------------------------------------------------
 
@@ -223,22 +175,7 @@ CREATE TABLE `donneesphysiquespsychologiques` (
 --
 
 INSERT INTO `donneesphysiquespsychologiques` (`ipp`, `idScenario`, `infos`) VALUES
-('1', 1, '1'),
-('h', 10, 'h'),
-('h', 10, 'h'),
-('h', 10, 'h'),
-('h', 10, 'h'),
-('h', 10, 'h'),
-('h', 10, 'h'),
-('h', 10, 'h'),
-('h', 10, 'h'),
-('h', 10, 'h'),
-('h', 10, 'h'),
-('h', 10, 'h'),
-('h', 10, 'h'),
-('h', 10, 'h'),
-('h', 10, 'h'),
-('p', 10, 'p');
+('a', 14, 'a');
 
 -- --------------------------------------------------------
 
@@ -259,22 +196,7 @@ CREATE TABLE `donnees_sociales` (
 --
 
 INSERT INTO `donnees_sociales` (`ipp`, `idScenario`, `mesure_protection`, `suivi_assistant_sociale`, `mode_vie`) VALUES
-('1', 1, '1', '1', '1'),
-('h', 10, 'h', 'h', 'h'),
-('h', 10, 'h', 'h', 'h'),
-('h', 10, 'h', 'h', 'h'),
-('h', 10, 'h', 'h', 'h'),
-('h', 10, 'h', 'h', 'h'),
-('h', 10, 'h', 'h', 'h'),
-('h', 10, 'h', 'h', 'h'),
-('h', 10, 'h', 'h', 'h'),
-('h', 10, 'h', 'h', 'h'),
-('h', 10, 'h', 'h', 'h'),
-('h', 10, 'h', 'h', 'h'),
-('h', 10, 'h', 'h', 'h'),
-('h', 10, 'h', 'h', 'h'),
-('h', 10, 'h', 'h', 'h'),
-('p', 10, 'p', 'p', 'p');
+('a', 14, 'a', 'a', 'a');
 
 -- --------------------------------------------------------
 
@@ -285,7 +207,7 @@ INSERT INTO `donnees_sociales` (`ipp`, `idScenario`, `mesure_protection`, `suivi
 CREATE TABLE `historiquesoins` (
   `idSoin` int(11) NOT NULL,
   `soin` text NOT NULL,
-  `ipp` int(11) NOT NULL,
+  `ipp` text NOT NULL,
   `idScenario` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
@@ -294,19 +216,18 @@ CREATE TABLE `historiquesoins` (
 --
 
 INSERT INTO `historiquesoins` (`idSoin`, `soin`, `ipp`, `idScenario`) VALUES
-(1, 'Du 10 au 17/09/18 Chirurgie - Clinique de Wignehies', 9068, 1),
-(2, 'Du 21/05 au 01/06/19 Chirurgie -  Clinique de Wignehies', 9068, 1);
+(1, 'Du 10 au 17/09/18 Chirurgie - Clinique de Wignehies', '9068', 1),
+(2, 'Du 21/05 au 01/06/19 Chirurgie -  Clinique de Wignehies', '9068', 1);
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `imagerie`
+-- Table structure for table `images`
 --
 
-CREATE TABLE `imagerie` (
-  `idPatient` int(11) NOT NULL,
-  `idImage` int(11) NOT NULL,
-  `chemin` text
+CREATE TABLE `images` (
+  `idimage` int(11) NOT NULL,
+  `chemibn` text
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 -- --------------------------------------------------------
@@ -329,19 +250,7 @@ CREATE TABLE `informationsmedicale` (
 --
 
 INSERT INTO `informationsmedicale` (`ipp`, `idScenario`, `medecin_traitant`, `adresse`, `medecin_spe`, `medecin_referent`) VALUES
-('h', 10, 'h', 'h', 'h', 'h'),
-('h', 10, 'h', 'h', 'h', 'h'),
-('h', 10, 'h', 'h', 'h', 'h'),
-('h', 10, 'h', 'h', 'h', 'h'),
-('h', 10, 'h', 'h', 'h', 'h'),
-('h', 10, 'h', 'h', 'h', 'h'),
-('h', 10, 'h', 'h', 'h', 'h'),
-('h', 10, 'h', 'h', 'h', 'h'),
-('h', 10, 'h', 'h', 'h', 'h'),
-('h', 10, 'h', 'h', 'h', 'h'),
-('h', 10, 'h', 'h', 'h', 'h'),
-('h', 10, 'h', 'h', 'h', 'h'),
-('p', 10, 'p', 'p', 'p', 'p');
+('a', 14, 'a', 'a', 'a', 'a');
 
 -- --------------------------------------------------------
 
@@ -362,8 +271,7 @@ CREATE TABLE `intervenant` (
 --
 
 INSERT INTO `intervenant` (`ipp`, `idScenario`, `date`, `professionnel`, `compterendu`) VALUES
-('0', '0', '2022-11-10', 'zegdb', 'refdsb'),
-('p', '10', '2022-11-18', 'A', 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaa');
+('0', '0', '2022-11-10', 'zegdb', 'refdsb');
 
 -- --------------------------------------------------------
 
@@ -373,12 +281,25 @@ INSERT INTO `intervenant` (`ipp`, `idScenario`, `date`, `professionnel`, `compte
 
 CREATE TABLE `jours_prescriptions` (
   `id` int(11) NOT NULL,
-  `ipp` text NOT NULL,
   `date` date NOT NULL,
   `heure1` text NOT NULL,
   `heure2` text NOT NULL,
   `heure3` text NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+--
+-- Dumping data for table `jours_prescriptions`
+--
+
+INSERT INTO `jours_prescriptions` (`id`, `date`, `heure1`, `heure2`, `heure3`) VALUES
+(7, '2022-11-18', '', '', ''),
+(8, '2022-11-19', '', '', ''),
+(9, '2022-11-18', '', '', ''),
+(10, '2022-11-19', '', '', ''),
+(11, '2022-11-18', '', '', ''),
+(12, '2022-11-19', '', '', ''),
+(13, '2022-11-18', '', '', ''),
+(14, '2022-11-19', '', '', '');
 
 -- --------------------------------------------------------
 
@@ -413,8 +334,7 @@ CREATE TABLE `macrocibleentree` (
 --
 
 INSERT INTO `macrocibleentree` (`ipp`, `idScenario`, `syntheseentree`, `hygienecorpo`, `habillage`, `toilette`, `locomotion`, `continence`, `repas`) VALUES
-('h', 10, 'h', 'h', 'h', 'h', 'h', 'h', 'h'),
-('p', 10, 'p', 'p', 'p', 'p', 'p', 'p', 'p');
+('a', 14, 'a', 'a', 'a', 'a', 'a', 'a', 'a');
 
 -- --------------------------------------------------------
 
@@ -479,14 +399,6 @@ CREATE TABLE `observetrans` (
   `resultat` text NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `observetrans`
---
-
-INSERT INTO `observetrans` (`ipp`, `idScenario`, `observationmedic`, `date`, `initiales`, `cible`, `donnees`, `action`, `resultat`) VALUES
-('', 0, 'aezgd', '2022-11-18', 'zegd', 'zrsfb', 'zrgfb', 'zr<s', 'rezfb'),
-('1515151', 0, 'zregb', '2022-11-16', 'zrg', 'rrzg', 'erg', 'edf', 'erfb');
-
 -- --------------------------------------------------------
 
 --
@@ -513,7 +425,7 @@ CREATE TABLE `patient` (
 --
 
 INSERT INTO `patient` (`ipp`, `idScenario`, `nom`, `prenom`, `ddn`, `poids`, `age`, `taille`, `iep`, `dde`, `dds`, `lieuHP`) VALUES
-('1', 0, 'nom...', 'prenom...', NULL, '50', '30', '1m75', '...', NULL, NULL, 'Maubeuge');
+('a', 14, 'a', 'a', '2022-11-10', 'a', 'a', 'a', 'a', '2022-11-16', '2022-10-31', 'a');
 
 -- --------------------------------------------------------
 
@@ -539,15 +451,6 @@ CREATE TABLE `questions` (
   `Qscenario` text
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `questions`
---
-
-INSERT INTO `questions` (`idQuestion`, `idScenario`, `Qscenario`) VALUES
-(1, 10, 't1'),
-(2, 10, 't2'),
-(3, 10, 't3');
-
 -- --------------------------------------------------------
 
 --
@@ -558,7 +461,7 @@ CREATE TABLE `simulation` (
   `idScenario` int(11) NOT NULL,
   `nom` text,
   `cle` text,
-  `etat` int(11) NOT NULL,
+  `etat` int(11) DEFAULT NULL,
   `description` text,
   `idCreateur` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
@@ -568,11 +471,7 @@ CREATE TABLE `simulation` (
 --
 
 INSERT INTO `simulation` (`idScenario`, `nom`, `cle`, `etat`, `description`, `idCreateur`) VALUES
-(1, 'test1', '1234', 0, 'dsqfsdg', 20),
-(7, 'Test ultime', '', 1, 'test uizehjgib', 8),
-(8, 'ttt', '', 0, 'ttt', 8),
-(9, 't', '', 0, 't', 8),
-(10, 't', 't', 1, 't', 8);
+(15, 'test', '', 0, 'test', 8);
 
 -- --------------------------------------------------------
 
@@ -591,12 +490,7 @@ CREATE TABLE `traitementdomicile` (
 --
 
 INSERT INTO `traitementdomicile` (`traitement`, `ipp`, `idScenario`) VALUES
-('h', 'h', 10),
-('h', 'h', 10),
-('h', 'h', 10),
-('h', 'h', 10),
-('h', 'h', 10),
-('p', 'p', 10);
+('a', 'a', 14);
 
 -- --------------------------------------------------------
 
@@ -636,7 +530,6 @@ INSERT INTO `utilisateur` (`idUtil`, `prenom`, `nom`, `role`, `mail`, `mdp`) VAL
 
 CREATE TABLE `valeur_medicament` (
   `id` int(11) NOT NULL,
-  `ipp` text NOT NULL,
   `valeur1` text NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
@@ -645,22 +538,10 @@ CREATE TABLE `valeur_medicament` (
 --
 
 --
--- Indexes for table `biologie`
---
-ALTER TABLE `biologie`
-  ADD PRIMARY KEY (`idPatient`,`idImage`);
-
---
 -- Indexes for table `checkutilisateur`
 --
 ALTER TABLE `checkutilisateur`
   ADD PRIMARY KEY (`id`);
-
---
--- Indexes for table `courriers`
---
-ALTER TABLE `courriers`
-  ADD PRIMARY KEY (`idPatient`,`idImage`);
 
 --
 -- Indexes for table `diagrammesoins`
@@ -673,12 +554,6 @@ ALTER TABLE `diagrammesoins`
 --
 ALTER TABLE `historiquesoins`
   ADD PRIMARY KEY (`idSoin`);
-
---
--- Indexes for table `imagerie`
---
-ALTER TABLE `imagerie`
-  ADD PRIMARY KEY (`idPatient`,`idImage`);
 
 --
 -- Indexes for table `jours_prescriptions`
@@ -699,12 +574,6 @@ ALTER TABLE `mail`
 ALTER TABLE `mailtemp`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `id` (`id`);
-
---
--- Indexes for table `patient`
---
-ALTER TABLE `patient`
-  ADD PRIMARY KEY (`ipp`(50));
 
 --
 -- Indexes for table `prescription`
@@ -750,7 +619,7 @@ ALTER TABLE `checkutilisateur`
 -- AUTO_INCREMENT for table `diagrammesoins`
 --
 ALTER TABLE `diagrammesoins`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
 
 --
 -- AUTO_INCREMENT for table `historiquesoins`
@@ -762,7 +631,7 @@ ALTER TABLE `historiquesoins`
 -- AUTO_INCREMENT for table `jours_prescriptions`
 --
 ALTER TABLE `jours_prescriptions`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=41;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
 
 --
 -- AUTO_INCREMENT for table `mail`
@@ -780,7 +649,7 @@ ALTER TABLE `mailtemp`
 -- AUTO_INCREMENT for table `prescription`
 --
 ALTER TABLE `prescription`
-  MODIFY `idMedicament` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
+  MODIFY `idMedicament` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `questions`
@@ -792,7 +661,7 @@ ALTER TABLE `questions`
 -- AUTO_INCREMENT for table `simulation`
 --
 ALTER TABLE `simulation`
-  MODIFY `idScenario` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `idScenario` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
 
 --
 -- AUTO_INCREMENT for table `utilisateur`
@@ -804,7 +673,7 @@ ALTER TABLE `utilisateur`
 -- AUTO_INCREMENT for table `valeur_medicament`
 --
 ALTER TABLE `valeur_medicament`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=97;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
