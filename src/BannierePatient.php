@@ -9,7 +9,7 @@
 </head>
 <body>
     <?php
-        include('BanniereDPI.php'); 
+        include('BanniereDPI.html'); 
         require('connexion_DB.php');
         require('functions.php');
     

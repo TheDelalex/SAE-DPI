@@ -61,7 +61,7 @@ if(isset($_POST['creerDPI'])){
 }
 if(isset($_POST['visuDPI'])){
     $_SESSION['visu']="on";
-    $_SESSION['ipp'] = $_POST['id'];
+    $_SESSION['ipp'] = $patients['ipp'];
     header("Location: macrocible.php");
 }
 ?>
