@@ -22,7 +22,7 @@ ini_set("display_errors", 1);
 	<link rel="stylesheet" href="macrocible.css">
 </head>
 <body>
-<?php include("BanniereDPI.html")?>
+<?php include("Banniere.html")?>
 <h1>Création de DPI</h1>
 <?php if( $_SESSION['visu'] == "off"): ?>
 <form class="formulaire" method="POST">
@@ -104,6 +104,7 @@ if(isset($_POST['valider'])){
     $idscenario=selectMaxIdscenar($db);
     //valeur pour insérer dans la table patient
     $ipp=$_POST['ipp'];
+    $_SESSION['ipp']=$ipp;
     $nom=$_POST['nom'];
     $prenom=$_POST['prenom'];
     $ddn=$_POST['ddn'];

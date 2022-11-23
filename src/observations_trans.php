@@ -21,6 +21,7 @@ ini_set("display_errors", 1);
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="observations_trans.css">
+    <link rel="stylesheet" href="Patient_Images.css">
     <title>Observations</title>
     <script src="functions.js"></script>
     <link rel="stylesheet" href="observations_trans.css">
@@ -90,5 +91,73 @@ if(isset($_POST['valider'])){
 header("Location: observation_medicales.php");
 }
 ?>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script>
+        <?php $donnees = showCourriers($db); ?>
+        let donnees = <?php echo json_encode($donnees) ?>;
+        if (donnees.length != 0) {
+            document.write('<div class="doc">');
+            for (let i = 0; i < donnees.length; i++) {
+                document.write('<div class="doc_child">');
+                document.write('<img class="img" src="' + donnees[i][0] + '" alt="img_not_found"/>');
+                if ($_SESSION['visu']=="off"){
+                    document.write('<button onclick="deleteImg(' + i + ')" >supprimer</button>');
+                }
+                document.write('</div>');
+            }
+            document.write('</div>');
+        }
+
+        function deleteImg(i) {
+            $.ajax({
+                type: "POST",
+                url: "#",
+                data: {
+                    value: donnees[i]
+                },
+                success: function(data) {}
+            });
+            <?php
+            deleteImage($db, $_POST['value']);
+            ?>
+            setTimeout(() => {window.location.replace("observations_trans.php"); }, 500);
+        }
+    </script>
+
+    <?php if ($_SESSION['visu']=="off"){?>
+    <form class="ajout_doc" method="POST" enctype="multipart/form-data">
+        <input class="bouton" type="file" id="fichier" name="fichier" />
+        <input class="bouton" type="submit" name="submit" value="Valider">
+    </form>
+    <?php } ?>
+
+    <?php
+    if (isset($_POST['submit'])) {
+        if (is_uploaded_file($_FILES['fichier']['tmp_name'])) {
+            $fichier = $_FILES['fichier']['tmp_name'];
+            $nom = basename($_FILES['fichier']['name']);
+            $nomDir = "Fichiers/".$_SESSION['ipp']."/"."observations_trans/";
+            $nomDestination = $nomDir.$nom;
+            if (!file_exists($nomDestination)) {
+                $idIma = $donnees[0][1] + 1;
+                if (!is_dir($nomDir)){
+                    mkdir($nomDir,0750,true);
+                }
+                $insert = $db->prepare("INSERT INTO obserTransImg(idPatient,idImage,`chemin`) VALUES (?,?,?)");
+                $insert->execute(array((double)$_SESSION['ipp'], $idIma, $nomDestination));
+                move_uploaded_file($fichier, $nomDestination);
+                $_FILES['fichier'] = null;
+                header("location:observations_trans.php");
+            }
+        }
+    }
+
+    function deleteImage($db, $donnees)
+    {
+        $delete = $db->prepare("DELETE FROM obserTransImg WHERE idImage=? AND chemin=?");
+        $delete->execute(array($donnees[1], $donnees[0]));
+        unlink($donnees[0]);
+    }
+    ?>
 
 </html>
