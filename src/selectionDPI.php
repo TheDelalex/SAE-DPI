@@ -9,6 +9,7 @@ require("functions.php");
  * @version 1.0
  * @author Anthony Williame <anthony.williame@uphf.fr>
  */
+$_SESSION['ipp'] = null;
 ?>
 <html>
 <head>
@@ -44,9 +45,9 @@ $_SESSION['visu'] = "off";
             <td><?php echo $patients['ipp'] ?></td>
             <form method="POST" class="button">
                 <input type="hidden" name="id" value=<?php echo $patients['ipp']; ?> />
-                <td><input type="submit" value="Visualiser DPI" name="visuDPI"></td>
-                <td><input type="submit" value="Ajouter un DPI" name="addDPI"></td>
-                <td><input type="submit" value="modifier un DPI" name="modifDPI"></td>
+                <td><input type="submit" value="Ajouter le DPI au scenario" name="addDPI"></td>
+                <td><input type="submit" value="Visualiser le DPI" name="visuDPI"></td>
+                <td><input type="submit" value="modifier le DPI" name="modifDPI"></td>
             </form>
         </tr>
 
@@ -61,8 +62,7 @@ if(isset($_POST['creerDPI'])){
 if(isset($_POST['visuDPI'])){
     $_SESSION['visu']="on";
     $_SESSION['ipp'] = $_POST['id'];
-}
-else{
+    header("Location: macrocible.php");
 }
 ?>
 </body>
