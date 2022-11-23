@@ -376,6 +376,9 @@ $_SESSION['dde'] = date("Y-m-d", strtotime("1 June 2019"));
 	<input type="submit" name="addCol" value="Ajouter une date / colonne" />
 </form>
 <?php endif; ?>
+<form method="POST" action="biologie.php">
+	<input type="submit" value="Page suivante" />
+</form>
 
 <?php 
 if(isset($_POST['addHisto'])) {
