@@ -24,9 +24,10 @@ ini_set("display_errors", 1);
 <body>
 <?php include("Banniere.html")?>
 <h1>Création de DPI</h1>
+<?php if( $_SESSION['visu'] == "off"): ?>
 <form class="formulaire" method="POST">
     <div class="donnee perso">
-        <h2>Données Personnel</h2>
+        <h2>Données Personnelles</h2>
         <input type="text" name="nom" placeholder="nom">
         <input type="text" name="prenom" placeholder="prenom">
         <input type="text" name="age" placeholder="age">
@@ -41,7 +42,7 @@ ini_set("display_errors", 1);
     </div>
 
     <div class="donnee admin">
-        <h2>Données Administratif</h2>
+        <h2>Données Administratives</h2>
         <input type="text" name="adresse" placeholder="adresse">
         <input type="text" name="tel_perso" placeholder="téléphone personnel">
         <input type="text" name="tel_pro" placeholder="téléphone professionnel">
@@ -53,7 +54,7 @@ ini_set("display_errors", 1);
     </div>
 
     <div class="donnee sociale">
-        <h2>Données Sociale</h2>
+        <h2>Données Sociales</h2>
         <input type="text" name="mesure_protection" placeholder="mesure de protection">
         <p>Suivi assistant sociale : </p><input type="text" name="suivi_assistant_sociale">
         <p>Mode de vie : </p><input type="text" name="mode_vie">
@@ -65,7 +66,7 @@ ini_set("display_errors", 1);
     </div>
 
     <div class="donnee medicale">
-        <h2>Information Médicale</h2>
+        <h2>Informations Médicales</h2>
         <input type="text" name="medecintraitent" placeholder="medecin traitant">
         <input type="text" name="adresse" placeholder="adresse">
         <input type="text" name="medecinSpe" placeholder="Médecin spécialisé">
@@ -82,13 +83,13 @@ ini_set("display_errors", 1);
     </div>
 
     <div class="donnee domicile">
-        <h2>Traitement à domicile</h2>
+        <h2>Traitements à domicile</h2>
         <input type="text" name="traitement" placeholder="Traitement">
     </div>
 
     <div class="donnee dentree">
-        <h2>Information d'entrée</h2>
-        <input type="text" name="syntheseentree" placeholder="Sythèse">
+        <h2>Informations d'entrées</h2>
+        <input type="text" name="syntheseentree" placeholder="Synthèse">
         <input type="text" name="hygienecorpo" placeholder="Hygiène corporelle">
         <input type="text" name="habillage" placeholder="habillage">
         <input type="text" name="toilette" placeholder="toilette">
@@ -98,10 +99,6 @@ ini_set("display_errors", 1);
     </div>
     <input type="submit" name="valider" value="Valider" class="donnee bouton">
 </form>
-
-
-</body>
-
 <?php
 if(isset($_POST['valider'])){
     $idscenario=selectMaxIdscenar($db);
@@ -153,12 +150,126 @@ if(isset($_POST['valider'])){
 
     //Ajout de l'ipp dans le scenario
 
-    $sql=$db->prepare("UPDATE simulation SET ipp=? WHERE idScenario=?");
-    $sql->execute(array($ipp,$idscenario));
+    echo("Fin des requêtes");
 
     header("Location: observation_medicales.php");
     
-}
-?>
+}?>
+<?php else: ?>
+<?php 
+    $sql=$db->prepare("SELECT * FROM patient WHERE ipp=?");
+    $sql->execute(array($_SESSION['ipp']));
+    $patient = $sql->fetch();
 
+    $sql1=$db->prepare("SELECT * FROM donneesadministratives WHERE ipp=?");
+    $sql1->execute(array($_SESSION['ipp']));
+    $donneesadministratives = $sql1->fetch();
+
+    $sql2=$db->prepare("SELECT * FROM donnees_sociales WHERE ipp=?");
+    $sql2->execute(array($_SESSION['ipp']));
+    $donnees_sociales = $sql2->fetch();
+
+    $sql3=$db->prepare("SELECT * FROM donneesphysiquespsychologiques WHERE ipp=?");
+    $sql3->execute(array($_SESSION['ipp']));
+    $donneesphysiquespsychologiques = $sql3->fetch();
+
+    $sql4=$db->prepare("SELECT * FROM informationsmedicale WHERE ipp=?");
+    $sql4->execute(array($_SESSION['ipp']));
+    $informationsmedicale = $sql4->fetch();
+
+    $sql5=$db->prepare("SELECT * FROM donneesmedicales WHERE ipp=?");
+    $sql5->execute(array($_SESSION['ipp']));
+    $donneesmedicales = $sql5->fetch();
+
+    $sql6=$db->prepare("SELECT * FROM traitementdomicile WHERE ipp=?");
+    $sql6->execute(array($_SESSION['ipp']));
+    $traitementdomicile = $sql6->fetch();
+
+    $sql7=$db->prepare("SELECT * FROM macrocibleentree WHERE ipp=?");
+    $sql7->execute(array($_SESSION['ipp']));
+    $macrocibleentree = $sql7->fetch();
+?>
+<form class="formulaire" method="POST">
+    <div class="donnee perso">
+
+        <h2>Données Personnelles</h2>
+        <?php echo ("<p>Nom : ". $patient['nom']."</p>"); ?>
+        <?php echo ("<p> Prénom : ". $patient['prenom']."</p>"); ?>
+        <?php echo ("<p> Age : " .$patient['age']."</p>"); ?>
+        <?php echo ("<p> Poids : " . $patient['poids']."</p>"); ?>
+        <?php echo ("<p> Taille : " . $patient['taille']."</p>"); ?>
+        <?php echo ("<p> Ipp : ". $patient['ipp']."</p>"); ?>
+        <?php echo ("<p> Iep : ". $patient['iep']."</p>"); ?>
+        <?php echo ("<p> Lieu de l'Hopital : ".$patient['lieuHP']."<p>"); ?>
+        <?php echo ("<p>Date dentrée : ".$patient['dde']."</p>");?>
+        <?php echo("<p>Date de sortie : ".$patient['dds']."</p>");?>
+        <?php echo("<p>Date de naissance : ".$patient['ddn']."</p>");?>
+    </div>
+
+    <div class="donnee admin">
+        <h2>Données Administratives</h2>
+        <?php echo ("<p>Adresse : ". $donneesadministratives['adresse']."</p>"); ?>
+        <?php echo ("<p> Téléphone personnel : ". $donneesadministratives['tel_perso']."</p>"); ?>
+        <?php echo ("<p> Personne professionnel : ". $donneesadministratives['tel_pro']."</p>"); ?>
+        <?php echo ("<p> Téléphone à prévenir : ". $donneesadministratives['pap']."</p>"); ?>
+        <?php echo ("<p> Téléphone de la personne à prévenir : ". $donneesadministratives['pap_tel']."</p>"); ?>
+        <?php echo ("<p> Personne de confiance : ". $donneesadministratives['pc']."</p>"); ?>
+        <?php echo("<p> Lien de parenté : ".$donneesadministratives['lien_p']."</p>");?>
+        <?php echo("<p> Formulaire signé : ".$donneesadministratives['formulaire_signe']."</p>");?>
+    </div>
+
+    <div class="donnee sociale">
+        <h2>Données Sociales</h2>
+        <?php echo ("<p> Mesure de protection : ". $donnees_sociales['mesure_protection']."</p>"); ?>
+        <?php echo ("<p> Suivi de l'assistante sociale : ". $donnees_sociales['suivi_assistant_sociale']."</p>"); ?>
+        <?php echo("<p> Mode de vie : ".$donnees_sociales['mode_vie']."</p>");?>
+    </div>
+
+    <div class="donnee physique">
+        <h2>Données Physique et Psychologique</h2>
+        <?php echo ("<p> Informations : ". $donneesphysiquespsychologiques['infos']."</p>"); ?>
+    </div>
+
+    <div class="donnee medicale">
+        <h2>Informations Médicales</h2>
+        <?php echo ("<p> Médecin traitant : ". $informationsmedicale['medecin_traitant']."</p>"); ?>
+        <?php echo ("<p> Adresse : " .$informationsmedicale['adresse']."</p>"); ?>
+        <?php echo ("<p> Médecin spécialisé : ". $informationsmedicale['medecin_spe']."</p>"); ?>
+        <?php echo ("<p> Médecin Référent : ". $informationsmedicale['medecin_referent']."</p>"); ?>
+    </div>
+
+    <div class="donnee medicale2">
+        <h2>Données Médicales</h2>
+        <?php echo ("<p> Allergies : ". $donneesmedicales['allergies']."</p>"); ?>
+        <?php echo ("<p> Antécédents : ". $donneesmedicales['antecedents']."</p>"); ?>
+        <?php echo ("<p> Obstétricaux : ". $donneesmedicales['obstetricaux']."</p>"); ?>
+        <?php echo ("<p> Médicaux : ". $donneesmedicales['medicaux']."</p>"); ?>
+        <?php echo ("<p> Chirurgicaux : ". $donneesmedicales['chirurgicaux']."</p>"); ?>
+    </div>
+
+    <div class="donnee domicile">
+        <h2>Traitements à domicile</h2>
+        <?php echo ("<p> Traitement : ". $traitementdomicile['traitement']."</p>"); ?>
+    </div>
+
+    <div class="donnee dentree">
+        <h2>Informations d'entrées</h2>
+        <?php echo ("<p> Synthèse : ". $macrocibleentree['syntheseentree']."</p>"); ?>
+        <?php echo ("<p> Hygiène corporelle : ". $macrocibleentree['hygienecorpo']."</p>"); ?>
+        <?php echo ("<p> Habillage : ". $macrocibleentree['habillage']."</p>"); ?>
+        <?php echo ("<p> Toilette : ". $macrocibleentree['toilette']."</p>"); ?>
+        <?php echo ("<p> Locomotion : ". $macrocibleentree['locomotion']."</p>"); ?>
+        <?php echo ("<p> Continence : ". $macrocibleentree['continence']."</p>"); ?>
+        <?php echo ("<p> Repas : ". $macrocibleentree['repas']."</p>"); ?>
+    </div>
+    <input type="submit" name="valider" value="Valider" class="donnee bouton"> 
+</form>
+<?php
+if(isset($_POST['valider'])){
+
+    header("Location: observation_medicales.php");
+    
+} endif;
+?>
+</body>
 </html>
