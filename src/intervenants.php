@@ -74,6 +74,7 @@ if(isset($_POST['valider'])){
         }
             
     }
+    header("Location: prescription.php");
 }
 ?>
 
