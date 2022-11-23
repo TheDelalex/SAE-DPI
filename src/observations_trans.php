@@ -93,7 +93,7 @@ header("Location: observation_medicales.php");
 ?>
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <script>
-        <?php $donnees = showCourriers($db); ?>
+        <?php $donnees = showCourriers($db,(double)$_SESSION['ipp']); ?>
         let donnees = <?php echo json_encode($donnees) ?>;
         if (donnees.length != 0) {
             document.write('<div class="doc">');

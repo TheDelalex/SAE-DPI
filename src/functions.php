@@ -418,23 +418,30 @@ function number($db) {
     return $selectMailsNonLus->rowCount();
 }
 
-function showImagerie ($db){
+function showImagerie ($db,$ipp){
     $donnees=$db->prepare("SELECT `chemin`, idImage FROM `imagerie` WHERE idPatient = ? ORDER BY idImage  DESC");
-    $donnees->execute(array(1));
+    $donnees->execute(array($ipp));
     $donnees=$donnees->fetchAll();
     return $donnees;
 }
 
-function showBiologie ($db){
+function showBiologie ($db,$ipp){
     $donnees=$db->prepare("SELECT `chemin`, idImage FROM `biologie` WHERE idPatient = ? ORDER BY idImage  DESC");
-    $donnees->execute(array(1));
+    $donnees->execute(array($ipp));
     $donnees=$donnees->fetchAll();
     return $donnees;
 }
 
-function showCourriers ($db){
+function showCourriers ($db,$ipp){
     $donnees=$db->prepare("SELECT `chemin`, idImage FROM `courriers` WHERE idPatient = ? ORDER BY idImage  DESC");
-    $donnees->execute(array(1));
+    $donnees->execute(array($ipp));
+    $donnees=$donnees->fetchAll();
+    return $donnees;
+}
+
+function showObserTrans ($db,$ipp){
+    $donnees=$db->prepare("SELECT `chemin`, idImage FROM `obserTrans` WHERE idPatient = ? ORDER BY idImage  DESC");
+    $donnees->execute(array($ipp));
     $donnees=$donnees->fetchAll();
     return $donnees;
 }
