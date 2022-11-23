@@ -8,8 +8,6 @@
 
 <?php include('Banniere.html');
 require('functions.php');
-$_SESSION['ipp'] = 00000021554;
-$_SESSION['idScenario'] = 1;
 $selectHistorique = $db->prepare("SELECT * FROM historiquesoins WHERE ipp = ? AND idScenario = ?");
 $selectHistorique->execute(array($_SESSION['ipp'], $_SESSION['idScenario']));
 $soins = $selectHistorique->fetchAll();
@@ -23,7 +21,6 @@ $selectNbDates = $db->prepare("SELECT * FROM diagrammesoins WHERE ipp = ? AND id
 $selectDate = $db->prepare("SELECT dde FROM patient WHERE ipp = ?");
 $selectDate->execute(array($_SESSION['ipp']));
 $_SESSION['dde'] = $selectDate->fetch();
-$_SESSION['dde'] = date("Y-m-d", strtotime("1 June 2019"));
 ?>
 
 <table>
