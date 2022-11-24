@@ -6,7 +6,7 @@
 </head>
 <body>
 
-<?php include('Banniere.html');
+<?php
 include('BanniereDPI.html');
 require('functions.php');
 $selectHistorique = $db->prepare("SELECT * FROM historiquesoins WHERE ipp = ? AND idScenario = ?");

@@ -106,6 +106,7 @@ require('functions.php');
             </tbody>
         </table>
     </div>
+    <form method="POST">
     <div class="block_bouton">
         <input class="bouton" type="submit" name="valider" value="Valider">
     </div>
