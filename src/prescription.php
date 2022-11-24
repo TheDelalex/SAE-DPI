@@ -163,7 +163,7 @@
         
           if(isset($_POST['add'])){
             foreach($_POST['test'] as $t) {
-              insertDPI("valeur_medicament(id, ipp, valeur1)","(?,?, .)",array(null, $_SESSION['ipp'], $t), $db);
+              insertDPI("valeur_medicament(id, ipp, valeur1)","(?,?, ?)",array(null, $_SESSION['ipp'], $t), $db);
           }
 
           
