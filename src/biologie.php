@@ -70,7 +70,7 @@
         <input class="bouton" type="submit" name="submit" value="Valider">
     </form>
     <?php } ?>
-    <form action="modification.php">
+    <form action="selectionDPI.php">
         <input class="bouton" type="submit" value="Quitter et Sauvegarder">
     </form>
 
