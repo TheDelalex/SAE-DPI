@@ -1,3 +1,5 @@
+
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -67,20 +69,19 @@
             $h3 = $_POST['heure3'];
 
             $insert = $db->prepare("INSERT INTO jours_prescriptions(`date`, ipp, heure1, heure2, heure3) VALUES(?, ?, ?, ?, ?)");
-            $insert->execute(array($date, $_SESSION['ipp'], $h1, $h2, $h3));
+            $insert->execute(array($date, "1", $h1, $h2, $h3));
+        }
 
 
-            $i = 0;
-            while($i < $joursInt){
+        $i = 1;
+        while($i < $joursInt){
             //permet d'incrémenter la date saisie par l'utilisateur
-                $date = strtotime("1 day", strtotime($date));
-                $newDate = date("Y-m-d", $date);
-                $date = $newDate;
-                $insert = $db->prepare("INSERT INTO jours_prescriptions(`date`, heure1, heure2, heure3) VALUES(?, ?, ?, ?)");
-                $insert->execute(array($date, $h1, $h2, $h3));
-                $i+=1;
-            }
-            header("Location: prescription.php");    
+            $date = strtotime("1 day", strtotime($date));
+            $newDate = date("Y-m-d", $date);
+            $date = $newDate;
+            $insert = $db->prepare("INSERT INTO jours_prescriptions(`date`, ipp, heure1, heure2, heure3) VALUES(?, ?, ?, ?, ?)");
+            $insert->execute(array($date, "1", $h1, $h2, $h3));
+            $i+=1;
         }
   
     ?>
@@ -176,8 +177,20 @@
           }
           header("Location: prescription.php");    
         }
+
+        
         ?>
 
+      <?php
+      $date2 = $_POST['date'];
+      
+
+      $jours-=1;
+      $date2 = strtotime($jours. " days", strtotime($date2));
+      $newDate = date("Y-m-d", $date2);
+      $date2 = $newDate;
+
+      ?>
       </tbody>
     </table>
     <div class="gestion_tab">
@@ -193,7 +206,8 @@
     //permet d'ajouter une ligne au tableau
       if(isset($_POST['ajout'])){
           //insert une ligne vide dans la table prescription
-          insertDPI("prescription(idMedicament, ipp, medicament)","(?,?,?)",array($null, $_SESSION['ipp'], null),$db);
+          insertDPI("prescription(idMedicament, ipp, medicament)","(?,?,?)",array($null, $ipp, null),$db);
+          
         }
 
       if(isset($_POST['supprimer'])){
@@ -224,7 +238,7 @@
         }
       ?>
 
-<?php 
+        <?php 
             $v=0;
             $v1=0;
             if(isset($_POST['update'])) {

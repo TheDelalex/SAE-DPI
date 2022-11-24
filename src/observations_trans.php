@@ -29,10 +29,25 @@ ini_set("display_errors", 1);
 <body>
     <?php include("BanniereDPI.html");?>
     <?php if($_SESSION['visu']=='off'):?>
+    <?php 
+    $sql=$db->prepare("SELECT * FROM observetrans WHERE ipp=? AND idScenario=?");
+    $sql->execute(array($_SESSION['ipp'],$_SESSION['idScenario']));
+    $data=$sql->fetchAll();
+    ?>
     <form method="POST">
     <div class="observation block">
-        <textarea rows="5" cols="80" type="text" name="observationMedic" placeholder="Observations transport" oninput="AgrandirTailleTextarea(this);"></textarea>
+        <textarea rows='5' clos='80' type='text' name='observationmedic'><?php echo $data[0]['observationmedic'] != null ? "" : $data[0]['observationmedic']; ?></textarea>
     </div>
+    </form>
+    <?php 
+
+
+    $ipp=$_SESSION['ipp'];
+    $observation_trans= $db->prepare("SELECT * FROM  observetrans WHERE ipp=?");
+    $observation_trans->execute(array($ipp));
+    $observ= $observation_trans->fetchAll();
+    ?>
+    <form method="POST">
     <div class="table block">
         <table id="tableau">
             <thead>
@@ -55,6 +70,42 @@ ini_set("display_errors", 1);
                     <td><input type="text" name="actions0" placeholder="Actions"></td>
                     <td><input type="text" name="resultats0" placeholder="Resultats"></td>
                 </tr>
+                <?php 
+                    foreach($observ as $observ_t):
+                        echo("<tr>");
+                        if($observ_t['date']!=NULL){
+                            echo("<td><input type='date' name='date".$observ_t['date']."' value='".$observ_t['date']."'></td>");
+                        }else{
+                        echo ("<th>" ."<p>". $observ_t["date"]."</p>"."</th>");
+                        }
+                        if($observ_t['initiales']!=NULL){
+                            echo("<td><input type='text' name='initiales".$observ_t['initiales']."' value='".$observ_t['initiales']."'></td>");
+                        }else{
+                        echo ("<th>" ."<p>". $observ_t["initiales"]."</p>"."</th>");
+                        }
+                        if($observ_t['cible']!=NULL){
+                            echo("<td><input type='text' name='cibles".$observ_t['cible']."' value='".$observ_t['cible']."'></td>");
+                        }else{
+                        echo ("<th>" ."<p>". $observ_t["cible"]."</p>"."</th>");
+                        }
+                        if($observ_t['donnees']!=NULL){
+                            echo("<td><input type='text' name='donnees".$observ_t['donnees']."' value='".$observ_t['donnees']."'></td>");
+                        }else{
+                        echo ("<th>" ."<p>". $observ_t["donnees"]."</p>"."</th>");
+                        }
+                        if($observ_t['action']!=NULL){
+                            echo("<td><input type='text' name='actions".$observ_t['action']."' value='".$observ_t['action']."'></td>");
+                        }else{
+                        echo ("<th>" ."<p>". $observ_t["action"]."</p>"."</th>");
+                        }
+                        if($observ_t['resultat']!=NULL){
+                            echo("<td><input type='text' name='resultats".$observ_t['resultat']."' value='".$observ_t['resultat']."'></td>");
+                        }else{
+                        echo ("<th>" ."<p>". $observ_t["resultat"]."</p>"."</th>");
+                        }
+                        echo("</tr>");
+                    endforeach;
+                ?>
             </tbody>
         </table>
     </div>
@@ -68,8 +119,8 @@ ini_set("display_errors", 1);
 
 <?php
 if(isset($_POST['valider'])){
-    $ipp=selectPatient($db);
-    $idscenario=selectMaxIdscenar($db);
+    $ipp=$_SESSION['ipp'];
+    $idscenario=$_SESSION['idScenario'];
     $ok = true;
     $j=0;
         while ($ok) {
@@ -81,7 +132,7 @@ if(isset($_POST['valider'])){
                 $action=$_POST["actions".$j];
                 $resultat=$_POST["resultats".$j];
                 insertDPI("observetrans(ipp,idScenario,observationmedic,`date`,initiales,cible,donnees,`action`,resultat)","(?,?,?,?,?,?,?,?,?)",
-                array($ipp,$idscenario,$_POST['observationMedic'],$date,$initiales,$cibles,$donnees,$action,$resultat),$db);
+                array($ipp,$idscenario,$_POST['observationmedic'],$date,$initiales,$cibles,$donnees,$action,$resultat),$db);
                 $j=$j+1;
                 }
             else {
@@ -99,8 +150,6 @@ header("Location: intervenants.php");
     $observation_trans= $db->prepare("SELECT * FROM  observetrans WHERE ipp=?");
     $observation_trans->execute(array($ipp));
     $observ= $observation_trans->fetchAll();
-
-
     ?>
     <div class="table block">
     <table id="tableau">
