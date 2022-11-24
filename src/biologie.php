@@ -70,6 +70,9 @@
         <input class="bouton" type="submit" name="submit" value="Valider">
     </form>
     <?php } ?>
+    <form action="modification.php">
+        <input class="bouton" type="submit" value="Quitter et Sauvegarder">
+    </form>
 
     <?php
     if (isset($_POST['submit'])) {
