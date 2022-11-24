@@ -1,8 +1,21 @@
+<?php
+/**
+ * Fichier permettant d'enregistrer le diagramme de soin du patient
+ * 
+ * PHP version 8
+ * 
+ * @author Thomas Sandra <thomas.sandra@uphf.fr>
+ * @author Alexandre Delloue <alexandre.delloue@uphf.fr>
+ * @version 1.1
+ */
+?>
+
 <!DOCTYPE html>
 <html>
 <head>
 	<meta charset="UTF-8">
 	<title>Diagramme de soins</title>
+	<link rel="stylesheet" href="diagrammeSoins.css">
 </head>
 <body>
 
@@ -25,359 +38,367 @@ $date = $selectDate->fetch();
 $_SESSION['dde'] = $date['dde'];
 ?>
 
-<table>
-	<tr>
-		<th><b>Historique</b></th>
-	</tr>
-	<?php foreach($soins as $soin): ?>
-		<tr>
-			<td><?php echo $soin['soin']; ?></td>
-		</tr>
-	<?php endforeach; ?>
-	<?php if($_SESSION['visu'] == 'off'): ?>
-	<form method="POST">
-		<tr>
-			<td><input type="submit" name="addHisto" value="Ajouter un historique" /></td>
-		</tr>
-	</form>
-<?php endif; ?>
-</table>
-
-<table class="info">
-	<tr>
-		<th rowspan = "2">SOINS ET SURVEILLANCES</th>
-		<?php for($i = 0; $i < $selectVal->rowCount(); $i += 3): ?>
-			<?php $selectNbDates->execute(array($_SESSION['ipp'], $_SESSION['idScenario'], $_SESSION['dde'])); ?>
-			<td colspan = <?php echo $selectNbDates->rowCount(); ?>><?php echo $heures[$i]['date']; ?></td>
-			<?php $_SESSION['dde'] = date('Y-m-d', strtotime($_SESSION['dde']. ' + 1 day')); ?>
-		<?php endfor; ?>
-	</tr>
-	<tr>
-		<?php foreach($heures as $heure): ?>
-			<td><?php echo $heure['heure']; ?></td>
-		<?php endforeach; ?>
-	</tr>
-	<tr>
-		<td>CARDIO</td>
-	</tr>
-	<tr>
-		<td>TA</td>
-		<?php foreach($heures as $heure): ?>
-			<td><?php echo $heure['TA']; ?></td>
-		<?php endforeach; ?>
-	</tr>
-	<tr>
-		<td>Pls</td>
-		<?php foreach($heures as $heure): ?>
-			<td><?php echo $heure['Pls']; ?></td>
-		<?php endforeach; ?>
-	</tr>
-	<tr>
-		<td>ECG</td>
-		<?php foreach($heures as $heure): ?>
-			<td><?php echo $heure['ECG']; ?></td>
-		<?php endforeach; ?>
-	</tr>
-	<tr>
-		<td>RESPI</td>
-	</tr>
-	<tr>
-		<td>SaO2</td>
-		<?php foreach($heures as $heure): ?>
-			<td><?php echo $heure['SaO2']; ?></td>
-		<?php endforeach; ?>
-	</tr>
-	<tr>
-		<td>FR</td>
-		<?php foreach($heures as $heure): ?>
-			<td><?php echo $heure['FR']; ?></td>
-		<?php endforeach; ?>
-	</tr>
-	<tr>
-		<td>O2</td>
-		<?php foreach($heures as $heure): ?>
-			<td><?php echo $heure['O2']; ?></td>
-		<?php endforeach; ?>
-	</tr>
-	<tr>
-		<td>NEURO</td>
-	</tr>
-	<tr>
-		<td>T°C</td>
-		<?php foreach($heures as $heure): ?>
-			<td><?php echo $heure['T_C']; ?></td>
-		<?php endforeach; ?>
-	</tr>
-	<tr>
-		<td>Glasgow</td>
-		<?php foreach($heures as $heure): ?>
-			<td><?php echo $heure['Glasgow']; ?></td>
-		<?php endforeach; ?>
-	</tr>
-	<tr>
-		<td>EVA</td>
-		<?php foreach($heures as $heure): ?>
-			<td><?php echo $heure['EVA']; ?></td>
-		<?php endforeach; ?>
-	</tr>
-	<tr>
-		<td>Algoplus</td>
-		<?php foreach($heures as $heure): ?>
-			<td><?php echo $heure['Algoplus']; ?></td>
-		<?php endforeach; ?>
-	</tr>
-	<tr>
-		<td>SOINS</td>
-	</tr>
-	<tr>
-		<td>Cathéter veineux périphérique</td>
-		<?php foreach($heures as $heure): ?>
-			<td><?php echo $heure['CatheterVeineuxPeriph']; ?></td>
-		<?php endforeach; ?>
-	</tr>
-	<tr>
-		<td>Surveillance perfusion</td>
-		<?php foreach($heures as $heure): ?>
-			<td><?php echo $heure['SurveillancePerfusion']; ?></td>
-		<?php endforeach; ?>
-	</tr>
-	<tr>
-		<td>Pansement</td>
-		<?php foreach($heures as $heure): ?>
-			<td><?php echo $heure['Pansement']; ?></td>
-		<?php endforeach; ?>
-	</tr>
-	<tr>
-		<td>Sondage urinaire</td>
-		<?php foreach($heures as $heure): ?>
-			<td><?php echo $heure['SondageUrinaire']; ?></td>
-		<?php endforeach; ?>
-	</tr>
-	<tr>
-		<td>Surveillance glycémique (en g/l)</td>
-		<?php foreach($heures as $heure): ?>
-			<td><?php echo $heure['SurveillanceGlycemique']; ?></td>
-		<?php endforeach; ?>
-	</tr>
-	<tr>
-		<td>Bas de contention</td>
-		<?php foreach($heures as $heure): ?>
-			<td><?php echo $heure['BasDeContention']; ?></td>
-		<?php endforeach; ?>
-	</tr>
-	<tr>
-		<td>Autre</td>
-		<?php foreach($heures as $heure): ?>
-			<td><?php echo $heure['Autre']; ?></td>
-		<?php endforeach; ?>
-	</tr>
-	<tr>
-		<td>ELIMINATION</td>
-	</tr>
-	<tr>
-		<td>Selles</td>
-		<?php foreach($heures as $heure): ?>
-			<td><?php echo $heure['Selles']; ?></td>
-		<?php endforeach; ?>
-	</tr>
-	<tr>
-		<td>Gaz</td>
-		<?php foreach($heures as $heure): ?>
-			<td><?php echo $heure['Gaz']; ?></td>
-		<?php endforeach; ?>
-	</tr>
-	<tr>
-		<td>Urines</td>
-		<?php foreach($heures as $heure): ?>
-			<td><?php echo $heure['Urines']; ?></td>
-		<?php endforeach; ?>
-	</tr>
-	<tr>
-		<td>SOINS HYGIENE ET CONFORT</td>
-	</tr>
-	<tr>
-		<td>Toilette lavabo/lit - partielle/complète</td>
-		<?php foreach($heures as $heure): ?>
-			<td><?php echo $heure['ToilettesLavaboLit_P_C']; ?></td>
-		<?php endforeach; ?>
-	</tr>
-	<tr>
-		<td>Douche</td>
-		<?php foreach($heures as $heure): ?>
-			<td><?php echo $heure['Douche']; ?></td>
-		<?php endforeach; ?>
-	</tr>
-	<tr>
-		<td>Bain</td>
-		<?php foreach($heures as $heure): ?>
-			<td><?php echo $heure['Bain']; ?></td>
-		<?php endforeach; ?>
-	</tr>
-	<tr>
-		<td>Refection de lit partielle/complète</td>
-		<?php foreach($heures as $heure): ?>
-			<td><?php echo $heure['RefectionLit_P_C']; ?></td>
-		<?php endforeach; ?>
-	</tr>
-	<tr>
-		<td>Change partiel/complet</td>
-		<?php foreach($heures as $heure): ?>
-			<td><?php echo $heure['Change_P_C']; ?></td>
-		<?php endforeach; ?>
-	</tr>
-	<tr>
-		<td>Soin de bouche</td>
-		<?php foreach($heures as $heure): ?>
-			<td><?php echo $heure['SoinBouche']; ?></td>
-		<?php endforeach; ?>
-	</tr>
-	<tr>
-		<td>Prévention d'escarre</td>
-		<?php foreach($heures as $heure): ?>
-			<td><?php echo $heure['PreventionEscarre']; ?></td>
-		<?php endforeach; ?>
-	</tr>
-	<tr>
-		<td>Changement de position</td>
-		<?php foreach($heures as $heure): ?>
-			<td><?php echo $heure['ChangementPosition']; ?></td>
-		<?php endforeach; ?>
-	</tr>
-	<tr>
-		<td>Matelas à air</td>
-		<?php foreach($heures as $heure): ?>
-			<td><?php echo $heure['Matelas']; ?></td>
-		<?php endforeach; ?>
-	</tr>
-	<tr>
-		<td>ALIMENTATION</td>
-	</tr>
-	<tr>
-		<td>A jeun</td>
-		<?php foreach($heures as $heure): ?>
-			<td><?php echo $heure['AJeun']; ?></td>
-		<?php endforeach; ?>
-	</tr>
-	<tr>
-		<td>Surveillance hydratation</td>
-		<?php foreach($heures as $heure): ?>
-			<td><?php echo $heure['SurveillanceHydratation']; ?></td>
-		<?php endforeach; ?>
-	</tr>
-	<tr>
-		<td>Surveillance alimentation</td>
-		<?php foreach($heures as $heure): ?>
-			<td><?php echo $heure['SurveillanceAlimentation']; ?></td>
-		<?php endforeach; ?>
-	</tr>
-	<tr>
-		<td>Régime</td>
-		<?php foreach($heures as $heure): ?>
-			<td><?php echo $heure['Regime']; ?></td>
-		<?php endforeach; ?>
-	</tr>
-	<tr>
-		<td>Aide au repas partielle/complète</td>
-		<?php foreach($heures as $heure): ?>
-			<td><?php echo $heure['AideRepas']; ?></td>
-		<?php endforeach; ?>
-	</tr>
-	<tr>
-		<td>MOBILITE</td>
-	</tr>
-	<tr>
-		<td>Aide à la marche partielle/complète</td>
-		<?php foreach($heures as $heure): ?>
-			<td><?php echo $heure['AideMarche']; ?></td>
-		<?php endforeach; ?>
-	</tr>
-	<tr>
-		<td>Aide au lever</td>
-		<?php foreach($heures as $heure): ?>
-			<td><?php echo $heure['AideLever']; ?></td>
-		<?php endforeach; ?>
-	</tr>
-	<tr>
-		<td>Aide au coucher</td>
-		<?php foreach($heures as $heure): ?>
-			<td><?php echo $heure['AideCoucher']; ?></td>
-		<?php endforeach; ?>
-	</tr>
-	<tr>
-		<td>Mise au fauteuil</td>
-		<?php foreach($heures as $heure): ?>
-			<td><?php echo $heure['MiseAuFeuteuil']; ?></td>
-		<?php endforeach; ?>
-	</tr>
-	<tr>
-		<td>MISE EN SECURITE</td>
-	</tr>
-	<tr>
-		<td>Barrière de lit prescrite partielle/totale</td>
-		<?php foreach($heures as $heure): ?>
-			<td><?php echo $heure['BarriereLit_P_T']; ?></td>
-		<?php endforeach; ?>
-	</tr>
-	<tr>
-		<td>Barrière de lit de confort</td>
-		<?php foreach($heures as $heure): ?>
-			<td><?php echo $heure['BarriereLitConfort']; ?></td>
-		<?php endforeach; ?>
-	</tr>
-	<tr>
-		<td>Surveillance contention</td>
-		<?php foreach($heures as $heure): ?>
-			<td><?php echo $heure['SurveillanceContention']; ?></td>
-		<?php endforeach; ?>
-	</tr>
-	<tr>
-		<td>SOINS RELATIONNELS</td>
-	</tr>
-	<tr>
-		<td>Accueil / Information</td>
-		<?php foreach($heures as $heure): ?>
-			<td><?php echo $heure['AccueilInformation']; ?></td>
-		<?php endforeach; ?>
-	</tr>
-	<tr>
-		<td>Entretien infirmier</td>
-		<?php foreach($heures as $heure): ?>
-			<td><?php echo $heure['EntretienInfirmier']; ?></td>
-		<?php endforeach; ?>
-	</tr>
-	<tr>
-		<td>Toucher massage</td>
-		<?php foreach($heures as $heure): ?>
-			<td><?php echo $heure['ToucherMassage']; ?></td>
-		<?php endforeach; ?>
-	</tr>
-	<tr>
-		<th>INITIALES</th>
-		<?php foreach($heures as $heure): ?>
-			<th><?php echo $heure['Initiales']; ?></th>
-		<?php endforeach; ?>
-	</tr>
-	<?php if($_SESSION['visu'] == 'off'): ?>
-	<tr>
-		<td></td>
-		<?php foreach($heures as $heure): ?>
-			<form method="POST">
-				<input type="hidden" name="id" value=<?php echo $heure['id']; ?> />
-				<td><input type="submit" name="modif" value="Modifier colonne" /></td>
-			</form>
-		<?php endforeach; ?>
-	</tr>
-<?php endif; ?>
-</table>
-
-<?php if($_SESSION['visu']): ?>
-<form method="POST">
-	<input type="submit" name="addCol" value="Ajouter une date / colonne" />
-</form>
-<?php endif; ?>
 <form method="POST" action="biologie.php">
-	<input type="submit" value="Page suivante" />
+		<input class="bouton" type="submit" value="Page suivante" />
 </form>
+
+<div class="table_histo">
+	<table class="histo">
+		<tr>
+			<th><b>Historique</b></th>
+		</tr>
+		<?php foreach($soins as $soin): ?>
+			<tr>
+				<td><?php echo "-->  " . $soin['soin']; ?></td>
+			</tr>
+		<?php endforeach; ?>
+	<?php if($_SESSION['visu'] == 'off'): ?>
+		<form method="POST">
+			<tr>
+				<td><input class="bouton" type="submit" name="addHisto" value="Ajouter un historique" /></td>
+			</tr>
+		</form>
+	<?php endif; ?>
+	</table>
+</div>
+
+<div class="ajout_col">
+	<?php if($_SESSION['visu']): ?>
+		<form method="POST">
+			<input class="bouton" type="submit" name="addCol" value="Ajouter une date / colonne" />
+		</form>
+	<?php endif; ?>
+</div>
+<div class="table">
+	<table class="info">
+		<tr>
+			<th rowspan = "2">SOINS ET SURVEILLANCES</th>
+			<?php for($i = 0; $i < $selectVal->rowCount(); $i += 3): ?>
+				<?php $selectNbDates->execute(array($_SESSION['ipp'], $_SESSION['idScenario'], $_SESSION['dde'])); ?>
+				<td colspan = <?php echo $selectNbDates->rowCount(); ?>><?php echo $heures[$i]['date']; ?></td>
+				<?php $_SESSION['dde'] = date('Y-m-d', strtotime($_SESSION['dde']. ' + 1 day')); ?>
+			<?php endfor; ?>
+		</tr>
+		<tr>
+			<?php foreach($heures as $heure): ?>
+				<td><?php echo $heure['heure']; ?></td>
+			<?php endforeach; ?>
+		</tr>
+		<tr>
+			<td>CARDIO</td>
+		</tr>
+		<tr>
+			<td>TA</td>
+			<?php foreach($heures as $heure): ?>
+				<td><?php echo $heure['TA']; ?></td>
+			<?php endforeach; ?>
+		</tr>
+		<tr>
+			<td>Pls</td>
+			<?php foreach($heures as $heure): ?>
+				<td><?php echo $heure['Pls']; ?></td>
+			<?php endforeach; ?>
+		</tr>
+		<tr>
+			<td>ECG</td>
+			<?php foreach($heures as $heure): ?>
+				<td><?php echo $heure['ECG']; ?></td>
+			<?php endforeach; ?>
+		</tr>
+		<tr>
+			<td>RESPI</td>
+		</tr>
+		<tr>
+			<td>SaO2</td>
+			<?php foreach($heures as $heure): ?>
+				<td><?php echo $heure['SaO2']; ?></td>
+			<?php endforeach; ?>
+		</tr>
+		<tr>
+			<td>FR</td>
+			<?php foreach($heures as $heure): ?>
+				<td><?php echo $heure['FR']; ?></td>
+			<?php endforeach; ?>
+		</tr>
+		<tr>
+			<td>O2</td>
+			<?php foreach($heures as $heure): ?>
+				<td><?php echo $heure['O2']; ?></td>
+			<?php endforeach; ?>
+		</tr>
+		<tr>
+			<td>NEURO</td>
+		</tr>
+		<tr>
+			<td>T°C</td>
+			<?php foreach($heures as $heure): ?>
+				<td><?php echo $heure['T_C']; ?></td>
+			<?php endforeach; ?>
+		</tr>
+		<tr>
+			<td>Glasgow</td>
+			<?php foreach($heures as $heure): ?>
+				<td><?php echo $heure['Glasgow']; ?></td>
+			<?php endforeach; ?>
+		</tr>
+		<tr>
+			<td>EVA</td>
+			<?php foreach($heures as $heure): ?>
+				<td><?php echo $heure['EVA']; ?></td>
+			<?php endforeach; ?>
+		</tr>
+		<tr>
+			<td>Algoplus</td>
+			<?php foreach($heures as $heure): ?>
+				<td><?php echo $heure['Algoplus']; ?></td>
+			<?php endforeach; ?>
+		</tr>
+		<tr>
+			<td>SOINS</td>
+		</tr>
+		<tr>
+			<td>Cathéter veineux périphérique</td>
+			<?php foreach($heures as $heure): ?>
+				<td><?php echo $heure['CatheterVeineuxPeriph']; ?></td>
+			<?php endforeach; ?>
+		</tr>
+		<tr>
+			<td>Surveillance perfusion</td>
+			<?php foreach($heures as $heure): ?>
+				<td><?php echo $heure['SurveillancePerfusion']; ?></td>
+			<?php endforeach; ?>
+		</tr>
+		<tr>
+			<td>Pansement</td>
+			<?php foreach($heures as $heure): ?>
+				<td><?php echo $heure['Pansement']; ?></td>
+			<?php endforeach; ?>
+		</tr>
+		<tr>
+			<td>Sondage urinaire</td>
+			<?php foreach($heures as $heure): ?>
+				<td><?php echo $heure['SondageUrinaire']; ?></td>
+			<?php endforeach; ?>
+		</tr>
+		<tr>
+			<td>Surveillance glycémique (en g/l)</td>
+			<?php foreach($heures as $heure): ?>
+				<td><?php echo $heure['SurveillanceGlycemique']; ?></td>
+			<?php endforeach; ?>
+		</tr>
+		<tr>
+			<td>Bas de contention</td>
+			<?php foreach($heures as $heure): ?>
+				<td><?php echo $heure['BasDeContention']; ?></td>
+			<?php endforeach; ?>
+		</tr>
+		<tr>
+			<td>Autre</td>
+			<?php foreach($heures as $heure): ?>
+				<td><?php echo $heure['Autre']; ?></td>
+			<?php endforeach; ?>
+		</tr>
+		<tr>
+			<td>ELIMINATION</td>
+		</tr>
+		<tr>
+			<td>Selles</td>
+			<?php foreach($heures as $heure): ?>
+				<td><?php echo $heure['Selles']; ?></td>
+			<?php endforeach; ?>
+		</tr>
+		<tr>
+			<td>Gaz</td>
+			<?php foreach($heures as $heure): ?>
+				<td><?php echo $heure['Gaz']; ?></td>
+			<?php endforeach; ?>
+		</tr>
+		<tr>
+			<td>Urines</td>
+			<?php foreach($heures as $heure): ?>
+				<td><?php echo $heure['Urines']; ?></td>
+			<?php endforeach; ?>
+		</tr>
+		<tr>
+			<td>SOINS HYGIENE ET CONFORT</td>
+		</tr>
+		<tr>
+			<td>Toilette lavabo/lit - partielle/complète</td>
+			<?php foreach($heures as $heure): ?>
+				<td><?php echo $heure['ToilettesLavaboLit_P_C']; ?></td>
+			<?php endforeach; ?>
+		</tr>
+		<tr>
+			<td>Douche</td>
+			<?php foreach($heures as $heure): ?>
+				<td><?php echo $heure['Douche']; ?></td>
+			<?php endforeach; ?>
+		</tr>
+		<tr>
+			<td>Bain</td>
+			<?php foreach($heures as $heure): ?>
+				<td><?php echo $heure['Bain']; ?></td>
+			<?php endforeach; ?>
+		</tr>
+		<tr>
+			<td>Refection de lit partielle/complète</td>
+			<?php foreach($heures as $heure): ?>
+				<td><?php echo $heure['RefectionLit_P_C']; ?></td>
+			<?php endforeach; ?>
+		</tr>
+		<tr>
+			<td>Change partiel/complet</td>
+			<?php foreach($heures as $heure): ?>
+				<td><?php echo $heure['Change_P_C']; ?></td>
+			<?php endforeach; ?>
+		</tr>
+		<tr>
+			<td>Soin de bouche</td>
+			<?php foreach($heures as $heure): ?>
+				<td><?php echo $heure['SoinBouche']; ?></td>
+			<?php endforeach; ?>
+		</tr>
+		<tr>
+			<td>Prévention d'escarre</td>
+			<?php foreach($heures as $heure): ?>
+				<td><?php echo $heure['PreventionEscarre']; ?></td>
+			<?php endforeach; ?>
+		</tr>
+		<tr>
+			<td>Changement de position</td>
+			<?php foreach($heures as $heure): ?>
+				<td><?php echo $heure['ChangementPosition']; ?></td>
+			<?php endforeach; ?>
+		</tr>
+		<tr>
+			<td>Matelas à air</td>
+			<?php foreach($heures as $heure): ?>
+				<td><?php echo $heure['Matelas']; ?></td>
+			<?php endforeach; ?>
+		</tr>
+		<tr>
+			<td>ALIMENTATION</td>
+		</tr>
+		<tr>
+			<td>A jeun</td>
+			<?php foreach($heures as $heure): ?>
+				<td><?php echo $heure['AJeun']; ?></td>
+			<?php endforeach; ?>
+		</tr>
+		<tr>
+			<td>Surveillance hydratation</td>
+			<?php foreach($heures as $heure): ?>
+				<td><?php echo $heure['SurveillanceHydratation']; ?></td>
+			<?php endforeach; ?>
+		</tr>
+		<tr>
+			<td>Surveillance alimentation</td>
+			<?php foreach($heures as $heure): ?>
+				<td><?php echo $heure['SurveillanceAlimentation']; ?></td>
+			<?php endforeach; ?>
+		</tr>
+		<tr>
+			<td>Régime</td>
+			<?php foreach($heures as $heure): ?>
+				<td><?php echo $heure['Regime']; ?></td>
+			<?php endforeach; ?>
+		</tr>
+		<tr>
+			<td>Aide au repas partielle/complète</td>
+			<?php foreach($heures as $heure): ?>
+				<td><?php echo $heure['AideRepas']; ?></td>
+			<?php endforeach; ?>
+		</tr>
+		<tr>
+			<td>MOBILITE</td>
+		</tr>
+		<tr>
+			<td>Aide à la marche partielle/complète</td>
+			<?php foreach($heures as $heure): ?>
+				<td><?php echo $heure['AideMarche']; ?></td>
+			<?php endforeach; ?>
+		</tr>
+		<tr>
+			<td>Aide au lever</td>
+			<?php foreach($heures as $heure): ?>
+				<td><?php echo $heure['AideLever']; ?></td>
+			<?php endforeach; ?>
+		</tr>
+		<tr>
+			<td>Aide au coucher</td>
+			<?php foreach($heures as $heure): ?>
+				<td><?php echo $heure['AideCoucher']; ?></td>
+			<?php endforeach; ?>
+		</tr>
+		<tr>
+			<td>Mise au fauteuil</td>
+			<?php foreach($heures as $heure): ?>
+				<td><?php echo $heure['MiseAuFeuteuil']; ?></td>
+			<?php endforeach; ?>
+		</tr>
+		<tr>
+			<td>MISE EN SECURITE</td>
+		</tr>
+		<tr>
+			<td>Barrière de lit prescrite partielle/totale</td>
+			<?php foreach($heures as $heure): ?>
+				<td><?php echo $heure['BarriereLit_P_T']; ?></td>
+			<?php endforeach; ?>
+		</tr>
+		<tr>
+			<td>Barrière de lit de confort</td>
+			<?php foreach($heures as $heure): ?>
+				<td><?php echo $heure['BarriereLitConfort']; ?></td>
+			<?php endforeach; ?>
+		</tr>
+		<tr>
+			<td>Surveillance contention</td>
+			<?php foreach($heures as $heure): ?>
+				<td><?php echo $heure['SurveillanceContention']; ?></td>
+			<?php endforeach; ?>
+		</tr>
+		<tr>
+			<td>SOINS RELATIONNELS</td>
+		</tr>
+		<tr>
+			<td>Accueil / Information</td>
+			<?php foreach($heures as $heure): ?>
+				<td><?php echo $heure['AccueilInformation']; ?></td>
+			<?php endforeach; ?>
+		</tr>
+		<tr>
+			<td>Entretien infirmier</td>
+			<?php foreach($heures as $heure): ?>
+				<td><?php echo $heure['EntretienInfirmier']; ?></td>
+			<?php endforeach; ?>
+		</tr>
+		<tr>
+			<td>Toucher massage</td>
+			<?php foreach($heures as $heure): ?>
+				<td><?php echo $heure['ToucherMassage']; ?></td>
+			<?php endforeach; ?>
+		</tr>
+		<tr>
+			<th>INITIALES</th>
+			<?php foreach($heures as $heure): ?>
+				<th><?php echo $heure['Initiales']; ?></th>
+			<?php endforeach; ?>
+		</tr>
+		<?php if($_SESSION['visu'] == 'off'): ?>
+		<tr>
+			<td></td>
+			<?php foreach($heures as $heure): ?>
+				<form method="POST">
+					<input type="hidden" name="id" value=<?php echo $heure['id']; ?> />
+					<td><input type="submit" name="modif" value="Modifier colonne" /></td>
+				</form>
+			<?php endforeach; ?>
+		</tr>
+		<?php endif; ?>
+	</table>
+</div>
+
+
 
 <?php 
 if(isset($_POST['addHisto'])) {

@@ -1,3 +1,68 @@
+.info {
+    margin:5px;
+    border: solid black;
+}
+
 td {
-    border:5px solid black;
+    border: 1px solid black;
+}
+
+.ajout_col {
+    text-align: center;
+}
+
+.bouton {
+    background-color: #24303d;
+    color: white;
+    font-size: 16px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top:10px;
+    margin-bottom:10px;
+}
+
+.bouton:hover {
+    background-color: #abbdff;
+    border: none;
+    color: #24303d;
+    font-weight: bold;
+    border: 1.5px solid #abbdff;
+}
+
+.modif_col {
+    text-align: center;
+    border: solid;
+    width:fit-content;
+    margin: auto;
+
+}
+
+.modif_form {
+    padding:10px;
+    background-color: beige;
+}
+
+tbody {
+    background-color: #f7f7f0;
+}
+
+.info {
+    background-color: beige;;
+}
+
+.table {
+    text-align: -webkit-center;
+}
+
+.table_histo {
+    text-align: -webkit-center;
+    margin-bottom: 50px;
+}
+
+.histo td {
+    border: 0px;
+}
+
+.histo {
+    border: solid black;
 }

@@ -40,9 +40,9 @@
             for (let i = 0; i < donnees.length; i++) {
                 document.write('<div class="doc_child">');
                 document.write('<img class="img" src="' + donnees[i][0] + '" alt="img_not_found"/>');
-                if ($_SESSION['visu']=="off"){
+                <?php if ($_SESSION['visu']=="off"): ?>
                     document.write('<button onclick="deleteImg(' + i + ')" >supprimer</button>');
-                }
+                <?php endif; ?>
                 document.write('</div>');
             }
             document.write('</div>');
