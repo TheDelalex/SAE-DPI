@@ -18,14 +18,14 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="Patient_Images.css">
-    <title>Patient-Courriers</title>
+    <title>Patient-ObservMedic</title>
 
 </head>
 
 <body>
 
     <?php include_once('BanniereDPi.html'); ?>
-    <h1>Courriers</h1>
+    <h1>Observations Medicales</h1>
     <?php
     require('functions.php');
     require('connexion_DB.php');
@@ -60,7 +60,7 @@
             <?php
             deleteImage($db, $_POST['value']);
             ?>
-            setTimeout(() => {window.location.replace("courriers.php"); }, 500);
+            setTimeout(() => {window.location.replace("observation_medicales.php"); }, 500);
         }
     </script>
 
@@ -87,7 +87,7 @@
                 $insert->execute(array((double)$_SESSION['ipp'], $idIma, $nomDestination));
                 move_uploaded_file($fichier, $nomDestination);
                 $_FILES['fichier'] = null;
-                header("location:courriers.php");
+                header("location:observation_medicales.php");
             }
         }
     }
