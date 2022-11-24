@@ -70,6 +70,9 @@
         <input class="bouton" type="submit" name="submit" value="Valider">
     </form>
     <?php } ?>
+    <form action="diagramme_soin.php">
+        <input class="bouton" type="submit" value="Page Suivante">
+    </form>
 
     <?php
     if (isset($_POST['submit'])) {
