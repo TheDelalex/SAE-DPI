@@ -89,7 +89,7 @@ if(isset($_POST['valider'])){
             }
         
     }
-header("Location: observation_medicales.php");
+header("Location: intervenants.php");
 }
 ?>
 <?php else:?>
@@ -135,7 +135,7 @@ header("Location: observation_medicales.php");
 </body>
 <?php 
 if (isset($_POST['valider'])){
-header("Location: observation_medicales.php");
+header("Location: intervenants.php");
 }
 ?>
 
