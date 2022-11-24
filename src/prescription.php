@@ -1,3 +1,5 @@
+
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -12,9 +14,8 @@
     include('BanniereDPI.html'); 
     require('connexion_DB.php');
     require('functions.php');
-    if($_SESSION['visu'] == "on") {
-      header("Location: tab_prescription.php");
-    }
+    error_reporting(E_ALL);
+    ini_set("display_errors", 1);
 
 
     //récupère les lignes de la table prescription (nombre de lignes du tableau)
@@ -72,17 +73,17 @@
           $h3 = $_POST['heure3'];
 
           $insert = $db->prepare("INSERT INTO jours_prescriptions(`date`, ipp, heure1, heure2, heure3) VALUES(?, ?, ?, ?, ?)");
-          $insert->execute(array($date, $_SESSION['ipp'], $h1, $h2, $h3));
+          $insert->execute(array($date, "1", $h1, $h2, $h3));
 
 
-        $i = 0;
+        $i = 1;
         while($i < $joursInt){
           //permet d'incrémenter la date saisie par l'utilisateur
           $date = strtotime("1 day", strtotime($date));
           $newDate = date("Y-m-d", $date);
           $date = $newDate;
-          $insert = $db->prepare("INSERT INTO jours_prescriptions(`date`, heure1, heure2, heure3) VALUES(?, ?, ?, ?)");
-          $insert->execute(array($date, $h1, $h2, $h3));
+          $insert = $db->prepare("INSERT INTO jours_prescriptions(`date`, ipp, heure1, heure2, heure3) VALUES(?, ?, ?, ?, ?)");
+          $insert->execute(array($date, "1", $h1, $h2, $h3));
           $i+=1;
         }
         header("Location: prescription.php");    
@@ -182,8 +183,23 @@
           }
           header("Location: prescription.php");    
         }
+
+        
         ?>
 
+      <h2>Plan d'administration : </h2>
+      <?php
+      $date2 = $_POST['date'];
+      
+
+      echo "du : ". $date2;
+      $jours-=1;
+      $date2 = strtotime($jours. " days", strtotime($date2));
+      $newDate = date("Y-m-d", $date2);
+      $date2 = $newDate;
+
+      echo " au : " . $date2;
+      ?>
       </tbody>
     </table>
     <form method="POST">
@@ -260,3 +276,4 @@
 
 </body>
 </html>
+
