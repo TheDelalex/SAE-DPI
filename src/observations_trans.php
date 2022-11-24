@@ -28,6 +28,7 @@ ini_set("display_errors", 1);
 </head>
 <body>
     <?php include("BanniereDPI.html");?>
+    <?php if($_SESSION['visu']=='off'):?>
     <form method="POST">
     <div class="observation block">
         <textarea rows="5" cols="80" type="text" name="observationMedic" placeholder="Observations transport" oninput="AgrandirTailleTextarea(this);"></textarea>
@@ -63,7 +64,7 @@ ini_set("display_errors", 1);
     </div>
     </form>    
 
-</body>
+
 
 <?php
 if(isset($_POST['valider'])){
@@ -91,6 +92,52 @@ if(isset($_POST['valider'])){
 header("Location: observation_medicales.php");
 }
 ?>
+<?php else:?>
+<?php 
+
+    $ipp=$_SESSION['ipp'];
+    $observation_trans= $db->prepare("SELECT * FROM  observetrans WHERE ipp=?");
+    $observation_trans->execute(array($ipp));
+    $observ= $observation_trans->fetchAll();
 
 
+    ?>
+    <div class="table block">
+    <table id="tableau">
+        <thead>
+            <tr>
+                <th>Dates</th>
+                <th>Initiales</th>
+                <th>Cibles</th>
+                <th>Données</th>
+                <th>Actions</th>
+                <th>Résultats</th>
+            </tr>
+        </thead>
+        
+        <?php
+    foreach($observ as $observ_t):
+        echo("<tr>");
+        echo ("<th>" ."<p>". $observ_t["date"]."</p>"."</th>");
+        echo ("<th>" ."<p>". $observ_t["initiales"]."</p>"."</th>");
+        echo ("<th>" ."<p>". $observ_t["cible"]."</p>"."</th>");
+        echo ("<th>" ."<p>". $observ_t["donnees"]."</p>"."</th>");
+        echo ("<th>" ."<p>". $observ_t["action"]."</p>"."</th>");
+        echo ("<th>" ."<p>". $observ_t["resultat"]."</p>"."</th>");
+        echo("</tr>");
+    endforeach;
+?>
+    <form method="POST">
+    <div class="block_bouton">
+    <input class="bouton" type="submit" name="valider" value="Page suivante">
+</div>
+</form> 
+</body>
+<?php 
+if (isset($_POST['valider'])){
+header("Location: observation_medicales.php");
+}
+?>
+
+<?php endif; ?>
 </html>
