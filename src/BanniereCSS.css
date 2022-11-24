@@ -16,7 +16,6 @@ h1 {
 
 .tete {
   display: flex;
-  height: 30%;
   text-align: center;
 }
 
@@ -91,5 +90,5 @@ li a:hover {
   border: none;
   position: absolute;
   right: 58px;
-  bottom: 76%
+  bottom: 80%
 }
