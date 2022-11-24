@@ -26,6 +26,11 @@ require('functions.php');
 <body>
     <?php include("BanniereDPI.html");?>
     <?php if($_SESSION['visu']=='off'):?>
+    <?php 
+    $sql=$db->prepare("SELECT * FROM intervenant WHERE ipp=? AND idScenario=?");
+    $sql->execute(array($_SESSION['ipp'],$_SESSION['idScenario']));
+    $data=$sql->fetchAll();
+    ?>
     <form method="POST">
     <div class="table block">
         <table id="tableau">
@@ -39,9 +44,26 @@ require('functions.php');
             
             <tbody>
                 <tr>
-                    <td><input type="date" name="date0" placeholder="Date"></td>
-                    <td><input type="text" name="profession0" placeholder="Initiales"></td>
-                    <td><textarea rows="5" cols="80" type="text" name="compte-rendu0" placeholder="Compte-rendu" oninput="AgrandirTailleTextarea(this);"></textarea></td>
+                    <?php foreach($data as $row):?>
+                        <?php
+                        if($row['date']!=NULL){
+                            echo("<td><input type='date' name='date".$row['date']."' value='".$row['date']."'></td>");
+                        }else{
+                            echo("<td><input type='date' name='date".$row['date']."'></td>");
+                        }
+                        if($row['profession']!=NULL){
+                            echo("<td><input type='text' name='profession".$row['profession']."' value='".$row['profession']."'></td>");
+                        }else{
+                            echo("<td><input type='text' name='profession".$row['profession']."'></td>");
+                        }
+                        if($row['compte_rendu']!=NULL){
+                            echo("<td><input type='text' name='compte_rendu".$row['compte_rendu']."' value='".$row['compte_rendu']."'></td>");
+                        }else{
+                            echo("<td><input type='text' name='compte_rendu".$row['compte_rendu']."'></td>");
+                        }
+                         ?>
+                    <?php endforeach;?>
+                    
                 </tr>
             </tbody>
         </table>
