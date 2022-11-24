@@ -21,7 +21,8 @@ $selectNbDates = $db->prepare("SELECT * FROM diagrammesoins WHERE ipp = ? AND id
 
 $selectDate = $db->prepare("SELECT dde FROM patient WHERE ipp = ?");
 $selectDate->execute(array($_SESSION['ipp']));
-$_SESSION['dde'] = $selectDate->fetch();
+$date = $selectDate->fetch();
+$_SESSION['dde'] = $date['dde'];
 ?>
 
 <table>
@@ -42,7 +43,7 @@ $_SESSION['dde'] = $selectDate->fetch();
 <?php endif; ?>
 </table>
 
-<table>
+<table class="info">
 	<tr>
 		<th rowspan = "2">SOINS ET SURVEILLANCES</th>
 		<?php for($i = 0; $i < $selectVal->rowCount(); $i += 3): ?>

@@ -18,6 +18,7 @@ ini_set("display_errors", 1);
 </form>
 
 <?php if(isset($_POST['submit'])){
+	echo $_SESSION['dde'];
 	if($_POST['heure'] == null) {
 		insertDPI("diagrammesoins(ipp, idScenario, date, heure)", "(?,?,?,?)", array($_SESSION['ipp'], $_SESSION['idScenario'], $_SESSION['dde'], $_SESSION['heure']), $db);
 		if($_SESSION['heure'] == "20:00") {
