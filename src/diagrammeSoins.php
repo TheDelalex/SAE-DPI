@@ -20,22 +20,22 @@
 <body>
 
 <?php
-include('BanniereDPI.html');
-require('functions.php');
-$selectHistorique = $db->prepare("SELECT * FROM historiquesoins WHERE ipp = ? AND idScenario = ?");
-$selectHistorique->execute(array($_SESSION['ipp'], $_SESSION['idScenario']));
-$soins = $selectHistorique->fetchAll();
+	include('BanniereDPI.html');
+	require('functions.php');
+	$selectHistorique = $db->prepare("SELECT * FROM historiquesoins WHERE ipp = ? AND idScenario = ?");
+	$selectHistorique->execute(array($_SESSION['ipp'], $_SESSION['idScenario']));
+	$soins = $selectHistorique->fetchAll();
 
-$selectVal = $db->prepare("SELECT * FROM diagrammesoins WHERE ipp = ? AND idScenario = ? ORDER BY `date`");
-$selectVal->execute(array($_SESSION['ipp'], $_SESSION['idScenario']));
-$heures = $selectVal->fetchAll();
+	$selectVal = $db->prepare("SELECT * FROM diagrammesoins WHERE ipp = ? AND idScenario = ? ORDER BY `date`");
+	$selectVal->execute(array($_SESSION['ipp'], $_SESSION['idScenario']));
+	$heures = $selectVal->fetchAll();
 
-$selectNbDates = $db->prepare("SELECT * FROM diagrammesoins WHERE ipp = ? AND idScenario = ? AND `date` = ?");
+	$selectNbDates = $db->prepare("SELECT * FROM diagrammesoins WHERE ipp = ? AND idScenario = ? AND `date` = ?");
 
-$selectDate = $db->prepare("SELECT dde FROM patient WHERE ipp = ?");
-$selectDate->execute(array($_SESSION['ipp']));
-$date = $selectDate->fetch();
-$_SESSION['dde'] = $date['dde'];
+	$selectDate = $db->prepare("SELECT dde FROM patient WHERE ipp = ?");
+	$selectDate->execute(array($_SESSION['ipp']));
+	$date = $selectDate->fetch();
+	$_SESSION['dde'] = $date['dde'];
 ?>
 
 <form method="POST" action="biologie.php">
