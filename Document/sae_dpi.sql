@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Nov 23, 2022 at 01:45 PM
+-- Generation Time: Nov 24, 2022 at 07:57 AM
 -- Server version: 5.7.24
 -- PHP Version: 8.0.1
 
@@ -24,6 +24,18 @@ SET time_zone = "+00:00";
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `biologie`
+--
+
+CREATE TABLE `biologie` (
+  `idPatient` int(11) NOT NULL,
+  `idImage` int(11) NOT NULL,
+  `chemin` text
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `checkutilisateur`
 --
 
@@ -34,6 +46,18 @@ CREATE TABLE `checkutilisateur` (
   `role` int(11) NOT NULL,
   `mail` text NOT NULL,
   `mdp` text NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `courriers`
+--
+
+CREATE TABLE `courriers` (
+  `idPatient` int(11) NOT NULL,
+  `idImage` int(11) NOT NULL,
+  `chemin` text
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 -- --------------------------------------------------------
@@ -222,17 +246,6 @@ INSERT INTO `historiquesoins` (`idSoin`, `soin`, `ipp`, `idScenario`) VALUES
 -- --------------------------------------------------------
 
 --
--- Table structure for table `images`
---
-
-CREATE TABLE `images` (
-  `idimage` int(11) NOT NULL,
-  `chemibn` text
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-
--- --------------------------------------------------------
-
---
 -- Table structure for table `informationsmedicale`
 --
 
@@ -271,7 +284,9 @@ CREATE TABLE `intervenant` (
 --
 
 INSERT INTO `intervenant` (`ipp`, `idScenario`, `date`, `professionnel`, `compterendu`) VALUES
-('0', '0', '2022-11-10', 'zegdb', 'refdsb');
+('0', '0', '2022-11-10', 'zegdb', 'refdsb'),
+('a', '15', '2022-11-02', 'zdgbfe', 'erh'),
+('a', '15', '2022-11-02', 'erh', 'rehf');
 
 -- --------------------------------------------------------
 
@@ -538,10 +553,22 @@ CREATE TABLE `valeur_medicament` (
 --
 
 --
+-- Indexes for table `biologie`
+--
+ALTER TABLE `biologie`
+  ADD PRIMARY KEY (`idPatient`,`idImage`);
+
+--
 -- Indexes for table `checkutilisateur`
 --
 ALTER TABLE `checkutilisateur`
   ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `courriers`
+--
+ALTER TABLE `courriers`
+  ADD PRIMARY KEY (`idPatient`,`idImage`);
 
 --
 -- Indexes for table `diagrammesoins`
@@ -655,7 +682,7 @@ ALTER TABLE `prescription`
 -- AUTO_INCREMENT for table `questions`
 --
 ALTER TABLE `questions`
-  MODIFY `idQuestion` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `idQuestion` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `simulation`
