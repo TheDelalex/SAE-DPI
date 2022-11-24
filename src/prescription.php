@@ -12,6 +12,9 @@
     include('BanniereDPI.html'); 
     require('connexion_DB.php');
     require('functions.php');
+    if($_SESSION['visu'] == "on") {
+      header("Location: tab_prescription.php");
+    }
 
 
     //récupère les lignes de la table prescription (nombre de lignes du tableau)
