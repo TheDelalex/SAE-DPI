@@ -70,7 +70,7 @@
         <input class="bouton" type="submit" name="submit" value="Valider">
     </form>
     <?php } ?>
-    <form action="intervenants.php">
+    <form action="observations_trans.php">
         <input class="bouton" type="submit" value="Page Suivante">
     </form>
     
