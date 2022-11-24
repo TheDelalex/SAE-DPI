@@ -115,9 +115,9 @@
     <form method="POST">
       <?php if($_SESSION['visu'] == "off"): ?>
         <input type="submit" name="retour" value="Retour">
-      <?php else: ?>
+        <?php endif; ?>
         <input type="submit" name="suivant" value="Page suivante">
-      <?php endif; ?>
+      
       </form> 
 
       <?php

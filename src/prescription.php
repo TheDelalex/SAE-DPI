@@ -75,7 +75,7 @@
           $insert->execute(array($date, $_SESSION['ipp'], $h1, $h2, $h3));
 
 
-        $i = 1;
+        $i = 0;
         while($i < $joursInt){
           //permet d'incrémenter la date saisie par l'utilisateur
           $date = strtotime("1 day", strtotime($date));
