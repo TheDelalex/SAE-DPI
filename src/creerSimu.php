@@ -40,8 +40,9 @@ ini_set("display_errors", 1);
             </label>Publié
         </div>
         <div class="container_button">
-            <input type="submit" value="ajouter un dossier patient" class="button" name="addPatient">
-            <input type="button" value="supprimer un dossier patient" class="button">
+            <!--<input type="submit" value="ajouter un dossier patient" class="button" name="addPatient">
+            <input type="button" value="supprimer un dossier patient" class="button">-->
+            <input type="submit" value="Accéder aux dossiers patient" class="button" name="submit">
             <input type="submit" value="Quitter et Sauvegarder" name="back" class="button">
         </div>
         <div class="center">
@@ -55,7 +56,7 @@ ini_set("display_errors", 1);
     require("functions.php");
     session_start();
 
-    if(isset($_POST['back']) || isset($_POST['addPatient'])){
+    if(isset($_POST['back']) || isset($_POST['submit'])){
         $mdp = $_POST['acces'];
         $name=$_POST['name'];
         $idC=$_SESSION['idUtil'];
@@ -86,7 +87,7 @@ ini_set("display_errors", 1);
                 $ok = false;
             }
 
-        if (isset($_POST['addPatient'])){
+        if (isset($_POST['submit'])){
             $_SESSION['idScenario'] = $idscenario;
             header("Location: selectionDPI.php");
         }
