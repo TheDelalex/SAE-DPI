@@ -23,8 +23,8 @@ $_SESSION['ipp'] = null;
 <body>
     <?php
         include("Banniere.html");
-        $sql = $db->prepare("SELECT * from patient");
-        $sql->execute();
+        $sql = $db->prepare("SELECT * from patient WHERE idScenario = ?");
+        $sql->execute(array($_SESSION['idScenario']));
         $patient = $sql->fetchAll();
         $_SESSION['visu'] = "off";
     ?>
@@ -51,7 +51,7 @@ $_SESSION['ipp'] = null;
                         <td><?php echo $patients['dateNaissance'] ?></td>
                         <td><?php echo $patients['ipp'] ?></td>
                         <input type="hidden" name="id" value=<?php echo $patients['ipp']; ?>>
-                        <td><input class="bouton" type="submit" value="Ajouter le DPI au scenario" name="addDPI"></td>
+                        <td><input class="bouton" type="submit" value="Supprimer le DPI" name="suppDPI"></td>
                         <td><input class="bouton" type="submit" value="Visualiser le DPI" name="visuDPI"></td>
                         <td><input class="bouton" type="submit" value="Modifier le DPI" name="modifDPI"></td>
                     </tr>
@@ -75,6 +75,11 @@ $_SESSION['ipp'] = null;
         if(isset($_POST['modifDPI'])){
             $_SESSION['ipp'] = $_POST['id'];
             header("Location: observation_medicales.php");
+        }
+
+        if(isset($_POST['suppDPI'])) {
+            $delete = $db->prepare("DELETE FROM patient WHERE idScenario = ?");
+            $delete->execute(array($_POST['id']));
         }
     ?>
 </body>

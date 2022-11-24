@@ -37,7 +37,7 @@ $mails = $selectMail->fetchAll();
 	<a href="Page_messagerie.php"><img src="fleche_retour.png" class="fleche" alt="icon pour le bouton retour"></a>
 </div>
 
-<div class="container main">
+<div class="container main2">
 
 <form method="post" enctype="multipart/form-data">
 	<div>
