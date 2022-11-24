@@ -16,6 +16,7 @@
     require('functions.php');
 
 
+
     //récupère les lignes de la table prescription (nombre de lignes du tableau)
     $prescription= $db->prepare("SELECT * FROM prescription");
     $prescription->execute();
@@ -184,6 +185,17 @@
 
         
         ?>
+
+      <?php
+      $date2 = $_POST['date'];
+      
+
+      $jours-=1;
+      $date2 = strtotime($jours. " days", strtotime($date2));
+      $newDate = date("Y-m-d", $date2);
+      $date2 = $newDate;
+
+      ?>
       </tbody>
     </table>
     <form method="POST">
@@ -197,7 +209,8 @@
     //permet d'ajouter une ligne au tableau
       if(isset($_POST['ajout'])){
           //insert une ligne vide dans la table prescription
-          insertDPI("prescription(idMedicament, ipp, medicament)","(?,?,?)",array($null, $_SESSION['ipp'], null),$db);
+          insertDPI("prescription(idMedicament, ipp, medicament)","(?,?,?)",array($null, $ipp, null),$db);
+          
         }
 
       if(isset($_POST['supprimer'])){
