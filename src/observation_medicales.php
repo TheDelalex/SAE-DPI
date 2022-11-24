@@ -1,37 +1,32 @@
-<?php
-require('functions.php');
+<?php 
 /**
- * Page pour les intervenants
+ * Fichier permettant d'inserer les images attendu dans courriers
  * 
- * 
- *PHP version 8
- * 
+ * PHP version 8
  * @author Anthony Williame <anthony.williame@uphf.fr>
+ * @author Nathan Lermigeaux <nathan.lermigeaux@uphf.fr>
+ * @author Alexandre Delloue <alexandre.delloue@uphf.fr>
+ * @version 1.0
  */
 ?>
 
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Observation Médicales</title>
+    <link rel="stylesheet" href="Patient_Images.css">
+    <title>Patient-Courriers</title>
+
 </head>
+
 <body>
-    <form method="POST">
 
-        <input type="submit" name="Valider" value="valider">
-    </form>
-</body>
-
-<?php
-$ipp=selectPatient($db);
-if(isset($_POST["Valider"])){
-header("Location: observations_trans.php");
-}
-?>
-<?php
+    <?php include_once('BanniereDPi.html'); ?>
+    <h1>Courriers</h1>
+    <?php
     require('functions.php');
     require('connexion_DB.php');
     ?>
@@ -104,4 +99,6 @@ header("Location: observations_trans.php");
         unlink($donnees[0]);
     }
     ?>
+</body>
+
 </html>
