@@ -113,12 +113,19 @@
 
 
     <form method="POST">
+      <?php if($_SESSION['visu'] == "off"): ?>
         <input type="submit" name="retour" value="Retour">
+      <?php else: ?>
+        <input type="submit" name="suivant" value="Page suivante">
+      <?php endif; ?>
       </form> 
 
       <?php
         if(isset($_POST['retour'])){
           header("Location: prescription.php");
+        }
+        if(isset($_POST['suivant'])) {
+          header("Location: diagrammeSoins.php");
         }
       ?>
 
