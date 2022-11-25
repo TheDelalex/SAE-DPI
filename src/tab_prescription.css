@@ -5,3 +5,26 @@ table, th, td {
 .element {
   background-color: white;
 }
+
+.bouton {
+    
+  background-color: #24303d;
+  color: white;
+  font-size: 16px;
+  margin: auto
+}
+
+.bouton:hover {
+  background-color: #abbdff;
+  border: none;
+  color: #24303d;
+  font-weight: bold;
+  border: 1.5px solid #abbdff;
+}
+
+.tab_bouton {
+  margin-left:auto;
+  margin-right:auto;
+  margin-top:10px;
+  width:fit-content;
+}

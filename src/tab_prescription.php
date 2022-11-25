@@ -111,14 +111,14 @@
       </tbody>
     </table>
 
-
+    <div class="tab_bouton">
     <form method="POST">
       <?php if($_SESSION['visu'] == "off"): ?>
-        <input type="submit" name="retour" value="Retour">
+        <input class="bouton" type="submit" name="retour" value="Retour">
         <?php endif; ?>
-        <input type="submit" name="suivant" value="Page suivante">
-      
-      </form> 
+        <input class="bouton" type="submit" name="suivant" value="Page suivante">
+    </form> 
+    </div>
 
       <?php
         if(isset($_POST['retour'])){
