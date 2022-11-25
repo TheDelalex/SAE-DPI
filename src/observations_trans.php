@@ -36,9 +36,9 @@ ini_set("display_errors", 1);
     ?>
     <form method="POST">
     <div class="observation block">
-        <textarea rows='5' clos='80' type='text' name='observationmedic'><?php echo $data[0]['observationmedic'] != null ? "" : $data[0]['observationmedic']; ?></textarea>
+        <textarea rows='5' clos='80' type='text' name='observationmedic'><?php echo $data[0]['observationmedic'] == null ? "" : $data[0]['observationmedic']; ?></textarea>
     </div>
-    </form>
+    
     <?php 
 
 
@@ -131,8 +131,13 @@ if(isset($_POST['valider'])){
                 $donnees=$_POST["donnees".$j];
                 $action=$_POST["actions".$j];
                 $resultat=$_POST["resultats".$j];
+                if($data==null){
                 insertDPI("observetrans(ipp,idScenario,observationmedic,`date`,initiales,cible,donnees,`action`,resultat)","(?,?,?,?,?,?,?,?,?)",
                 array($ipp,$idscenario,$_POST['observationmedic'],$date,$initiales,$cibles,$donnees,$action,$resultat),$db);
+                }else{
+                    $sql=$db->prepare("UPDATE observetrans SET observationmedic=?,`date`=?,initiales=?,cible=?,donnees=?,`action`=?,resultat=? WHERE ipp=? AND idScenario=?");
+                    $sql->execute(array($_POST['observationmedic'],$date,$initiales,$cibles,$donnees,$action,$resultat,$ipp,$idscenario));
+                }
                 $j=$j+1;
                 }
             else {
