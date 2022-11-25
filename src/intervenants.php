@@ -43,28 +43,26 @@ require('functions.php');
             </thead>
             
             <tbody>
-                <tr>
-                    <?php foreach($data as $row):?>
-                        <?php
+                <?php foreach($data as $row) {
+                    echo "<tr>";
                         if($row['date']!=NULL){
                             echo("<td><input type='date' name='date".$row['date']."' value='".$row['date']."'></td>");
                         }else{
                             echo("<td><input type='date' name='date".$row['date']."'></td>");
                         }
-                        if($row['profession']!=NULL){
-                            echo("<td><input type='text' name='profession".$row['profession']."' value='".$row['profession']."'></td>");
+                        if($row['professionnel']!=NULL){
+                            echo("<td><input type='text' name='profession".$row['professionnel']."' value='".$row['professionnel']."'></td>");
                         }else{
-                            echo("<td><input type='text' name='profession".$row['profession']."'></td>");
+                            echo("<td><input type='text' name='profession".$row['professionnel']."'></td>");
                         }
-                        if($row['compte_rendu']!=NULL){
-                            echo("<td><input type='text' name='compte_rendu".$row['compte_rendu']."' value='".$row['compte_rendu']."'></td>");
+                        if($row['compterendu']!=NULL){
+                            echo("<td><input type='text' name='compte_rendu".$row['compte_rendu']."' value='".$row['compterendu']."'></td>");
                         }else{
                             echo("<td><input type='text' name='compte_rendu".$row['compte_rendu']."'></td>");
                         }
-                         ?>
-                    <?php endforeach;?>
-                    
-                </tr>
+                    }
+                    echo "</tr>";
+                    ?>
             </tbody>
         </table>
     </div>
@@ -77,14 +75,14 @@ require('functions.php');
 
     <?php 
     if(isset($_POST['valider'])){
-    $ipp=selectPatient($db);
-    $idscenario=selectMaxIdscenar($db);
+    $ipp=$_SESSION['ipp'];
+    $idscenario=$_SESSION['idScenario'];
     $ok=true;
     $j=0;
     while ($ok) {
         if(isset($_POST["date".$j])){
             $date=$_POST["date".$j];
-            $profession=$_POST["profession".$j];
+            $profession=$_POST["professionnel".$j];
             $compteRendu=$_POST["compte-rendu".$j];
             if($data==null){
             insertDPI("intervenant(ipp,idScenario,`date`,professionnel,compterendu)","(?,?,?,?,?)", 

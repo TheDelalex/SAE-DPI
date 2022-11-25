@@ -46,7 +46,7 @@ function addLigneObserv(){
     cell6.innerHTML = '<input type="text" name="resultats'+j+'" " placeholder="Résultat">';
 }
 
-g=1;
+g=0;
 function addLigneIntervants() {
     var table = document.getElementById("tableau");
     var row = table.insertRow(-1);
