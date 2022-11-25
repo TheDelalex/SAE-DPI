@@ -115,14 +115,22 @@ if(isset($_POST['valider'])){
     $ok = true;
     $j=0;
         while ($ok) {
+            echo("ok");
+            echo("j=".$j);
             if(isset($_POST['date'.$j])){
                 $date=$_POST["date".$j];
                 $initiales=$_POST["initiales".$j];
+                echo("Initiales : ".$initiales);
                 $cibles=$_POST["cibles".$j];
+                echo("Cibles : ".$cibles);
                 $donnees=$_POST["donnees".$j];
+                echo("Donnees : ".$donnees);
                 $action=$_POST["actions".$j];
+                echo("Action : ".$action);
                 $resultat=$_POST["resultats".$j];
+                echo("Resultat : ".$resultat);
                 if($data==null){
+                    echo("ok2");
                 insertDPI("observetrans(ipp,idScenario,observationmedic,`date`,initiales,cible,donnees,`action`,resultat)","(?,?,?,?,?,?,?,?,?)",
                 array($ipp,$idscenario,$_POST['observationmedic'],$date,$initiales,$cibles,$donnees,$action,$resultat),$db);
                 }else{
