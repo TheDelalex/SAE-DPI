@@ -61,7 +61,7 @@
             <input type="submit" value="Quitter et Sauvegarder" name="back" class="button">
         </div>
         <div class="centerbutton">
-            <input type="submit" value="Ajouter une Question" name="addQ" class="button" onclick="addQuestion()">
+            <input type="button" value="Ajouter une Question" name="addQ" class="button" onclick="addQuestion()">
             <input type="submit" value="Annuler" name="cancel" class="button">
         </div>
     </form>
