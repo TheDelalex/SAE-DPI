@@ -29,16 +29,20 @@
         $horaires->execute();
         $heures= $horaires->fetchAll();
 
+        //récupère chaques valeurs rentrées par l'utilisateur dans le tableau
         $valeur = $db->prepare("SELECT * FROM valeur_medicament");
         $valeur->execute();
         $valeurs = $valeur->fetchAll();
 
         
+        //permet de récupérer le nombre de jours
         $nb_jours = 0;
         foreach($heures as $heure):
             $nb_jours += 1;
         endforeach;
     ?>
+
+    <!-- Premier formulaire qui permet de donner le nombre de jours, la date du premier jour et les 3 horaires -->
     <div class="entre_info">
         <h2>Ajout de champs d'information dans le tableau</h2>
         <form method="POST">
@@ -68,6 +72,7 @@
             $h2 = $_POST['heure2'];
             $h3 = $_POST['heure3'];
 
+            // insert dans la table les données du premier formulaire
             $insert = $db->prepare("INSERT INTO jours_prescriptions(`date`, ipp, heure1, heure2, heure3) VALUES(?, ?, ?, ?, ?)");
             $insert->execute(array($date, "1", $h1, $h2, $h3));
         }
@@ -75,7 +80,7 @@
 
         $i = 1;
         while($i < $joursInt){
-            //permet d'incrémenter la date saisie par l'utilisateur
+            //permet d'incrémenter la date saisie par l'utilisateur et de l'insert dans la base de données
             $date = strtotime("1 day", strtotime($date));
             $newDate = date("Y-m-d", $date);
             $date = $newDate;
@@ -89,12 +94,14 @@
     
     
     <table width="100%" class="table">
+      <!-- Head tu tableau qui se génère par rapport au nombre de jours et aux horaires saisies dans le premier formulaire -->
     <thead>
       <tr>
         <td></td>
         <?php  
         $j=0;
         foreach($heures as $he): ?>
+            <!-- Colonne de 3 de largeur qui permet de donner la date -->
             <td colspan="3"><?php echo $heures[$j][1]; ?></td>
         <?php
         $j+=1;
@@ -118,19 +125,22 @@
     </thead>
 
     
-
+      <!-- Body du tableau-->
     <tbody>
       <?php 
       
+      //ajoute le nombre de lignes par rapport aux données de la table prescription
       foreach ($prescriptions as $p): ?> 
         <tr> 
           <form method="POST">
               <td><input type="text" name="medicament[]"></td>    
           <?php
             
+            //ajoute le nombre de colonnes dans les lignes par rapport aux données dans la table jours_prescriptions
             foreach ($heures as $h):
 
              ?>
+                <!-- Génère 3 input pour chaques jours (horaire 1 / horaire 2 / horairz 3 ) -->
                 <td>
                   <input type="text" name="test[]">
                 </td>
@@ -140,7 +150,6 @@
                 <td>
                   <input type="text" name="test[]">
                 </td>
-                
             <?php 
             
           endforeach; ?>      
@@ -152,7 +161,9 @@
 
         ?>
         <div class="valider_info_tab">
+            <!-- Permet d'insert les données saisies dans chaques input dans la table valeur_medicament -->
             <input class="bouton" type="submit" name="add" value="Valider les informations du tableau">
+            <!-- Permet d'update les données -->
             <input class="bouton" type="submit" name="update" value="Mettre à jour les informations du tableau">
         </div>
         </form>
@@ -161,6 +172,7 @@
 
         <?php 
         
+          //permet d'ajouter une ligne avec des données null au tableau
           if(isset($_POST['add'])){
             foreach($_POST['test'] as $t) {
               insertDPI("valeur_medicament(id, ipp, valeur1)","(?,?, ?)",array(null, $_SESSION['ipp'], $t), $db);
@@ -168,6 +180,7 @@
 
           
 
+          //permet d'insert des données pour la colonne médicament (valeurs null de base donc requête update)
           $p = 0;
           foreach($_POST['medicament'] as $m) {
             echo $prescriptions[$p][0];
@@ -196,6 +209,7 @@
     <div class="gestion_tab">
         <form method="POST">
             <input class="bouton" type="submit" name="ajout" value="Ajouter prescriptions">
+            <!-- Bouton qui permet à l'utilisateur de réinitialiser la page et les données saisies -->
             <input class="bouton" type="submit" name="supprimer" value="Réinitialiser la page" onclick="confirmerReinitialisation()">
         </form>
     </div>
@@ -241,6 +255,7 @@
         <?php 
             $v=0;
             $v1=0;
+            //permet de mettre à jour les données dans la table valeur_medicament
             if(isset($_POST['update'])) {
               foreach($_POST['test'] as $t) {
                 $update_valeurs = $db->prepare("UPDATE valeur_medicament SET valeur1 = ? WHERE id = ? && ipp = ?");
@@ -248,6 +263,7 @@
                 $v+=1;
             }
 
+              //permet de mettre à jour les données dans la colonne médicament
               foreach($_POST['medicament'] as $m) {
                   $update_medicament2 = $db->prepare("UPDATE prescription SET medicament = ? WHERE idMedicament = ? && ipp = ?");
                   $update_medicament2->execute(array($m, $prescriptions[$v1][0], $_SESSION['ipp']));
@@ -259,6 +275,7 @@
 
 
         <script>
+          //fonction de réinialisation de la page
           function confirmerReinitialisation()
           {
             if(confirm("Souhaitez vous réinitialiser le tableau ?"))
