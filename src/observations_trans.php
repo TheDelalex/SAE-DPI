@@ -76,32 +76,32 @@ ini_set("display_errors", 1);
                         if($observ_t['date']!=NULL){
                             echo("<td><input type='date' name='date".$observ_t['date']."' value='".$observ_t['date']."'></td>");
                         }else{
-                        echo ("<th>" ."<p>". $observ_t["date"]."</p>"."</th>");
+                            echo("<td><input type='date' name='date".$observ_t['date']."'></td>");
                         }
                         if($observ_t['initiales']!=NULL){
                             echo("<td><input type='text' name='initiales".$observ_t['initiales']."' value='".$observ_t['initiales']."'></td>");
                         }else{
-                        echo ("<th>" ."<p>". $observ_t["initiales"]."</p>"."</th>");
+                            echo("<td><input type='text' name='initiales".$observ_t['initiales']."'></td>");
                         }
                         if($observ_t['cible']!=NULL){
                             echo("<td><input type='text' name='cibles".$observ_t['cible']."' value='".$observ_t['cible']."'></td>");
                         }else{
-                        echo ("<th>" ."<p>". $observ_t["cible"]."</p>"."</th>");
+                            echo("<td><input type='text' name='cibles".$observ_t['cible']."'></td>");
                         }
                         if($observ_t['donnees']!=NULL){
                             echo("<td><input type='text' name='donnees".$observ_t['donnees']."' value='".$observ_t['donnees']."'></td>");
                         }else{
-                        echo ("<th>" ."<p>". $observ_t["donnees"]."</p>"."</th>");
+                            echo("<td><input type='text' name='donnees".$observ_t['donnees']."'></td>");
                         }
                         if($observ_t['action']!=NULL){
                             echo("<td><input type='text' name='actions".$observ_t['action']."' value='".$observ_t['action']."'></td>");
                         }else{
-                        echo ("<th>" ."<p>". $observ_t["action"]."</p>"."</th>");
+                            echo("<td><input type='text' name='actions".$observ_t['action']."'></td>");
                         }
                         if($observ_t['resultat']!=NULL){
                             echo("<td><input type='text' name='resultats".$observ_t['resultat']."' value='".$observ_t['resultat']."'></td>");
                         }else{
-                        echo ("<th>" ."<p>". $observ_t["resultat"]."</p>"."</th>");
+                            echo("<td><input type='text' name='resultats".$observ_t['resultat']."'></td>");
                         }
                         echo("</tr>");
                     endforeach;

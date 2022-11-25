@@ -26,7 +26,7 @@ function addQuestion(){
     i = i + 1;
 }
 
-j=1;
+j=0;
 function addLigneObserv(){
     j++;
     var table = document.getElementById("tableau");

@@ -86,8 +86,13 @@ require('functions.php');
             $date=$_POST["date".$j];
             $profession=$_POST["profession".$j];
             $compteRendu=$_POST["compte-rendu".$j];
+            if($data==null){
             insertDPI("intervenant(ipp,idScenario,`date`,professionnel,compterendu)","(?,?,?,?,?)", 
                 array($ipp,$idscenario,$date,$profession,$compteRendu), $db);
+            }else{
+                $sql=$db->prepare("UPDATE intervenant SET `date`=?,professionnel=?,compterendu=? WHERE ipp=? AND idScenario=?");
+                $sql->execute(array($date,$profession,$compteRendu,$ipp,$idscenario));
+            }
             $j=$j+1;
             echo $j;
             }
