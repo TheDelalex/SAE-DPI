@@ -207,7 +207,7 @@
       if(isset($_POST['ajout'])){
           //insert une ligne vide dans la table prescription
           insertDPI("prescription(idMedicament, ipp, medicament)","(?,?,?)",array($null, $ipp, null),$db);
-          
+          header("Location: prescription.php");    
         }
 
       if(isset($_POST['supprimer'])){
