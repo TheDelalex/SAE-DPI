@@ -10,8 +10,6 @@ require('functions.php');
  * @author Theo Vesque
  * @author Anthony Williame <anthony.williame@uphf.fr>
  */
-error_reporting(E_ALL);
-ini_set("display_errors", 1);
 ?>
 
 <!DOCTYPE html>
@@ -62,14 +60,7 @@ ini_set("display_errors", 1);
             </thead>
             
             <tbody>
-                <tr>
-                    <td><input type="date" name="date0" placeholder="Date"></td>
-                    <td><input type="text" name="initiales0" placeholder="Initiales"></td>
-                    <td><input type="text" name="cibles0" placeholder="Cibles"></td>
-                    <td><input type="text" name="donnees0" placeholder="Données"></td>
-                    <td><input type="text" name="actions0" placeholder="Actions"></td>
-                    <td><input type="text" name="resultats0" placeholder="Resultats"></td>
-                </tr>
+
                 <?php 
                     foreach($observ as $observ_t):
                         echo("<tr>");
