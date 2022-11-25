@@ -177,9 +177,7 @@
             foreach($_POST['test'] as $t) {
               insertDPI("valeur_medicament(id, ipp, valeur1)","(?,?, ?)",array(null, $_SESSION['ipp'], $t), $db);
           }
-
           
-
           //permet d'insert des données pour la colonne médicament (valeurs null de base donc requête update)
           $p = 0;
           foreach($_POST['medicament'] as $m) {
@@ -220,7 +218,7 @@
     //permet d'ajouter une ligne au tableau
       if(isset($_POST['ajout'])){
           //insert une ligne vide dans la table prescription
-          insertDPI("prescription(idMedicament, ipp, medicament)","(?,?,?)",array($null, $ipp, null),$db);
+          insertDPI("prescription(idMedicament, ipp, medicament)","(?,?,?)",array($null, $_SESSION['ipp'], null),$db);
           header("Location: prescription.php");    
         }
 
