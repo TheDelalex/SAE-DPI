@@ -26,7 +26,7 @@ function addQuestion(){
     i = i + 1;
 }
 
-j=0;
+j=-1;
 function addLigneObserv(){
     j++;
     var table = document.getElementById("tableau");
@@ -39,24 +39,24 @@ function addLigneObserv(){
     var cell6= row.insertCell(5);
 
     cell1.innerHTML = '<input type="date" name="date'+j+'" placeholder="date">';
-    cell2.innerHTML = '<input type="text" name="Initiales'+j+'" " placeholder="Initiales">';
-    cell3.innerHTML = '<input type="text" name="Cibles'+j+'" " placeholder="Cibles">';
-    cell4.innerHTML = '<input type="text" name="Donnees'+j+'" " placeholder="Données">';
-    cell5.innerHTML = '<input type="text" name="Actions'+j+'" " placeholder="Actions">';
-    cell6.innerHTML = '<input type="text" name="Resultats'+j+'" " placeholder="Résultat">';
+    cell2.innerHTML = '<input type="text" name="initiales'+j+'" " placeholder="Initiales">';
+    cell3.innerHTML = '<input type="text" name="cibles'+j+'" " placeholder="Cibles">';
+    cell4.innerHTML = '<input type="text" name="donnees'+j+'" " placeholder="Données">';
+    cell5.innerHTML = '<input type="text" name="actions'+j+'" " placeholder="Actions">';
+    cell6.innerHTML = '<input type="text" name="resultats'+j+'" " placeholder="Résultat">';
 }
 
-j=1;
+g=1;
 function addLigneIntervants() {
     var table = document.getElementById("tableau");
     var row = table.insertRow(-1);
     var cell1 = row.insertCell(0);
     var cell2 = row.insertCell(1);
     var cell3 = row.insertCell(2);
-    cell1.innerHTML = '<input type="date" name="date'+j+'" placeholder="Date">';
-    cell2.innerHTML = '<input type="text" name="profession'+j+'" placeholder="Profession">';
-    cell3.innerHTML = '<textarea rows="5" cols="80" type="text" name="compte-rendu'+j+'" placeholder="Compte-rendu" oninput="AgrandirTailleTextarea(this);"></textarea>';
-    j++;
+    cell1.innerHTML = '<input type="date" name="date'+g+'" placeholder="Date">';
+    cell2.innerHTML = '<input type="text" name="profession'+g+'" placeholder="Profession">';
+    cell3.innerHTML = '<textarea rows="5" cols="80" type="text" name="compte-rendu'+g+'" placeholder="Compte-rendu" oninput="AgrandirTailleTextarea(this);"></textarea>';
+    g++;
 }
 
 function AgrandirTailleTextarea(textarea) {
