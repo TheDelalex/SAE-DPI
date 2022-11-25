@@ -1,6 +1,6 @@
 <?php
 /**
- * Enfant de diagrammeSoins.php, permet d'ajouter une colonne au tableau
+ * Enfant de diagrammeSoins.php, permet d'ajouter une colonne au tableau et de déterminer les heures de celles-ci
  * 
  * PHP version 8
  * 

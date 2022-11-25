@@ -1,3 +1,14 @@
+<?php
+/**
+ * Permet d'ajouter un historique de soins au patient
+ * 
+ * PHP version 8
+ * 
+ * @author Thomas Sandra <thomas.sandra@uphf.fr>
+ * @version 1.0
+ */
+?>
+
 <!DOCTYPE html>
 <html>
 <head>

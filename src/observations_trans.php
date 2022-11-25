@@ -10,8 +10,6 @@ require('functions.php');
  * @author Theo Vesque
  * @author Anthony Williame <anthony.williame@uphf.fr>
  */
-error_reporting(E_ALL);
-ini_set("display_errors", 1);
 ?>
 
 <!DOCTYPE html>
@@ -36,9 +34,9 @@ ini_set("display_errors", 1);
     ?>
     <form method="POST">
     <div class="observation block">
-        <textarea rows='5' clos='80' type='text' name='observationmedic'><?php echo $data[0]['observationmedic'] != null ? "" : $data[0]['observationmedic']; ?></textarea>
+        <textarea rows='5' clos='80' type='text' name='observationmedic'><?php echo $data[0]['observationmedic'] == null ? "" : $data[0]['observationmedic']; ?></textarea>
     </div>
-    </form>
+    
     <?php 
 
 
@@ -62,46 +60,39 @@ ini_set("display_errors", 1);
             </thead>
             
             <tbody>
-                <tr>
-                    <td><input type="date" name="date0" placeholder="Date"></td>
-                    <td><input type="text" name="initiales0" placeholder="Initiales"></td>
-                    <td><input type="text" name="cibles0" placeholder="Cibles"></td>
-                    <td><input type="text" name="donnees0" placeholder="Données"></td>
-                    <td><input type="text" name="actions0" placeholder="Actions"></td>
-                    <td><input type="text" name="resultats0" placeholder="Resultats"></td>
-                </tr>
+
                 <?php 
                     foreach($observ as $observ_t):
                         echo("<tr>");
                         if($observ_t['date']!=NULL){
                             echo("<td><input type='date' name='date".$observ_t['date']."' value='".$observ_t['date']."'></td>");
                         }else{
-                        echo ("<th>" ."<p>". $observ_t["date"]."</p>"."</th>");
+                            echo("<td><input type='date' name='date".$observ_t['date']."'></td>");
                         }
                         if($observ_t['initiales']!=NULL){
                             echo("<td><input type='text' name='initiales".$observ_t['initiales']."' value='".$observ_t['initiales']."'></td>");
                         }else{
-                        echo ("<th>" ."<p>". $observ_t["initiales"]."</p>"."</th>");
+                            echo("<td><input type='text' name='initiales".$observ_t['initiales']."'></td>");
                         }
                         if($observ_t['cible']!=NULL){
                             echo("<td><input type='text' name='cibles".$observ_t['cible']."' value='".$observ_t['cible']."'></td>");
                         }else{
-                        echo ("<th>" ."<p>". $observ_t["cible"]."</p>"."</th>");
+                            echo("<td><input type='text' name='cibles".$observ_t['cible']."'></td>");
                         }
                         if($observ_t['donnees']!=NULL){
                             echo("<td><input type='text' name='donnees".$observ_t['donnees']."' value='".$observ_t['donnees']."'></td>");
                         }else{
-                        echo ("<th>" ."<p>". $observ_t["donnees"]."</p>"."</th>");
+                            echo("<td><input type='text' name='donnees".$observ_t['donnees']."'></td>");
                         }
                         if($observ_t['action']!=NULL){
                             echo("<td><input type='text' name='actions".$observ_t['action']."' value='".$observ_t['action']."'></td>");
                         }else{
-                        echo ("<th>" ."<p>". $observ_t["action"]."</p>"."</th>");
+                            echo("<td><input type='text' name='actions".$observ_t['action']."'></td>");
                         }
                         if($observ_t['resultat']!=NULL){
                             echo("<td><input type='text' name='resultats".$observ_t['resultat']."' value='".$observ_t['resultat']."'></td>");
                         }else{
-                        echo ("<th>" ."<p>". $observ_t["resultat"]."</p>"."</th>");
+                            echo("<td><input type='text' name='resultats".$observ_t['resultat']."'></td>");
                         }
                         echo("</tr>");
                     endforeach;
@@ -124,15 +115,28 @@ if(isset($_POST['valider'])){
     $ok = true;
     $j=0;
         while ($ok) {
+            echo("ok");
+            echo("j=".$j);
             if(isset($_POST['date'.$j])){
                 $date=$_POST["date".$j];
                 $initiales=$_POST["initiales".$j];
+                echo("Initiales : ".$initiales);
                 $cibles=$_POST["cibles".$j];
+                echo("Cibles : ".$cibles);
                 $donnees=$_POST["donnees".$j];
+                echo("Donnees : ".$donnees);
                 $action=$_POST["actions".$j];
+                echo("Action : ".$action);
                 $resultat=$_POST["resultats".$j];
+                echo("Resultat : ".$resultat);
+                if($data==null){
+                    echo("ok2");
                 insertDPI("observetrans(ipp,idScenario,observationmedic,`date`,initiales,cible,donnees,`action`,resultat)","(?,?,?,?,?,?,?,?,?)",
                 array($ipp,$idscenario,$_POST['observationmedic'],$date,$initiales,$cibles,$donnees,$action,$resultat),$db);
+                }else{
+                    $sql=$db->prepare("UPDATE observetrans SET observationmedic=?,`date`=?,initiales=?,cible=?,donnees=?,`action`=?,resultat=? WHERE ipp=? AND idScenario=?");
+                    $sql->execute(array($_POST['observationmedic'],$date,$initiales,$cibles,$donnees,$action,$resultat,$ipp,$idscenario));
+                }
                 $j=$j+1;
                 }
             else {
