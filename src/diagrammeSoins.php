@@ -1,6 +1,6 @@
 <?php
 /**
- * Fichier permettant d'enregistrer le diagramme de soin du patient
+ * Fichier permettant de visualiser le diagramme de soins du patient
  * 
  * PHP version 8
  * 
@@ -22,17 +22,21 @@
 <?php
 	include('BanniereDPI.html');
 	require('functions.php');
+	/* selection de l'historique de soins du patient */
 	$selectHistorique = $db->prepare("SELECT * FROM historiquesoins WHERE ipp = ? AND idScenario = ?");
 	$selectHistorique->execute(array($_SESSION['ipp'], $_SESSION['idScenario']));
 	$soins = $selectHistorique->fetchAll();
 
+	/* selection de chaque valeurs pour chaque heure de chaque date */
 	$selectVal = $db->prepare("SELECT * FROM diagrammesoins WHERE ipp = ? AND idScenario = ? ORDER BY `date`");
 	$selectVal->execute(array($_SESSION['ipp'], $_SESSION['idScenario']));
 	$heures = $selectVal->fetchAll();
 
+	/* selection du nombre de jours */
 	$selectNbDates = $db->prepare("SELECT * FROM diagrammesoins WHERE ipp = ? AND idScenario = ? AND `date` = ?");
 
-	$selectDate = $db->prepare("SELECT dde FROM patient WHERE ipp = ?");
+	/* selection de la date d'entrée et de sortie d'un patient afin d'avoir des colonnes de date correspondant à ceux-ci */
+	$selectDate = $db->prepare("SELECT * FROM patient WHERE ipp = ?");
 	$selectDate->execute(array($_SESSION['ipp']));
 	$date = $selectDate->fetch();
 	$_SESSION['dde'] = $date['dde'];
@@ -406,9 +410,11 @@ if(isset($_POST['addHisto'])) {
 } 
 
 if(isset($_POST['addCol'])) {
-	$_SESSION['heure'] = "08:00";
-	$_SESSION['i'] = 1;
-	header('Location: addCol.php');
+	if($_SESSION['dde'] != date('Y-m-d', strtotime($date['dds']. ' + 1 day'))) {
+		$_SESSION['heure'] = "08:00";
+		$_SESSION['i'] = 1;
+		header('Location: addCol.php');
+	}
 }
 
 if(isset($_POST['modif'])) {
