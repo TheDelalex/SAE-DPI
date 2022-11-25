@@ -18,7 +18,6 @@
             header("Location: tab_prescription.php");
         }
 
-
         //récupère les lignes de la table prescription (nombre de lignes du tableau)
         $prescription= $db->prepare("SELECT * FROM prescription");
         $prescription->execute();
@@ -34,7 +33,8 @@
         $valeur->execute();
         $valeurs = $valeur->fetchAll();
 
-        
+        $ipp =  $_SESSION['ipp'];
+
         //permet de récupérer le nombre de jours
         $nb_jours = 0;
         foreach($heures as $heure):
@@ -75,6 +75,8 @@
             // insert dans la table les données du premier formulaire
             $insert = $db->prepare("INSERT INTO jours_prescriptions(`date`, ipp, heure1, heure2, heure3) VALUES(?, ?, ?, ?, ?)");
             $insert->execute(array($date, "1", $h1, $h2, $h3));
+
+            header("Location: prescription.php");    
         }
 
 
@@ -177,7 +179,9 @@
             foreach($_POST['test'] as $t) {
               insertDPI("valeur_medicament(id, ipp, valeur1)","(?,?, ?)",array(null, $_SESSION['ipp'], $t), $db);
           }
+
           
+
           //permet d'insert des données pour la colonne médicament (valeurs null de base donc requête update)
           $p = 0;
           foreach($_POST['medicament'] as $m) {
@@ -218,7 +222,7 @@
     //permet d'ajouter une ligne au tableau
       if(isset($_POST['ajout'])){
           //insert une ligne vide dans la table prescription
-          insertDPI("prescription(idMedicament, ipp, medicament)","(?,?,?)",array($null, $_SESSION['ipp'], null),$db);
+          insertDPI("prescription(idMedicament, ipp, medicament)","(?,?,?)",array($null, $ipp, null),$db);
           header("Location: prescription.php");    
         }
 
