@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Nov 24, 2022 at 07:57 AM
+-- Generation Time: Nov 24, 2022 at 06:09 PM
 -- Server version: 5.7.24
--- PHP Version: 8.0.1
+-- PHP Version: 8.1.0
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -157,7 +157,8 @@ CREATE TABLE `donneesadministratives` (
 --
 
 INSERT INTO `donneesadministratives` (`ipp`, `idScenario`, `adresse`, `tel_perso`, `tel_pro`, `pap`, `pap_tel`, `pc`, `lien_p`, `formulaire_signe`) VALUES
-('a', 14, 'a', 'a', 'a', 'a', 'a', 'a', 'a', 'a');
+('a', 14, 'a', 'a', 'a', 'a', 'a', 'a', 'a', 'a'),
+('aa', 17, 'a', 'a', 'a', 'a', 'a', 'a', 'a', 'a');
 
 -- --------------------------------------------------------
 
@@ -180,7 +181,8 @@ CREATE TABLE `donneesmedicales` (
 --
 
 INSERT INTO `donneesmedicales` (`ipp`, `idScenario`, `allergies`, `antecedents`, `obstetricaux`, `medicaux`, `chirurgicaux`) VALUES
-('a', 14, 'a', 'a', 'a', 'a', 'a');
+('a', 14, 'a', 'a', 'a', 'a', 'a'),
+('aa', 17, 'a', 'a', 'aa', 'a', 'a');
 
 -- --------------------------------------------------------
 
@@ -199,7 +201,8 @@ CREATE TABLE `donneesphysiquespsychologiques` (
 --
 
 INSERT INTO `donneesphysiquespsychologiques` (`ipp`, `idScenario`, `infos`) VALUES
-('a', 14, 'a');
+('a', 14, 'a'),
+('aa', 17, 'a');
 
 -- --------------------------------------------------------
 
@@ -220,7 +223,8 @@ CREATE TABLE `donnees_sociales` (
 --
 
 INSERT INTO `donnees_sociales` (`ipp`, `idScenario`, `mesure_protection`, `suivi_assistant_sociale`, `mode_vie`) VALUES
-('a', 14, 'a', 'a', 'a');
+('a', 14, 'a', 'a', 'a'),
+('aa', 17, 'a', 'a', 'a');
 
 -- --------------------------------------------------------
 
@@ -263,7 +267,8 @@ CREATE TABLE `informationsmedicale` (
 --
 
 INSERT INTO `informationsmedicale` (`ipp`, `idScenario`, `medecin_traitant`, `adresse`, `medecin_spe`, `medecin_referent`) VALUES
-('a', 14, 'a', 'a', 'a', 'a');
+('a', 14, 'a', 'a', 'a', 'a'),
+('aa', 17, 'a', 'a', 'a', 'a');
 
 -- --------------------------------------------------------
 
@@ -297,6 +302,7 @@ INSERT INTO `intervenant` (`ipp`, `idScenario`, `date`, `professionnel`, `compte
 CREATE TABLE `jours_prescriptions` (
   `id` int(11) NOT NULL,
   `date` date NOT NULL,
+  `ipp` text NOT NULL,
   `heure1` text NOT NULL,
   `heure2` text NOT NULL,
   `heure3` text NOT NULL
@@ -306,15 +312,10 @@ CREATE TABLE `jours_prescriptions` (
 -- Dumping data for table `jours_prescriptions`
 --
 
-INSERT INTO `jours_prescriptions` (`id`, `date`, `heure1`, `heure2`, `heure3`) VALUES
-(7, '2022-11-18', '', '', ''),
-(8, '2022-11-19', '', '', ''),
-(9, '2022-11-18', '', '', ''),
-(10, '2022-11-19', '', '', ''),
-(11, '2022-11-18', '', '', ''),
-(12, '2022-11-19', '', '', ''),
-(13, '2022-11-18', '', '', ''),
-(14, '2022-11-19', '', '', '');
+INSERT INTO `jours_prescriptions` (`id`, `date`, `ipp`, `heure1`, `heure2`, `heure3`) VALUES
+(15, '2022-11-24', '1', '08:00', '12:00', ''),
+(16, '2022-11-25', '1', '08:00', '12:00', ''),
+(17, '2022-11-26', '1', '08:00', '12:00', '');
 
 -- --------------------------------------------------------
 
@@ -349,7 +350,8 @@ CREATE TABLE `macrocibleentree` (
 --
 
 INSERT INTO `macrocibleentree` (`ipp`, `idScenario`, `syntheseentree`, `hygienecorpo`, `habillage`, `toilette`, `locomotion`, `continence`, `repas`) VALUES
-('a', 14, 'a', 'a', 'a', 'a', 'a', 'a', 'a');
+('a', 14, 'a', 'a', 'a', 'a', 'a', 'a', 'a'),
+('aa', 17, 'a', 'a', 'a', 'aa', 'a', 'a', 'a');
 
 -- --------------------------------------------------------
 
@@ -440,7 +442,8 @@ CREATE TABLE `patient` (
 --
 
 INSERT INTO `patient` (`ipp`, `idScenario`, `nom`, `prenom`, `ddn`, `poids`, `age`, `taille`, `iep`, `dde`, `dds`, `lieuHP`) VALUES
-('a', 14, 'a', 'a', '2022-11-10', 'a', 'a', 'a', 'a', '2022-11-16', '2022-10-31', 'a');
+('a', 14, 'a', 'a', '2022-11-10', 'a', 'a', 'a', 'a', '2022-11-16', '2022-10-31', 'a'),
+('aa', 17, 'a', 'a', '2022-11-24', 'a', 'a', 'a', 'a', '2022-11-24', '2022-11-24', 'a');
 
 -- --------------------------------------------------------
 
@@ -453,6 +456,16 @@ CREATE TABLE `prescription` (
   `ipp` mediumint(9) DEFAULT NULL,
   `medicament` text
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+--
+-- Dumping data for table `prescription`
+--
+
+INSERT INTO `prescription` (`idMedicament`, `ipp`, `medicament`) VALUES
+(4, NULL, NULL),
+(5, NULL, NULL),
+(6, NULL, NULL),
+(7, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -486,7 +499,9 @@ CREATE TABLE `simulation` (
 --
 
 INSERT INTO `simulation` (`idScenario`, `nom`, `cle`, `etat`, `description`, `idCreateur`) VALUES
-(15, 'test', '', 0, 'test', 8);
+(15, 'test', '', 0, 'test', 8),
+(16, 'ScenarioSansNom', '', 0, '', 21),
+(17, 'ScenarioSansNom', '', 0, '', 21);
 
 -- --------------------------------------------------------
 
@@ -505,7 +520,8 @@ CREATE TABLE `traitementdomicile` (
 --
 
 INSERT INTO `traitementdomicile` (`traitement`, `ipp`, `idScenario`) VALUES
-('a', 'a', 14);
+('a', 'a', 14),
+('a', 'aa', 17);
 
 -- --------------------------------------------------------
 
@@ -545,8 +561,42 @@ INSERT INTO `utilisateur` (`idUtil`, `prenom`, `nom`, `role`, `mail`, `mdp`) VAL
 
 CREATE TABLE `valeur_medicament` (
   `id` int(11) NOT NULL,
+  `ipp` text NOT NULL,
   `valeur1` text NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+--
+-- Dumping data for table `valeur_medicament`
+--
+
+INSERT INTO `valeur_medicament` (`id`, `ipp`, `valeur1`) VALUES
+(1, 'aa', 'agyga'),
+(2, 'aa', 'gy'),
+(3, 'aa', 'agyua'),
+(4, 'aa', 'guy'),
+(5, 'aa', 'agua'),
+(6, 'aa', 'gui'),
+(7, 'aa', 'aguia'),
+(8, 'aa', 'gua'),
+(9, 'aa', 'gu'),
+(10, 'aa', 'g'),
+(11, 'aa', 'aga'),
+(12, 'aa', 'gy'),
+(13, 'aa', 'agyua'),
+(14, 'aa', 'gyu'),
+(15, 'aa', 'agya'),
+(16, 'aa', 'gya'),
+(17, 'aa', 'gyu'),
+(18, 'aa', 'agyu'),
+(19, 'aa', 'a'),
+(20, 'aa', 'gya'),
+(21, 'aa', 'gya'),
+(22, 'aa', 'gyugy'),
+(23, 'aa', 'augy'),
+(24, 'aa', 'augy'),
+(25, 'aa', 'augy'),
+(26, 'aa', 'agyu'),
+(27, 'aa', '');
 
 --
 -- Indexes for dumped tables
@@ -658,7 +708,7 @@ ALTER TABLE `historiquesoins`
 -- AUTO_INCREMENT for table `jours_prescriptions`
 --
 ALTER TABLE `jours_prescriptions`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
 
 --
 -- AUTO_INCREMENT for table `mail`
@@ -676,7 +726,7 @@ ALTER TABLE `mailtemp`
 -- AUTO_INCREMENT for table `prescription`
 --
 ALTER TABLE `prescription`
-  MODIFY `idMedicament` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `idMedicament` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT for table `questions`
@@ -688,7 +738,7 @@ ALTER TABLE `questions`
 -- AUTO_INCREMENT for table `simulation`
 --
 ALTER TABLE `simulation`
-  MODIFY `idScenario` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
+  MODIFY `idScenario` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
 
 --
 -- AUTO_INCREMENT for table `utilisateur`
@@ -700,7 +750,7 @@ ALTER TABLE `utilisateur`
 -- AUTO_INCREMENT for table `valeur_medicament`
 --
 ALTER TABLE `valeur_medicament`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=28;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

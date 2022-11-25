@@ -1,3 +1,14 @@
+<?php
+/**
+ * Enfant de diagrammeSoins.php, permet d'ajouter une colonne au tableau
+ * 
+ * PHP version 8
+ * 
+ * @author Thomas Sandra <thomas.sandra@uphf.fr>
+ * @version 1.0
+ */
+?>
+
 <!DOCTYPE html>
 <html>
 <head>

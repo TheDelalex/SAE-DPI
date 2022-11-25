@@ -1,3 +1,5 @@
+
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -8,85 +10,79 @@
 </head>
     <link rel="stylesheet" href="prescription.css">
 <body>
-<?php 
-    include('BanniereDPI.html'); 
-    require('connexion_DB.php');
-    require('functions.php');
-    if($_SESSION['visu'] == "on") {
-      header("Location: tab_prescription.php");
-    }
+    <?php 
+        include('BanniereDPI.html'); 
+        require('connexion_DB.php');
+        require('functions.php');
+        if($_SESSION['visu'] == "on") {
+            header("Location: tab_prescription.php");
+        }
 
 
-    //récupère les lignes de la table prescription (nombre de lignes du tableau)
-    $prescription= $db->prepare("SELECT * FROM prescription");
-    $prescription->execute();
-    $prescriptions =$prescription->fetchAll();
+        //récupère les lignes de la table prescription (nombre de lignes du tableau)
+        $prescription= $db->prepare("SELECT * FROM prescription");
+        $prescription->execute();
+        $prescriptions =$prescription->fetchAll();
 
-    //récupère les lignes de la table jours_prescriptions (colonnes du tableau)
-    $horaires= $db->prepare("SELECT * FROM jours_prescriptions");
-    $horaires->execute();
-    $heures= $horaires->fetchAll();
+        //récupère les lignes de la table jours_prescriptions (colonnes du tableau)
+        $horaires= $db->prepare("SELECT * FROM jours_prescriptions");
+        $horaires->execute();
+        $heures= $horaires->fetchAll();
 
-    $valeur = $db->prepare("SELECT * FROM valeur_medicament");
-    $valeur->execute();
-    $valeurs = $valeur->fetchAll();
+        $valeur = $db->prepare("SELECT * FROM valeur_medicament");
+        $valeur->execute();
+        $valeurs = $valeur->fetchAll();
 
-    
-    $nb_jours = 0;
-    foreach($heures as $heure):
-      $nb_jours += 1;
-    endforeach;
+        
+        $nb_jours = 0;
+        foreach($heures as $heure):
+            $nb_jours += 1;
+        endforeach;
+    ?>
+    <div class="entre_info">
+        <h2>Ajout de champs d'information dans le tableau</h2>
+        <form method="POST">
+            <label for="jours">Combien de jours voulez vous dans le tableau ? </label>
+            <p><input type="text" name="jours" placeholder="nombre jours"></p>
 
-?>
-    <form method="POST">
-      <label for="jours">Combien de jours voulez vous dans le tableau ? </label>
-      <input type="text" name="jours" placeholder="nombre jours">
-      <br><br>
+            <label for="date">Entrez la date du premier jour :</label>
+            <p><input type="date" name="date"></p>
 
-      <label for="date">Entrez la date du premier jour :</label>
-      <input type="date" name="date">
-      <br><br>
+            <label for="heures">Entrez les horaires :</label>
+            <p><input type="text" name="heure1" placeholder="horaire 1"></p>
+            <p><input type="text" name="heure2" placeholder="horaire 2"></p>
+            <p><input type="text" name="heure3" placeholder="horaire 3"></p>
 
-      <label for="heures">Entrez les horaires :</label>
-      <input type="text" name="heure1" placeholder="horaire 1">
-      <input type="text" name="heure2" placeholder="horaire 2">
-      <input type="text" name="heure3" placeholder="horaire 3">
-      <br><br>
-
-
-      <input type="submit" name="valider" value="Valider" >
-
-      </form>
+            <input class="bouton" type="submit" name="valider" value="Valider" >
+        </form>
+    </div>
 
     <?php
+        if(isset($_POST['valider'])){
+            $jours = $_POST['jours'];
+            $joursInt = intval($jours);
+            $date = $_POST['date']; 
+            
+    
+            $h1 = $_POST['heure1'];
+            $h2 = $_POST['heure2'];
+            $h3 = $_POST['heure3'];
 
-
-          if(isset($_POST['valider'])){
-          $jours = $_POST['jours'];
-          $joursInt = intval($jours);
-          $date = $_POST['date']; 
-        
-  
-          $h1 = $_POST['heure1'];
-          $h2 = $_POST['heure2'];
-          $h3 = $_POST['heure3'];
-
-          $insert = $db->prepare("INSERT INTO jours_prescriptions(`date`, ipp, heure1, heure2, heure3) VALUES(?, ?, ?, ?, ?)");
-          $insert->execute(array($date, $_SESSION['ipp'], $h1, $h2, $h3));
-
-
-        $i = 0;
-        while($i < $joursInt){
-          //permet d'incrémenter la date saisie par l'utilisateur
-          $date = strtotime("1 day", strtotime($date));
-          $newDate = date("Y-m-d", $date);
-          $date = $newDate;
-          $insert = $db->prepare("INSERT INTO jours_prescriptions(`date`, heure1, heure2, heure3) VALUES(?, ?, ?, ?)");
-          $insert->execute(array($date, $h1, $h2, $h3));
-          $i+=1;
+            $insert = $db->prepare("INSERT INTO jours_prescriptions(`date`, ipp, heure1, heure2, heure3) VALUES(?, ?, ?, ?, ?)");
+            $insert->execute(array($date, "1", $h1, $h2, $h3));
         }
-        header("Location: prescription.php");    
-  }
+
+
+        $i = 1;
+        while($i < $joursInt){
+            //permet d'incrémenter la date saisie par l'utilisateur
+            $date = strtotime("1 day", strtotime($date));
+            $newDate = date("Y-m-d", $date);
+            $date = $newDate;
+            $insert = $db->prepare("INSERT INTO jours_prescriptions(`date`, ipp, heure1, heure2, heure3) VALUES(?, ?, ?, ?, ?)");
+            $insert->execute(array($date, "1", $h1, $h2, $h3));
+            $i+=1;
+        }
   
     ?>
 
@@ -155,11 +151,10 @@
         foreach($heures as $h)
 
         ?>
-
-
-
-          <input type="submit" name="add" value="Valider les informations du tableau">
-          <input type="submit" name="update" value="Mettre à jour les informations du tableau">
+        <div class="valider_info_tab">
+            <input class="bouton" type="submit" name="add" value="Valider les informations du tableau">
+            <input class="bouton" type="submit" name="update" value="Mettre à jour les informations du tableau">
+        </div>
         </form>
 
           
@@ -168,7 +163,7 @@
         
           if(isset($_POST['add'])){
             foreach($_POST['test'] as $t) {
-              insertDPI("valeur_medicament(id, ipp, valeur1)","(?,?, .)",array(null, $_SESSION['ipp'], $t), $db);
+              insertDPI("valeur_medicament(id, ipp, valeur1)","(?,?, ?)",array(null, $_SESSION['ipp'], $t), $db);
           }
 
           
@@ -182,14 +177,28 @@
           }
           header("Location: prescription.php");    
         }
+
+        
         ?>
 
+      <?php
+      $date2 = $_POST['date'];
+      
+
+      $jours-=1;
+      $date2 = strtotime($jours. " days", strtotime($date2));
+      $newDate = date("Y-m-d", $date2);
+      $date2 = $newDate;
+
+      ?>
       </tbody>
     </table>
-    <form method="POST">
-      <input type="submit" name="ajout" value="Ajouter prescriptions">
-      <input type="submit" name="supprimer" value="Réinitialiser la page" onclick="confirmerReinitialisation()">
-    </form>
+    <div class="gestion_tab">
+        <form method="POST">
+            <input class="bouton" type="submit" name="ajout" value="Ajouter prescriptions">
+            <input class="bouton" type="submit" name="supprimer" value="Réinitialiser la page" onclick="confirmerReinitialisation()">
+        </form>
+    </div>
 
     <?php
 
@@ -197,7 +206,8 @@
     //permet d'ajouter une ligne au tableau
       if(isset($_POST['ajout'])){
           //insert une ligne vide dans la table prescription
-          insertDPI("prescription(idMedicament, ipp, medicament)","(?,?,?)",array($null, $_SESSION['ipp'], null),$db);
+          insertDPI("prescription(idMedicament, ipp, medicament)","(?,?,?)",array($null, $ipp, null),$db);
+          header("Location: prescription.php");    
         }
 
       if(isset($_POST['supprimer'])){
@@ -218,8 +228,8 @@
       
     ?>
 
-      <form method="POST">
-        <input type="submit" name="afficher" value="Afficher le tableau">
+      <form class="gestion_tab" method="POST">
+        <input class="bouton" type="submit" name="afficher" value="Afficher le tableau">
       </form> 
 
       <?php
@@ -228,7 +238,7 @@
         }
       ?>
 
-<?php 
+        <?php 
             $v=0;
             $v1=0;
             if(isset($_POST['update'])) {
