@@ -31,6 +31,8 @@
     require('connexion_DB.php');
     ?>
 
+<!--Affichage de toutes les images sauvegarder dans la base de données ainsi que dans le dossier du patient-->
+
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <script>
         <?php $donnees = showCourriers($db,(double)$_SESSION['ipp']); ?>
@@ -95,7 +97,7 @@
             }
         }
     }
-
+    /*Suppression d'une image de la base de données ainsi que du dossier du patient*/
     function deleteImage($db, $donnees)
     {
         $delete = $db->prepare("DELETE FROM courriers WHERE idImage=? AND chemin=?");
