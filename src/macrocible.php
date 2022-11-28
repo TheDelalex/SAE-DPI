@@ -41,18 +41,6 @@ ini_set("display_errors", 1);
         <p>Date de naissance</p><input type="date" name="ddn" placeholder="date de naissance">
     </div>
 
-    <div class="donnee admin">
-        <h2>Données Administratives</h2>
-        <input type="text" name="adresse" placeholder="adresse">
-        <input type="text" name="tel_perso" placeholder="téléphone personnel">
-        <input type="text" name="tel_pro" placeholder="téléphone professionnel">
-        <input type="text" name="pap" placeholder="Personne à prévenir">
-        <p>Numéro de téléphone de la personne a prévenir : </p> <input type="text" name="pap_tel" placeholder="Numéro de téléphone">
-        <p>Personne a prévenir : </p> <input type="text" name="pc" placeholder="nom prénom">
-        <p>Lien de parenté : </p><input type="text" name="lien_p" placeholder="Lien de parenté">
-        <p>Formulaire signé : </p><input type="boolean" name="formulaire_signe" placeholder="formulaire signé">
-    </div>
-
     <div class="donnee sociale">
         <h2>Données Sociales</h2>
         <input type="text" name="mesure_protection" placeholder="mesure de protection">
@@ -97,6 +85,20 @@ ini_set("display_errors", 1);
         <input type="text" name="continence" placeholder="continence">
         <input type="text" name="repas" placeholder="repas">
     </div>
+
+    <div class="donnee admin">
+        <h2>Données Administratives</h2>
+        <input type="text" name="adresse" placeholder="adresse">
+        <input type="text" name="tel_perso" placeholder="téléphone personnel">
+        <input type="text" name="tel_pro" placeholder="téléphone professionnel">
+        <input type="text" name="pap" placeholder="Personne à prévenir">
+        <p>Numéro de téléphone de la personne a prévenir : </p> <input type="text" name="pap_tel" placeholder="Numéro de téléphone">
+        <p>Personne a prévenir : </p> <input type="text" name="pc" placeholder="nom prénom">
+        <p>Lien de parenté : </p><input type="text" name="lien_p" placeholder="Lien de parenté">
+        <p>Formulaire signé : </p><input type="boolean" name="formulaire_signe" placeholder="formulaire signé">
+    </div>
+
+    
     <input type="submit" name="valider" value="Valider" class="donnee bouton">
 </form>
 <?php
