@@ -20,7 +20,7 @@
 <body>
 
 <?php
-	include('BanniereDPI.html');
+	include('banniere/BanniereDPI.html');
 	require('functions.php');
 	/* selection de l'historique de soins du patient */
 	$selectHistorique = $db->prepare("SELECT * FROM historiquesoins WHERE ipp = ? AND idScenario = ?");

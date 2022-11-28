@@ -13,7 +13,7 @@
 
 
 <?php 
-    include('BanniereDPI.html'); 
+    include('banniere/BanniereDPI.html'); 
     require('connexion_DB.php');
     require('functions.php');
 

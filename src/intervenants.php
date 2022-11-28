@@ -24,7 +24,7 @@ require('functions.php');
     <link rel="stylesheet" href="intervenants.css">
 </head>
 <body>
-    <?php include("BanniereDPI.html");?>
+    <?php include("banniere/BanniereDPI.html");?>
     <?php if($_SESSION['visu']=='off'):?>
     <?php 
     $sql=$db->prepare("SELECT * FROM intervenant WHERE ipp=? AND idScenario=?");

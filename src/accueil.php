@@ -1,5 +1,4 @@
 <?php
-
 /**
  * Page d'acceuil qui recense les boutons pour naviguer ainsi que quelque information utile.
  * 
@@ -22,15 +21,20 @@
 
 <body>
 	<?php
-	session_start();
-	if ($_SESSION['role'] == 3) {
-		include 'BanniereAdmin.html';
-	} else {
-		include 'Banniere.html';
-	}
-	require('functions.php');
-	require("connexion_DB.php");
+		//Si on possède le role = 3, on est admin
+		if ($_SESSION['role'] == 3) {
+			include('banniere/BanniereAdmin.html');
+		}
+		
+		//Sinon, nous sommes Etudiant/Prof
+		else {
+			include('banniere/Banniere.html');
+		}
+
+		require('functions.php');
+		require("connexion_DB.php");
 	?>
+
 	<h1>Accueil</h1>
 
 	<div id="inclusion">Vous avez <?php echo number($db);
@@ -39,6 +43,6 @@
 									} else {
 										echo " nouveaux messages.";
 									} ?><br><a href="Page_messagerie.php">Accéder à la messagerie</a></div>
-</body>
 
+</body>
 </html>

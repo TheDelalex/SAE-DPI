@@ -22,7 +22,7 @@ ini_set("display_errors", 1);
 	<link rel="stylesheet" href="macrocible.css">
 </head>
 <body>
-<?php include("Banniere.html")?>
+<?php include("banniere/Banniere.html")?>
 <h1>Création de DPI</h1>
 <?php if( $_SESSION['visu'] == "off"): ?>
 <form class="formulaire" method="POST">

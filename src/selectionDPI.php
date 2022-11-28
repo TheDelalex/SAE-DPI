@@ -22,7 +22,7 @@ $_SESSION['ipp'] = null;
 </head>
 <body>
     <?php
-        include("Banniere.html");
+        include("banniere/Banniere.html");
         $sql = $db->prepare("SELECT * from patient WHERE idScenario = ?");
         $sql->execute(array($_SESSION['idScenario']));
         $patient = $sql->fetchAll();
