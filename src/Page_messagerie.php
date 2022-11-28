@@ -9,7 +9,6 @@
  * @author Anthony WILLIAME <Williame.anthony@uphf.fr>
  * @author Thomas SANDRA <Thomas.Sandra@uphf.fr>
  * @author Nathan LERMIGEAUX <Nathan.LERMIGEAUX@uphf.fr>
- * 
  */ 
  ?>
 
@@ -23,37 +22,31 @@
 </head>
 <body>
 	<?php
-	include 'Banniere.html';
+		include('../banniere/Banniere.html');
 	?>
+
+	
+
 	<h1>Messagerie</h1>
 	<form action="message.php" class="ligneBouton" >
 		<input type="submit" value="Nouveau Message" class="bouton">
 	</form>
 
-<?php 
-session_start();
-require('connexion_DB.php');
+	<?php 
+		session_start();
+		require('connexion_DB.php');
 
+		//requête pour voir les mails reçu et envoyé.
+		$mail= $db-> prepare("SELECT * FROM mail WHERE destinataire=? ORDER BY `date` DESC");
+		$mail->execute(array($_SESSION['idUtil']));
+		$mails=$mail->fetchAll();
 
-/**
-* Requêtes sql pour la messagerie
-* @version 1.2
-* @author Anthony WILLIAME
-* @author Thomas SANDRA <Thomas.Sandra@uphf.fr>
-*/
-
-//requête pour voir les mails reçu et envoyé.
-$mail= $db-> prepare("SELECT * FROM mail WHERE destinataire=? ORDER BY `date` DESC");
-$mail->execute(array($_SESSION['idUtil']));
-$mails=$mail->fetchAll();
-
-if(isset($_POST['mail_envoye'])){
-	$mail= $db-> prepare("SELECT * FROM mail WHERE expediteur=? ORDER BY `date` DESC ");
-$mail->execute(array($_SESSION['idUtil']));
-$mails=$mail->fetchAll();
-}
-
-?>
+		if(isset($_POST['mail_envoye'])){
+			$mail= $db-> prepare("SELECT * FROM mail WHERE expediteur=? ORDER BY `date` DESC ");
+			$mail->execute(array($_SESSION['idUtil']));
+			$mails=$mail->fetchAll();
+		}
+	?>
 
 <!-- affichage d'un tableau qui contient les données du mail -->
 <table	>

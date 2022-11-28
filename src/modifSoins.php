@@ -19,7 +19,7 @@
 </head>
 <body>
 
-<?php include('Banniere.html');
+<?php include('banniere/Banniere.html');
 require('functions.php');
 error_reporting(E_ALL);
 ini_set("display_errors", 1);

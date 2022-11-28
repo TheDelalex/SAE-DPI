@@ -17,8 +17,9 @@
 </head>
 <body>
 
-<?php include('banniere.html');
-require('functions.php');
+<?php 
+	include('banniere/banniere.html');
+	require('functions.php');
 ?>
 
 <form method="POST">

@@ -22,7 +22,7 @@
 </head>
 <body>
 	<?php
-	include 'Banniere.html';
+	include 'banniere/Banniere.html';
 	?>
 	<h1>Simulation</h1>
 	<?php 

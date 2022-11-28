@@ -21,7 +21,7 @@
 <body>
 
 <?php
-include('Banniere.html');
+include('banniere/Banniere.html');
 require('connexion_DB.php');
 require('functions.php');
 error_reporting(E_ALL);

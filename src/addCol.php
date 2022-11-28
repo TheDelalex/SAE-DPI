@@ -17,10 +17,11 @@
 </head>
 <body>
 
-<?php include('banniere.html');
-require('functions.php');
-error_reporting(E_ALL);
-ini_set("display_errors", 1);
+<?php 
+	include('banniere/banniere.html');
+	require('functions.php');
+	error_reporting(E_ALL);
+	ini_set("display_errors", 1);
 ?>
 
 <form method="POST">

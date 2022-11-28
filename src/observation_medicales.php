@@ -24,7 +24,7 @@
 
 <body>
 
-    <?php include_once('BanniereDPi.html'); ?>
+    <?php include_once('banniere/BanniereDPi.html'); ?>
     <h1>Observations Medicales</h1>
     <?php
     require('functions.php');

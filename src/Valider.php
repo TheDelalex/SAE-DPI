@@ -21,7 +21,7 @@ require('functions.php');
 </head>
 <body>
 	<?php
-	include 'BanniereAdmin.html';
+	include 'banniere/BanniereAdmin.html';
 	?>
 	<?php
 

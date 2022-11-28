@@ -25,7 +25,7 @@ require('functions.php');
     <link rel="stylesheet" href="observations_trans.css">
 </head>
 <body>
-    <?php include("BanniereDPI.html");?>
+    <?php include("banniere/BanniereDPI.html");?>
     <?php if($_SESSION['visu']=='off'):?>
     <?php 
     $sql=$db->prepare("SELECT * FROM observetrans WHERE ipp=? AND idScenario=?");

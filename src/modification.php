@@ -19,7 +19,7 @@
     <title>Modifier Simulation</title>
 </head>
 <body>
-    <?php include ('Banniere.html');
+    <?php include ('banniere/Banniere.html');
     require("connexion_DB.php");
     session_start();
 

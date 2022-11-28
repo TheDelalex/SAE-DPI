@@ -23,7 +23,7 @@ ini_set("display_errors", 1);
     <title>Créer Simulation</title>
 </head>
 <body>
-    <?php include ('Banniere.html'); ?>
+    <?php include ('banniere/Banniere.html'); ?>
     <div class="container">
     <form method="POST">
             <input type="text" placeholder="Nom du Scenario" name="name" class="input_message">

@@ -29,7 +29,7 @@
 
 <body>
 <?php
-include("Banniere.html");
+include("banniere/Banniere.html");
 ?>
 
 	
