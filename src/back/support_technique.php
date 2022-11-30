@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support technique</title>
+</head>
+<body>
+
+    <?php 
+        include('../visu/BanniereDPI.html'); 
+        require('../fonctions/connexion_DB.php');
+        require('../fonctions/functions.php');
+    ?>
+
+
+    <?php
+    
+        //si l'utilisateur est l'admin : 
+	    if($_SESSION['role'] == '3') { ?>
+            
+            <h2>Ajouter une nouvelle question :</h2>
+            <form method="post">
+                <select name="categorie">
+                    <option value="">-- Chosissez une catégorie --</option>
+                    <option value="Compte">Compte</option>
+                    <option value="Messagerie">Messagerie</option>
+                    <option value="Simulation">Simulation</option>
+                    <option value="DPI">DPI</option>
+                    <option value="Autres">Autres</option>
+                </select>
+                <br>
+
+                <textarea name="question"  cols="50" rows="10" placeholder="Entrez la question ..."></textarea>
+                <br>
+                <textarea name="reponse"  cols="50" rows="10" placeholder="Entrez la réponse ..."></textarea>
+                <br>
+
+                <input type="submit" name="valider" value="Valider">
+            </form>
+
+            <?php
+
+                if(isset($_POST['valider']))
+                {
+                    //permet d'ajouter les informations du formulaire dans la BDD
+                    if(isset($_POST['question'], $_POST['reponse'], $_POST['categorie'])) 
+                    {
+                        $insert = $db->prepare("INSERT INTO question_support(idQuestion, categorie, question, reponse) VALUES(?, ?, ?, ?)");
+                        $insert->execute(array(null, $_POST['categorie'], $_POST['question'], $_POST['reponse']));
+                    
+                    }
+                    //vérifie que tous les champs sont remplis
+                    if($_POST['question']=="" || $_POST['reponse']=="" || $_POST['categorie']=="") {
+                        echo "Veuillez remplir tous les champs";
+                    }
+                }
+
+            ?>
+
+    <?php } 
+    
+
+
+    //si l'utilisateur est un étudiant ou un enseignant : 
+    if($_SESSION['role'] == '1' || $_SESSION['role'] == '2') { ?>
+        
+        <!-- Formulaire pour choisir une catégorie -->
+        <form method="post">
+                <select name="categorie">
+                    <option value="">-- Chosissez une catégorie --</option>
+                    <option value="Compte">Compte</option>
+                    <option value="Messagerie">Messagerie</option>
+                    <option value="Simulation">Simulation</option>
+                    <option value="DPI">DPI</option>
+                    <option value="Autres">Autres</option>
+                </select>
+                <br>
+
+                <input type="submit" name="valider" value="Valider">
+            </form>
+        
+    <?php 
+    
+    if(isset($_POST['valider']))
+    {
+        if($_POST['categorie']=="") {
+            echo "Chosissez une catégorie";
+        }
+
+        $categorie = $_POST['categorie'];
+
+        //récupère dans la BDD chaque lignes pour la catégorie choisie
+        $question= $db->prepare("SELECT * FROM question_support WHERE categorie = ?");
+        $question->execute(array($categorie));
+        $q =$question->fetchAll();
+
+        //affiche toutes les questions et réponses pour la catégorie choisie
+        $nb = 0;
+        foreach($q as $question)
+        {
+            echo $q[$nb][2]. "<br>";
+            echo $q[$nb][3]. "<br><br>";
+            $nb+=1;
+        }
+    }
+
+    
+
+
+    } ?>
+    
+    
+
+</body>
+</html>
