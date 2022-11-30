@@ -8,6 +8,8 @@
 </head>
 <body>
 
+    <script src="../fonctions/support_technique.js"></script>
+
     <?php 
         include('../visu/BanniereDPI.html'); 
         require('../fonctions/connexion_DB.php');
@@ -103,7 +105,10 @@
             echo $q[$nb][2]. "<br>";
             echo $q[$nb][3]. "<br><br>";
             $nb+=1;
-        }
+        } 
+        $i=0;
+        ?>
+        <?php
     }
 
     
