@@ -9,9 +9,9 @@
 <body>
 
     <?php 
-        include('banniere/BanniereDPI.html'); 
-        require('connexion_DB.php');
-        require('functions.php');
+        include('../visu/BanniereDPI.html'); 
+        require('../fonctions/connexion_DB.php');
+        require('../fonctions/functions.php');
     ?>
 
 
