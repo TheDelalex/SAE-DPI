@@ -1,5 +1,5 @@
 <?php
-require('functions.php');
+require('../fonctions/functions.php');
 /**
  * Page pour les intervenants
  * 
@@ -10,7 +10,11 @@ require('functions.php');
  * @author Theo Vesque
  * @author Anthony Williame <anthony.williame@uphf.fr>
  * @author Alexandre Delloue <alexandre.delloue@uphf.fr>
+ * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
  */
+$selectHistorique = $db->prepare("SELECT * FROM historiquesoins WHERE ipp = ? AND idScenario = ?");
+    $selectHistorique->execute(array($_SESSION['ipp'], $_SESSION['idScenario']));
+    $soins = $selectHistorique->fetchAll();
 ?>
 
 <!DOCTYPE html>
@@ -31,6 +35,25 @@ require('functions.php');
     $sql->execute(array($_SESSION['ipp'],$_SESSION['idScenario']));
     $data=$sql->fetchAll();
     ?>
+    <div class="table_histo">
+    <table class="histo">
+        <tr>
+            <th><b>Historique</b></th>
+        </tr>
+        <?php foreach($soins as $soin): ?>
+            <tr>
+                <td><?php echo "-->  " . $soin['soin']; ?></td>
+            </tr>
+        <?php endforeach; ?>
+    <?php if($_SESSION['visu'] == 'off' && $_SESSION['role'] == 2): ?>
+        <form method="POST">
+            <tr>
+                <td><input class="bouton" type="submit" name="addHisto" value="Ajouter un historique" /></td>
+            </tr>
+        </form>
+    <?php endif; ?>
+    </table>
+</div>
     <form method="POST">
     <div class="table block">
         <table id="tableau">
