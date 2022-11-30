@@ -8,17 +8,17 @@ Search.appendIndex(
         },                {
             "fqsen": "\\checkPassword\u0028\u0029",
             "name": "checkPassword",
-            "summary": "fonction\u0020de\u0020validation\u0020de\u0020mot\u0020de\u0020passe",
+            "summary": "fonctions\u0020de\u0020validation\u0020de\u0020mot\u0020de\u0020passe",
             "url": "namespaces/default.html#function_checkPassword"
         },                {
             "fqsen": "\\checkEmail\u0028\u0029",
             "name": "checkEmail",
-            "summary": "fonction\u0020de\u0020v\u00E9rification\u0020de\u0020l\u0027email",
+            "summary": "fonctions\u0020de\u0020v\u00E9rification\u0020de\u0020l\u0027email",
             "url": "namespaces/default.html#function_checkEmail"
         },                {
             "fqsen": "\\sinscrire\u0028\u0029",
             "name": "sinscrire",
-            "summary": "fonction\u0020d\u0027inscription\u0020utilisateur",
+            "summary": "fonctions\u0020d\u0027inscription\u0020utilisateur",
             "url": "namespaces/default.html#function_sinscrire"
         },                {
             "fqsen": "\\sendMailAtPerson\u0028\u0029",

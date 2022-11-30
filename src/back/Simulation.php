@@ -1,0 +1,143 @@
+<?php
+/**
+ * Page permettant d'afficher les simulations au utilisateur et permettant au prof d'entrer dans la création d'un scénario
+ * 
+ * PHP version 8
+ * 
+ * @version 1.0
+ * @author Théo Vesque <theo.vesque@uphf.fr>
+ * @author Alexandre Delloue <alexandre.delloue@uphf.fr>
+ */
+?>
+
+
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="website icon" href="../visu/UPHF_logo.png">
+	<link rel="stylesheet" href="../visu/Simulation.css">
+	<title>Simulation</title>
+</head>
+<body>
+	<?php
+	include '../visu/Banniere.html';
+	?>
+	<h1>Simulation</h1>
+	<?php 
+	require("../fonctions/functions.php");
+	require("../fonctions/connexion_DB.php"); // importation de la base de données
+	session_start(); // commencement de la session
+	error_reporting(E_ALL);
+	ini_set("display_errors", 1);
+	
+	//affichage si l'utilisateur est un étudiant
+	if($_SESSION['role'] == '1') {
+		$selectSimulation = $db->prepare("SELECT * FROM simulation WHERE etat=1");
+		$selectSimulation->execute();
+		$simulation = $selectSimulation->fetchAll();
+		?>
+
+		<div class="flexbox-container">
+			<?php
+			foreach($simulation as $s) {
+				echo "<div class='item'> <p>" . $s['nom'] . "</p>";
+				$util= $db->prepare("SELECT * FROM utilisateur WHERE idUtil=?");
+				$util-> execute(array($s['idCreateur'])); 
+				$autor=$util-> fetch();
+				echo "<p>auteur : ". $autor['nom']." ". $autor['prenom'] . "</p>"
+			?>
+			<!--Les 3 boutons doivent être affiché pour chaque scénarios -->
+			<div class="container_button">
+				<form>
+					<input type="hidden" name="id" value=<?php echo $s['idScenario'] ?> />
+					<input type="submit" value="Lancer scénario" class="button">
+				</form>
+			</div>
+		<br><br>
+		</div>
+		<?php }?>
+		</div> 
+
+	<?php 	
+	} 
+
+	if(isset($_POST['corriger'])) {
+		$_SESSION['idScenario'] = $_POST['id'];
+		header("Location: correction.php");
+	}
+
+	if(isset($_POST['modifier'])) {
+		$_SESSION['idScenario'] = $_POST['id'];
+		header("Location: modification.php");
+	}
+
+
+
+	//affichage si l'utilisateur est un enseignant
+	if($_SESSION['role'] == '2') {
+		$selectSimulation = $db->prepare("SELECT * FROM simulation WHERE etat=1 or idCreateur=?");
+		$selectSimulation->execute(array($_SESSION['idUtil']));
+		$simulation = $selectSimulation->fetchAll();
+
+		?>
+		<div class="create_scenario">
+		<form method='POST'>			
+		<input type="submit" name='creer' value="Créer scénario" class="button">
+	</form>	
+	</div>
+	<br><br> <!--Mets de l'espace entre le bouton "crée scénario" et les scénarios-->
+
+	<div class="flexbox-container">
+        <!--Le nom des scénarios-->
+        <?php
+        foreach($simulation as $s) {
+        echo "<div class='item'> <p>" . $s['nom'] . "</p>"; 
+        ?>
+
+        <!--Les 3 boutons doivent être affiché pour chaque scénarios -->
+        <div class="container_button">
+            <form method='POST'>
+                <input type="hidden" name="id" value=<?php echo $s['idScenario'] ?> />
+                <input type="submit" name="corriger" value="Corriger" class="button">
+                <input type="submit" name="modifier" value="Modifier" class="button">
+                <input type="submit" name="supprimer" value="Supprimer" class="button">
+            </form>
+        </div>
+		<br><br> <!--Mets de l'espace entre les items flexbox-->
+		</div>
+		<?php }?> <!--Ne laisse pas le temps à la flexbox de se fermer-->
+    </div>
+
+	<?php 
+	} 
+
+	if(isset($_POST['creer'])) {
+		$mdp = $_POST['acces'];
+        $name=$_POST['name'];
+        $idC=$_SESSION['idUtil'];
+        $desc=$_POST['description'];
+		addScenario($name, $mdp, $etat, $desc, $idC, $db);
+		header("Location: creerSimu.php");
+	}
+
+	if(isset($_POST['corriger'])) {
+		$_SESSION['idScenario'] = $_POST['id'];
+		header("Location: correction.php");
+	}
+
+	if(isset($_POST['modifier'])) {
+		$_SESSION['idScenario'] = $_POST['id'];
+		header("Location: modification.php");
+	}
+	
+	if(isset($_POST['supprimer'])) {
+		$id=$_POST['id'];
+		deleteSimu($id,$db);
+		header("Location: Simulation.php");
+	}
+	?>	
+
+</body>
+</html>
