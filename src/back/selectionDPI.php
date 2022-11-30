@@ -1,5 +1,5 @@
 <?php
-require("functions.php");
+require("../fonctions/functions.php");
 /**
  * 
  * Page permettant le choix du DPI et d'en ajouter un a la smiluation

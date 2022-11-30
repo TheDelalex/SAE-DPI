@@ -56,7 +56,7 @@
 				<td><?php echo "-->  " . $soin['soin']; ?></td>
 			</tr>
 		<?php endforeach; ?>
-	<?php if($_SESSION['visu'] == 'off'): ?>
+	<?php if($_SESSION['visu'] == 'off' && $_SESSION['role'] == 2): ?>
 		<form method="POST">
 			<tr>
 				<td><input class="bouton" type="submit" name="addHisto" value="Ajouter un historique" /></td>
