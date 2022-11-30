@@ -7,6 +7,7 @@
  * @version 1.0
  * @author Théo Vesque <theo.vesque@uphf.fr>
  * @author Alexandre Delloue <alexandre.delloue@uphf.fr>
+ * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
  */
 ?>
 
@@ -51,8 +52,9 @@
 			<!--Les 3 boutons doivent être affiché pour chaque scénarios -->
 			<div class="container_button">
 				<form>
-					<input type="hidden" name="id" value=<?php echo $s['idScenario'] ?> />
-					<input type="submit" value="Lancer scénario" class="button">
+					<input type="hidden" name="idE" value=<?php echo $s['idScenario'] ?> />
+					<input type="password" name="cle" />
+					<input type="submit" name="rea" value="Lancer scénario" class="button">
 				</form>
 			</div>
 		<br><br>
@@ -61,16 +63,20 @@
 		</div> 
 
 	<?php 	
-	} 
-
-	if(isset($_POST['corriger'])) {
-		$_SESSION['idScenario'] = $_POST['id'];
-		header("Location: correction.php");
 	}
 
-	if(isset($_POST['modifier'])) {
-		$_SESSION['idScenario'] = $_POST['id'];
-		header("Location: modification.php");
+	if(isset($_POST['rea'])) {
+		$_SESSION['idScenario'] = $_POST['idE'];
+		
+		$scenarios = $db->prepare("SELECT * FROM simulation WHERE idScenario = ?");
+    	$scenarios->execute(array($_POST['idE']));
+    	$scenario = $scenarios->fetch();
+    	if($scenario['cle'] == $_POST['cle']) {
+    		header('Location: realiser.php');
+    	} else {
+    		echo "Ce n'est pas la bonne clé pour ce scénario.";
+    		header('Location: Simulation.php');
+    	}
 	}
 
 
