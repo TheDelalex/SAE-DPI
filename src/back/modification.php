@@ -19,7 +19,7 @@
     <title>Modifier Simulation</title>
 </head>
 <body>
-    <?php include('../visu/Banniere.html');
+    <?php include ('../visu/Banniere.html');
     require("../fonctions/connexion_DB.php");
     session_start();
 
@@ -68,7 +68,7 @@
     </div>
     <?php
     
-    require("../fonctions/functions.php");
+    require("functions.php");
     session_start();
 
     if(isset($_POST['supprimerQuestion'])) {
