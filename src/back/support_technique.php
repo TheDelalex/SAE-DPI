@@ -108,9 +108,23 @@
         } 
         $i=0;
         ?>
-        <?php
     }
 
+
+    <h2>Aucune réponse à votre question ?</h2>
+        <form method="POST">
+            <textarea name="question_etu"  cols="50" rows="10" placeholder="Entrez votre question ..."></textarea>
+            <input type="submit" name="envoyer" value="Envoyer question">
+        </form>
+        
+        <?php
+        
+            if(isset($_POST['envoyer']))
+            {
+                if($_POST['question_etu']=="") {
+                    echo "Entrez une question";
+                }
+            }
     
 
 
