@@ -68,7 +68,7 @@
     </div>
     <?php
     
-    require("functions.php");
+    require("../fonctions/functions.php");
     session_start();
 
     if(isset($_POST['supprimerQuestion'])) {
