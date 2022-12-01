@@ -107,8 +107,8 @@
             $nb+=1;
         } 
         $i=0;
-        ?>
-    }
+    }    ?>
+    
 
 
     <h2>Aucune réponse à votre question ?</h2>
@@ -119,15 +119,15 @@
         
         <?php
         
-            if(isset($_POST['envoyer']))
-            {
-                if($_POST['question_etu']=="") {
-                    echo "Entrez une question";
-                }
-            }
+           
     
 
-
+        if(isset($_POST['envoyer']))
+        {
+            if($_POST['question_etu']=="") {
+                echo "Veuillez entrer une question";
+            }
+        }
     } ?>
     
     
