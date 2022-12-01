@@ -1,8 +1,13 @@
   table{
     border-collapse: collapse;
+    margin:auto;
+    border: 5px solid;
+    border-radius: 20px 20px 20px 20px;
+    background-color: darkgray;
   }
 
   td, th{
+    padding: 5px;
     max-width: 680px;
     word-wrap: break-word;
     text-align: center;
@@ -12,6 +17,8 @@
 
   th {
     width: 300px;
+    border-bottom: 5px solid;
+    font-size: x-large;
   }
 
   .bouton {
@@ -37,10 +44,6 @@
     border: 1.5px solid #abbdff;
   }
 
-  .ligneBouton {
-    display:inline-table;    
-  }
-
   .bouton_tableau {
     background-color: #24303d;
     color: white;
@@ -59,4 +62,8 @@
   .table {
     display: flex;
     justify-content: center;
+  }
+
+  .ligne {
+    text-align: center;
   }
