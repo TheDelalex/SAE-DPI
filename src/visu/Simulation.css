@@ -1,17 +1,12 @@
-.container_button {
-  display: flex;
-  justify-content: center;
-}
-
-.button {
+.bouton {
   background-color: #24303d;
   color: white;
   margin: 8px;
   font-size: 16px;
-  width: 180px;
+  width: fit-content;
 }
 
-.button:hover {
+.bouton:hover {
   background-color: #abbdff;
   border: none;
   color: #24303d;
@@ -19,26 +14,27 @@
   border: 1.5px solid #abbdff;
 }
 
-.create_scenario{
-	display:  flex;
-	justify-content:center;
-}
-
-.flexbox-container {
-  display: flex;
-  flex-wrap : nowrap;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  align-content: center;
-}
-
 .item {
-  margin: 18px;
-  background-color: rgb(230, 230, 180);
-  align-items: center;
+  background-color: beige;
+  border: 5px solid black;
+  border-radius: 20px 20px 20px 20px;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 10px;
+  margin-bottom: 10px;
 }
 
-.item > p {
+p {
+  font-size: 15px;
+  font-weight: bold;
   text-align: center;
+}
+
+form {
+  text-align: center;
+}
+
+.cree {
+  font-size: 20px;
 }
