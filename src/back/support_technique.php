@@ -4,11 +4,29 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../visu/support_technique.css">
     <title>Support technique</title>
 </head>
 <body>
 
     <script src="../fonctions/support_technique.js"></script>
+    <script>
+    const items = document.querySelectorAll(".accordion button");
+
+function toggleAccordion() {
+  const itemToggle = this.getAttribute('aria-expanded');
+  
+  for (i = 0; i < items.length; i++) {
+    items[i].setAttribute('aria-expanded', 'false');
+  }
+  
+  if (itemToggle == 'false') {
+    this.setAttribute('aria-expanded', 'true');
+  }
+}
+
+items.forEach(item => item.addEventListener('click', toggleAccordion));
+    </script> 
 
     <?php 
         include('../visu/BanniereDPI.html'); 
@@ -100,31 +118,18 @@
 
         //affiche toutes les questions et réponses pour la catégorie choisie
         $nb = 0;
+        $j=0;
         foreach($q as $question)
         {
-            echo $q[$nb][2]. "<br>";
-            echo $q[$nb][3]. "<br><br>";
+            echo $q[$nb][2]."<br>";
+            echo "<p>".$q[$nb][3]. "</p>"."<br>";
             $nb+=1;
         } 
         $i=0;
         ?>
+        <?php
     }
 
-
-    <h2>Aucune réponse à votre question ?</h2>
-        <form method="POST">
-            <textarea name="question_etu"  cols="50" rows="10" placeholder="Entrez votre question ..."></textarea>
-            <input type="submit" name="envoyer" value="Envoyer question">
-        </form>
-        
-        <?php
-        
-            if(isset($_POST['envoyer']))
-            {
-                if($_POST['question_etu']=="") {
-                    echo "Entrez une question";
-                }
-            }
     
 
 
