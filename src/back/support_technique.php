@@ -11,7 +11,7 @@
     <script src="../fonctions/support_technique.js"></script>
 
     <?php 
-        include('../visu/BanniereDPI.html'); 
+        include('../visu/Banniere.html'); 
         require('../fonctions/connexion_DB.php');
         require('../fonctions/functions.php');
     ?>
@@ -61,10 +61,44 @@
 
             ?>
 
-    <?php } 
+
+
+    <h2>Vos questions en attente : </h2>
+
+    <form method="post">
+
+    <?php 
+
+    //affiche les questions posées par les étudiants
+
+    $question_etu= $db->prepare("SELECT * FROM question_etu");
+    $question_etu->execute();
+    $q_etu =$question_etu->fetchAll();
+
+    $i=0;
+    foreach($q_etu as $q) {
+        echo " - ". $q_etu[$i][1]. " <input type='checkbox' name='delete[]' value='supprimer'/>" ."<br>";
+        $i+=1;
+    } ?>
+     
+        <input type="submit" name="supprimer" value="supprimer ">
+    </form>
+
+    <?php }
     
+    if(isset($_POST['supprimer'])){
+        for($i=0;count($_POST['delete']); $i++) {
+            $id = $q_etu[$i][0];
+            $delete = $db->prepare("DELETE * FROM question_etu WHERE idQuestion = ?");
+            $delete->execute(array($id));
+        }
+    }
+
+    ?>
 
 
+    <?php 
+    
     //si l'utilisateur est un étudiant ou un enseignant : 
     if($_SESSION['role'] == '1' || $_SESSION['role'] == '2') { ?>
         
@@ -107,7 +141,7 @@
             $nb+=1;
         } 
         $i=0;
-    }    ?>
+    }?>
     
 
 
@@ -127,6 +161,9 @@
             if($_POST['question_etu']=="") {
                 echo "Veuillez entrer une question";
             }
+            $insert = $db->prepare("INSERT INTO question_etu(idQuestion, question) VALUES(?, ?)");
+            $insert->execute(array(null, $_POST['question_etu']));
+
         }
     } ?>
     
