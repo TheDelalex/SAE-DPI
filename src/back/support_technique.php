@@ -4,32 +4,14 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../visu/support_technique.css">
     <title>Support technique</title>
 </head>
 <body>
 
     <script src="../fonctions/support_technique.js"></script>
-    <script>
-    const items = document.querySelectorAll(".accordion button");
-
-function toggleAccordion() {
-  const itemToggle = this.getAttribute('aria-expanded');
-  
-  for (i = 0; i < items.length; i++) {
-    items[i].setAttribute('aria-expanded', 'false');
-  }
-  
-  if (itemToggle == 'false') {
-    this.setAttribute('aria-expanded', 'true');
-  }
-}
-
-items.forEach(item => item.addEventListener('click', toggleAccordion));
-    </script> 
 
     <?php 
-        include('../visu/BanniereDPI.html'); 
+        include('../visu/Banniere.html'); 
         require('../fonctions/connexion_DB.php');
         require('../fonctions/functions.php');
     ?>
@@ -79,10 +61,44 @@ items.forEach(item => item.addEventListener('click', toggleAccordion));
 
             ?>
 
-    <?php } 
+
+
+    <h2>Vos questions en attente : </h2>
+
+    <form method="post">
+
+    <?php 
+
+    //affiche les questions posées par les étudiants
+
+    $question_etu= $db->prepare("SELECT * FROM question_etu");
+    $question_etu->execute();
+    $q_etu =$question_etu->fetchAll();
+
+    $i=0;
+    foreach($q_etu as $q) {
+        echo " - ". $q_etu[$i][1]. " <input type='checkbox' name='delete[]' value='supprimer'/>" ."<br>";
+        $i+=1;
+    } ?>
+     
+        <input type="submit" name="supprimer" value="supprimer ">
+    </form>
+
+    <?php }
     
+    if(isset($_POST['supprimer'])){
+        for($i=0;count($_POST['delete']); $i++) {
+            $id = $q_etu[$i][0];
+            $delete = $db->prepare("DELETE * FROM question_etu WHERE idQuestion = ?");
+            $delete->execute(array($id));
+        }
+    }
+
+    ?>
 
 
+    <?php 
+    
     //si l'utilisateur est un étudiant ou un enseignant : 
     if($_SESSION['role'] == '1' || $_SESSION['role'] == '2') { ?>
         
@@ -118,16 +134,15 @@ items.forEach(item => item.addEventListener('click', toggleAccordion));
 
         //affiche toutes les questions et réponses pour la catégorie choisie
         $nb = 0;
-        $j=0;
         foreach($q as $question)
         {
-            echo $q[$nb][2]."<br>";
-            echo "<p>".$q[$nb][3]. "</p>"."<br>";
+            echo $q[$nb][2]. "<br>";
+            echo $q[$nb][3]. "<br><br>";
             $nb+=1;
         } 
         $i=0;
-        ?>
-    }
+    }?>
+    
 
 
     <h2>Aucune réponse à votre question ?</h2>
@@ -138,15 +153,18 @@ items.forEach(item => item.addEventListener('click', toggleAccordion));
         
         <?php
         
-            if(isset($_POST['envoyer']))
-            {
-                if($_POST['question_etu']=="") {
-                    echo "Entrez une question";
-                }
-            }
+           
     
 
+        if(isset($_POST['envoyer']))
+        {
+            if($_POST['question_etu']=="") {
+                echo "Veuillez entrer une question";
+            }
+            $insert = $db->prepare("INSERT INTO question_etu(idQuestion, question) VALUES(?, ?)");
+            $insert->execute(array(null, $_POST['question_etu']));
 
+        }
     } ?>
     
     
