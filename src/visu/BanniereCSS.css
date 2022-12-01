@@ -24,6 +24,11 @@ body {
   color: #24303d;
   background-color: #fafafa;
   margin: 0;
+
+  background-image: url("background.svg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed, scroll;
 }
 
 ul {
@@ -92,3 +97,4 @@ li a:hover {
   right: 58px;
   bottom: 80%
 }
+

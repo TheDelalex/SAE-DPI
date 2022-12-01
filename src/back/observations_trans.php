@@ -32,9 +32,9 @@ $selectHistorique = $db->prepare("SELECT * FROM historiquesoins WHERE ipp = ? AN
     <?php include("../visu/BanniereDPI.html");?>
     <?php if($_SESSION['visu']=='off'):?>
     <?php 
-    $sql=$db->prepare("SELECT * FROM observetrans WHERE ipp=? AND idScenario=?");
-    $sql->execute(array($_SESSION['ipp'],$_SESSION['idScenario']));
-    $data=$sql->fetchAll();
+        $sql=$db->prepare("SELECT * FROM observetrans WHERE ipp=? AND idScenario=?");
+        $sql->execute(array($_SESSION['ipp'],$_SESSION['idScenario']));
+        $data=$sql->fetchAll();
     ?>
     <form method="POST">
     <div class="observation block">
