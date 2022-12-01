@@ -16,6 +16,7 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<link rel="website icon" href="../visu/UPHF_logo.png">
+	<link rel="stylesheet" href="../visu/accueil.css">
 	<title>Accueil</title>
 </head>
 
@@ -37,12 +38,17 @@
 
 	<h1>Accueil</h1>
 
-	<div id="inclusion">Vous avez <?php echo number($db);
+	<div class="inclusion">
+		Vous avez <?php echo number($db);
 									if (number($db) == 1) {
 										echo " nouveau message.";
 									} else {
 										echo " nouveaux messages.";
-									} ?><br><a href="../back/Page_messagerie.php">Accéder à la messagerie</a></div>
+									} ?>
+		<form action="../back/Page_messagerie.php" method="POST">
+			<input class="bouton" type="submit" value="Voir les messages">
+		</form>
+	</div>
 
 </body>
 </html>
