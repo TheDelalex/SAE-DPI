@@ -76,23 +76,33 @@
 
     $i=0;
     foreach($q_etu as $q) {
-        echo " - ". $q_etu[$i][1]. " <input type='checkbox' name='delete[]' value='supprimer'/>" ."<br>";
+        echo "<label name='".$i."'>".$q_etu[$i][1]. "</label>";
+        echo " <input type='button' name='".$i."' value='supprimer'/>" ."<br>";
+        echo "<input type='hidden' name='id' value =" .$q_etu[$i][0]. ">";
         $i+=1;
-    } ?>
-     
-        <input type="submit" name="supprimer" value="supprimer ">
+    }
+    
+    $i=0;
+    foreach($q_etu as $q)
+    {
+        if(isset($_POST[$i])) {
+            $delete = $db->prepare("DELETE FROM question_etu WHERE id = ?");
+            $delete->execute(array($q[$i][0])); 
+            header("#");
+        }
+        $i+=1;
+    }
+
+    if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+        $temp = $_POST["supprimer".$i];
+    }
+    
+    ?>
+
+
     </form>
 
     <?php }
-    
-    if(isset($_POST['supprimer'])){
-        for($i=0;count($_POST['delete']); $i++) {
-            $id = $q_etu[$i][0];
-            $delete = $db->prepare("DELETE * FROM question_etu WHERE idQuestion = ?");
-            $delete->execute(array($id));
-        }
-    }
-
     ?>
 
 
@@ -181,6 +191,11 @@
 
         }
     } ?>
+    
+
+
+
+
     
     
     <script>
