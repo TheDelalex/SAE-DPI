@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Nov 30, 2022 at 01:03 PM
+-- Generation Time: Dec 02, 2022 at 02:50 PM
 -- Server version: 5.7.24
--- PHP Version: 8.1.0
+-- PHP Version: 8.0.1
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -328,9 +328,9 @@ CREATE TABLE `jours_prescriptions` (
 --
 
 INSERT INTO `jours_prescriptions` (`id`, `date`, `ipp`, `heure1`, `heure2`, `heure3`) VALUES
-(57, '2022-11-28', '1', '08:00', '12:00', '18:00'),
-(58, '2022-11-29', '1', '08:00', '12:00', '18:00'),
-(59, '2022-11-30', '1', '08:00', '12:00', '18:00');
+(54, '2022-12-31', '1', '08:00', '12:00', '18:00'),
+(55, '2023-01-01', '1', '08:00', '12:00', '18:00'),
+(56, '2023-01-02', '1', '08:00', '12:00', '18:00');
 
 -- --------------------------------------------------------
 
@@ -383,7 +383,7 @@ CREATE TABLE `mail` (
   `expediteur` int(11) NOT NULL,
   `destinataire` int(11) NOT NULL,
   `pj` text,
-  `lu` int(11) NOT NULL
+  `lu` int(11) DEFAULT '0'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
@@ -401,7 +401,12 @@ INSERT INTO `mail` (`idMail`, `objet`, `message`, `date`, `expediteur`, `destina
 (10, 'efjvnzefkv,zlekf', 'zlrejkfvnzlekfnvzkelfnvkjmernfvkjzenfvjpzenfvjzenfjivnezfe', '2022-10-25 14:16:38', 8, 8, NULL, 0),
 (11, '', 'frehtrgdnsrgs,n', '2022-10-25 14:18:40', 8, 8, 'TP3.pdf', 0),
 (12, 'Test', '', '2022-10-26 08:31:30', 8, 8, 'TP3 (1).pdf', 1),
-(13, 'Test', '', '2022-10-26 08:31:30', 8, 7, NULL, 0);
+(13, 'Test', '', '2022-10-26 08:31:30', 8, 7, NULL, 0),
+(14, 'Test', 'On va écrire un message lambda pour qu\'il soit content', '2022-12-02 14:45:24', 18, 8, NULL, 0),
+(15, 'Test', 'nzdjklaendk', '2022-12-02 14:45:54', 18, 8, NULL, 0),
+(16, 'Test', 'nzdjklaendk', '2022-12-02 14:45:58', 18, 18, NULL, 0),
+(17, 'Test', 'nzdjklaendk', '2022-12-02 14:45:59', 18, 8, NULL, 0),
+(18, 'Test', 'nzdjklaendk', '2022-12-02 14:46:00', 18, 18, NULL, 0);
 
 -- --------------------------------------------------------
 
@@ -472,6 +477,30 @@ INSERT INTO `patient` (`ipp`, `idScenario`, `nom`, `prenom`, `ddn`, `poids`, `ag
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `patientsimu`
+--
+
+CREATE TABLE `patientsimu` (
+  `id` int(11) NOT NULL,
+  `ipp` text NOT NULL,
+  `idScenario` int(11) NOT NULL,
+  `idUtilisateur` int(11) NOT NULL,
+  `etat` int(11) DEFAULT '0',
+  `nom` text,
+  `prenom` text,
+  `ddn` date DEFAULT NULL,
+  `poids` text,
+  `age` text,
+  `taille` text,
+  `iep` text NOT NULL,
+  `dde` date DEFAULT NULL,
+  `dds` date DEFAULT NULL,
+  `lieuHP` text
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `prescription`
 --
 
@@ -486,8 +515,8 @@ CREATE TABLE `prescription` (
 --
 
 INSERT INTO `prescription` (`idMedicament`, `ipp`, `medicament`) VALUES
-(8, 'aa', 'a'),
-(9, 'aa', 'a');
+(6, 'aa', 'yg'),
+(7, 'aa', 'agyuagy');
 
 -- --------------------------------------------------------
 
@@ -500,6 +529,27 @@ CREATE TABLE `questions` (
   `idScenario` int(11) NOT NULL,
   `Qscenario` text
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `question_etu`
+--
+
+CREATE TABLE `question_etu` (
+  `idQuestion` int(11) NOT NULL,
+  `question` text NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+--
+-- Dumping data for table `question_etu`
+--
+
+INSERT INTO `question_etu` (`idQuestion`, `question`) VALUES
+(0, 'question .....................'),
+(5, '...'),
+(6, 'aaaa,'),
+(7, 'vnjgerhgirehuiv');
 
 -- --------------------------------------------------------
 
@@ -523,7 +573,48 @@ INSERT INTO `question_support` (`idQuestion`, `categorie`, `question`, `reponse`
 (2, 'DPI', 'aaaaaaaaaaa', 'aaaaaaaaaaaaaaaaaaaaaa'),
 (3, 'DPI', 'aaaaaaaaaaa', 'aaaaaaaaaaaaaaa'),
 (4, '', 'aaaaaa', 'aaaaaa'),
-(5, '', 'aaaaaa', 'aaaaaa');
+(5, '', 'aaaaaa', 'aaaaaa'),
+(6, 'Messagerie', '', ''),
+(7, 'Messagerie', '', ''),
+(8, 'Messagerie', '', ''),
+(9, 'Messagerie', '', ''),
+(10, 'Messagerie', '', ''),
+(11, 'Messagerie', '', ''),
+(12, 'Messagerie', '', ''),
+(13, 'Messagerie', '', ''),
+(14, 'Messagerie', '', ''),
+(15, 'Messagerie', '', ''),
+(16, 'Messagerie', '', ''),
+(17, 'Messagerie', '', ''),
+(18, 'Messagerie', '', '');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `reponse`
+--
+
+CREATE TABLE `reponse` (
+  `idReponse` int(11) NOT NULL,
+  `idQuestion` int(11) NOT NULL,
+  `idUtilisateur` int(11) NOT NULL,
+  `idScenario` int(11) NOT NULL,
+  `question` text NOT NULL,
+  `reponse` text
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `simuaccess`
+--
+
+CREATE TABLE `simuaccess` (
+  `id` int(11) NOT NULL,
+  `idScenario` int(11) NOT NULL,
+  `idUtilisateur` int(11) NOT NULL,
+  `access` int(11) DEFAULT '0'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 -- --------------------------------------------------------
 
@@ -535,7 +626,7 @@ CREATE TABLE `simulation` (
   `idScenario` int(11) NOT NULL,
   `nom` text,
   `cle` text,
-  `etat` int(11) DEFAULT NULL,
+  `etat` int(11) DEFAULT '0',
   `description` text,
   `idCreateur` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
@@ -547,8 +638,7 @@ CREATE TABLE `simulation` (
 INSERT INTO `simulation` (`idScenario`, `nom`, `cle`, `etat`, `description`, `idCreateur`) VALUES
 (15, 'test', '', 0, 'test', 8),
 (16, 'ScenarioSansNom', '', 0, '', 21),
-(17, 'ScenarioSansNom', '', 0, '', 21),
-(18, NULL, NULL, NULL, NULL, 21);
+(17, 'ScenarioSansNom', '', 0, '', 21);
 
 -- --------------------------------------------------------
 
@@ -619,24 +709,24 @@ CREATE TABLE `valeur_medicament` (
 --
 
 INSERT INTO `valeur_medicament` (`id`, `ipp`, `valeur1`) VALUES
-(19, 'aa', 'a'),
-(20, 'aa', 'a'),
-(21, 'aa', 'a'),
-(22, 'aa', 'a'),
-(23, 'aa', 'a'),
-(24, 'aa', 'a'),
-(25, 'aa', 'a'),
-(26, 'aa', 'a'),
-(27, 'aa', 'a'),
-(28, 'aa', 'a'),
-(29, 'aa', 'a'),
-(30, 'aa', 'a'),
-(31, 'aa', 'a'),
-(32, 'aa', 'a'),
-(33, 'aa', 'a'),
-(34, 'aa', 'a'),
-(35, 'aa', 'a'),
-(36, 'aa', 'a');
+(1, 'aa', 'aa'),
+(2, 'aa', 'ua'),
+(3, 'aa', 'ag'),
+(4, 'aa', 'auygu'),
+(5, 'aa', 'ayag'),
+(6, 'aa', 'uygau'),
+(7, 'aa', 'ygau'),
+(8, 'aa', 'gya'),
+(9, 'aa', ''),
+(10, 'aa', 'u'),
+(11, 'aa', 'agya'),
+(12, 'aa', 'gy'),
+(13, 'aa', 'agy'),
+(14, 'aa', 'agy'),
+(15, 'aa', 'agygay'),
+(16, 'aa', 'uag'),
+(17, 'aa', 'ygay'),
+(18, 'aa', '');
 
 --
 -- Indexes for dumped tables
@@ -693,6 +783,12 @@ ALTER TABLE `mailtemp`
   ADD UNIQUE KEY `id` (`id`);
 
 --
+-- Indexes for table `patientsimu`
+--
+ALTER TABLE `patientsimu`
+  ADD PRIMARY KEY (`id`);
+
+--
 -- Indexes for table `prescription`
 --
 ALTER TABLE `prescription`
@@ -705,10 +801,28 @@ ALTER TABLE `questions`
   ADD PRIMARY KEY (`idQuestion`);
 
 --
+-- Indexes for table `question_etu`
+--
+ALTER TABLE `question_etu`
+  ADD PRIMARY KEY (`idQuestion`);
+
+--
 -- Indexes for table `question_support`
 --
 ALTER TABLE `question_support`
   ADD PRIMARY KEY (`idQuestion`);
+
+--
+-- Indexes for table `reponse`
+--
+ALTER TABLE `reponse`
+  ADD PRIMARY KEY (`idReponse`);
+
+--
+-- Indexes for table `simuaccess`
+--
+ALTER TABLE `simuaccess`
+  ADD PRIMARY KEY (`id`);
 
 --
 -- Indexes for table `simulation`
@@ -754,13 +868,13 @@ ALTER TABLE `historiquesoins`
 -- AUTO_INCREMENT for table `jours_prescriptions`
 --
 ALTER TABLE `jours_prescriptions`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=60;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=57;
 
 --
 -- AUTO_INCREMENT for table `mail`
 --
 ALTER TABLE `mail`
-  MODIFY `idMail` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
+  MODIFY `idMail` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
 
 --
 -- AUTO_INCREMENT for table `mailtemp`
@@ -769,10 +883,16 @@ ALTER TABLE `mailtemp`
   MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
+-- AUTO_INCREMENT for table `patientsimu`
+--
+ALTER TABLE `patientsimu`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
 -- AUTO_INCREMENT for table `prescription`
 --
 ALTER TABLE `prescription`
-  MODIFY `idMedicament` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+  MODIFY `idMedicament` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT for table `questions`
@@ -781,10 +901,28 @@ ALTER TABLE `questions`
   MODIFY `idQuestion` int(11) NOT NULL AUTO_INCREMENT;
 
 --
+-- AUTO_INCREMENT for table `question_etu`
+--
+ALTER TABLE `question_etu`
+  MODIFY `idQuestion` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+
+--
 -- AUTO_INCREMENT for table `question_support`
 --
 ALTER TABLE `question_support`
-  MODIFY `idQuestion` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `idQuestion` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
+
+--
+-- AUTO_INCREMENT for table `reponse`
+--
+ALTER TABLE `reponse`
+  MODIFY `idReponse` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `simuaccess`
+--
+ALTER TABLE `simuaccess`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `simulation`
@@ -802,7 +940,7 @@ ALTER TABLE `utilisateur`
 -- AUTO_INCREMENT for table `valeur_medicament`
 --
 ALTER TABLE `valeur_medicament`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=37;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

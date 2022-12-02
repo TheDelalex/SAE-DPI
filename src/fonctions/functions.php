@@ -121,7 +121,7 @@ function sinscrire($surname, $name, $role, $mail, $password, $db): void
  * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
  * @param string $mail Mail de l'utilisateur
 */
-function sendMailAtPerson($mail, $message) {
+function sendMailAtPerson($mail, $message, $subject) {
     $email = new PHPMailer();
     try {
         $email->SMTPDebug = 1;
@@ -133,7 +133,7 @@ function sendMailAtPerson($mail, $message) {
         $email->Port = "25";
         $email->Username = "sae.dpi12345678@gmail.com";
         $email->Password = "xxbvaabkkrccueqr";
-        $email->Subject = "Réinitialisation du mot de passe";
+        $email->Subject = $subject;
         $email->setFrom("sae.dpi12345678@gmail.com", "Admin DPI");
         $email->isHTML(true);
         $email->Body = $message;
@@ -154,8 +154,9 @@ function sendMailAtPerson($mail, $message) {
 */
 function sendReinitialisationMail($mail,$db) {
     if(checkEmail($mail, $db) == false) {
-        $message = "Si vous voulez réinitialiser votre mot de passe, merci de suivre ce lien : http://localhost/SAE-DPI/src/reinitialisation.php.\nSi vous n'êtes pas à l'origine de la demande, prévenez le support technique.";
-        sendMailAtPerson($mail, $message);
+        $message = "Si vous voulez réinitialiser votre mot de passe, merci de suivre ce lien : http://localhost/SAE-DPI/src/back/reinitialisation.php.\nSi vous n'êtes pas à l'origine de la demande, prévenez le support technique.";
+        $subject = "Réinitialisation du mot de passe";
+        sendMailAtPerson($mail, $message, $subject);
         $setMail = $db->prepare("INSERT INTO mailtemp(mail) VALUES (?)");
         $setMail->execute(array($mail));
         header("Location: connexion.php");

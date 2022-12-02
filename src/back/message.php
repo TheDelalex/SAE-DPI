@@ -104,7 +104,7 @@ if(isset($_POST['envoyer'])){
 					$insertMail = $db->prepare("INSERT INTO mail(objet,message,expediteur,destinataire) VALUES (?,?,?,?)");
      				$insertMail->execute(array($_POST["objet"],$_POST["message"],$_SESSION["idUtil"],$idDestinataire["idUtil"]));
 				}
-                                sendMailAtPerson($destinataire, "Vous avez un nouveau message.");
+                sendMailAtPerson($destinataire, "Vous avez un nouveau message : http://localhost/SAE-DPI/src/back/Page_messagerie.php", "Nouveau message.");
 				header("Location: Page_messagerie.php");
 			}
 		}
