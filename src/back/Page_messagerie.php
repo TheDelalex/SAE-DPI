@@ -23,14 +23,20 @@
 <body>
 	<?php
 		include('../visu/Banniere.html');
+
+		if (isset($_POST["mail_envoye"])) {
+			echo "<h1>Messagerie : Message envoyé</h1>";
+		}
+		else {
+			echo "<h1>Messagerie : Message reçu</h1>";
+		}
 	?>
-
 	
-
-	<h1>Messagerie</h1>
-	<form action="message.php" class="ligneBouton" >
-		<input type="submit" value="Nouveau Message" class="bouton">
-	</form>
+	<div class="ligne">
+		<form action="message.php">
+			<input type="submit" value="Nouveau Message" class="bouton">
+		</form>
+	</div>
 
 	<?php 
 		session_start();
@@ -49,76 +55,106 @@
 	?>
 
 <!-- affichage d'un tableau qui contient les données du mail -->
-<table	>
+<table>
 	<tr>
 		<th><b>Objet</b></th>
 		<th><b>Date</b></th>
-		<?php if(isset($_POST['mail_envoye'])): ?>
+		<?php if (isset($_POST['mail_envoye'])): ?>
 			<th><b>Destinataire</b></th>
-			<form class="ligneBouton">
-			<input type=submit value="Mails reçus" name="retour" class="bouton">
-		</form>
+			<th><b>Affichage</b></th>
+
+			<div class="ligne">
+				<form>
+					<input type=submit value="Vers les mails reçus" name="retour" class="bouton">
+				</form>
+			</div>
 
 		<?php else: ?>
 
 			<th><b>Expéditeur</b></th>
-			</tr>
-			<form method="POST" class="ligneBouton">
-<input type=submit value="Mails envoyés" name="mail_envoye" 	class="bouton">
-</form>
+			<th><b>Affichage</b></th>
+
+			<div class="ligne">
+				<form method="POST">
+					<input type=submit value="Vers les mails envoyés" name="mail_envoye" class="bouton">
+				</form>
+			</div>
+
 		<?php endif; ?>
-	<?php foreach($mails as $maile): ?>
-		<?php if($maile['lu'] == 0 && $maile['destinataire'] == $_SESSION['idUtil']): ?>
-			<tr>
-				<td><b><?php echo $maile['objet'];?></b></td>
-				<td><b><?php echo $maile['date']; ?></b></td>
-				<?php if(isset($_POST['mail_envoye'])): ?>
-					<td><b><?php
-					$idUtilD = $db->prepare("SELECT * FROM utilisateur where idUtil = ?");
-					$idUtilD->execute(array($maile['destinataire']));
-					$destinataire = $idUtilD->fetch();
-					echo $destinataire['mail'];
-					?></b></td>
-				<?php else: ?>
-					<td><b><?php
-					$idUtilD = $db->prepare("SELECT * FROM utilisateur where idUtil = ?");
-					$idUtilD->execute(array($maile['expediteur']));
-					$destinataire = $idUtilD->fetch();
-					echo $destinataire['mail'];
-				 	?></b></td>
-				<?php endif; ?>
-				<td><form method="POST">
-					<input type="hidden" name="id" value=<?php echo $maile['idMail'] ?> />
-					<input type="submit" name="submit" value="Afficher le mail" class="bouton_tableau"/>
-				</form></td>
-			</tr>
+
+
+	<?php foreach ($mails as $maile): ?>
+	<?php if ($maile['lu'] == 0 && $maile['destinataire'] == $_SESSION['idUtil']): ?>
+	<tr>
+		<td><b>
+				<?php echo $maile['objet']; ?>
+			</b></td>
+		<td><b>
+				<?php echo $maile['date']; ?>
+			</b></td>
+		<?php if (isset($_POST['mail_envoye'])): ?>
+		<td><b>
+				<?php
+			    $idUtilD = $db->prepare("SELECT * FROM utilisateur where idUtil = ?");
+			    $idUtilD->execute(array($maile['destinataire']));
+			    $destinataire = $idUtilD->fetch();
+			    echo $destinataire['mail'];
+                    ?>
+			</b></td>
 		<?php else: ?>
-			<tr>
-				<td><?php echo $maile['objet'];?></a></td>
-				<td><?php echo $maile['date']; ?></td>
-				<?php if(isset($_POST['mail_envoye'])): ?>
-					<td><?php
-					$idUtilD = $db->prepare("SELECT * FROM utilisateur where idUtil = ?");
-					$idUtilD->execute(array($maile['destinataire']));
-					$destinataire = $idUtilD->fetch();
-					echo $destinataire['mail'];
-					?></td>
-				<?php else: ?>
-					<td><?php
-					$idUtilD = $db->prepare("SELECT * FROM utilisateur where idUtil = ?");
-					$idUtilD->execute(array($maile['expediteur']));
-					$destinataire = $idUtilD->fetch();
-					echo $destinataire['mail'];
-				 	?></td>
-				<?php endif; ?>
-				<td><form method="POST">
-					<input type="hidden" name="id" value=<?php echo $maile['idMail'] ?> />
-					<input type="submit" name="submit" value="Afficher le mail" class="bouton_tableau"/>
-				</form></td>
-			</tr>
+		<td><b>
+				<?php
+			    $idUtilD = $db->prepare("SELECT * FROM utilisateur where idUtil = ?");
+			    $idUtilD->execute(array($maile['expediteur']));
+			    $destinataire = $idUtilD->fetch();
+			    echo $destinataire['mail'];
+                    ?>
+			</b></td>
 		<?php endif; ?>
+		<td>
+			<form method="POST">
+				<input type="hidden" name="id" value=<?php echo $maile['idMail'] ?> />
+				<input type="submit" name="submit" value="Afficher le mail" class="bouton_tableau" />
+			</form>
+		</td>
+	</tr>
+	<?php else: ?>
+	<tr>
+		<td>
+			<?php echo $maile['objet']; ?></a>
+		</td>
+		<td>
+			<?php echo $maile['date']; ?>
+		</td>
+		<?php if (isset($_POST['mail_envoye'])): ?>
+		<td>
+			<?php
+			    $idUtilD = $db->prepare("SELECT * FROM utilisateur where idUtil = ?");
+			    $idUtilD->execute(array($maile['destinataire']));
+			    $destinataire = $idUtilD->fetch();
+			    echo $destinataire['mail'];
+                    ?>
+		</td>
+		<?php else: ?>
+		<td>
+			<?php
+			    $idUtilD = $db->prepare("SELECT * FROM utilisateur where idUtil = ?");
+			    $idUtilD->execute(array($maile['expediteur']));
+			    $destinataire = $idUtilD->fetch();
+			    echo $destinataire['mail'];
+                    ?>
+		</td>
+		<?php endif; ?>
+		<td>
+			<form method="POST">
+				<input type="hidden" name="id" value=<?php echo $maile['idMail'] ?> />
+				<input type="submit" name="submit" value="Afficher le mail" class="bouton_tableau" />
+			</form>
+		</td>
+	</tr>
+	<?php endif; ?>
 	<?php endforeach; ?>
-	</table>
+</table>
 
 <?php 
 
