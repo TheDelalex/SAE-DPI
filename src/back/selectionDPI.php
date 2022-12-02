@@ -23,10 +23,23 @@ $_SESSION['ipp'] = null;
 <body>
     <?php
         include("../visu/Banniere.html");
+        require("../fonctions/functions.php");
         $sql = $db->prepare("SELECT * from patient WHERE idScenario = ?");
         $sql->execute(array($_SESSION['idScenario']));
         $patient = $sql->fetchAll();
         $_SESSION['visu'] = "off";
+        //pour chaque patient, on regarde si ce patient est déjà dans la base de donnée de l'étudiant, si ce n'est pas le cas, on l'ajoute
+        foreach($patient as $p) {
+            $query = $db->prepare("SELECT * FROM patientsimu WHERE ipp = ? AND idScenario = ? AND idUtilisateur = ?");
+            $query->execute(array($p['ipp'], $_SESSION['idScenario'], $_SESSION['idUtil']));
+            $res = $query->fetch();
+            if($res == null) {
+                insertDPI("patientsimu(ipp,idScenario,idUtilisateur,etat,nom,prenom, ddn,poids,age,taille,iep,dde,dds,lieuHP", "(?,?,?,?,?,?,?,?,?,?,?,?,?,?)", array($p['ipp'], $_SESSION['idScenario'], $_SESSION['idUtil'], 1, $p['nom'], $p['prenom'], $p['ddn'], $p['poids'], $p['age'], $p['taille'], $p['iep'], $p['dde'], $p['dds'], $p['lieuHP']));
+            }
+        }
+        $query = $db->prepare("SELECT * FROM patientsimu WHERE idScenario = ? AND idUtilisateur = ?");
+        $query->execute(array($_SESSION['idScenario'], $_SESSION['idUtil']));
+        $patient = $query->fetchAll();
     ?>
     <h1>Sélection du DPI</h1>
 
@@ -51,7 +64,9 @@ $_SESSION['ipp'] = null;
                         <td><?php echo $patients['dateNaissance'] ?></td>
                         <td><?php echo $patients['ipp'] ?></td>
                         <input type="hidden" name="id" value=<?php echo $patients['ipp']; ?>>
-                        <td><input class="bouton" type="submit" value="Supprimer le DPI" name="suppDPI"></td>
+                        <?php if($patients['etat'] == 0): ?>
+                            <td><input class="bouton" type="submit" value="Supprimer le DPI" name="suppDPI"></td>
+                        <?php endif; ?>
                         <td><input class="bouton" type="submit" value="Visualiser le DPI" name="visuDPI"></td>
                         <td><input class="bouton" type="submit" value="Modifier le DPI" name="modifDPI"></td>
                     </tr>
