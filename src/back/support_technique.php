@@ -134,14 +134,30 @@
 
         //affiche toutes les questions et réponses pour la catégorie choisie
         $nb = 0;
+        $j=0;
+        echo"<div class='container'>";
         foreach($q as $question)
         {
-            echo $q[$nb][2]. "<br>";
-            echo $q[$nb][3]. "<br><br>";
+            echo"<div class='accordion'>";
+                    echo"<div class='accordion-item'>";
+                        echo"<button id='accordion-button-$j' aria-expanded='false'>";
+                        echo"<span class='accordion-title'>";
+                        echo $q[$nb][2];
+                        echo"</span>";
+                        echo("<span class='icon' aria-hidden='true'></span>");
+                        echo"</button>";
+                            echo"<div class='accordion-content'>";
+                                echo "<p>".$q[$nb][3]. "</p>";
+                            echo"</div>";
+                    echo"</div>";
+            echo"</div>";
+
             $nb+=1;
+            $j=+1;
         } 
         $i=0;
     }?>
+            </div>
     
 
 
@@ -168,6 +184,24 @@
     } ?>
     
     
+    <script>
+        const items = document.querySelectorAll(".accordion button");
+console.log(items);
+function toggleAccordion() {
+  const itemToggle = this.getAttribute('aria-expanded');
+
+  
+  for (i = 0; i < items.length; i++) {
+    items[i].setAttribute('aria-expanded', 'false');
+  }
+  
+  if (itemToggle == 'false') {
+    this.setAttribute('aria-expanded', 'true');
+  }
+}
+
+items.forEach(item => item.addEventListener('click', toggleAccordion));
+    </script>
 
 </body>
 </html>

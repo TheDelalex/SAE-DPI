@@ -1,10 +1,8 @@
-console.log(1);
-
 const items = document.querySelectorAll(".accordion button");
-
+console.log(items);
 function toggleAccordion() {
-    console.log(2);
   const itemToggle = this.getAttribute('aria-expanded');
+
   
   for (i = 0; i < items.length; i++) {
     items[i].setAttribute('aria-expanded', 'false');
