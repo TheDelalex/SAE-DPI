@@ -76,27 +76,22 @@
 
     $i=0;
     foreach($q_etu as $q) {
-        echo "<label name='".$i."'>".$q_etu[$i][1]. "</label>";
-        echo " <input type='button' name='".$i."' value='supprimer'/>" ."<br>";
-        echo "<input type='hidden' name='id' value =" .$q_etu[$i][0]. ">";
-        $i+=1;
-    }
-    
-    $i=0;
-    foreach($q_etu as $q)
-    {
-        if(isset($_POST[$i])) {
-            $delete = $db->prepare("DELETE FROM question_etu WHERE id = ?");
-            $delete->execute(array($q[$i][0])); 
-            header("#");
-        }
+        echo "<input type='checkbox' name='sup[]' value='".$q_etu[$i][0]."'/>" ;
+        echo $q_etu[$i][1]."<br>";
         $i+=1;
     }
 
-    if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-        $temp = $_POST["supprimer".$i];
-    }
-    
+    echo "<input type='submit' name='supprimer' value='Supprimer'/>" ;
+
+
+
+    if(isset($_POST['supprimer'])) {
+        foreach($_POST['sup'] as $s) {
+            $delete = $db->prepare("DELETE FROM question_etu WHERE idQuestion = ?");
+            $delete->execute(array($s)); 
+        }
+        header("Location: support_technique.php");
+    }    
     ?>
 
 
