@@ -30,19 +30,13 @@
     $afficheQuestion = $db->prepare("SELECT * FROM questions WHERE idScenario = ?");
     $afficheQuestion->execute(array($_SESSION['idScenario']));
     $questions = $afficheQuestion->fetchAll();
-
-    $delete = $db->prepare("DELETE FROM reponse WHERE idQuestion = ? AND idUtilisateur = ? AND idScenario = ?");
-    $delete->execute(array($question['idQuestion'], $_SESSION['idUtil'], $_SESSION['idScenario']));
-
-    $query = $db->prepare("INSERT INTO reponse(idQuestion, idUtilisateur, idScenario, question) VALUES (?,?,?)");
-    foreach($questions as $question) {
-        $query->execute(array($question['idQuestion'],$_SESSION['idUtil'], $_SESSION['idScenario'], $question['question']));
-    }
     ?>
     <div class="container">
+        <!-- visibilité du scénario pour l'étudiant -->
         <p>Nom : <?php echo $scenario['nom']; ?></p>
         <p>Description : <?php echo $scenario['description']; ?></p>
         <form method="POST">
+            <!-- Si l'utilisateur a déjà entré les réponses, elles seront affichés dans les input, sinon il pourra les rentrés -->
             <?php $afficheReponse = $db->prepare("SELECT * FROM reponse WHERE idUtilisateur = ? AND idScenario = ? AND idQuestion = ?"); ?>
             <?php foreach($questions as $question): ?>
                 <?php $afficheReponse->execute(array($_SESSION['idUtil'], $_SESSION['idScenario'], $question['idQuestion']));
@@ -51,9 +45,9 @@
                 <p><?php echo $question['Qscenario']; ?> : <input type="text" name=<?php echo "reponse" . $question['idQuestion']; ?> <?php echo $reponse == null ? "" : "value = ".$reponse['reponse']; ?> /></p>
             <?php endforeach; ?>
             <div class="container_button">
-                <!--<input type="submit" value="ajouter un dossier patient" class="button" name="addPatient">
-                <input type="button" value="supprimer un dossier patient" class="button">-->
+                <!-- Le bouton accéder aux dossiers patient permettra à l'utilisateur de voir tous les patients du scénario-->
                 <input type="submit" value="Accéder aux dossiers patient" class="button" name="submit">
+                <!-- Le bouton Enregistrer et Quitter enregistrera toute les données que l'utilisateur a ajouté au scénario (réponses, modification de dossier patient) et retourna sur la page de toutes les simulations (cette action ne permettra plus à l'étudiant de modifier quoi que ce soit donc fermera le scénario) -->
                 <input type="submit" value="Enregistrer et Quitter" name="back" class="button">
             </div>
         </form>
@@ -84,6 +78,6 @@
         }
         insertDPI("simuaccess(idScenario,idUtilisateur,access)", "(?,?,?)", array($_SESSION['idScenario'], $_SESSION['idUtil'], 1));
         header("Location: Simulation.php");
-    }
+    } ?>
 </body>
 </html>

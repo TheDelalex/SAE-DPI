@@ -55,8 +55,14 @@
 		<div class="button">
 			<form>
 				<input type="hidden" name="idE" value=<?php echo $s['idScenario'] ?> />
-				<input type="password" name="cle" />
-				<input type="submit" name="rea" value="Lancer scénario" class="button">
+				<?php $query = $db->prepare("SELECT * FROM simuaccess WHERE idScenario = ? AND idUtilisateur = ?");
+				$query->execute(array($s['idScenario'], $_SESSION['idUtil']));
+				$access = $query->fetch();
+				//vérifie si l'utilisateur peut réaliser un scénario et vérifie la clé
+				if($access['access'] == null): ?>
+					<input type="password" name="cle" />
+					<input type="submit" name="rea" value="Lancer scénario" class="button">
+				<?php endif; ?>
 			</form>
 		</div>
 		<br><br>
