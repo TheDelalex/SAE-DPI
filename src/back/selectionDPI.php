@@ -34,7 +34,7 @@ $_SESSION['ipp'] = null;
             $query->execute(array($p['ipp'], $_SESSION['idScenario'], $_SESSION['idUtil']));
             $res = $query->fetch();
             if($res == null) {
-                insertDPI("patientsimu(ipp,idScenario,idUtilisateur,etat,nom,prenom, ddn,poids,age,taille,iep,dde,dds,lieuHP", "(?,?,?,?,?,?,?,?,?,?,?,?,?,?)", array($p['ipp'], $_SESSION['idScenario'], $_SESSION['idUtil'], 1, $p['nom'], $p['prenom'], $p['ddn'], $p['poids'], $p['age'], $p['taille'], $p['iep'], $p['dde'], $p['dds'], $p['lieuHP']));
+                insertDPI("patientsimu(ipp,idScenario,idUtilisateur,etat,nom,prenom, ddn,poids,age,taille,iep,dde,dds,lieuHP", "(?,?,?,?,?,?,?,?,?,?,?,?,?,?)", array($p['ipp'], $_SESSION['idScenario'], $_SESSION['idUtil'], 1, $p['nom'], $p['prenom'], $p['ddn'], $p['poids'], $p['age'], $p['taille'], $p['iep'], $p['dde'], $p['dds'], $p['lieuHP']),$db);
             }
         }
         $query = $db->prepare("SELECT * FROM patientsimu WHERE idScenario = ? AND idUtilisateur = ?");
