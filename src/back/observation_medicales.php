@@ -24,7 +24,7 @@
 
 <body>
 
-    <?php include_once('visu/BanniereDPI.html'); ?>
+    <?php include('../visu/BanniereDPI.html'); ?>
     <h1>Observations Medicales</h1>
     <?php
     require('../fonctions/functions.php');
