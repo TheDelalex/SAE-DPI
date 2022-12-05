@@ -25,17 +25,37 @@
 	/* selection de l'historique de soins du patient */
 	$selectHistorique = $db->prepare("SELECT * FROM historiquesoins WHERE ipp = ? AND idScenario = ?");
 	$selectHistorique->execute(array($_SESSION['ipp'], $_SESSION['idScenario']));
-	$soins = $selectHistorique->fetchAll();
+	$soin = $selectHistorique->fetchAll();
 
-	foreach($soins as $soin) {
-		$query = $db->prepare("SELECT * FROM historiquesimu WHERE ipp = ? AND idScenario = ? AND idUtilisateur = ?");
-		$query->execute(array($soin['ipp'], $_SESSION['idScenario'], $_SESSION['idUtil']));
-		$s = $query->fetch();
-	}
+	foreach($soin as $s) {
+		$query = $db->prepare("SELECT * FROM historiquesimu WHERE idSoin = ? AND ipp = ? AND idScenario = ? AND idUtilisateur = ?");
+		$query->execute(array($s['idSoin'], $s['ipp'], $_SESSION['idScenario'], $_SESSION['idUtil']));
+		$res = $query->fetch();
+		if($res == null) {
+            insertDPI("patientsimu(soin, ipp, idScenario, idUtilisateur)", "(?,?,?,?)", array($s['soin'], $s['ipp'], $s['idScenario'], $_SESSION['idUtilisateur']), $db);
+        }
+    }
+
+    $selectHistorique $db->prepare("SELECT * FROM historiquesimu WHERE ipp = ? AND idScenario = ? AND idUtilisateur = ?");
+    $selectHistorique->execute(array($_SESSION['ipp'], $_SESSION['idScenario'], $_SESSION['idUtil']));
+    $soins = $selectHistorique->fetchAll();
 
 	/* selection de chaque valeurs pour chaque heure de chaque date */
 	$selectVal = $db->prepare("SELECT * FROM diagrammesoins WHERE ipp = ? AND idScenario = ? ORDER BY `date`");
 	$selectVal->execute(array($_SESSION['ipp'], $_SESSION['idScenario']));
+	$heure = $selectVal->fetchAll();
+
+	foreach($heure as $h) {
+		$query = $db->prepare("SELECT * FROM diagrammesimu WHERE id ipp = ? AND idScenario = ? AND idUtilisateur = ?");
+		$query->execute(array($h['id'], $h['ipp'], $_SESSION['idScenario'], $_SESSION['idUtil']));
+		$res = $query->fetch();
+		if($res == null) {
+			insertDPI("diagrammesimu(ipp,idScenario,idUtilisateur,date,heure,TA,Pls,ECG,SaO2,FR,O2,T_C,Glasgow,EVA,Algoplus,CatheterVeineuxPeriph,SurveillancePerfusion,Pansement,SondageUrinaire,SurveillanceGlycemique,BasDeContention,Autre,Selles,Gaz,Urines,ToilettesLavaboLit_P_C,Douche,Bain,RefectionLit_P_C,Change_P_C,SoinBouche,PreventionEscarre,ChangementPosition,Matelas,AJeun,SurveillanceHydratation,SurveillanceAlimentation,Regime,AideRepas,AideMarche,AideLever,AideCoucher,MiseAuFeuteuil,BarriereLit_P_T,BarriereLitConfort,SurveillanceContention,AccueilInformation,EntretienInfirmier,ToucherMassage,Initiales)","(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",array($heure['ipp'],$heure['idScenario'],$_SESSION['idUtilisateur'],$heure['date'],$heure['heure'],$heure['TA'],$heure['Pls'], $heure['ECG'], $heure['SaO2'], $heure['FR'], $heure['O2'], $heure['T_C'], $heure['Glasgow'], $heure['EVA'], $heure['Algoplus'], $heure['CatheterVeineuxPeriph'], $heure['SurveillancePerfusion'], $heure['Pansement'], $heure['SondageUrinaire'], $heure['SurveillanceGlycemique'], $heure['BasDeContention'], $heure['Autre'], $heure['Selles'], $heure['Gaz'], $heure['Urines'], $heure['ToilettesLavaboLit_P_C'], $heure['Douche'], $heure['Bain'], $heure['RefectionLit_P_C'], $heure['Change_P_C'], $heure['SoinBouche'], $heure['PreventionEscarre'], $heure['ChangementPosition'], $heure['Matelas'], $heure['AJeun'], $heure['SurveillanceHydratation'], $heure['SurveillanceAlimentation'], $heure['Regime'], $heure['AideRepas'], $heure['AideMarche'], $heure['AideLever'], $heure['AideCoucher'], $heure['MiseAuFeuteuil'], $heure['BarriereLit_P_T'], $heure['BarriereLitConfort'], $heure['SurveillanceContention'], $heure['AccueilInformation'], $heure['EntretienInfirmier'], $heure['ToucherMassage'], $heure['Initiales']),$db);
+		}
+	}
+
+	$selectVal = $db->prepare("SELECT * FROM diagrammesimu WHERE ipp = ? AND idScenario = ? AND idUtilisateur = ? ORDER BY `date`");
+	$selectVal->execute(array($_SESSION['ipp'], $_SESSION['idScenario'], $_SESSION['idUtil']));
 	$heures = $selectVal->fetchAll();
 
 	/* selection du nombre de jours */
@@ -57,12 +77,13 @@
 		<tr>
 			<th><b>Historique</b></th>
 		</tr>
-		<?php foreach($soins as $soin): ?>
+		<?php foreach($soins as $s): ?>
 			<tr>
-				<td><?php echo "-->  " . $soin['soin']; ?></td>
+				<td><?php echo "-->  " . $s['soin']; ?></td>
 			</tr>
 		<?php endforeach; ?>
-	<?php if($_SESSION['visu'] == 'off' && ($_SESSION['role'] == 2 || ($_SESSION['role'] == 1 && )): ?>
+		<?php $val = $db->prepare("SELECT * FROM patient WHERE ipp = ?"); $val->execute(array($_SESSION['ipp'])); $v = $val->fetch(); ?>
+	<?php if($_SESSION['visu'] == 'off' && ($_SESSION['role'] == 2 || ($_SESSION['role'] == 1 && $v == null)): ?>
 		<form method="POST">
 			<tr>
 				<td><input class="bouton" type="submit" name="addHisto" value="Ajouter un historique" /></td>
@@ -395,13 +416,19 @@
 			<?php endforeach; ?>
 		</tr>
 		<?php if($_SESSION['visu'] == 'off'): ?>
+			<?php $vals = $db->prepare("SELECT ipp,idScenario,`date`,heure FROM diagrammesoins where ipp = ? AND idScenario = ? AND `date` = ? AND heure = ?");
+			$val = $db->prepare("SELECT ipp,idScenario,`date`,heure FROM diagrammesimu WHERE ipp = ? AND idScenario = ? AND `date` = ? AND heure = ? AND idUtilisateur = ?"); ?>
 		<tr>
 			<td></td>
 			<?php foreach($heures as $heure): ?>
+				<?php $vals->execute(array($heure['ipp'], $heure['idScenario'], $heure['date'], $heure['heure']));
+				$val = $vals->fetch();
+				if($_SESSION['role'] == 2 || $val == null): ?>
 				<form method="POST">
 					<input type="hidden" name="id" value=<?php echo $heure['id']; ?> />
 					<td><input type="submit" name="modif" value="Modifier colonne" /></td>
 				</form>
+			<?php endif; ?>
 			<?php endforeach; ?>
 		</tr>
 		<?php endif; ?>
