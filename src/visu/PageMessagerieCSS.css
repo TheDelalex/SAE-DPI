@@ -67,3 +67,9 @@
   .ligne {
     text-align: center;
   }
+
+ul {
+  list-style-type: none;
+  margin-top: -20px;
+  margin-left: -40px;
+}
