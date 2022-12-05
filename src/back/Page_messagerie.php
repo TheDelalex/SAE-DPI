@@ -21,9 +21,17 @@
 	<title>Messagerie</title>
 </head>
 <body>
+
 	<?php
 		include('../visu/Banniere.html');
+	?>
 
+	<ul>
+		<li><a href="../back/Page_messagerie_anglais.php" title="Mail"><img src="../visu/uk.png" alt="Flag United Kingdom"></a></li>
+		<li><a href="../back/Page_messagerie.php" title="Messagerie"><img src="../visu/fr.png" alt="Drapeau Francais"></a></li>
+	</ul>
+
+	<?php 
 		if (isset($_POST["mail_envoye"])) {
 			echo "<h1>Messagerie : Message envoyé</h1>";
 		}
