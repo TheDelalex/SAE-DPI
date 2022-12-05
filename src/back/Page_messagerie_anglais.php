@@ -23,25 +23,27 @@
 <body>
 
 	<?php
-		include('../visu/Banniere.html');
+		include('../visu/Banniere_anglais.html');
 	?>
 
-	<ul>
-		<li><a href="../back/Page_messagerie_anglais.php" title="Mail"><img src="../visu/uk.png" alt="Flag United Kingdom"></a></li>
-		<li><a href="../back/Page_messagerie.php" title="Messagerie"><img src="../visu/fr.png" alt="Drapeau Francais"></a></li>
-	</ul>
+	<div class="drapeau">
+		<ul>
+			<li><a href="../back/Page_messagerie_anglais.php" title="Mail"><img src="../visu/uk.png" alt="Flag United Kingdom"></a></li>
+			<li><a href="../back/Page_messagerie.php" title="Messagerie"><img src="../visu/fr.png" alt="Drapeau Francais"></a></li>
+		</ul>
+	</div>
 
 	<?php 
 		if (isset($_POST["mail_envoye"])) {
-			echo "<h1>Messagerie : Message envoyé</h1>";
+			echo "<h1>Sent mails</h1>";
 		}
 		else {
-			echo "<h1>Messagerie : Message reçu</h1>";
+			echo "<h1>Received mails</h1>";
 		}
 	?>
 	
 	<div class="ligne">
-		<form action="message.php">
+		<form action="message_anglais.php">
 			<input type="submit" value="New mail" class="bouton">
 		</form>
 	</div>
@@ -156,7 +158,7 @@
 		<td>
 			<form method="POST">
 				<input type="hidden" name="id" value=<?php echo $maile['idMail'] ?> />
-				<input type="submit" name="submit" value="Afficher le mail" class="bouton_tableau" />
+				<input type="submit" name="submit" value="Show mail" class="bouton_tableau" />
 			</form>
 		</td>
 	</tr>
@@ -167,7 +169,7 @@
 <?php 
 
 if(isset($_POST['retour'])){
-	header("Location: Page_messagerie.php");
+	header("Location: Page_messagerie_anglais.php");
 }
 if(isset($_POST['submit'])) {
 	$_SESSION['idMail'] = $_POST['id'];
@@ -179,7 +181,7 @@ if(isset($_POST['submit'])) {
 		$update = $db->prepare("UPDATE mail SET lu = 1 WHERE idMail = ?");
 		$update->execute(array($_POST['id']));
 	}
-	header("Location: mail.php");
+	header("Location: mail_anglais.php");
 }
 $test = array();
 array_push($test, ' ');

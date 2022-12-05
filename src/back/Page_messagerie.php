@@ -26,10 +26,12 @@
 		include('../visu/Banniere.html');
 	?>
 
-	<ul>
-		<li><a href="../back/Page_messagerie_anglais.php" title="Mail"><img src="../visu/uk.png" alt="Flag United Kingdom"></a></li>
-		<li><a href="../back/Page_messagerie.php" title="Messagerie"><img src="../visu/fr.png" alt="Drapeau Francais"></a></li>
-	</ul>
+	<div class="drapeau">
+		<ul>
+			<li><a href="../back/Page_messagerie_anglais.php" title="Mail"><img src="../visu/uk.png" alt="Flag United Kingdom"></a></li>
+			<li><a href="../back/Page_messagerie.php" title="Messagerie"><img src="../visu/fr.png" alt="Drapeau Francais"></a></li>
+		</ul>
+	</div>
 
 	<?php 
 		if (isset($_POST["mail_envoye"])) {
@@ -44,7 +46,8 @@
 		<form action="message.php">
 			<input type="submit" value="Nouveau Message" class="bouton">
 		</form>
-	</div>
+	<div class="ligne">
+
 
 	<?php 
 		session_start();
