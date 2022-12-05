@@ -122,7 +122,7 @@
 		<td>
 			<form method="POST">
 				<input type="hidden" name="id" value=<?php echo $maile['idMail'] ?> />
-				<input type="submit" name="submit" value="Afficher le mail" class="bouton_tableau" />
+				<input type="submit" name="submit" value="Show mail " class="bouton_tableau" />
 			</form>
 		</td>
 	</tr>
