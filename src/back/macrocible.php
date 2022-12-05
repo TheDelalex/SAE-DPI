@@ -23,6 +23,12 @@ ini_set("display_errors", 1);
 </head>
 <body>
 <?php include("../visu/Banniere.html") ?>
+<div class="drapeau">
+		<ul>
+			<li><a href="../back/macrocible_anglais.php" title="Mail"><img src="../visu/uk.png" alt="Flag United Kingdom"></a></li>
+			<li><a href="../back/macrocible.php" title="Messagerie"><img src="../visu/fr.png" alt="Drapeau Francais"></a></li>
+		</ul>
+	</div>
 <h1>Création de DPI</h1>
 <?php if( $_SESSION['visu'] == "off"): ?>
 <form class="formulaire" method="POST">
