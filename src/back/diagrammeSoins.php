@@ -27,6 +27,12 @@
 	$selectHistorique->execute(array($_SESSION['ipp'], $_SESSION['idScenario']));
 	$soins = $selectHistorique->fetchAll();
 
+	foreach($soins as $soin) {
+		$query = $db->prepare("SELECT * FROM historiquesimu WHERE ipp = ? AND idScenario = ? AND idUtilisateur = ?");
+		$query->execute(array($soin['ipp'], $_SESSION['idScenario'], $_SESSION['idUtil']));
+		$s = $query->fetch();
+	}
+
 	/* selection de chaque valeurs pour chaque heure de chaque date */
 	$selectVal = $db->prepare("SELECT * FROM diagrammesoins WHERE ipp = ? AND idScenario = ? ORDER BY `date`");
 	$selectVal->execute(array($_SESSION['ipp'], $_SESSION['idScenario']));
@@ -56,7 +62,7 @@
 				<td><?php echo "-->  " . $soin['soin']; ?></td>
 			</tr>
 		<?php endforeach; ?>
-	<?php if($_SESSION['visu'] == 'off' && $_SESSION['role'] == 2): ?>
+	<?php if($_SESSION['visu'] == 'off' && ($_SESSION['role'] == 2 || ($_SESSION['role'] == 1 && )): ?>
 		<form method="POST">
 			<tr>
 				<td><input class="bouton" type="submit" name="addHisto" value="Ajouter un historique" /></td>
