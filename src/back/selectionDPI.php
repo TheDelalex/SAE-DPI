@@ -1,5 +1,4 @@
 <?php
-require("../fonctions/functions.php");
 /**
  * 
  * Page permettant le choix du DPI et d'en ajouter un a la smiluation
@@ -10,7 +9,6 @@ require("../fonctions/functions.php");
  * @author Anthony Williame <anthony.williame@uphf.fr>
  * @author Alexandre Delloue <alexandre.delloue@uphf.fr>
  */
-$_SESSION['ipp'] = null;
 ?>
 <html>
 <head>
@@ -24,6 +22,9 @@ $_SESSION['ipp'] = null;
     <?php
         include("../visu/Banniere.html");
         require("../fonctions/functions.php");
+    error_reporting(E_ALL);
+    ini_set("display_errors", 1);
+        $_SESSION['ipp'] = null;
         $sql = $db->prepare("SELECT * from patient WHERE idScenario = ?");
         $sql->execute(array($_SESSION['idScenario']));
         $patient = $sql->fetchAll();
@@ -34,7 +35,7 @@ $_SESSION['ipp'] = null;
             $query->execute(array($p['ipp'], $_SESSION['idScenario'], $_SESSION['idUtil']));
             $res = $query->fetch();
             if($res == null) {
-                insertDPI("patientsimu(ipp,idScenario,idUtilisateur,etat,nom,prenom, ddn,poids,age,taille,iep,dde,dds,lieuHP", "(?,?,?,?,?,?,?,?,?,?,?,?,?,?)", array($p['ipp'], $_SESSION['idScenario'], $_SESSION['idUtil'], 1, $p['nom'], $p['prenom'], $p['ddn'], $p['poids'], $p['age'], $p['taille'], $p['iep'], $p['dde'], $p['dds'], $p['lieuHP']),$db);
+                insertDPI("patientsimu(ipp,idScenario,idUtilisateur,etat,nom,prenom, ddn,poids,age,taille,iep,dde,dds,lieuHP)", "(?,?,?,?,?,?,?,?,?,?,?,?,?,?)", array($p['ipp'], $_SESSION['idScenario'], $_SESSION['idUtil'], 1, $p['nom'], $p['prenom'], $p['ddn'], $p['poids'], $p['age'], $p['taille'], $p['iep'], $p['dde'], $p['dds'], $p['lieuHP']),$db);
             }
         }
         $query = $db->prepare("SELECT * FROM patientsimu WHERE idScenario = ? AND idUtilisateur = ?");
