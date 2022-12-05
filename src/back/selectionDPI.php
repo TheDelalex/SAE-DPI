@@ -62,7 +62,7 @@
                     <tr class="info">
                         <td><?php echo $patients['nom'] ?></td>
                         <td><?php echo $patients['prenom'] ?></td>
-                        <td><?php echo $patients['dateNaissance'] ?></td>
+                        <td><?php echo $patients['ddn'] ?></td>
                         <td><?php echo $patients['ipp'] ?></td>
                         <input type="hidden" name="id" value=<?php echo $patients['ipp']; ?>>
                         <?php if($patients['etat'] == 0): ?>
