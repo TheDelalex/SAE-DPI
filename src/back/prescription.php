@@ -166,7 +166,7 @@
         $j=0;
         foreach($heures as $he): ?>
             <!-- Colonne de 3 de largeur qui permet de donner la date -->
-            <td colspan="3"><?php echo $heures[$j][1]; ?></td>
+            <td colspan="3"><?php echo $heures[$j][2]; ?></td>
         <?php
         $j+=1;
         endforeach; ?>
