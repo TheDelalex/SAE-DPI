@@ -66,7 +66,7 @@
 	if($_SESSION['role'] == 2) {
 		$selectNbDates = $db->prepare("SELECT * FROM diagrammesoins WHERE ipp = ? AND idScenario = ? AND `date` = ?");
 	} else {
-		$selectNbDates = $db->prepare("SELECT * FROM diagrammesimu WHERE ipp = ? AND idScenario = ? AND `date` = ? AND idUtilisateur = ?")
+		$selectNbDates = $db->prepare("SELECT * FROM diagrammesimu WHERE ipp = ? AND idScenario = ? AND `date` = ? AND idUtilisateur = ?");
 	}
 
 	/* selection de la date d'entrée et de sortie d'un patient afin d'avoir des colonnes de date correspondant à ceux-ci */
@@ -123,7 +123,7 @@
 				<?php if($_SESSION['role'] == 2) {
 					$selectNbDates->execute(array($_SESSION['ipp'], $_SESSION['idScenario'], $_SESSION['dde']));
 				} else {
-					$selectNbDates->execute(array($_SESSION['ipp'], $_SESSION['idScenario'], $_SESSION['dde'], $_SESSION['idUtil']))
+		            $selectNbDates->execute(array($_SESSION['ipp'], $_SESSION['idScenario'], $_SESSION['dde'], $_SESSION['idUtil']));
 				} ?>
 				<td colspan = <?php echo $selectNbDates->rowCount(); ?>><?php echo $heures[$i]['date']; ?></td>
 				<?php $_SESSION['dde'] = date('Y-m-d', strtotime($_SESSION['dde']. ' + 1 day')); ?>
