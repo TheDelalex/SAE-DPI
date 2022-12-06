@@ -46,7 +46,7 @@
 	$heure = $selectVal->fetchAll();
 
 	foreach($heure as $h) {
-		$query = $db->prepare("SELECT * FROM diagrammesimu WHERE id ipp = ? AND idScenario = ? AND idUtilisateur = ?");
+		$query = $db->prepare("SELECT * FROM diagrammesimu WHERE id = ? AND ipp = ? AND idScenario = ? AND idUtilisateur = ?");
 		$query->execute(array($h['id'], $h['ipp'], $_SESSION['idScenario'], $_SESSION['idUtil']));
 		$res = $query->fetch();
 		if($res == null) {
@@ -82,7 +82,9 @@
 				<td><?php echo "-->  " . $s['soin']; ?></td>
 			</tr>
 		<?php endforeach; ?>
-		<?php $val = $db->prepare("SELECT * FROM patient WHERE ipp = ?"); $val->execute(array($_SESSION['ipp'])); $v = $val->fetch(); ?>
+		<?php $val = $db->prepare("SELECT * FROM patient WHERE ipp = ?"); 
+		$val->execute(array($_SESSION['ipp'])); 
+		$v = $val->fetch(); ?>
 	<?php if($_SESSION['visu'] == 'off' && ($_SESSION['role'] == 2 || ($_SESSION['role'] == 1 && $v == null)): ?>
 		<form method="POST">
 			<tr>
@@ -94,7 +96,7 @@
 </div>
 
 <div class="ajout_col">
-	<?php if($_SESSION['visu']): ?>
+	<?php if($_SESSION['visu'] == "off"): ?>
 		<form method="POST">
 			<input class="bouton" type="submit" name="addCol" value="Ajouter une date / colonne" />
 		</form>
@@ -416,8 +418,7 @@
 			<?php endforeach; ?>
 		</tr>
 		<?php if($_SESSION['visu'] == 'off'): ?>
-			<?php $vals = $db->prepare("SELECT ipp,idScenario,`date`,heure FROM diagrammesoins where ipp = ? AND idScenario = ? AND `date` = ? AND heure = ?");
-			$val = $db->prepare("SELECT ipp,idScenario,`date`,heure FROM diagrammesimu WHERE ipp = ? AND idScenario = ? AND `date` = ? AND heure = ? AND idUtilisateur = ?"); ?>
+			<?php $vals = $db->prepare("SELECT * FROM diagrammesoins where ipp = ? AND idScenario = ? AND `date` = ? AND heure = ?"); ?>
 		<tr>
 			<td></td>
 			<?php foreach($heures as $heure): ?>
