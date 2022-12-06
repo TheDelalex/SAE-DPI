@@ -53,7 +53,7 @@
             	?>
 		<!--Les 3 boutons doivent être affiché pour chaque scénarios -->
 		<div class="button">
-			<form>
+			<form method="POST">
 				<input type="hidden" name="idE" value=<?php echo $s['idScenario'] ?> />
 				<?php $query = $db->prepare("SELECT * FROM simuaccess WHERE idScenario = ? AND idUtilisateur = ?");
 				$query->execute(array($s['idScenario'], $_SESSION['idUtil']));
