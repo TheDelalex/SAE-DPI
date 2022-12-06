@@ -22,14 +22,18 @@ ini_set("display_errors", 1);
 	<link rel="stylesheet" href="../visu/macrocible.css">
 </head>
 <body>
-<?php include("../visu/Banniere.html") ?>
 
-<div class="drapeau">
+<?php
+		include('../visu/Banniere_anglais.html');
+	?>
+
+	<div class="drapeau">
 		<ul>
-			<li><a href="../back/macrocible_anglais.php" title="Mail"><img src="../visu/uk.png" alt="Flag United Kingdom"></a></li>
-			<li><a href="../back/macrocible.php" title="Messagerie"><img src="../visu/fr.png" alt="Drapeau Francais"></a></li>
+			<li><a href="../back/Page_messagerie_anglais.php" title="Mail"><img src="../visu/uk.png" alt="Flag United Kingdom"></a></li>
+			<li><a href="../back/Page_messagerie.php" title="Messagerie"><img src="../visu/fr.png" alt="Drapeau Francais"></a></li>
 		</ul>
 	</div>
+
 <h1>IPR creation</h1>
 <?php if( $_SESSION['visu'] == "off"): ?>
 <form class="formulaire" method="POST">
@@ -43,9 +47,9 @@ ini_set("display_errors", 1);
         <input type="text" name="ipp" placeholder="ipp">
         <input type="text" name="iep" placeholder="iep">
         <input type="text" name="lieuHP" placeholder="Location of the hospital">
-        <p>Date d'entrée</p><input type="date" name="dde" placeholder="Date of entry">
-        <p>Date de sortie</p><input type="date" name="dds" placeholder="Release date">
-        <p>Date de naissance</p><input type="date" name="ddn" placeholder="Date of birth">
+        <p>Date of entry</p><input type="date" name="dde" placeholder="Date of entry">
+        <p>Release date</p><input type="date" name="dds" placeholder="Release date">
+        <p>Date of birth </p><input type="date" name="ddn" placeholder="Date of birth">
     </div>
 
     <div class="donnee sociale">
@@ -71,15 +75,15 @@ ini_set("display_errors", 1);
     <div class="donnee medicale2">
         <h2>Medical Data</h2>
         <input type="text" name="allergies" placeholder="allergy">
-        <input type="text" name="antecedents" placeholder="antecedents">
+        <input type="text" name="antecedents" placeholder="Background">
         <input type="text" name="obstericaux" placeholder="obstericals">
         <input type="text" name="medicaux" placeholder="Medical">
         <input type="text" name="chirugicaux" placeholder="Surgical">
     </div>
 
     <div class="donnee domicile">
-        <h2>Traitements à domicile</h2>
-        <input type="text" name="traitement" placeholder="Traitement">
+        <h2>Home treatments</h2>
+        <input type="text" name="traitement" placeholder="Treatment">
     </div>
 
     <div class="donnee dentree">
@@ -242,16 +246,16 @@ if(isset($_POST['valider'])){
 
     <div class="donnee medicale">
         <h2>Medical Information</h2>
-        <?php echo ("<p> attending doctor : ". $informationsmedicale['medecin_traitant']."</p>"); ?>
+        <?php echo ("<p> Attending physician : ". $informationsmedicale['medecin_traitant']."</p>"); ?>
         <?php echo ("<p> Adress : " .$informationsmedicale['adresse']."</p>"); ?>
-        <?php echo ("<p> Specialized doctor : ". $informationsmedicale['medecin_spe']."</p>"); ?>
-        <?php echo ("<p> Referring doctor : ". $informationsmedicale['medecin_referent']."</p>"); ?>
+        <?php echo ("<p> Specialized physician : ". $informationsmedicale['medecin_spe']."</p>"); ?>
+        <?php echo ("<p> Referring physician : ". $informationsmedicale['medecin_referent']."</p>"); ?>
     </div>
 
     <div class="donnee medicale2">
         <h2>Medical Data</h2>
-        <?php echo ("<p> Allergies : ". $donneesmedicales['allergies']."</p>"); ?>
-        <?php echo ("<p> Antécédents : ". $donneesmedicales['antecedents']."</p>"); ?>
+        <?php echo ("<p> Allergy : ". $donneesmedicales['allergies']."</p>"); ?>
+        <?php echo ("<p> Background : ". $donneesmedicales['antecedents']."</p>"); ?>
         <?php echo ("<p> Obstericals : ". $donneesmedicales['obstetricaux']."</p>"); ?>
         <?php echo ("<p> Medical : ". $donneesmedicales['medicaux']."</p>"); ?>
         <?php echo ("<p> Surgical : ". $donneesmedicales['chirurgicaux']."</p>"); ?>
