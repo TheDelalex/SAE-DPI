@@ -27,6 +27,7 @@
 	$selectHistorique->execute(array($_SESSION['ipp'], $_SESSION['idScenario']));
 	$soins = $selectHistorique->fetchAll();
 
+	//copie des données de la table du professeur dnas la table des étudiants
 	if($_SESSION['role'] == 1) {
 		foreach($soins as $s) {
 			$query = $db->prepare("SELECT * FROM historiquesimu WHERE idSoin = ? AND ipp = ? AND idScenario = ? AND idUtilisateur = ?");
@@ -36,7 +37,7 @@
             	insertDPI("patientsimu(soin, ipp, idScenario, idUtilisateur)", "(?,?,?,?)", array($s['soin'], $s['ipp'], $s['idScenario'], $_SESSION['idUtilisateur']), $db);
         	}
     	}
-
+    	//sélection de l'historique de soins du patient créé par l'étudiant
     	$selectHistorique = $db->prepare("SELECT * FROM historiquesimu WHERE ipp = ? AND idScenario = ? AND idUtilisateur = ?");
     	$selectHistorique->execute(array($_SESSION['ipp'], $_SESSION['idScenario'], $_SESSION['idUtil']));
     	$soins = $selectHistorique->fetchAll();
@@ -66,7 +67,7 @@
 	if($_SESSION['role'] == 2) {
 		$selectNbDates = $db->prepare("SELECT * FROM diagrammesoins WHERE ipp = ? AND idScenario = ? AND `date` = ?");
 	} else {
-		$selectNbDates = $db->prepare("SELECT * FROM diagrammesimu WHERE ipp = ? AND idScenario = ? AND `date` = ? AND idUtilisateur = ?")
+		$selectNbDates = $db->prepare("SELECT * FROM diagrammesimu WHERE ipp = ? AND idScenario = ? AND `date` = ? AND idUtilisateur = ?");
 	}
 
 	/* selection de la date d'entrée et de sortie d'un patient afin d'avoir des colonnes de date correspondant à ceux-ci */
@@ -123,7 +124,7 @@
 				<?php if($_SESSION['role'] == 2) {
 					$selectNbDates->execute(array($_SESSION['ipp'], $_SESSION['idScenario'], $_SESSION['dde']));
 				} else {
-					$selectNbDates->execute(array($_SESSION['ipp'], $_SESSION['idScenario'], $_SESSION['dde'], $_SESSION['idUtil']))
+		            $selectNbDates->execute(array($_SESSION['ipp'], $_SESSION['idScenario'], $_SESSION['dde'], $_SESSION['idUtil']));
 				} ?>
 				<td colspan = <?php echo $selectNbDates->rowCount(); ?>><?php echo $heures[$i]['date']; ?></td>
 				<?php $_SESSION['dde'] = date('Y-m-d', strtotime($_SESSION['dde']. ' + 1 day')); ?>

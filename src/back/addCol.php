@@ -29,7 +29,9 @@
 	<input type="submit" name="submit" value="Enregistrer heure" />
 </form>
 
-<?php if(isset($_POST['submit'])){
+<?php 
+//Ajouter dans la table diagrammesoins, pour le professeur, et la table diagramesimu, pour les étudiants, la date et l'heure de la colonne qu'il va ajouter
+if(isset($_POST['submit'])){
 	echo $_SESSION['dde'];
 	if($_POST['heure'] == null) {
 		if($_SESSION['role'] == 2) {
