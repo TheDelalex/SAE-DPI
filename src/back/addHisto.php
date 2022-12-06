@@ -28,11 +28,12 @@
 </form>
 
 <?php 
+//Ajouter un historique de soin pour le professeur (historiqueSoins) ou pour l'étudiant (historiquesimu)
 if(isset($_POST['addHisto'])) {
 	if($_SESSION['role'] == 2) {
 		insertDPI("historiquesoins(soin, ipp, idScenario)", "(?,?,?)", array($_POST['histo'], $_SESSION['ipp'], $_SESSION['idScenario'], $_SESSION['idUtil']));
 	} else {
-		insertDPI("historiquesoins(soin, ipp, idScenario, idUtilisateur)", "(?,?,?)", array($_POST['histo'], $_SESSION['ipp'], $_SESSION['idScenario']));
+		insertDPI("historiquesimu(soin, ipp, idScenario, idUtilisateur)", "(?,?,?)", array($_POST['histo'], $_SESSION['ipp'], $_SESSION['idScenario']));
 	}
 	header("Location: diagrammeSoins.php");
 } ?>
