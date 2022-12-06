@@ -371,7 +371,7 @@ function validerUtilisateur($mail, $db) {
     $user = $selectUser->fetch();
     sinscrire($user['prenom'], $user['nom'], $user['role'], $mail, $user['mdp'], $db);
     $message = "Votre inscription a été accepté. Veuillez vous connecter grâce à l'adresse suivante : http://localhost/SAE-DPI/src/Valider.php";
-    sendMailAtPerson($mail, $message);
+    sendMailAtPerson($mail, $message, "Inscription accepté");
     $deleteMail = $db->prepare("DELETE FROM checkUtilisateur WHERE mail = ?");
     $deleteMail->execute(array($mail));
     header("Location: Valider.php");
