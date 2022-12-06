@@ -23,7 +23,11 @@
 require('functions.php');
 error_reporting(E_ALL);
 ini_set("display_errors", 1);
-$selectSoins = $db->prepare("SELECT * FROM diagrammesoins WHERE id = ?");
+if($_SESSION['role'] == 2) {
+	$selectSoins = $db->prepare("SELECT * FROM diagrammesoins WHERE id = ?");
+} else {
+	$selectSoins = $db->prepare("SELECT * FROM diagrammesimu WHERE id = ?");
+}
 $selectSoins->execute(array($_SESSION['idSoins']));
 $soins = $selectSoins->fetch();
 ?>
@@ -80,8 +84,13 @@ $soins = $selectSoins->fetch();
 
 <?php if(isset($_POST['submit'])) {
 	/* insertion des données dans la base de données en fonctions de si elles sont déjà dedans ou pas */
-	$updateValues = $db->prepare("UPDATE diagrammesoins SET TA = ?, Pls = ?, ECG = ?, SaO2 = ?, FR = ?, O2 = ?, T_C = ?, Glasgow = ?, EVA = ?, Algoplus = ?, CatheterVeineuxPeriph = ?, SurveillancePerfusion = ?, Pansement = ?, SondageUrinaire = ?, SurveillanceGlycemique = ?, BasDeContention = ?, Autre = ?, Selles = ?, Gaz = ?, Urines = ?, ToiletteLavaboLit_P_C = ?, Douche = ?, Bain = ?, RefectionLit_P_C = ?, Change_P_C = ?, SoinBouche = ?, PreventionEscarre = ?, ChangementPosition = ?, Matelas = ?, AJeun = ?, SurveillanceHydratation = ?, SurveillanceAlimentation = ?, Regime = ?, AideRepas = ?, AideMarche = ?, AideLever = ?, AideCoucher = ?, MiseAuFeuteuil = ?, BarriereLit_P_T = ?, BarriereLitConfort = ?, SurveillanceContention = ?, AccueilInformation = ?, EntretienInfirmier = ?, ToucherMassage = ?, Initiales = ? WHERE id = ?");
-	$updateValues->execute(array($_POST['TA'], $_POST['Pls'], $_POST['ECG'], $_POST['SaO2'], $_POST['FR'], $_POST['O2'], $_POST['TC'], $_POST['Glasgow'], $_POST['EVA'], $_POST['Algoplus'], $_POST['CVP'], $_POST['SP'], $_POST['Pansement'], $_POST['SU'], $_POST['SG'], $_POST['BDC'], $_POST['Autre'], $_POST['Selles'], $_POST['Gaz'], $_POST['Urines'], $_POST['TLL'], $_POST['Douche'], $_POST['Bain'], $_POST['RL'], $_POST['Change'], $_POST['SB'], $_POST['PE'], $_POST['CP'], $_POST['Matelas'], $_POST['AJ'], $_POST['SH'], $_POST['SA'], $_POST['Régime'], $_POST['AR'], $_POST['AM'], $_POST['AL'], $_POST['AC'], $_POST['MF'], $_POST['BLP'], $_POST['BLC'], $_POST['SC'], $_POST['AI'], $_POST['EI'], $_POST['TM'], $_POST['INITIALES'], $_SESSION['idSoins']));
+	if($_SESSION['role'] == 2) {
+		$updateValues = $db->prepare("UPDATE diagrammesoins SET TA = ?, Pls = ?, ECG = ?, SaO2 = ?, FR = ?, O2 = ?, T_C = ?, Glasgow = ?, EVA = ?, Algoplus = ?, CatheterVeineuxPeriph = ?, SurveillancePerfusion = ?, Pansement = ?, SondageUrinaire = ?, SurveillanceGlycemique = ?, BasDeContention = ?, Autre = ?, Selles = ?, Gaz = ?, Urines = ?, ToiletteLavaboLit_P_C = ?, Douche = ?, Bain = ?, RefectionLit_P_C = ?, Change_P_C = ?, SoinBouche = ?, PreventionEscarre = ?, ChangementPosition = ?, Matelas = ?, AJeun = ?, SurveillanceHydratation = ?, SurveillanceAlimentation = ?, Regime = ?, AideRepas = ?, AideMarche = ?, AideLever = ?, AideCoucher = ?, MiseAuFeuteuil = ?, BarriereLit_P_T = ?, BarriereLitConfort = ?, SurveillanceContention = ?, AccueilInformation = ?, EntretienInfirmier = ?, ToucherMassage = ?, Initiales = ? WHERE id = ?");
+		$updateValues->execute(array($_POST['TA'], $_POST['Pls'], $_POST['ECG'], $_POST['SaO2'], $_POST['FR'], $_POST['O2'], $_POST['TC'], $_POST['Glasgow'], $_POST['EVA'], $_POST['Algoplus'], $_POST['CVP'], $_POST['SP'], $_POST['Pansement'], $_POST['SU'], $_POST['SG'], $_POST['BDC'], $_POST['Autre'], $_POST['Selles'], $_POST['Gaz'], $_POST['Urines'], $_POST['TLL'], $_POST['Douche'], $_POST['Bain'], $_POST['RL'], $_POST['Change'], $_POST['SB'], $_POST['PE'], $_POST['CP'], $_POST['Matelas'], $_POST['AJ'], $_POST['SH'], $_POST['SA'], $_POST['Régime'], $_POST['AR'], $_POST['AM'], $_POST['AL'], $_POST['AC'], $_POST['MF'], $_POST['BLP'], $_POST['BLC'], $_POST['SC'], $_POST['AI'], $_POST['EI'], $_POST['TM'], $_POST['INITIALES'], $_SESSION['idSoins']));
+	} else {
+		$updateValues = $db->prepare("UPDATE diagrammesimu SET TA = ?, Pls = ?, ECG = ?, SaO2 = ?, FR = ?, O2 = ?, T_C = ?, Glasgow = ?, EVA = ?, Algoplus = ?, CatheterVeineuxPeriph = ?, SurveillancePerfusion = ?, Pansement = ?, SondageUrinaire = ?, SurveillanceGlycemique = ?, BasDeContention = ?, Autre = ?, Selles = ?, Gaz = ?, Urines = ?, ToiletteLavaboLit_P_C = ?, Douche = ?, Bain = ?, RefectionLit_P_C = ?, Change_P_C = ?, SoinBouche = ?, PreventionEscarre = ?, ChangementPosition = ?, Matelas = ?, AJeun = ?, SurveillanceHydratation = ?, SurveillanceAlimentation = ?, Regime = ?, AideRepas = ?, AideMarche = ?, AideLever = ?, AideCoucher = ?, MiseAuFeuteuil = ?, BarriereLit_P_T = ?, BarriereLitConfort = ?, SurveillanceContention = ?, AccueilInformation = ?, EntretienInfirmier = ?, ToucherMassage = ?, Initiales = ? WHERE id = ? AND idUtilisateur = ?");
+		$updateValues->execute(array($_POST['TA'], $_POST['Pls'], $_POST['ECG'], $_POST['SaO2'], $_POST['FR'], $_POST['O2'], $_POST['TC'], $_POST['Glasgow'], $_POST['EVA'], $_POST['Algoplus'], $_POST['CVP'], $_POST['SP'], $_POST['Pansement'], $_POST['SU'], $_POST['SG'], $_POST['BDC'], $_POST['Autre'], $_POST['Selles'], $_POST['Gaz'], $_POST['Urines'], $_POST['TLL'], $_POST['Douche'], $_POST['Bain'], $_POST['RL'], $_POST['Change'], $_POST['SB'], $_POST['PE'], $_POST['CP'], $_POST['Matelas'], $_POST['AJ'], $_POST['SH'], $_POST['SA'], $_POST['Régime'], $_POST['AR'], $_POST['AM'], $_POST['AL'], $_POST['AC'], $_POST['MF'], $_POST['BLP'], $_POST['BLC'], $_POST['SC'], $_POST['AI'], $_POST['EI'], $_POST['TM'], $_POST['INITIALES'], $_SESSION['idSoins'], $_SESSION['idUtil']));
+	}
 	header('Location: diagrammeSoins.php');
 }
 ?>

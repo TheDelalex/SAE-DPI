@@ -29,8 +29,11 @@
 
 <?php 
 if(isset($_POST['addHisto'])) {
-	$insertHisto = $db->prepare("INSERT INTO historiquesoins(soin, ipp, idScenario) VALUES (?,?,?)");
-	$insertHisto->execute(array($_POST['histo'], $_SESSION['ipp'], $_SESSION['idScenario']));
+	if($_SESSION['role'] == 2) {
+		insertDPI("historiquesoins(soin, ipp, idScenario)", "(?,?,?)", array($_POST['histo'], $_SESSION['ipp'], $_SESSION['idScenario'], $_SESSION['idUtil']));
+	} else {
+		insertDPI("historiquesoins(soin, ipp, idScenario, idUtilisateur)", "(?,?,?)", array($_POST['histo'], $_SESSION['ipp'], $_SESSION['idScenario']));
+	}
 	header("Location: diagrammeSoins.php");
 } ?>
 
