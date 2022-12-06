@@ -226,7 +226,10 @@
         ?>
         <div class="valider_info_tab">
             <!-- Permet d'insert les données saisies dans chaques input dans la table valeur_medicament -->
-            <input class="bouton" type="submit" name="add" value="Valider les informations du tableau">
+            <?php 
+              if($_SESSION['role'] == 2) { ?>
+                <input class="bouton" type="submit" name="add" value="Valider les informations du tableau">
+            <?php } ?>
             <!-- Permet d'update les données -->
             <input class="bouton" type="submit" name="update" value="Mettre à jour les informations du tableau">
         </div>
