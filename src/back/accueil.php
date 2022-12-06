@@ -5,6 +5,7 @@
  * PHP version 8
  * 
  * @author Nathan Lermigeaux
+ * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
  * @version 1.1
  */
 ?>
@@ -22,6 +23,8 @@
 
 <body>
 	<?php
+		require('../fonctions/functions.php');
+		require("../fonctions/connexion_DB.php");
 		//Si on possède le role = 3, on est admin
 		if ($_SESSION['role'] == 3) {
 			include('../visu/BanniereAdmin.html');
@@ -31,13 +34,10 @@
 		else {
 			include('../visu/Banniere.html');
 		}
-
-		require('../fonctions/functions.php');
-		require("../fonctions/connexion_DB.php");
 	?>
 
 	<h1>Accueil</h1>
-
+	<?php if($_SESSION['role'] != 3): ?>
 	<div class="inclusion">
 		Vous avez <?php echo number($db);
 									if (number($db) == 1) {
@@ -49,6 +49,7 @@
 			<input class="bouton" type="submit" value="Voir les messages">
 		</form>
 	</div>
+<?php endif; ?>
 
 </body>
 </html>
