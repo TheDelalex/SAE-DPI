@@ -32,7 +32,11 @@
 <?php if(isset($_POST['submit'])){
 	echo $_SESSION['dde'];
 	if($_POST['heure'] == null) {
-		insertDPI("diagrammesoins(ipp, idScenario, date, heure)", "(?,?,?,?)", array($_SESSION['ipp'], $_SESSION['idScenario'], $_SESSION['dde'], $_SESSION['heure']), $db);
+		if($_SESSION['role'] == 2) {
+			insertDPI("diagrammesoins(ipp, idScenario, date, heure)", "(?,?,?,?)", array($_SESSION['ipp'], $_SESSION['idScenario'], $_SESSION['dde'], $_SESSION['heure']), $db);
+		} else {
+			insertDPI("diagrammesimu(ipp, idScenario, idUtilisateur, date, heure)", "(?,?,?,?,?)", array($_SESSION['ipp'], $_SESSION['idScenario'], $_SESSION['idUtil'], $_SESSION['dde'], $_SESSION['heure']), $db);
+		}
 		if($_SESSION['heure'] == "20:00") {
 			header('Location: diagrammeSoins.php');
 		} else if($_SESSION['heure'] == "08:00") {
@@ -46,7 +50,11 @@
 		}
 	} else {
 		$_SESSION['heure'] = $_POST['heure'];
-		insertDPI("diagrammesoins(ipp, idScenario, date, heure)", "(?,?,?,?)", array($_SESSION['ipp'], $_SESSION['idScenario'], $_SESSION['dde'], $_SESSION['heure']), $db);
+		if($_SESSION['role'] == 2) {
+			insertDPI("diagrammesoins(ipp, idScenario, date, heure)", "(?,?,?,?)", array($_SESSION['ipp'], $_SESSION['idScenario'], $_SESSION['dde'], $_SESSION['heure']), $db);
+		} else {
+			insertDPI("diagrammesimu(ipp, idScenario, idUtilisateur, date, heure)", "(?,?,?,?,?)", array($_SESSION['ipp'], $_SESSION['idScenario'], $_SESSION['idUtil'], $_SESSION['dde'], $_SESSION['heure']), $db);
+		}
 		$heures = array("08:00", "12:00", "20:00", $_SESSION['heure']);
 		sort($heures);
 		if($heures[0] == $_SESSION['heure'] || $heures[1] == $_SESSION['heure']) {
