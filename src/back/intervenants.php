@@ -35,7 +35,7 @@ $selectHistorique = $db->prepare("SELECT * FROM historiquesoins WHERE ipp = ? AN
     $sql->execute(array($_SESSION['ipp'],$_SESSION['idScenario']));
     $data=$sql->fetchAll();
     ?>
-    <div class="table_histo">
+        <div class="table_histo">
     <table class="histo">
         <tr>
             <th><b>Historique</b></th>
@@ -105,7 +105,7 @@ $selectHistorique = $db->prepare("SELECT * FROM historiquesoins WHERE ipp = ? AN
     while ($ok) {
         if(isset($_POST["date".$j])){
             $date=$_POST["date".$j];
-            $profession=$_POST["professionnel".$j];
+            $profession=$_POST["profession".$j];
             $compteRendu=$_POST["compte-rendu".$j];
             if($data==null){
             insertDPI("intervenant(ipp,idScenario,`date`,professionnel,compterendu)","(?,?,?,?,?)", 
