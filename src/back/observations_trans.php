@@ -36,20 +36,7 @@ $selectHistorique = $db->prepare("SELECT * FROM historiquesoins WHERE ipp = ? AN
         $sql->execute(array($_SESSION['ipp'],$_SESSION['idScenario']));
         $data=$sql->fetchAll();
     ?>
-    <form method="POST">
-    <div class="observation block">
-        <textarea rows='5' clos='80' type='text' name='observationmedic'><?php echo $data[0]['observationmedic'] == null ? "" : $data[0]['observationmedic']; ?></textarea>
-    </div>
-    
-    <?php 
-
-
-    $ipp=$_SESSION['ipp'];
-    $observation_trans= $db->prepare("SELECT * FROM  observetrans WHERE ipp=?");
-    $observation_trans->execute(array($ipp));
-    $observ= $observation_trans->fetchAll();
-    ?>
-    <div class="table_histo">
+        <div class="table_histo">
         <table class="histo">
             <tr>
                 <th><b>Historique</b></th>
@@ -68,6 +55,19 @@ $selectHistorique = $db->prepare("SELECT * FROM historiquesoins WHERE ipp = ? AN
         <?php endif; ?>
         </table>
 </div>
+    <form method="POST">
+    <div class="observation block">
+        <textarea rows='5' clos='80' type='text' name='observationmedic'><?php echo $data[0]['observationmedic'] == null ? "" : $data[0]['observationmedic']; ?></textarea>
+    </div>
+    <?php 
+
+
+    $ipp=$_SESSION['ipp'];
+    $observation_trans= $db->prepare("SELECT * FROM  observetrans WHERE ipp=?");
+    $observation_trans->execute(array($ipp));
+    $observ= $observation_trans->fetchAll();
+    ?>
+
     <form method="POST">
     <div class="table block">
         <table id="tableau">
@@ -127,6 +127,7 @@ $selectHistorique = $db->prepare("SELECT * FROM historiquesoins WHERE ipp = ? AN
         <input class="bouton" type="button" value="Ajouter une action" name="addAction" onclick="addLigneObserv()">
         <input class="bouton" type="submit" name="valider" value="Valider">
     </div>
+    </form>
     </form>    
 
 
@@ -143,17 +144,11 @@ if(isset($_POST['valider'])){
             if(isset($_POST['date'.$j])){
                 $date=$_POST["date".$j];
                 $initiales=$_POST["initiales".$j];
-                echo("Initiales : ".$initiales);
                 $cibles=$_POST["cibles".$j];
-                echo("Cibles : ".$cibles);
                 $donnees=$_POST["donnees".$j];
-                echo("Donnees : ".$donnees);
                 $action=$_POST["actions".$j];
-                echo("Action : ".$action);
                 $resultat=$_POST["resultats".$j];
-                echo("Resultat : ".$resultat);
                 if($data==null){
-                    echo("ok2");
                 insertDPI("observetrans(ipp,idScenario,observationmedic,`date`,initiales,cible,donnees,`action`,resultat)","(?,?,?,?,?,?,?,?,?)",
                 array($ipp,$idscenario,$_POST['observationmedic'],$date,$initiales,$cibles,$donnees,$action,$resultat),$db);
                 }else{
