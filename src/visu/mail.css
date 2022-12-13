@@ -52,3 +52,7 @@ p {
   font-weight: bold;
   border: 1.5px solid #abbdff;
 }
+
+@media only screen and (max-width: 580) {
+  
+}
