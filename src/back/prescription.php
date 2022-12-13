@@ -28,40 +28,45 @@
         $selectValeurMedicament->execute(array($_SESSION['ipp'], $_SESSION['idScenario']));
         $valeurMedicament = $selectValeurMedicament->fetchAll();
 
-
         $selectJoursPrescription = $db->prepare("SELECT * FROM jours_prescriptions WHERE ipp = ? AND idScenario = ?");
         $selectJoursPrescription->execute(array($_SESSION['ipp'], $_SESSION['idScenario']));
         $joursPrescription =$selectJoursPrescription->fetchAll();
 
-        
+
         //Ajout dans la table prescription de l'étudiant
         if($_SESSION['role'] == 1) {
 	      foreach($prescription as $p) {
-          $query = $db->prepare("SELECT * FROM prescription_simu WHERE medicament = ? AND ipp = ? AND idScenario = ? AND idUtilisateur = ?");
-          $query->execute(array($p['medicament'], $_SESSION['ipp'], $_SESSION['idScenario'], $_SESSION['idUtil']));
+          $query = $db->prepare("SELECT * FROM prescription_simu WHERE ipp = ? AND idScenario = ? AND idUtilisateur = ?");
+          $query->execute(array($_SESSION['ipp'], $_SESSION['idScenario'], $_SESSION['idUtil']));
           $res = $query->fetch();
           if($res == null) {
+            foreach($prescription as $p) {
               insertDPI("prescription_simu(idScenario, idUtilisateur, ipp, medicament)", "(?,?,?,?)", array($p['idScenario'], $_SESSION['idUtil'], $p['ipp'], $p['medicament']), $db);
+            }
           }
         }
 
         //Ajout dans la table valeur_medicament de l'étudiant
         foreach($valeurMedicament as $v) {
-          $query2 = $db->prepare("SELECT * FROM valeur_medicament_simu WHERE id = ? AND idScenario = ? AND idUtilisateur = ? AND ipp = ? ");
-          $query2->execute(array($v['id'], $_SESSION['idScenario'], $_SESSION['idUtil'], $v['ipp']));
+          $query2 = $db->prepare("SELECT * FROM valeur_medicament_simu WHERE idScenario = ? AND idUtilisateur = ? AND ipp = ? ");
+          $query2->execute(array($_SESSION['idScenario'], $_SESSION['idUtil'], $v['ipp']));
           $res2 = $query2->fetch();
           if($res2 == null) {
-            insertDPI("valeur_medicament_simu(idScenario, idUtilisateur, ipp, valeur1)", "(?,?,?,?)", array($v['idScenario'], $_SESSION['idUtil'], $v['ipp'], $v['valeur1']), $db);
+            foreach($valeurMedicament as $v) {
+              insertDPI("valeur_medicament_simu(idScenario, idUtilisateur, ipp, valeur1)", "(?,?,?,?)", array($v['idScenario'], $_SESSION['idUtil'], $v['ipp'], $v['valeur1']), $db);
+            }
           }
         }
 
         //Ajout dans la table jours_prescription de l'étudiant
         foreach($joursPrescription as $j) {
-          $query3 = $db->prepare("SELECT * FROM jours_prescriptions_simu WHERE id = ? AND idScenario = ? AND idUtilisateur = ? AND ipp = ? ");
-          $query3->execute(array($j['id'], $_SESSION['idScenario'], $_SESSION['idUtil'], $j['ipp']));
+          $query3 = $db->prepare("SELECT * FROM jours_prescriptions_simu WHERE idScenario = ? AND idUtilisateur = ? AND ipp = ? ");
+          $query3->execute(array($_SESSION['idScenario'], $_SESSION['idUtil'], $j['ipp']));
           $res3 = $query3->fetch();
           if($res3 == null) {
-            insertDPI("jours_prescriptions_simu(idScenario, idUtilisateur, date, ipp, heure1, heure2, heure3)", "(?,?,?,?,?,?,?)", array($j['idScenario'], $_SESSION['idUtil'], $j['date'], $j['ipp'], $j['heure1'], $j['heure2'], $j['heure3']), $db);
+            foreach($joursPrescription as $j) {
+              insertDPI("jours_prescriptions_simu(idScenario, idUtilisateur, date, ipp, heure1, heure2, heure3)", "(?,?,?,?,?,?,?)", array($j['idScenario'], $_SESSION['idUtil'], $j['date'], $j['ipp'], $j['heure1'], $j['heure2'], $j['heure3']), $db);
+            }
           }
         }
 
@@ -290,7 +295,9 @@
     </table>
     <div class="gestion_tab">
         <form method="POST">
+          <?php if($_SESSION['role'] == 2) { ?>
             <input class="bouton" type="submit" name="ajout" value="Ajouter prescriptions">
+          <?php } ?>
             <!-- Bouton qui permet à l'utilisateur de réinitialiser la page et les données saisies -->
             <input class="bouton" type="submit" name="supprimer" value="Réinitialiser la page" onclick="confirmerReinitialisation()">
         </form>
@@ -362,11 +369,11 @@
             header("Location: prescription.php");
           }
 
-          foreach($valeurMedicament as $v) {
-            $val_medic = $db->prepare("SELECT * FROM valeur_medicament_simu WHERE id = ? AND idScenario = ? AND idUtilisateur = ? AND ipp = ? ");
-            $val_medic->execute(array($v['id'], $_SESSION['idScenario'], $_SESSION['idUtil'], $v['ipp']));
+            $val_medic = $db->prepare("SELECT * FROM valeur_medicament_simu WHERE idScenario = ? AND idUtilisateur = ? AND ipp = ? ");
+            $val_medic->execute(array($_SESSION['idScenario'], $_SESSION['idUtil'], $_SESSION['ipp']));
             $val_m = $val_medic->fetchAll();
-          }
+            
+
 
           $v11=0;
           $v12=0;
@@ -374,9 +381,7 @@
           if(isset($_POST['update'])) {
             if($_SESSION['role'] == 1) {
               foreach($_POST['test'] as $t) {
-                //$update_valeurs = $db->prepare("UPDATE valeur_medicament_simu SET valeur1 = ? WHERE id = ? && ipp = ? && idUtilisateur = ?");
-                //$update_valeurs->execute(array($t, $valeurs[$v11][0], $_SESSION['ipp'], $_SESSION['idUtil']));
-                $update_val2 = $db->prepare("UPDATE valeur_medicament_simu SET valeur1 = ? WHERE idScenario = ? && ipp = ? && id = ? $$ idUtilisateur = ?");
+                $update_val2 = $db->prepare("UPDATE valeur_medicament_simu SET valeur1 = ? WHERE idScenario = ? AND ipp = ? AND id = ? AND idUtilisateur = ?");
                 $update_val2->execute(array($t, $_SESSION['idScenario'], $_SESSION['ipp'], $val_m[$v11][0], $_SESSION['idUtil']));
                 $v11+=1;
           }
