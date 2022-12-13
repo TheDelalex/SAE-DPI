@@ -16,8 +16,8 @@
     include('../visu/BanniereDPI.html');
     require('../fonctions/connexion_DB.php');
     require('../fonctions/functions.php');
-    error_reporting(E_ALL);
-ini_set("display_errors", 1);
+    //error_reporting(E_ALL);
+    //ini_set("display_errors", 1); 
 
     //récupère les lignes de la table prescription (nombre de lignes du tableau)
     $prescription= $db->prepare("SELECT * FROM prescription");
