@@ -79,6 +79,9 @@
     <?php
 
         if (isset($_POST['creerDPI'])) {
+            if($_SESSION['role'] == 1) {
+                $_SESSION['etu'] = "oui";
+            }
             header("Location: macrocible.php");
         }
 
