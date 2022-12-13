@@ -46,7 +46,7 @@
 	/* selection de chaque valeurs pour chaque heure de chaque date */
 	$selectVal = $db->prepare("SELECT * FROM diagrammesoins WHERE ipp = ? AND idScenario = ? ORDER BY `date`");
 	$selectVal->execute(array($_SESSION['ipp'], $_SESSION['idScenario']));
-	$heure = $selectVal->fetchAll();
+	$heures = $selectVal->fetchAll();
 
 	if($_SESSION['role'] == 1) {
 		foreach($heure as $h) {

@@ -30,6 +30,7 @@
         $patient = $sql->fetchAll();
         $_SESSION['visu'] = "off";
         //pour chaque patient, on regarde si ce patient est déjà dans la base de donnée de l'étudiant, si ce n'est pas le cas, on l'ajoute
+        if($_SESSION['role'] == 1) {
         foreach($patient as $p) {
             $query = $db->prepare("SELECT * FROM patientsimu WHERE ipp = ? AND idScenario = ? AND idUtilisateur = ?");
             $query->execute(array($p['ipp'], $_SESSION['idScenario'], $_SESSION['idUtil']));
@@ -41,6 +42,7 @@
         $query = $db->prepare("SELECT * FROM patientsimu WHERE idScenario = ? AND idUtilisateur = ?");
         $query->execute(array($_SESSION['idScenario'], $_SESSION['idUtil']));
         $patient = $query->fetchAll();
+    }
     ?>
     <h1>Sélection du DPI</h1>
 

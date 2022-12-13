@@ -14,10 +14,12 @@
         include('../visu/BanniereDPI.html');
         require('../fonctions/connexion_DB.php');
         require('../fonctions/functions.php'); 
+
+
         if($_SESSION['visu'] == "on") {
             header("Location: tab_prescription.php"); 
         }
-
+        
         $selectPrescription = $db->prepare("SELECT * FROM prescription WHERE ipp = ? AND idScenario = ?");
 	      $selectPrescription->execute(array($_SESSION['ipp'], $_SESSION['idScenario']));
 	      $prescription = $selectPrescription->fetchAll();
@@ -26,11 +28,12 @@
         $selectValeurMedicament->execute(array($_SESSION['ipp'], $_SESSION['idScenario']));
         $valeurMedicament = $selectValeurMedicament->fetchAll();
 
+
         $selectJoursPrescription = $db->prepare("SELECT * FROM jours_prescriptions WHERE ipp = ? AND idScenario = ?");
         $selectJoursPrescription->execute(array($_SESSION['ipp'], $_SESSION['idScenario']));
         $joursPrescription =$selectJoursPrescription->fetchAll();
 
-
+        
         //Ajout dans la table prescription de l'étudiant
         if($_SESSION['role'] == 1) {
 	      foreach($prescription as $p) {
@@ -108,23 +111,25 @@
     ?>
 
     <!-- Premier formulaire qui permet de donner le nombre de jours, la date du premier jour et les 3 horaires -->
-    <div class="entre_info">
-        <h2>Ajout de champs d'information dans le tableau</h2>
-        <form method="POST">
-            <label for="jours">Combien de jours voulez vous dans le tableau ? </label>
-            <p><input type="text" name="jours" placeholder="nombre jours"></p>
+    <?php if($_SESSION['role'] == 2 || $_SESSION['etu'] == "oui"): ?>
+      <div class="entre_info">
+          <h2>Ajout de champs d'information dans le tableau</h2>
+          <form method="POST">
+              <label for="jours">Combien de jours voulez vous dans le tableau ? </label>
+              <p><input type="text" name="jours" placeholder="nombre jours"></p>
 
-            <label for="date">Entrez la date du premier jour :</label>
-            <p><input type="date" name="date"></p>
+              <label for="date">Entrez la date du premier jour :</label>
+              <p><input type="date" name="date"></p>
 
-            <label for="heures">Entrez les horaires :</label>
-            <p><input type="text" name="heure1" placeholder="horaire 1"></p>
-            <p><input type="text" name="heure2" placeholder="horaire 2"></p>
-            <p><input type="text" name="heure3" placeholder="horaire 3"></p>
+              <label for="heures">Entrez les horaires :</label>
+              <p><input type="text" name="heure1" placeholder="horaire 1"></p>
+              <p><input type="text" name="heure2" placeholder="horaire 2"></p>
+              <p><input type="text" name="heure3" placeholder="horaire 3"></p>
 
-            <input class="bouton" type="submit" name="valider" value="Valider" >
-        </form>
-    </div>
+              <input class="bouton" type="submit" name="valider" value="Valider" >
+          </form>
+      </div>
+    <?php endif; ?>
 
     <?php
         if(isset($_POST['valider'])){
@@ -203,7 +208,7 @@
             <?php if($_SESSION['role'] == 2) { ?>
               <td><input type="text" name="medicament[]"></td>  
             <?php } else {
-              echo $p['medicament']; } ?>
+              echo '<td>'.  $p['medicament']. '</td>'; } ?>
           <?php
             
             //ajoute le nombre de colonnes dans les lignes par rapport aux données dans la table jours_prescriptions
@@ -245,10 +250,14 @@
 
         <?php 
         
+        $k=0;
           //permet d'ajouter une ligne avec des données null au tableau
           if(isset($_POST['add'])){
             foreach($_POST['test'] as $t) {
-              insertDPI("valeur_medicament(id, idScenario,ipp, valeur1)","(?,?,?,?)",array(null, $_SESSION['idScenario'], $_SESSION['ipp'], $t), $db);
+              $update_val = $db->prepare("UPDATE valeur_medicament SET valeur1 = ? WHERE idScenario = ? && ipp = ? && id = ?");
+              $update_val->execute(array($t, $_SESSION['idScenario'], $_SESSION['ipp'], $valeurMedicament[$k][0]));
+            $k+=1;              
+            header("Location: prescription.php");    
           }
 
           
@@ -293,8 +302,13 @@
     //permet d'ajouter une ligne au tableau
       if(isset($_POST['ajout'])){
           //insert une ligne vide dans la table prescription
-          insertDPI("prescription(idMedicament, idScenario, ipp, medicament)","(?,?,?,?)",array($null, $_SESSION['idScenario'], $ipp, null),$db);
+          insertDPI("prescription(idScenario, ipp, medicament)","(?,?,?)",array($_SESSION['idScenario'], $_SESSION['ipp'], null),$db);
           header("Location: prescription.php");    
+          foreach ($heures as $h) {
+            insertDPI("valeur_medicament(idScenario, ipp, valeur1)","(?,?,?)",array($_SESSION['idScenario'], $_SESSION['ipp'], null),$db);
+            insertDPI("valeur_medicament(idScenario, ipp, valeur1)","(?,?,?)",array($_SESSION['idScenario'], $_SESSION['ipp'], null),$db);
+            insertDPI("valeur_medicament(idScenario, ipp, valeur1)","(?,?,?)",array($_SESSION['idScenario'], $_SESSION['ipp'], null),$db);
+          }
         }
 
       if(isset($_POST['supprimer'])){
@@ -348,22 +362,23 @@
             header("Location: prescription.php");
           }
 
+          foreach($valeurMedicament as $v) {
+            $val_medic = $db->prepare("SELECT * FROM valeur_medicament_simu WHERE id = ? AND idScenario = ? AND idUtilisateur = ? AND ipp = ? ");
+            $val_medic->execute(array($v['id'], $_SESSION['idScenario'], $_SESSION['idUtil'], $v['ipp']));
+            $val_m = $val_medic->fetchAll();
+          }
+
           $v11=0;
           $v12=0;
           //permet de mettre à jour les données dans la table valeur_medicament de l'étudiant
           if(isset($_POST['update'])) {
             if($_SESSION['role'] == 1) {
               foreach($_POST['test'] as $t) {
-                $update_valeurs = $db->prepare("UPDATE valeur_medicament_simu SET valeur1 = ? WHERE id = ? && ipp = ? && idUtilisateur = ?");
-                $update_valeurs->execute(array($t, $valeurs[$v11][0], $_SESSION['ipp'], $_SESSION['idUtil']));
+                //$update_valeurs = $db->prepare("UPDATE valeur_medicament_simu SET valeur1 = ? WHERE id = ? && ipp = ? && idUtilisateur = ?");
+                //$update_valeurs->execute(array($t, $valeurs[$v11][0], $_SESSION['ipp'], $_SESSION['idUtil']));
+                $update_val2 = $db->prepare("UPDATE valeur_medicament_simu SET valeur1 = ? WHERE idScenario = ? && ipp = ? && id = ? $$ idUtilisateur = ?");
+                $update_val2->execute(array($t, $_SESSION['idScenario'], $_SESSION['ipp'], $val_m[$v11][0], $_SESSION['idUtil']));
                 $v11+=1;
-          }
-
-          //permet de mettre à jour les données dans la table prescription de l'étudiant
-          foreach($_POST['medicament'] as $m) {
-            $update_medicament2 = $db->prepare("UPDATE prescription_simu SET medicament = ? WHERE medicament = ? && ipp = ? && idUtilisateur = ?");
-            $update_medicament2->execute(array($m, $prescriptions1[$v12][4], $_SESSION['ipp'], $_SESSION['idUtil']));
-            $v12+=1;
           }
         }
         header("Location: prescription.php");

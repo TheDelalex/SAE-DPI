@@ -16,6 +16,8 @@
     include('../visu/BanniereDPI.html');
     require('../fonctions/connexion_DB.php');
     require('../fonctions/functions.php');
+    error_reporting(E_ALL);
+ini_set("display_errors", 1);
 
     //récupère les lignes de la table prescription (nombre de lignes du tableau)
     $prescription= $db->prepare("SELECT * FROM prescription");
@@ -28,9 +30,13 @@
     $heures= $horaires->fetchAll();
 
     //récupère les lignes de la table valeur_medicament (les valeurs saisies par l'utilisateur)
-    $valeurs= $db->prepare("SELECT valeur1 FROM valeur_medicament");
-    $valeurs->execute();
+    $valeurs= $db->prepare("SELECT * FROM valeur_medicament WHERE idScenario = ? and ipp = ?");
+    $valeurs->execute(array($_SESSION['idScenario'], $_SESSION['ipp']));
     $v= $valeurs->fetchAll();
+
+    $valeurs2 = $db->prepare("SELECT * FROM valeur_medicament_simu WHERE idScenario = ? AND idUtilisateur = ? AND ipp = ? ");
+    $valeurs2->execute(array($_SESSION['idScenario'], $_SESSION['idUtil'], $_SESSION['ipp']));
+    $v2 = $valeurs2->fetchAll();
 
     $nb_jours = 0;
     foreach($heures as $heure):
@@ -72,6 +78,7 @@
     <tbody>
       <?php 
       $i=0;
+      $i2=0;
       $a = 0;
       foreach ($prescriptions as $p):
 
@@ -84,12 +91,24 @@
             foreach ($heures as $h):
              ?>
               <form method="POST">
-                <td onclick="changeColor(this)"><?php echo $v[$i][0];?>
+              <?php  if ($_SESSION['role'] == 2) { ?>  
+
+                <td><?php echo $v[$i][3]; ?>
                 </td>
-                <td onclick="changeColor(this)"><?php echo $v[$i+1][0];?>
+                <td><?php echo $v[$i+1][3];?>
                 </td>
-                <td onclick="changeColor(this)"><?php echo $v[$i+2][0];?>
+                <td><?php echo $v[$i+2][3];?>
                 </td>
+                <?php } 
+                else if($_SESSION['role'] == 1) { ?>
+
+                <td><?php echo $v2[$i][4]; ?>
+                </td>
+                <td><?php echo $v2[$i+1][4];?>
+                </td>
+                <td><?php echo $v2[$i+2][4];?>
+                </td>
+                <?php } ?>
             <?php 
             $i+=3;
           endforeach;             
@@ -128,33 +147,6 @@
           header("Location: diagrammeSoins.php");
         }
       ?>
-
-
-    <script>
-
-    //fonction qui permet de changer la couleur de la cellule du tableau quand on clique dessus (un 2ème clique permet de la remettre à la couleur initiale) 
-    function changeColor(elm){
-      //var el = elm.style;
-      //content = window.prompt("Input the Cell color");  
-      //elm.style.backgroundColor = content;
-
-      const stylesheet = document.styleSheets[0];
-      console.log(stylesheet);
-      let elementRules;
-
-      // looping through all its rules and getting your rule
-      for(let i = 0; i < stylesheet.cssRules.length; i++) {
-        if(stylesheet.cssRules[i].selectorText === '.element') {
-          elementRules = stylesheet.cssRules[i];
-        }
-      }
-
-      // modifying the rule in the stylesheet
-      elementRules.style.setProperty('backgroundColor', 'blue');
-          
-    }
-  </script>
-
     
 </body>
 </html>
