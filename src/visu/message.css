@@ -1,7 +1,7 @@
 .main2 {
-  width: 60%;
+  width: 60vw;
   height: 500px;
-  border-radius: 5%;
+  border-radius: 3%;
   text-align: center;
   background-color: white;
 }
@@ -105,7 +105,7 @@
   width: 70px;
   background-color: transparent;
   border: none;
-  margin-left: 1500%;
+  margin-left: 70vw;
   cursor: default;
 }
 
@@ -121,3 +121,34 @@ ul {
   margin-top: -20px;
   margin-left: -40px;
 }
+
+.drapeau {
+  position: absolute;;
+}
+
+@media only screen and (max-width: 1200px) {
+  .main2 {
+    width: 65vw;
+    height: 60vh;
+  }  
+
+  .input_destinataire_objet, .input_destinataire {
+    height: 5vh;
+  }
+
+  .input_message {
+    height: 20vh;
+  }
+
+  .button1, .button2 {
+    height: 2.5vh;
+  }
+}
+
+@media only screen and (max-width: 600px) {
+  .main2 {
+    width: 70vh;
+  }
+}
+
+
