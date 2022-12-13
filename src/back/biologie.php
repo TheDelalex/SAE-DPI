@@ -29,6 +29,9 @@
     <?php
     require('../fonctions/functions.php');
     require('../fonctions/connexion_DB.php');
+    if($_SESSION['role'] == 1) {
+        $_SESSION['visu'] == 'on';
+    }
     ?>
 
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>

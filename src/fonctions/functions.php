@@ -8,7 +8,11 @@
 */
 
 require("../fonctions/connexion_DB.php"); // importation de la base de données
+session_cache_expire(1);
 session_start(); // commencement de la session
+if(session_cache_expire() == 0) {
+    session_destroy();
+}
 //importation de phpMailer
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\SMTP;
@@ -18,6 +22,16 @@ error_reporting(0);
 require '../phpmailer/includes/PHPMailer.php';
 require '../phpmailer/includes/SMTP.php';
 require '../phpmailer/includes/Exception.php';
+
+/**
+* Fonction de relocalisation de page
+* @version 1.0
+* @author Thomas Sandra <Thomas.Sandra@uphf.fr>
+* @param string $name nom de la page que l'on veut atteindre
+*/
+function page($name){
+    echo "<script type='text/javascript'>document.location.replace('" . $name . "');</script>";
+}
 
 /**
 * Fonction de connexion utilisateur
