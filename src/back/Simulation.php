@@ -104,7 +104,7 @@
 
 	<!--Le nom des scénarios-->
 	<?php
-	    foreach ($simulation as $s) {
+	    foreach ($simulation as $s):
 		    echo "<div class='item'> <p>" . $s['nom'] . "</p>";
     ?>
 
@@ -117,7 +117,7 @@
 	</form>
 	<br><br>
 	</div>
-	<?php } ?>
+	<?php endforeach; ?>
 
 	<?php
     }

@@ -22,6 +22,8 @@
 <?php
 	include('../visu/BanniereDPI.html');
 	require('../fonctions/functions.php');
+error_reporting(E_ALL);
+ini_set("display_errors", 1);
 	/* selection de l'historique de soins du patient */
 	$selectHistorique = $db->prepare("SELECT * FROM historiquesoins WHERE ipp = ? AND idScenario = ?");
 	$selectHistorique->execute(array($_SESSION['ipp'], $_SESSION['idScenario']));
@@ -49,12 +51,14 @@
 	$heures = $selectVal->fetchAll();
 
 	if($_SESSION['role'] == 1) {
-		foreach($heure as $h) {
-			$query = $db->prepare("SELECT * FROM diagrammesimu WHERE id = ? AND ipp = ? AND idScenario = ? AND idUtilisateur = ?");
-			$query->execute(array($h['id'], $h['ipp'], $_SESSION['idScenario'], $_SESSION['idUtil']));
+		foreach($heures as $h) {
+			$query = $db->prepare("SELECT * FROM diagrammesimu WHERE ipp = ? AND idScenario = ? AND idUtilisateur = ?");
+			$query->execute(array($h['ipp'], $_SESSION['idScenario'], $_SESSION['idUtil']));
 			$res = $query->fetch();
 			if($res == null) {
-				insertDPI("diagrammesimu(ipp,idScenario,idUtilisateur,date,heure,TA,Pls,ECG,SaO2,FR,O2,T_C,Glasgow,EVA,Algoplus,CatheterVeineuxPeriph,SurveillancePerfusion,Pansement,SondageUrinaire,SurveillanceGlycemique,BasDeContention,Autre,Selles,Gaz,Urines,ToilettesLavaboLit_P_C,Douche,Bain,RefectionLit_P_C,Change_P_C,SoinBouche,PreventionEscarre,ChangementPosition,Matelas,AJeun,SurveillanceHydratation,SurveillanceAlimentation,Regime,AideRepas,AideMarche,AideLever,AideCoucher,MiseAuFeuteuil,BarriereLit_P_T,BarriereLitConfort,SurveillanceContention,AccueilInformation,EntretienInfirmier,ToucherMassage,Initiales)","(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",array($heure['ipp'],$heure['idScenario'],$_SESSION['idUtilisateur'],$heure['date'],$heure['heure'],$heure['TA'],$heure['Pls'], $heure['ECG'], $heure['SaO2'], $heure['FR'], $heure['O2'], $heure['T_C'], $heure['Glasgow'], $heure['EVA'], $heure['Algoplus'], $heure['CatheterVeineuxPeriph'], $heure['SurveillancePerfusion'], $heure['Pansement'], $heure['SondageUrinaire'], $heure['SurveillanceGlycemique'], $heure['BasDeContention'], $heure['Autre'], $heure['Selles'], $heure['Gaz'], $heure['Urines'], $heure['ToilettesLavaboLit_P_C'], $heure['Douche'], $heure['Bain'], $heure['RefectionLit_P_C'], $heure['Change_P_C'], $heure['SoinBouche'], $heure['PreventionEscarre'], $heure['ChangementPosition'], $heure['Matelas'], $heure['AJeun'], $heure['SurveillanceHydratation'], $heure['SurveillanceAlimentation'], $heure['Regime'], $heure['AideRepas'], $heure['AideMarche'], $heure['AideLever'], $heure['AideCoucher'], $heure['MiseAuFeuteuil'], $heure['BarriereLit_P_T'], $heure['BarriereLitConfort'], $heure['SurveillanceContention'], $heure['AccueilInformation'], $heure['EntretienInfirmier'], $heure['ToucherMassage'], $heure['Initiales']),$db);
+				foreach($heures as $h) {
+					insertDPI("diagrammesimu(ipp,idScenario,idUtilisateur,date,heure,TA,Pls,ECG,SaO2,FR,O2,T_C,Glasgow,EVA,Algoplus,CatheterVeineuxPeriph,SurveillancePerfusion,Pansement,SondageUrinaire,SurveillanceGlycemique,BasDeContention,Autre,Selles,Gaz,Urines,ToiletteLavaboLit_P_C,Douche,Bain,RefectionLit_P_C,Change_P_C,SoinBouche,PreventionEscarre,ChangementPosition,Matelas,AJeun,SurveillanceHydratation,SurveillanceAlimentation,Regime,AideRepas,AideMarche,AideLever,AideCoucher,MiseAuFeuteuil,BarriereLit_P_T,BarriereLitConfort,SurveillanceContention,AccueilInformation,EntretienInfirmier,ToucherMassage,Initiales)","(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",array($h['ipp'],$h['idScenario'],$_SESSION['idUtil'],$h['date'],$h['heure'],$h['TA'],$h['Pls'], $h['ECG'], $h['SaO2'], $h['FR'], $h['O2'], $h['T_C'], $h['Glasgow'], $h['EVA'], $h['Algoplus'], $h['CatheterVeineuxPeriph'], $h['SurveillancePerfusion'], $h['Pansement'], $h['SondageUrinaire'], $h['SurveillanceGlycemique'], $h['BasDeContention'], $h['Autre'], $h['Selles'], $h['Gaz'], $h['Urines'], $h['ToiletteLavaboLit_P_C'], $h['Douche'], $h['Bain'], $h['RefectionLit_P_C'], $h['Change_P_C'], $h['SoinBouche'], $h['PreventionEscarre'], $h['ChangementPosition'], $h['Matelas'], $h['AJeun'], $h['SurveillanceHydratation'], $h['SurveillanceAlimentation'], $h['Regime'], $h['AideRepas'], $h['AideMarche'], $h['AideLever'], $h['AideCoucher'], $h['MiseAuFeuteuil'], $h['BarriereLit_P_T'], $h['BarriereLitConfort'], $h['SurveillanceContention'], $h['AccueilInformation'], $h['EntretienInfirmier'], $h['ToucherMassage'], $h['Initiales']),$db);
+				}
 			}
 		}
 
@@ -276,7 +280,7 @@
 		<tr>
 			<td>Toilette lavabo/lit - partielle/complète</td>
 			<?php foreach($heures as $heure): ?>
-				<td><?php echo $heure['ToilettesLavaboLit_P_C']; ?></td>
+				<td><?php echo $heure['ToiletteLavaboLit_P_C']; ?></td>
 			<?php endforeach; ?>
 		</tr>
 		<tr>
@@ -436,13 +440,30 @@
 			<?php endforeach; ?>
 		</tr>
 		<?php if($_SESSION['visu'] == 'off'): ?>
-			<?php $vals = $db->prepare("SELECT * FROM diagrammesoins where ipp = ? AND idScenario = ? AND `date` = ? AND heure = ?"); ?>
+			<?php $vals = $db->prepare("SELECT * FROM diagrammesoins where ipp = ? AND idScenario = ?");
+			$vals->execute(array($_SESSION['ipp'], $_SESSION['idScenario']));
+			$v = $vals->fetchAll();
+			$valu = $db->prepare("SELECT * FROM diagrammesoins WHERE ipp = ? AND idScenario = ? AND `date` = ? AND heure = ?");
+			?>
 		<tr>
 			<td></td>
-			<?php foreach($heures as $heure): ?>
-				<?php $vals->execute(array($heure['ipp'], $heure['idScenario'], $heure['date'], $heure['heure']));
-				$val = $vals->fetch();
-				if($_SESSION['role'] == 2 || $val == null): ?>
+			<?php if($_SESSION['role'] == 1) : ?>
+				<?php foreach($v as $val): ?>
+				<td></td>
+				<?php endforeach; ?>
+				<?php foreach($heures as $heure):
+					$valu->execute(array($_SESSION['ipp'], $_SESSION['idScenario'], $heure['date'], $heure['heure']));
+					$vu = $valu->fetch();
+					if($vu == null): ?>
+						<form method="POST">
+							<input type="hidden" name="id" value=<?php echo $heure['id']; ?> />
+							<td><input type="submit" name="modif" value="Modifier colonne" /></td>
+						</form>
+					<?php endif;
+				endforeach;
+			endif; ?>
+			<?php foreach($heures as $heure):
+				if($_SESSION['role'] == 2): ?>
 				<form method="POST">
 					<input type="hidden" name="id" value=<?php echo $heure['id']; ?> />
 					<td><input type="submit" name="modif" value="Modifier colonne" /></td>
