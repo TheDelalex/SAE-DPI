@@ -14,6 +14,7 @@
 <head>
 	<meta charset="UTF-8">
 	<title>Diagramme de soins</title>
+	<link rel="stylesheet" href="../visu/diagrammeSoins.css">
 </head>
 <body>
 
@@ -24,10 +25,16 @@
 	ini_set("display_errors", 1);
 ?>
 
-<form method="POST">
-	<p>Entrez l'heure n°<?php echo $_SESSION['i']; ?> ou n'entrez rien pour garder l'heure par défaut : <input type="text" placeholder=<?php echo $_SESSION['heure']; ?> name="heure"><br>
-	<input type="submit" name="submit" value="Enregistrer heure" />
-</form>
+<h1>Ajout de colonne</h1>
+
+<div class="ajout_colonne">
+	<form method="POST">
+		<p>Entrez l'heure n°
+			<?php echo $_SESSION['i']; ?> ou n'entrez rien pour garder l'heure par défaut : <input type="text"
+				placeholder=<?php echo $_SESSION['heure']; ?> name="heure"><br>
+			<input class="bouton" type="submit" name="submit" value="Enregistrer heure" />
+	</form>
+</div>
 
 <?php 
 //Ajouter dans la table diagrammesoins, pour le professeur, et la table diagramesimu, pour les étudiants, la date et l'heure de la colonne qu'il va ajouter

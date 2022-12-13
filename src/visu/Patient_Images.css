@@ -4,7 +4,6 @@
 }
 
 .bouton {
-    
     background-color: #24303d;
     color: white;
     font-size: 16px;
@@ -37,4 +36,11 @@
 .ajout_doc {
     text-align: center;
     margin-top: 10px;
+}
+
+.quitter {
+    width: fit-content;
+    margin: auto;
+    text-align: center;
+    padding: 10px;
 }

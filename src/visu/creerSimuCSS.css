@@ -1,3 +1,5 @@
+/*Style du switch avec les animations*/
+
 .switch {
 	display: inline-block;
 	position: relative;
@@ -31,7 +33,8 @@
 }
 
 .switch input + span:before {
-	content: "";
+	content: "Non";
+  font-size: 10px;
 	display: inline-block;
 	position: absolute;
 	top: 50%;
@@ -44,10 +47,39 @@
 	transition: all .5s;
 }
 
+.switch input + span:after {
+  content: "Oui";
+  font-size: 10px;
+  display: inline-block;
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  width: 32px;
+  height: 32px;
+  background: white;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  transition: all .5s;
+  opacity: 0;
+}
+
+.switch input:checked + span:before {
+  opacity: 0;
+}
+
+.switch input:checked + span:after {
+  opacity: 1;
+}
+
 .switch input:checked + span:before {
 	left: 34px;
 }
 
+.switch input:checked + span:after {
+  right: 34px;
+}
+
+/*Style de la page général*/
 body {
   font-family: "Roboto", sans-serif;
   color: #24303d;
@@ -55,10 +87,7 @@ body {
 }
 
 .center{
-	margin-left: auto;
-	margin-right: auto;
-	width: 30%;
-  text-align-last: center;
+	text-align: center;
 }
 
 .centerbutton {
@@ -80,13 +109,11 @@ body {
 }
 
 .container_button {
-  display: flex;
-  justify-content: center;
+  text-align:center
 }
 
 .container_button input {
   margin-top: 30px;
-  margin-right: 10px;
 }
 
 .button {

@@ -73,9 +73,11 @@
         <input class="bouton" type="submit" name="submit" value="Valider">
     </form>
     <?php } ?>
-    <form action="selectionDPI.php">
-        <input class="bouton" type="submit" value="Quitter et Sauvegarder">
-    </form>
+    <div class="quitter">
+        <form action="selectionDPI.php">
+            <input class="bouton" type="submit" value="Quitter et Sauvegarder">
+        </form>
+    </div>
 
     <?php
     if (isset($_POST['submit'])) {
