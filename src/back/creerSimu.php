@@ -24,6 +24,7 @@ ini_set("display_errors", 1);
 </head>
 <body>
     <?php include('../visu/Banniere.html'); ?>
+    <h1>Créer une simulation</h1>
     <div class="container">
     <form method="POST">
             <input type="text" placeholder="Nom du Scenario" name="name" class="input_message">
@@ -33,11 +34,11 @@ ini_set("display_errors", 1);
                 <!-- Ajout des nouvelles quesitons dans cette div-->
             </div>
         <div class="center">
-            Non publié
+            <p>Voulez-vous publier votre scénario aux étudiants ?</p>
             <label class="switch">
                 <input type="checkbox" name="etat" value="on">
-            <span></span>
-            </label>Publié
+                <span class="slider"></span>
+            </label>
         </div>
         <div class="container_button">
             <!--<input type="submit" value="ajouter un dossier patient" class="button" name="addPatient">

@@ -66,3 +66,15 @@ tbody {
 .histo {
     border: solid black;
 }
+
+/* Style de ajout de colonne */
+
+.ajout_colonne {
+    width: fit-content;
+    margin: auto;
+    border: 5px solid black;
+    border-radius: 20px;
+    padding: 10px;
+    text-align: center;
+    background-color: beige;
+}
