@@ -376,7 +376,6 @@
 
 
           $v11=0;
-          $v12=0;
           //permet de mettre à jour les données dans la table valeur_medicament de l'étudiant
           if(isset($_POST['update'])) {
             if($_SESSION['role'] == 1) {
