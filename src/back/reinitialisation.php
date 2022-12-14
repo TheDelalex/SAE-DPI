@@ -7,9 +7,6 @@
  * @version 1.3
  * @author Thomas Sandra <thomas.sandra@uphf.fr>
  */
-require("functions.php");
-require("connexion_DB.php");
-session_start();
 ?>
 
 <!DOCTYPE html>
@@ -20,6 +17,7 @@ session_start();
     <link rel="stylesheet" href="../visu/reinitialisation.css">
 </head>
 <body>
+    <?php require("../fonctions/functions.php"); ?>
     <div class="container main">
         <form method="post">
             <p>Nouveau mot de passe : </p>
