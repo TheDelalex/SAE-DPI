@@ -36,6 +36,16 @@ $soins = $selectHistorique->fetchAll();
         $sql = $db->prepare("SELECT * FROM intervenant WHERE ipp = ? AND idScenario = ?");
         $sql->execute(array($_SESSION['ipp'], $_SESSION['idScenario']));
         $data = $sql->fetchAll();
+
+        //On regarde si il y a quelque chose dans la table de l'étudiant
+        $requete=$db->prepare("SELECT * FROM intervenant_simu WHERE ipp=? AND idScenario= ? AND idUtilisateur = ?");
+        $requete->execute(array($_SESSION['ipp'],$_SESSION['idScenario'],$_SESSION['idUtil']));
+        $value= $requete->fetchAll();
+
+        //On ajoute dans la table de l'étudiant les valeurs du prof
+
+        /*insertDPI("intervenant_simu(ipp,idScenario,idUtilisateur,`date`,professionnel,compterendu)","(?,?,?,?,?,?)", 
+        array($ipp,$idscenario,$_SESSION['idutil'],$data['date'],$data['profession'],$data['compteRendu']), $db);*/
     ?>
 
     <div class="table_histo">
@@ -73,38 +83,71 @@ $soins = $selectHistorique->fetchAll();
                 </thead>
     
                 <tbody>
-                    <?php 
+                    <?php
+                    if($_SESSION['role']==2 ||($_SESSION['role']==1 && $value==null)){
+                    $j=0; 
                     foreach ($data as $row) {
                         echo "<tr>";
                         if ($row['date'] != NULL) {
-                            echo ("<td><input type='date' name='date" . $row['date'] . "' value='" . $row['date'] . "'></td>");
+                            echo ("<td><input type='date' name='date" .$j . "' value='" . $row['date'] . "'></td>");
                         } 
                         else {
-                            echo ("<td><input type='date' name='date" . $row['date'] . "'></td>");
+                            echo ("<td><input type='date' value='date" . $row['date'] . "'></td>");
                                }
                         if ($row['professionnel'] != NULL) {
-                            echo ("<td><input type='text' name='profession" . $row['professionnel'] . "' value='" . $row['professionnel'] . "'></td>");
+                            echo ("<td><input type='text' name='profession" .$j . "' value='" . $row['professionnel'] . "'></td>");
                         } 
                         else {
-                            echo ("<td><input type='text' name='profession" . $row['professionnel'] . "'></td>");
+                            echo ("<td><input type='text' value='profession" . $row['professionnel'] . "'></td>");
                         }
                         if ($row['compterendu'] != NULL) {
-                            echo ("<td><input type='text' name='compte_rendu" . $row['compte_rendu'] . "' value='" . $row['compterendu'] . "'></td>");
+                            echo ("<td><input type='text' name='compte_rendu" .$j . "' value='" . $row['compterendu'] . "'></td>");
                         } 
                         else {
-                            echo ("<td><input type='text' name='compte_rendu" . $row['compte_rendu'] . "'></td>");
+                            echo ("<td><input type='text' value='compte_rendu" . $row['compte_rendu'] . "'></td>");
                         }
+                        $j++;
                     }
-                    echo "</tr>";
+                    echo "</tr>";}
+                    else if ($_SESSION['role']==1 && $value!=null){
+                        $j=0; 
+                        foreach ($value as $row) {
+                            echo "<tr>";
+                            if ($row['date'] != NULL) {
+                                echo ("<td><input type='date' name='date" .$j . "' value='" . $row['date'] . "'></td>");
+                            } 
+                            else {
+                                echo ("<td><input type='date' value='date" . $row['date'] . "'></td>");
+                                   }
+                            if ($row['professionnel'] != NULL) {
+                                echo ("<td><input type='text' name='profession" .$j . "' value='" . $row['professionnel'] . "'></td>");
+                            } 
+                            else {
+                                echo ("<td><input type='text' value='profession" . $row['professionnel'] . "'></td>");
+                            }
+                            if ($row['compterendu'] != NULL) {
+                                echo ("<td><input type='text' name='compte_rendu" .$j . "' value='" . $row['compterendu'] . "'></td>");
+                            } 
+                            else {
+                                echo ("<td><input type='text' value='compte_rendu" . $row['compte_rendu'] . "'></td>");
+                            }
+                            $j++;
+                        }
+                        echo "</tr>";}
                     ?>
                 </tbody>
             </table>
         </div>
+        <?php if ($_SESSION['visu'] == 'off' && $_SESSION['role'] == 2): ?>
         <div class="block_bouton">
             <input class="bouton" type="button" value="Ajouter un intervenant" name="addAction"
                 onclick="addLigneIntervants()">
+        </div>
+        <?php endif; ?>
+        <div class="block_bouton">
             <input class="bouton" type="submit" name="valider" value="Valider">
         </div>
+        
     </form>
 
 
@@ -114,11 +157,12 @@ $soins = $selectHistorique->fetchAll();
         $idscenario=$_SESSION['idScenario'];
         $ok=true;
         $j=0;
+        if($_SESSION['role']==2){
         while ($ok) {
             if(isset($_POST["date".$j])){
                 $date=$_POST["date".$j];
                 $profession=$_POST["profession".$j];
-                $compteRendu=$_POST["compte-rendu".$j];
+                $compteRendu=$_POST["compte_rendu".$j];
                 if($data==null){
                     insertDPI("intervenant(ipp,idScenario,`date`,professionnel,compterendu)","(?,?,?,?,?)", 
                     array($ipp,$idscenario,$date,$profession,$compteRendu), $db);
@@ -136,6 +180,34 @@ $soins = $selectHistorique->fetchAll();
         }
         header("Location: prescription.php");
     }
+
+        if($_SESSION['role']==1){
+            while ($ok) {
+                if(isset($_POST["date".$j])){
+                    $date=$_POST["date".$j];
+                    $profession=$_POST["profession".$j];
+                    $compteRendu=$_POST["compte_rendu".$j];
+                    if($value==null){
+                        echo("On est dans le si");
+                        insertDPI("intervenant_simu(ipp,idScenario,idUtilisateur,`date`,professionnel,compterendu)","(?,?,?,?,?,?)", 
+                        array($ipp,$idscenario,$_SESSION['idUtil'],$date,$profession,$compteRendu), $db);
+                    }
+                    else{
+                        $sql=$db->prepare("UPDATE intervenant_simu SET `date`=?,professionnel=?,compterendu=? WHERE ipp=? AND idScenario=? AND idUtilisateur=?");
+                        $sql->execute(array($date,$profession,$compteRendu,$ipp,$idscenario,$_SESSION['idUtil']));
+                    }
+                    $j=$j+1;
+                    echo $j;
+                }
+                else {
+                $ok = false;
+                }    
+            }
+            header("Location: prescription.php");
+            
+    }
+    }
+    
     ?>
 
     <!--Démarrage de la page visu-->
@@ -178,7 +250,7 @@ $soins = $selectHistorique->fetchAll();
 <?php
 
 if(isset($_POST['valider'])){
-    header("Location: prescription.php");
+        header("Location: prescription.php");
 }
 ?>
 <?php endif; ?>
