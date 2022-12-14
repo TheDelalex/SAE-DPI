@@ -27,6 +27,7 @@ $selectHistorique = $db->prepare("SELECT * FROM historiquesoins WHERE ipp = ? AN
     <title>Observations</title>
     <script src="../fonctions/functions.js"></script>
     <link rel="stylesheet" href="../visu/observations_trans.css">
+    <link rel="stylesheet" href="../visu/historique.css">
 </head>
 <body>
     <?php include("../visu/BanniereDPI.html");?>
@@ -57,7 +58,7 @@ $selectHistorique = $db->prepare("SELECT * FROM historiquesoins WHERE ipp = ? AN
 </div>
     <form method="POST">
     <div class="observation block">
-        <textarea rows='5' clos='80' type='text' name='observationmedic'><?php echo $data[0]['observationmedic'] == null ? "" : $data[0]['observationmedic']; ?></textarea>
+        <textarea placeholder="Observation médicale" rows='5' clos='80' type='text' name='observationmedic'><?php echo $data[0]['observationmedic'] == null ? "" : $data[0]['observationmedic']; ?></textarea>
     </div>
     <?php 
 

@@ -30,11 +30,16 @@ $_SESSION['mdp'] = null;
 </head>
 <body>
 
-<h1>Connexion</h1>
+<h1>Dossier Patient Informatisé</h1>
 
 <div class="container main">
+
+    <div class="titre">
+        <h2>Connexion</h2>
+    </div>
+
     <form method="post">
-        <div class="info_connexion">
+        <div class="info_input">
             <p>Adresse email : </p><input type="text" name="email" placeholder="Entrez votre email"><br>
             <p>Mot de passe: </p><input type="password" name="mdp" placeholder="Entrez votre mot de passe" class="input_margin_bottom"><br>
             <a href="reinitialiser.php">Mot de passe oublié</a><br><br>

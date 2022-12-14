@@ -1,3 +1,5 @@
+/* Style de la page diagrammeSoins.php*/
+
 .info {
     margin:5px;
     border: solid black;
@@ -8,7 +10,7 @@ td {
 }
 
 .ajout_col {
-    text-align: center;
+    margin-left: 10px;
 }
 
 .bouton {
@@ -30,7 +32,7 @@ td {
 }
 
 .modif_col {
-    text-align: center;
+    text-align: left;
     border: solid;
     width:fit-content;
     margin: auto;
@@ -51,20 +53,12 @@ tbody {
 }
 
 .table {
-    text-align: -webkit-center;
+    margin-left: 5px;
 }
 
-.table_histo {
-    text-align: -webkit-center;
-    margin-bottom: 50px;
-}
-
-.histo td {
-    border: 0px;
-}
-
-.histo {
-    border: solid black;
+.page_suivante {
+    text-align: right;
+    margin-right: 10px;
 }
 
 /* Style de ajout de colonne */
@@ -77,4 +71,10 @@ tbody {
     padding: 20px;
     text-align: center;
     background-color: beige;
+}
+
+/* Style de ajout d'un historique */
+
+.ajout_histo_input {
+    font-size: 16px;
 }

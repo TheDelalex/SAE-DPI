@@ -20,29 +20,34 @@ session_start();
     <title>Page d'inscription</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../visu/inscription.css">
+    <link rel="stylesheet" href="../visu/connexion.css">
     <script src="../fonctions/functions.js"></script>
 
 </head>
 <body>
 
-<h1>Inscription</h1>
+<h1>Dossier Patient Informatisé</h1>
 
 <div class="container main">
+    <div class="titre">
+        <h2>Inscription</h2>
+    </div>
     <form method="post">
-        <p>Nom : </p><input type="text" name="nom" placeholder="Entrez votre nom"><br>
-        <p>Prénom : </p><input type="text" name="prenom" placeholder="Entrez votre prénom"><br>
-        <p>Adresse email : </p><input type="text" name="email" placeholder="Entrez votre email">
-        <p>Mot de passe : </p><input type="password" name="mdp" placeholder="Entrez votre mot de passe">
-        <p>Confirmer le mot de passe : </p><input type="password" name="confirm_mdp" placeholder="Confirmez votre mot de passe"><br>
-        <p id="p_code" hidden>Si vous êtes prof, entrer le Prof'Code : </p><input type="password" name="profCode" placeholder="Entrez le Prof'Code" id="input_code" hidden><br>
-        <input type="radio" id="1" name="role" value="1" class="input_radio" onchange="afficherCheckboxEtudiant(this)"><span>Étudiant</span>
-        <input type="radio" id="2" name="role" value="2" class="input_radio" onchange="afficherCheckboxEnseignant(this)"><span>Professeur</span><br>
+        <div class="info_input">
+            <p>Nom : </p><input type="text" name="nom" placeholder="Entrez votre nom"><br>
+            <p>Prénom : </p><input type="text" name="prenom" placeholder="Entrez votre prénom"><br>
+            <p>Adresse email : </p><input type="text" name="email" placeholder="Entrez votre email">
+            <p>Mot de passe : </p><input type="password" name="mdp" placeholder="Entrez votre mot de passe">
+            <p>Confirmer le mot de passe : </p><input type="password" name="confirm_mdp" placeholder="Confirmez votre mot de passe"><br>
+            <p id="p_code" hidden>Si vous êtes prof, entrer le Prof'Code : </p><input type="password" name="profCode" placeholder="Entrez le Prof'Code" id="input_code" hidden><br>
+            <input type="radio" id="1" name="role" value="1" class="input_radio" onchange="afficherCheckboxEtudiant(this)"><span>Étudiant</span>
+            <input type="radio" id="2" name="role" value="2" class="input_radio" onchange="afficherCheckboxEnseignant(this)"><span>Professeur</span><br>
+        </div>
         <input type="submit" value="S'inscrire" name="inscrire" class="button input_margin_bottom"><br>
         <a href="connexion.php">Se connecter</a>
     </form>
 
-    <a href="support_technique.php" class="a_img"><img src="../visu/support_technique.png" alt="icon support technique"></a>
+    <a href="support_technique.php" class="support"><img src="../visu/support_technique.png" alt="icon support technique"></a>
 </div>
 
 <?php
