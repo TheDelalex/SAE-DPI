@@ -24,6 +24,7 @@ $_SESSION['mdp'] = null;
 <head>
     <title>Page de connexion</title>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../visu/connexion.css">
 
 </head>
@@ -33,9 +34,13 @@ $_SESSION['mdp'] = null;
 
 <div class="container main">
     <form method="post">
-        <p>Adresse email : </p><input type="text" name="email" placeholder="Entrez votre email"><br>
-        <p>Mot de passe: </p><input type="password" name="mdp" placeholder="Entrez votre mot de passe" class="input_margin_bottom"><br>
-        <a href="reinitialiser.php">Mot de passe oublié</a><br><br>
+        <div class="info_connexion">
+            <p>Adresse email : </p><input type="text" name="email" placeholder="Entrez votre email"><br>
+            <p>Mot de passe: </p><input type="password" name="mdp" placeholder="Entrez votre mot de passe" class="input_margin_bottom"><br>
+            <a href="reinitialiser.php">Mot de passe oublié</a><br><br>
+        </div>
+
+        
         <input type="submit" value="Se connecter" name="connexion" class="button input_margin_bottom"><br>
         <a href="inscription.php">S'inscrire</a>
     </form>

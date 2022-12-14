@@ -6,15 +6,15 @@ require('../fonctions/functions.php');
  * 
  *PHP version 8
  * 
- * @version 1.0
+ * @version 1.1
  * @author Theo Vesque
  * @author Anthony Williame <anthony.williame@uphf.fr>
  * @author Alexandre Delloue <alexandre.delloue@uphf.fr>
  * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
  */
 $selectHistorique = $db->prepare("SELECT * FROM historiquesoins WHERE ipp = ? AND idScenario = ?");
-    $selectHistorique->execute(array($_SESSION['ipp'], $_SESSION['idScenario']));
-    $soins = $selectHistorique->fetchAll();
+$selectHistorique->execute(array($_SESSION['ipp'], $_SESSION['idScenario']));
+$soins = $selectHistorique->fetchAll();
 ?>
 
 <!DOCTYPE html>
@@ -23,108 +23,122 @@ $selectHistorique = $db->prepare("SELECT * FROM historiquesoins WHERE ipp = ? AN
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Intervenants</title>
     <script src="../fonctions/functions.js"></script>
     <link rel="stylesheet" href="../visu/intervenants.css">
+    <title>Intervenants</title>
 </head>
 <body>
-    <?php include("../visu/BanniereDPI.html");?>
-    <?php if($_SESSION['visu']=='off'):?>
+    
+    <!--Démarrage de la page non visu-->
     <?php 
-    $sql=$db->prepare("SELECT * FROM intervenant WHERE ipp=? AND idScenario=?");
-    $sql->execute(array($_SESSION['ipp'],$_SESSION['idScenario']));
-    $data=$sql->fetchAll();
+    include("../visu/BanniereDPI.html");
+    if ($_SESSION['visu'] == 'off'):
+        $sql = $db->prepare("SELECT * FROM intervenant WHERE ipp = ? AND idScenario = ?");
+        $sql->execute(array($_SESSION['ipp'], $_SESSION['idScenario']));
+        $data = $sql->fetchAll();
     ?>
-        <div class="table_histo">
-    <table class="histo">
-        <tr>
-            <th><b>Historique</b></th>
-        </tr>
-        <?php foreach($soins as $soin): ?>
+
+    <div class="table_histo">
+        <table class="histo">
             <tr>
-                <td><?php echo "-->  " . $soin['soin']; ?></td>
+                <th><b>Historique</b></th>
             </tr>
-        <?php endforeach; ?>
-    <?php if($_SESSION['visu'] == 'off' && $_SESSION['role'] == 2): ?>
-        <form method="POST">
+            <?php foreach ($soins as $soin): ?>
             <tr>
-                <td><input class="bouton" type="submit" name="addHisto" value="Ajouter un historique" /></td>
+                <td>
+                    <?php echo "-->  " . $soin['soin']; ?>
+                </td>
             </tr>
-        </form>
-    <?php endif; ?>
-    </table>
-</div>
-    <form method="POST">
-    <div class="table block">
-        <table id="tableau">
-            <thead>
+            <?php endforeach; ?>
+            <?php if ($_SESSION['visu'] == 'off' && $_SESSION['role'] == 2): ?>
+            <form method="POST">
                 <tr>
-                    <th>Dates</th>
-                    <th>Profession</th></th>
-                    <th>Compte-rendu</th>
+                    <td><input class="bouton" type="submit" name="addHisto" value="Ajouter un historique" /></td>
                 </tr>
-            </thead>
-            
-            <tbody>
-                <?php foreach($data as $row) {
-                    echo "<tr>";
-                        if($row['date']!=NULL){
-                            echo("<td><input type='date' name='date".$row['date']."' value='".$row['date']."'></td>");
-                        }else{
-                            echo("<td><input type='date' name='date".$row['date']."'></td>");
+            </form>
+            <?php endif; ?>
+        </table>
+    </div>
+
+    <form method="POST">
+        <div class="table block">
+            <table id="tableau">
+                <thead>
+                    <tr>
+                        <th>Dates</th>
+                        <th>Profession</th>
+                        </th>
+                        <th>Compte-rendu</th>
+                    </tr>
+                </thead>
+    
+                <tbody>
+                    <?php 
+                    foreach ($data as $row) {
+                        echo "<tr>";
+                        if ($row['date'] != NULL) {
+                            echo ("<td><input type='date' name='date" . $row['date'] . "' value='" . $row['date'] . "'></td>");
+                        } 
+                        else {
+                            echo ("<td><input type='date' name='date" . $row['date'] . "'></td>");
+                               }
+                        if ($row['professionnel'] != NULL) {
+                            echo ("<td><input type='text' name='profession" . $row['professionnel'] . "' value='" . $row['professionnel'] . "'></td>");
+                        } 
+                        else {
+                            echo ("<td><input type='text' name='profession" . $row['professionnel'] . "'></td>");
                         }
-                        if($row['professionnel']!=NULL){
-                            echo("<td><input type='text' name='profession".$row['professionnel']."' value='".$row['professionnel']."'></td>");
-                        }else{
-                            echo("<td><input type='text' name='profession".$row['professionnel']."'></td>");
-                        }
-                        if($row['compterendu']!=NULL){
-                            echo("<td><input type='text' name='compte_rendu".$row['compte_rendu']."' value='".$row['compterendu']."'></td>");
-                        }else{
-                            echo("<td><input type='text' name='compte_rendu".$row['compte_rendu']."'></td>");
+                        if ($row['compterendu'] != NULL) {
+                            echo ("<td><input type='text' name='compte_rendu" . $row['compte_rendu'] . "' value='" . $row['compterendu'] . "'></td>");
+                        } 
+                        else {
+                            echo ("<td><input type='text' name='compte_rendu" . $row['compte_rendu'] . "'></td>");
                         }
                     }
                     echo "</tr>";
                     ?>
-            </tbody>
-        </table>
-    </div>
-    <div class="block_bouton">
-        <input class="bouton" type="button" value="Ajouter un intervenant" name="addAction" onclick="addLigneIntervants()">
-        <input class="bouton" type="submit" name="valider" value="Valider">
-    </div>
+                </tbody>
+            </table>
+        </div>
+        <div class="block_bouton">
+            <input class="bouton" type="button" value="Ajouter un intervenant" name="addAction"
+                onclick="addLigneIntervants()">
+            <input class="bouton" type="submit" name="valider" value="Valider">
+        </div>
     </form>
 
 
     <?php 
     if(isset($_POST['valider'])){
-    $ipp=$_SESSION['ipp'];
-    $idscenario=$_SESSION['idScenario'];
-    $ok=true;
-    $j=0;
-    while ($ok) {
-        if(isset($_POST["date".$j])){
-            $date=$_POST["date".$j];
-            $profession=$_POST["profession".$j];
-            $compteRendu=$_POST["compte-rendu".$j];
-            if($data==null){
-            insertDPI("intervenant(ipp,idScenario,`date`,professionnel,compterendu)","(?,?,?,?,?)", 
-                array($ipp,$idscenario,$date,$profession,$compteRendu), $db);
-            }else{
-                $sql=$db->prepare("UPDATE intervenant SET `date`=?,professionnel=?,compterendu=? WHERE ipp=? AND idScenario=?");
-                $sql->execute(array($date,$profession,$compteRendu,$ipp,$idscenario));
+        $ipp=$_SESSION['ipp'];
+        $idscenario=$_SESSION['idScenario'];
+        $ok=true;
+        $j=0;
+        while ($ok) {
+            if(isset($_POST["date".$j])){
+                $date=$_POST["date".$j];
+                $profession=$_POST["profession".$j];
+                $compteRendu=$_POST["compte-rendu".$j];
+                if($data==null){
+                    insertDPI("intervenant(ipp,idScenario,`date`,professionnel,compterendu)","(?,?,?,?,?)", 
+                    array($ipp,$idscenario,$date,$profession,$compteRendu), $db);
+                }
+                else{
+                    $sql=$db->prepare("UPDATE intervenant SET `date`=?,professionnel=?,compterendu=? WHERE ipp=? AND idScenario=?");
+                    $sql->execute(array($date,$profession,$compteRendu,$ipp,$idscenario));
+                }
+                $j=$j+1;
+                echo $j;
             }
-            $j=$j+1;
-            echo $j;
-            }
-        else {
+            else {
             $ok = false;
+            }    
         }
-            
+        header("Location: prescription.php");
     }
-    header("Location: prescription.php");
-}
-?>
+    ?>
+
+    <!--Démarrage de la page visu-->
     <?php else :?>
         <?php 
             $ipp=$_SESSION['ipp'];

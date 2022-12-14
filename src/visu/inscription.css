@@ -11,8 +11,8 @@ h1 {
 }
 
 .main {
-  width: 30%;
-  height: 500px;
+  width: 30vw;
+  height: 65vh;
   border-radius: 5%;
   background-color: white;
   text-align: center;
@@ -125,4 +125,23 @@ img {
 
 .input_margin_bottom {
   margin-bottom: 8px;
+}
+
+
+@media only screen and (max-width: 1000px) {
+  .main {
+    width: 40vw;
+  }
+}
+
+@media only screen and (max-width: 800px) {
+  .main {
+    width: 50vw;
+  }
+}
+
+@media screen and (max-width: 400px) {
+  .main {
+    width: 80vw;
+  }  
 }

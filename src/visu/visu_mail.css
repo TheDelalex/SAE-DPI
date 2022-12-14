@@ -11,7 +11,7 @@ body {
   margin-right: auto;
   margin-top: 50px;
   width: 60%;
-  min-height: 500px;
+  min-height: fit-content;
   border-radius: 3%;
   background-color: white;
   border: 2px solid #24303d;
@@ -51,4 +51,25 @@ p {
   color: #24303d;
   font-weight: bold;
   border: 1.5px solid #abbdff;
+}
+
+.container p {
+  border: 2px solid black;
+  border-radius: 10px;
+  padding: 10px;
+  margin-right: 10px;
+  width: 95%;
+}
+
+.message {
+  height: fit-content;
+  border-radius: 10px;
+}
+
+strong {
+  margin-left: 2%;
+}
+
+@media only screen and (max-width: 580) {
+  
 }

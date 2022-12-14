@@ -15,6 +15,7 @@
 <html>
 <head>
 	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Message</title>
 	<link rel="stylesheet" href="../visu/message.css">
 </head>
@@ -33,10 +34,12 @@ $mails = $selectMail->fetchAll();
 
 <h1>Nouveau Message</h1>
 
-<ul>
-	<li><a href="../back/message_anglais.php" title="Mail"><img src="../visu/uk.png" alt="Flag United Kingdom"></a></li>
-	<li><a href="../back/message.php" title="Messagerie"><img src="../visu/fr.png" alt="Drapeau Francais"></a></li>
-</ul>
+<div class="drapeau">
+	<ul>
+		<li><a href="../back/message_anglais.php" title="Mail"><img src="../visu/uk.png" alt="Flag United Kingdom"></a></li>
+		<li><a href="../back/message.php" title="Messagerie"><img src="../visu/fr.png" alt="Drapeau Francais"></a></li>
+	</ul>
+</div>
 
 <div class="container2">
 	<a href="Page_messagerie.php"><img src="../visu/fleche_retour.png" class="fleche" alt="icon pour le bouton retour"></a>

@@ -4,7 +4,7 @@
  * 
  * PHP version 8
  * 
- * @version 1.0
+ * @version 1.1
  * @author Thomas Sandra <thomas.sandra@uphf.fr>
  * @author Théo Vesque <theo.vesque@uphf.fr>
  * @author Anthony Williame <anthony.williame@uphf.fr>

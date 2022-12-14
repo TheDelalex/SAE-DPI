@@ -19,6 +19,7 @@ session_start();
 <head>
     <title>Page d'inscription</title>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../visu/inscription.css">
     <script src="../fonctions/functions.js"></script>
 

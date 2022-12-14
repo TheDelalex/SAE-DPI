@@ -1,5 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Bitter&family=Delius&family=Open+Sans:wght@500&family=Raleway:wght@400;500&family=Roboto&display=swap");
 
+
+
 body {
   font-family: "Roboto", sans-serif;
   background-color: #fafafa;
@@ -11,11 +13,12 @@ h1 {
 }
 
 .main {
-  width: 30%;
-  height: 500px;
+  width: 30vw;
+  height: 60vh;
   border-radius: 5%;
   background-color: white;
   text-align: center;
+  border: 2px solid black;
 }
 
 .container {
@@ -24,6 +27,7 @@ h1 {
   display: flex;
   align-items: center;
   justify-content: center;
+  border: 2px solid black;
 }
 
 .container p {
@@ -92,4 +96,24 @@ a:visited {
 
 img {
   width: 50px;
+}
+
+.info_connexion {
+  border: 1px solid black;
+  padding: 10px;
+  
+  border-radius: 5%;
+}
+
+
+@media only screen and (max-width: 800px) {
+  .main {
+    width: 50vw;
+  }
+}
+
+@media screen and (max-width: 400px) {
+  .main {
+    width: 80vw;
+  }  
 }
