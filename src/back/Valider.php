@@ -16,6 +16,7 @@ require('../fonctions/functions.php');
 <html>
 <head>
 	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Valider les inscriptions</title>
 	<link rel="stylesheet" href="../visu/Valider.css">
 </head>

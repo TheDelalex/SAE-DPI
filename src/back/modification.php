@@ -33,9 +33,9 @@
      ?>
     <div class="container">
     <form method="POST">
-            <input type="text" placeholder="<?php echo $scenario['nom']; ?>"name="name" class="input_message">
-            <input type="text" placeholder="<?php echo $scenario['cle']; ?>" name="acces" class="input_mdp">
-            <textarea rows="4" cols="50" name="description" placeholder="<?php echo $scenario['description']; ?>" class="input_description"></textarea>
+            <input type="text" placeholder="<?php echo $scenario['nom']; if ($scenario['nom'] == null) echo "Nom du scénario"; ?>"name="name" class="input_message">
+            <input type="text" placeholder="<?php echo $scenario['cle']; if ($scenario['cle'] == null) echo "Clé"; ?>" name="acces" class="input_mdp">
+            <textarea rows="4" cols="50" name="description" placeholder="<?php echo $scenario['description']; if ($scenario['description'] == null) echo "Entrez votre description ...";?>" class="input_description"></textarea>
             <div id="newQ">
                	<?php foreach($questions as $question): ?>
                		<input type="hidden" name="idQuestion" value=<?php echo $question['idQuestion']; ?> />
@@ -60,7 +60,7 @@
             <input type="submit" value="Accéder aux dossiers patient" class="button" name="submit">
             <input type="submit" value="Quitter et Sauvegarder" name="back" class="button">
         </div>
-        <div class="centerbutton">
+        <div class="center">
             <input type="button" value="Ajouter une Question" name="addQ" class="button" onclick="addQuestion()">
             <input type="submit" value="Annuler" name="cancel" class="button">
         </div>
