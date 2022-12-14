@@ -32,11 +32,13 @@ ini_set("display_errors", 1);
 	//copie des données de la table du professeur dnas la table des étudiants
 	if($_SESSION['role'] == 1) {
 		foreach($soins as $s) {
-			$query = $db->prepare("SELECT * FROM historiquesimu WHERE idSoin = ? AND ipp = ? AND idScenario = ? AND idUtilisateur = ?");
-			$query->execute(array($s['idSoin'], $s['ipp'], $_SESSION['idScenario'], $_SESSION['idUtil']));
+			$query = $db->prepare("SELECT * FROM historiquesimu WHERE ipp = ? AND idScenario = ? AND idUtilisateur = ?");
+			$query->execute(array($s['ipp'], $_SESSION['idScenario'], $_SESSION['idUtil']));
 			$res = $query->fetch();
 			if($res == null) {
-            	insertDPI("patientsimu(soin, ipp, idScenario, idUtilisateur)", "(?,?,?,?)", array($s['soin'], $s['ipp'], $s['idScenario'], $_SESSION['idUtilisateur']), $db);
+				foreach($soins as $s) {
+            		insertDPI("patientsimu(soin, ipp, idScenario, idUtilisateur)", "(?,?,?,?)", array($s['soin'], $s['ipp'], $s['idScenario'], $_SESSION['idUtil']), $db);
+            	}
         	}
     	}
     	//sélection de l'historique de soins du patient créé par l'étudiant
