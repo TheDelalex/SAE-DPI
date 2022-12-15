@@ -32,6 +32,11 @@
     ?>
 
 <!--Affichage de toutes les images sauvegarder dans la base de données ainsi que dans le dossier du patient-->
+    <div class="page_suivante">
+        <form action="observations_trans.php">
+            <input class="bouton" type="submit" value="Page Suivante">
+        </form>
+    </div>
 
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <script>
@@ -72,9 +77,7 @@
         <input class="bouton" type="submit" name="submit" value="Valider">
     </form>
     <?php } ?>
-    <form action="observations_trans.php">
-        <input class="bouton" type="submit" value="Page Suivante">
-    </form>
+    
     
 
     <?php

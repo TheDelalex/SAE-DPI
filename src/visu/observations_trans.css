@@ -58,3 +58,8 @@ textarea {
 .observation {
     background-color: #cccccc;
 }
+
+.page_suivante {
+    text-align: right;
+    margin-right: 10px;
+}

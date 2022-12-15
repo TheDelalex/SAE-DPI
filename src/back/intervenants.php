@@ -25,6 +25,7 @@ $soins = $selectHistorique->fetchAll();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="../fonctions/functions.js"></script>
     <link rel="stylesheet" href="../visu/intervenants.css">
+    <link rel="stylesheet" href="../visu/historique.css">
     <title>Intervenants</title>
 </head>
 <body>
@@ -43,6 +44,12 @@ $soins = $selectHistorique->fetchAll();
         $value= $requete->fetchAll();
 
     ?>
+
+    <form method="POST">    
+        <div class="page_suivante">
+            <input class="bouton" type="submit" name="valider" value="Page suivante">
+        </div>
+    </form>
 
     <div class="table_histo">
         <table class="histo">
@@ -236,18 +243,12 @@ $soins = $selectHistorique->fetchAll();
             </tbody>
         </table>
     </div>
-    <form method="POST">
-    <div class="block_bouton">
-        <input class="bouton" type="submit" name="valider" value="Valider">
-    </div>
-    </form>
 </body>
 
 <?php
-
-if(isset($_POST['valider'])){
-        header("Location: prescription.php");
-}
+    if(isset($_POST['valider'])){
+            header("Location: prescription.php");
+    }
 ?>
 <?php endif; ?>
 </html>

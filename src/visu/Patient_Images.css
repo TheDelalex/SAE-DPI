@@ -26,6 +26,8 @@
     width: fit-content;
     padding: 20px;
     margin: auto;
+    border-radius: 3%;
+    background-color: white;
 }
 
 .doc_child {
@@ -43,4 +45,9 @@
     margin: auto;
     text-align: center;
     padding: 10px;
+}
+
+.page_suivante {
+    text-align: right;
+    margin-right: 10px;
 }

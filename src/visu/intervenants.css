@@ -41,3 +41,8 @@
     display: grid;
     margin-top: 10px;
 }
+
+.page_suivante {
+    text-align:right;
+    margin-right: 10px;
+}

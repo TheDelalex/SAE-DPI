@@ -10,18 +10,103 @@
 <body>
 
     <?php 
-        include('../visu/Banniere.html'); 
+        include('../visu/BanniereAdmin.html'); 
         require('../fonctions/connexion_DB.php');
         require('../fonctions/functions.php');
     ?>
 
+    <h1>Support technique</h1>
 
     <?php
     
         //si l'utilisateur est l'admin : 
 	    if($_SESSION['role'] == '3') { ?>
-            
-            <h2>Ajouter une nouvelle question :</h2>
+            <div class="container">
+                <h2>Ajouter une nouvelle question :</h2>
+                <form method="post">
+                    <select name="categorie">
+                        <option value="">-- Chosissez une catégorie --</option>
+                        <option value="Compte">Compte</option>
+                        <option value="Messagerie">Messagerie</option>
+                        <option value="Simulation">Simulation</option>
+                        <option value="DPI">DPI</option>
+                        <option value="Autres">Autres</option>
+                    </select>
+                    <br>
+
+                    <textarea name="question"  cols="50" rows="10" placeholder="Entrez la question ..."></textarea>
+                    <br>
+                    <textarea name="reponse"  cols="50" rows="10" placeholder="Entrez la réponse ..."></textarea>
+                    <br>
+
+                    <input class="bouton" type="submit" name="valider" value="Valider">
+                </form>
+
+                <?php
+
+                    if(isset($_POST['valider']))
+                    {
+                        //permet d'ajouter les informations du formulaire dans la BDD
+                        if(isset($_POST['question'], $_POST['reponse'], $_POST['categorie'])) 
+                        {
+                            $insert = $db->prepare("INSERT INTO question_support(idQuestion, categorie, question, reponse) VALUES(?, ?, ?, ?)");
+                            $insert->execute(array(null, $_POST['categorie'], $_POST['question'], $_POST['reponse']));
+                        
+                        }
+                        //vérifie que tous les champs sont remplis
+                        if($_POST['question']=="" || $_POST['reponse']=="" || $_POST['categorie']=="") {
+                            echo "Veuillez remplir tous les champs";
+                        }
+                    }
+
+                ?>
+            </div>
+
+
+    
+    <div class="container">
+        <h2>Vos questions en attente : </h2>
+
+        <form method="post">
+            <?php 
+            //affiche les questions posées par les étudiants
+
+            $question_etu= $db->prepare("SELECT * FROM question_etu");
+            $question_etu->execute();
+            $q_etu =$question_etu->fetchAll();
+
+            $i=0;
+            foreach($q_etu as $q) {
+                echo "<input type='checkbox' name='sup[]' value='".$q_etu[$i][0]."'/>" ;
+                echo $q_etu[$i][1]."<br>";
+                $i+=1;
+            }
+
+            echo "<input class='bouton' type='submit' name='supprimer' value='Supprimer'/>" ;
+
+
+
+            if(isset($_POST['supprimer'])) {
+                foreach($_POST['sup'] as $s) {
+                    $delete = $db->prepare("DELETE FROM question_etu WHERE idQuestion = ?");
+                    $delete->execute(array($s)); 
+                }
+                header("Location: support_technique.php");
+            }    
+            ?>
+        </form>
+    </div>
+    <?php } //Fin de la partie admin ?>
+
+
+    <?php 
+    
+    //si l'utilisateur est un étudiant ou un enseignant : 
+    if($_SESSION['role'] == '1' || $_SESSION['role'] == '2') { ?>
+
+        <div class="container">
+        
+            <!-- Formulaire pour choisir une catégorie -->
             <form method="post">
                 <select name="categorie">
                     <option value="">-- Chosissez une catégorie --</option>
@@ -33,159 +118,75 @@
                 </select>
                 <br>
 
-                <textarea name="question"  cols="50" rows="10" placeholder="Entrez la question ..."></textarea>
-                <br>
-                <textarea name="reponse"  cols="50" rows="10" placeholder="Entrez la réponse ..."></textarea>
-                <br>
-
-                <input type="submit" name="valider" value="Valider">
+                <input class="bouton" type="submit" name="valider" value="Valider">
             </form>
-
-            <?php
-
-                if(isset($_POST['valider']))
-                {
-                    //permet d'ajouter les informations du formulaire dans la BDD
-                    if(isset($_POST['question'], $_POST['reponse'], $_POST['categorie'])) 
-                    {
-                        $insert = $db->prepare("INSERT INTO question_support(idQuestion, categorie, question, reponse) VALUES(?, ?, ?, ?)");
-                        $insert->execute(array(null, $_POST['categorie'], $_POST['question'], $_POST['reponse']));
-                    
-                    }
-                    //vérifie que tous les champs sont remplis
-                    if($_POST['question']=="" || $_POST['reponse']=="" || $_POST['categorie']=="") {
-                        echo "Veuillez remplir tous les champs";
-                    }
+            
+            <?php 
+            
+            if(isset($_POST['valider']))
+            {   
+                if($_POST['categorie']=="") {
+                    echo "Chosissez une catégorie";
                 }
 
-            ?>
+                $categorie = $_POST['categorie'];
 
+                //récupère dans la BDD chaque lignes pour la catégorie choisie
+                $question= $db->prepare("SELECT * FROM question_support WHERE categorie = ?");
+                $question->execute(array($categorie));
+                $q =$question->fetchAll();
 
+                //affiche toutes les questions et réponses pour la catégorie choisie
+                $nb = 0;
+                $j=0;
+                echo"<div class='liste_question'>";
+                    foreach($q as $question)
+                    {
+                        echo"<div class='accordion'>";
+                                echo"<div class='accordion-item'>";
+                                    echo"<button id='accordion-button-$j' aria-expanded='false'>";
+                                    echo"<span class='accordion-title'>";
+                                        echo $q[$nb][2];
+                                    echo"</span>";
+                                    echo("<span class='icon' aria-hidden='true'></span>");
+                                    echo"</button>";
+                                        echo"<div class='accordion-content'>";
+                                            echo "<p>".$q[$nb][3]. "</p>";
+                                        echo"</div>";
+                                echo"</div>";
+                        echo"</div>";
 
-    <h2>Vos questions en attente : </h2>
-
-    <form method="post">
-
-    <?php 
-
-    //affiche les questions posées par les étudiants
-
-    $question_etu= $db->prepare("SELECT * FROM question_etu");
-    $question_etu->execute();
-    $q_etu =$question_etu->fetchAll();
-
-    $i=0;
-    foreach($q_etu as $q) {
-        echo "<input type='checkbox' name='sup[]' value='".$q_etu[$i][0]."'/>" ;
-        echo $q_etu[$i][1]."<br>";
-        $i+=1;
-    }
-
-    echo "<input type='submit' name='supprimer' value='Supprimer'/>" ;
-
-
-
-    if(isset($_POST['supprimer'])) {
-        foreach($_POST['sup'] as $s) {
-            $delete = $db->prepare("DELETE FROM question_etu WHERE idQuestion = ?");
-            $delete->execute(array($s)); 
-        }
-        header("Location: support_technique.php");
-    }    
-    ?>
-
-
-    </form>
-
-    <?php }
-    ?>
-
-
-    <?php 
-    
-    //si l'utilisateur est un étudiant ou un enseignant : 
-    if($_SESSION['role'] == '1' || $_SESSION['role'] == '2') { ?>
-        
-        <!-- Formulaire pour choisir une catégorie -->
-        <form method="post">
-                <select name="categorie">
-                    <option value="">-- Chosissez une catégorie --</option>
-                    <option value="Compte">Compte</option>
-                    <option value="Messagerie">Messagerie</option>
-                    <option value="Simulation">Simulation</option>
-                    <option value="DPI">DPI</option>
-                    <option value="Autres">Autres</option>
-                </select>
-                <br>
-
-                <input type="submit" name="valider" value="Valider">
-            </form>
-        
-    <?php 
-    
-    if(isset($_POST['valider']))
-    {
-        if($_POST['categorie']=="") {
-            echo "Chosissez une catégorie";
-        }
-
-        $categorie = $_POST['categorie'];
-
-        //récupère dans la BDD chaque lignes pour la catégorie choisie
-        $question= $db->prepare("SELECT * FROM question_support WHERE categorie = ?");
-        $question->execute(array($categorie));
-        $q =$question->fetchAll();
-
-        //affiche toutes les questions et réponses pour la catégorie choisie
-        $nb = 0;
-        $j=0;
-        echo"<div class='container'>";
-        foreach($q as $question)
-        {
-            echo"<div class='accordion'>";
-                    echo"<div class='accordion-item'>";
-                        echo"<button id='accordion-button-$j' aria-expanded='false'>";
-                        echo"<span class='accordion-title'>";
-                        echo $q[$nb][2];
-                        echo"</span>";
-                        echo("<span class='icon' aria-hidden='true'></span>");
-                        echo"</button>";
-                            echo"<div class='accordion-content'>";
-                                echo "<p>".$q[$nb][3]. "</p>";
-                            echo"</div>";
-                    echo"</div>";
-            echo"</div>";
-
-            $nb+=1;
-            $j=+1;
-        } 
-        $i=0;
-    }?>
-            </div>
+                        $nb+=1;
+                        $j=+1;
+                    } 
+                    $i=0;
+                echo "</div>";
+            }?>
+        </div>
+                
     
 
-
-    <h2>Aucune réponse à votre question ?</h2>
+    <div class="container">
+        <h2>Aucune réponse à votre question ?</h2>
         <form method="POST">
             <textarea name="question_etu"  cols="50" rows="10" placeholder="Entrez votre question ..."></textarea>
-            <input type="submit" name="envoyer" value="Envoyer question">
+            <br>
+            <input class="bouton" type="submit" name="envoyer" value="Envoyer question">
         </form>
-        
+            
         <?php
-        
-           
-    
+            if(isset($_POST['envoyer']))
+            {
+                if($_POST['question_etu']=="") {
+                    echo "Veuillez entrer une question";
+                }
+                $insert = $db->prepare("INSERT INTO question_etu(idQuestion, question) VALUES(?, ?)");
+                $insert->execute(array(null, $_POST['question_etu']));
 
-        if(isset($_POST['envoyer']))
-        {
-            if($_POST['question_etu']=="") {
-                echo "Veuillez entrer une question";
             }
-            $insert = $db->prepare("INSERT INTO question_etu(idQuestion, question) VALUES(?, ?)");
-            $insert->execute(array(null, $_POST['question_etu']));
-
-        }
-    } ?>
+        } //Fin de la partie étudiante/enseignante
+    ?>
+    </div>
     
 
 

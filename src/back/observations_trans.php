@@ -23,11 +23,10 @@ $selectHistorique = $db->prepare("SELECT * FROM historiquesoins WHERE ipp = ? AN
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../visu/observations_trans.css">
-    <link rel="stylesheet" href="../visu/Patient_Images.css">
-    <title>Observations</title>
-    <script src="../fonctions/functions.js"></script>
     <link rel="stylesheet" href="../visu/observations_trans.css">
     <link rel="stylesheet" href="../visu/historique.css">
+    <title>Observations</title>
+    <script src="../fonctions/functions.js"></script>
 </head>
 <body>
     <?php include("../visu/BanniereDPI.html");?>
@@ -43,7 +42,14 @@ $selectHistorique = $db->prepare("SELECT * FROM historiquesoins WHERE ipp = ? AN
         $value= $requete->fetchAll();
         
     ?>
-        <div class="table_histo">
+
+    <form method="POST">
+        <div class="page_suivante">
+            <input class="bouton" type="submit" name="valider" value="Page suivante">
+        </div>
+    </form>
+
+    <div class="table_histo">
         <table class="histo">
             <tr>
                 <th><b>Historique</b></th>
@@ -61,11 +67,12 @@ $selectHistorique = $db->prepare("SELECT * FROM historiquesoins WHERE ipp = ? AN
             </form>
         <?php endif; ?>
         </table>
-</div>
+    </div>
     <form method="POST">
     <div class="observation block">
         <textarea placeholder="Observation médicale" rows='5' clos='80' type='text' name='observationmedic'><?php echo $data[0]['observationmedic'] == null ? "" : $data[0]['observationmedic']; ?></textarea>
     </div>
+    
     <form method="POST">
     <div class="table block">
         <table id="tableau">
@@ -166,9 +173,6 @@ $selectHistorique = $db->prepare("SELECT * FROM historiquesoins WHERE ipp = ? AN
         <input class="bouton" type="button" value="Ajouter une action" name="addAction" onclick="addLigneObserv()">
     </div>
     <?php endif;?>
-    <div class="block_bouton">
-        <input class="bouton" type="submit" name="valider" value="Valider">
-    </div>
     </form>
     </form>    
 
@@ -273,17 +277,16 @@ header("Location: intervenants.php");
         echo("</tr>");
     endforeach;
 ?>
-    <form method="POST">
-    <div class="block_bouton">
-    <input class="bouton" type="submit" name="valider" value="Page suivante">
-</div>
+<form method="POST">
+    <div class="page_suivante">
+        <input class="bouton" type="submit" name="valider" value="Page suivante">
+    </div>
 </form> 
 </body>
-<?php 
-if (isset($_POST['valider'])){
-header("Location: intervenants.php");
-}
+<?php
+    if(isset($_POST['valider'])){
+            header("Location: prescription.php");
+    }
 ?>
-
 <?php endif; ?>
 </html>
