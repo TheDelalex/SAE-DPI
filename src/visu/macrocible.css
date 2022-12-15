@@ -10,7 +10,7 @@
 
 form {
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
 }
 
 .donnee input {
@@ -50,11 +50,14 @@ form {
 }
 
 .bouton {
-    
     background-color: #24303d;
     color: white;
     font-size: 16px;
-    margin: auto
+    margin: auto;
+    margin-top: 10px;
+    margin-bottom: 10%;
+    border: 1.5 solid black;
+    width: 25%;
 }
 
 .bouton:hover {
@@ -63,6 +66,10 @@ form {
     color: #24303d;
     font-weight: bold;
     border: 1.5px solid #abbdff;
+    font-size: 16px;
+    margin: auto;
+    margin-top: 10px;
+    margin-bottom: 10%;
 }
 
 ul {
@@ -71,6 +78,6 @@ ul {
     margin-left: -40px;
   }
   
-  .drapeau {
+.drapeau {
     display: table;
-  }
+}

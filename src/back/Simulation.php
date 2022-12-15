@@ -32,8 +32,8 @@
     require("../fonctions/functions.php");
     require("../fonctions/connexion_DB.php"); // importation de la base de données
     session_start(); // commencement de la session
-    error_reporting(E_ALL);
-    ini_set("display_errors", 1);
+    //error_reporting(E_ALL);
+    //ini_set("display_errors", 1);
 
     //affichage si l'utilisateur est un étudiant
     if ($_SESSION['role'] == '1') {
@@ -42,32 +42,40 @@
 	    $simulation = $selectSimulation->fetchAll();
     ?>
 
-	<div class="container">
-		<?php
-	    foreach ($simulation as $s) {
-		    echo "<p>" . $s['nom'] . "</p>";
-		    $util = $db->prepare("SELECT * FROM utilisateur WHERE idUtil=?");
-		    $util->execute(array($s['idCreateur']));
-		    $autor = $util->fetch();
-		    echo "<p>auteur : " . $autor['nom'] . " " . $autor['prenom'] . "</p>"
-            	?>
-		<!--Les 3 boutons doivent être affiché pour chaque scénarios -->
-		<div class="button">
-			<form method="POST">
-				<input type="hidden" name="idE" value=<?php echo $s['idScenario'] ?> />
-				<?php $query = $db->prepare("SELECT * FROM simuaccess WHERE idScenario = ? AND idUtilisateur = ?");
-				$query->execute(array($s['idScenario'], $_SESSION['idUtil']));
-				$access = $query->fetch();
-				//vérifie si l'utilisateur peut réaliser un scénario et vérifie la clé
-				if($access['access'] == null): ?>
-					<input type="password" name="cle" />
-					<input type="submit" name="rea" value="Lancer scénario" class="button">
-				<?php endif; ?>
-			</form>
-		</div>
-		<br><br>
-		<?php } ?>
+	<?php
+		foreach ($simulation as $s) {
+			echo "<div class='item'> <h3><strong>" . $s['nom'] . "</strong></h3>";
+			$util = $db->prepare("SELECT * FROM utilisateur WHERE idUtil=?");
+			$util->execute(array($s['idCreateur']));
+			$autor = $util->fetch();
+			echo "<p><strong>Auteur du scénario : </strong>" . $autor['nom'] . " " . $autor['prenom'] . "</p>"
+	?>
+	<!--Les 3 boutons doivent être affiché pour chaque scénarios -->
+	<div class="button">
+		<form method="POST">
+			<input type="hidden" name="idE" value=<?php echo $s['idScenario'] ?> />
+			<?php 
+			$query = $db->prepare("SELECT * FROM simuaccess WHERE idScenario = ? AND idUtilisateur = ?");
+			$query->execute(array($s['idScenario'], $_SESSION['idUtil']));
+			$access = $query->fetch();
+
+			//vérifie si l'utilisateur peut réaliser un scénario et vérifie la clé
+			if ($access['access'] == null) { //L'étudiant à encore accès au scénario
+				echo "<input type='password' name='cle' placeholder='Entrer le mot de passe si nécessaire/>";
+				echo "<br>";
+				echo "<input type='submit' name='rea' value='Lancer le scénario' class='bouton'/>";
+			}
+			else { //L'étudiant n'as plus l'accès au scénario
+			    echo "<p>Vous n'avez plus accès au scénario</p>";
+			}
+			?>
+
+			</div> <!--Fin de la div 'item'-->
+		</form>
 	</div>
+	<br><br>
+	<?php } ?>
+
 
 	<?php
     }

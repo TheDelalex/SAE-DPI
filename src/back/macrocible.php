@@ -6,7 +6,7 @@ require('../fonctions/functions.php');
  * 
  * PHP version 8
  * 
- * @version 1.0
+ * @version 1.2
  * @author Anthony WILLIAME <anthony.williame@uphf.fr
  * @author Alexandre DELLOUE <alexandre.delloue@uphf.fr>
  */
@@ -34,77 +34,76 @@ ini_set("display_errors", 1);
 <form class="formulaire" method="POST">
     <div class="donnee perso">
         <h2>Données Personnelles</h2>
-        <input type="text" name="nom" placeholder="nom">
-        <input type="text" name="prenom" placeholder="prenom">
-        <input type="text" name="age" placeholder="age">
-        <input type="text" name="poids" placeholder="poids">
-        <input type="text" name="taille" placeholder="taille">
-        <input type="text" name="ipp" placeholder="ipp">
-        <input type="text" name="iep" placeholder="iep">
-        <input type="text" name="lieuHP" placeholder="Lieu Hopital">
-        <p>Date d'entrée</p><input type="date" name="dde" placeholder="date d'entrer">
-        <p>Date de sortie</p><input type="date" name="dds" placeholder="date de sortie">
-        <p>Date de naissance</p><input type="date" name="ddn" placeholder="date de naissance">
+        <p>Nom de famille du patient : <input type="text" name="nom"></p>
+        <p>Prénom(s) du patient : <input type="text" name="prenom"></p>
+        <p>Age du patient : <input type="text" name="age"></p>
+        <p>Poids du patient : <input type="text" name="poids"></p>
+        <p>Taille du patient : <input type="text" name="taille"></p>
+        <p>IPP du patient : <input type="text" name="ipp"></p>
+        <p>IEP du patient : <input type="text" name="iep"></p>
+        <p>Hopital où réside le patient : <input type="text" name="lieuHP"></p>
+        <p>Date d'entrée : <input placeholder="Date d'entrée" type="date" name="dde"></p>
+        <p>Date de sortie : <input type="date" name="dds"></p>
+        <p>Date de naissance : <input type="date" name="ddn"></p>
     </div>
 
     <div class="donnee sociale">
         <h2>Données Sociales</h2>
-        <input type="text" name="mesure_protection" placeholder="mesure de protection">
-        <p>Suivi assistant sociale : </p><input type="text" name="suivi_assistant_sociale">
-        <p>Mode de vie : </p><input type="text" name="mode_vie">
+        <p>Mesure de protection : <input type="text" name="mesure_protection"></p>
+        <p>Suivi assistant sociale : <input type="text" name="suivi_assistant_sociale"></p>
+        <p>Mode de vie : <input type="text" name="mode_vie"></p>
     </div>
 
     <div class="donnee physique">
         <h2>Données Physique et Psychologique</h2>
-        <input type="text" name="infos" placeholder="informations">
+        <p>Information du patient : <input type="text" name="infos"></p>
     </div>
 
     <div class="donnee medicale">
         <h2>Informations Médicales</h2>
-        <input type="text" name="medecintraitent" placeholder="medecin traitant">
-        <input type="text" name="adresse" placeholder="adresse">
-        <input type="text" name="medecinSpe" placeholder="Médecin spécialisé">
-        <input type="text" name="medecinReferent" placeholder="Médecin référent">
+        <p>Medecin traitant du patient : <input type="text" name="medecintraitent"></p>
+        <p>Adresse du médecin traitant : <input type="text" name="adresse"></p>
+        <p>Médecin spécialisé du patient : <input type="text" name="medecinSpe"></p>
+        <p>Médecin référent du patient : <input type="text" name="medecinReferent"></p>
     </div>
 
     <div class="donnee medicale2">
         <h2>Données Médicale</h2>
-        <input type="text" name="allergies" placeholder="allergie">
-        <input type="text" name="antecedents" placeholder="antecedents">
-        <input type="text" name="obstericaux" placeholder="obstericaux">
-        <input type="text" name="medicaux" placeholder="Médicaux">
-        <input type="text" name="chirugicaux" placeholder="Chirugicaux">
+        <p>Allergies du patient : <input type="text" name="allergies"></p>
+        <p>Antécédents du patient : <input type="text" name="antecedents"></p>
+        <p>Soins obstericaux du patient : <input type="text" name="obstericaux"></p>
+        <p>Informations médicaux du patient : <input type="text" name="medicaux"></p>
+        <p>Information chirugicaux du patient : <input type="text" name="chirugicaux"></p>
     </div>
 
     <div class="donnee domicile">
         <h2>Traitements à domicile</h2>
-        <input type="text" name="traitement" placeholder="Traitement">
+        <p>Traitement à domicile du patient : <input type="text" name="traitement"></p>
     </div>
 
     <div class="donnee dentree">
         <h2>Informations d'entrées</h2>
-        <input type="text" name="syntheseentree" placeholder="Synthèse">
-        <input type="text" name="hygienecorpo" placeholder="Hygiène corporelle">
-        <input type="text" name="habillage" placeholder="habillage">
-        <input type="text" name="toilette" placeholder="toilette">
-        <input type="text" name="locomotion" placeholder="locomotion">
-        <input type="text" name="continence" placeholder="continence">
-        <input type="text" name="repas" placeholder="repas">
+        <p>Synthèse associé au patient : <input type="text" name="syntheseentree"></p>
+        <p>Hygiène corporelle du patient : <input type="text" name="hygienecorpo"></p>
+        <p>Habillage du patient : <input type="text" name="habillage"></p>
+        <p>Toilette du patient : <input type="text" name="toilette"></p>
+        <p>Moyen de transport du patient : <input type="text" name="locomotion"></p>
+        <p>Continence du patient : <input type="text" name="continence"></p>
+        <p>Repas du patient : <input type="text" name="repas"></p>
     </div>
 
     <div class="donnee admin">
         <h2>Données Administratives</h2>
-        <input type="text" name="adresse" placeholder="adresse">
-        <input type="text" name="tel_perso" placeholder="téléphone personnel">
-        <input type="text" name="tel_pro" placeholder="téléphone professionnel">
-        <input type="text" name="pap" placeholder="Personne à prévenir">
-        <p>Numéro de téléphone de la personne a prévenir : </p> <input type="text" name="pap_tel" placeholder="Numéro de téléphone">
-        <p>Personne a prévenir : </p> <input type="text" name="pc" placeholder="nom prénom">
-        <p>Lien de parenté : </p><input type="text" name="lien_p" placeholder="Lien de parenté">
-        <p>Formulaire signé : </p><input type="boolean" name="formulaire_signe" placeholder="formulaire signé">
+        <p>Adresse du patient : <input type="text" name="adresse"></p>
+        <p>Téléphone portable du patient : <input type="text" name="tel_perso"></p>
+        <p>Téléphone professionnel du patient (sinon non) : <input type="text" name="tel_pro"></p>
+        <p>Personne à prévenir en cas d'urgence lié au patient : <input type="text" name="pap"></p>
+        <p>Numéro de téléphone de la personne a prévenir : <input type="text" name="pap_tel"></p>
+        <p>Personne a prévenir : <input type="text" name="pc"></p>
+        <p>Lien de parenté : <input type="text" name="lien_p"></p>
+        <p>Formulaire signé : <input type="boolean" name="formulaire_signe"></p>
     </div>
 
-    
     <input type="submit" name="valider" value="Valider" class="donnee bouton">
 </form>
 <?php
@@ -199,8 +198,8 @@ if(isset($_POST['valider'])){
     $macrocibleentree = $sql7->fetch();
 ?>
 <form class="formulaire" method="POST">
-    <div class="donnee perso">
 
+    <div class="donnee perso">
         <h2>Données Personnelles</h2>
         <?php echo ("<p>Nom : ". $patient['nom']."</p>"); ?>
         <?php echo ("<p> Prénom : ". $patient['prenom']."</p>"); ?>
