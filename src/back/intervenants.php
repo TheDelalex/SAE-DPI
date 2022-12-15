@@ -42,10 +42,6 @@ $soins = $selectHistorique->fetchAll();
         $requete->execute(array($_SESSION['ipp'],$_SESSION['idScenario'],$_SESSION['idUtil']));
         $value= $requete->fetchAll();
 
-        //On ajoute dans la table de l'étudiant les valeurs du prof
-
-        /*insertDPI("intervenant_simu(ipp,idScenario,idUtilisateur,`date`,professionnel,compterendu)","(?,?,?,?,?,?)", 
-        array($ipp,$idscenario,$_SESSION['idutil'],$data['date'],$data['profession'],$data['compteRendu']), $db);*/
     ?>
 
     <div class="table_histo">
@@ -84,7 +80,7 @@ $soins = $selectHistorique->fetchAll();
     
                 <tbody>
                     <?php
-                    if($_SESSION['role']==2 ||($_SESSION['role']==1 && $value==null)){
+                    if($_SESSION['role']==2 || ($_SESSION['role']==1 && $value==null)){
                     $j=0; 
                     foreach ($data as $row) {
                         echo "<tr>";
