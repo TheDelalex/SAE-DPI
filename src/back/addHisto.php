@@ -22,9 +22,10 @@
 	include('../visu/Banniere.html');
 	require('../fonctions/functions.php');
 ?>
+<h1>Ajout d'un historique</h1>
 <div class="ajout_colonne">
 	<form method="POST">
-		<input type="text" placeholder="Entrez l'historique..." name="histo" />
+		<input class="ajout_histo_input" type="text" placeholder="Entrez l'historique..." name="histo" />
 		<br>
 		<input class="bouton" type="submit" name="addHisto" value="Ajouter l'historique" />
 	</form>

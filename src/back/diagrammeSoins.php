@@ -16,14 +16,15 @@
 	<meta charset="UTF-8">
 	<title>Diagramme de soins</title>
 	<link rel="stylesheet" href="../visu/diagrammeSoins.css">
+	<link rel="stylesheet" href="../visu/historique.css">
 </head>
 <body>
 
 <?php
 	include('../visu/BanniereDPI.html');
 	require('../fonctions/functions.php');
-error_reporting(E_ALL);
-ini_set("display_errors", 1);
+	error_reporting(E_ALL);
+	ini_set("display_errors", 1);
 	/* selection de l'historique de soins du patient */
 	$selectHistorique = $db->prepare("SELECT * FROM historiquesoins WHERE ipp = ? AND idScenario = ?");
 	$selectHistorique->execute(array($_SESSION['ipp'], $_SESSION['idScenario']));
@@ -87,10 +88,11 @@ ini_set("display_errors", 1);
 	$date = $selectDate->fetch();
 	$_SESSION['dde'] = $date['dde'];
 ?>
-
-<form method="POST" action="biologie.php">
-		<input class="bouton" type="submit" value="Page suivante" />
-</form>
+<div class="page_suivante">
+	<form method="POST" action="biologie.php">
+			<input class="bouton" type="submit" value="Page suivante" />
+	</form>
+</div>
 
 <div class="table_histo">
 	<table class="histo">
