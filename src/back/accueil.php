@@ -1,6 +1,6 @@
 <?php
 /**
- * Page d'acceuil qui recense les boutons pour naviguer ainsi que quelque information utile.
+ * Page d'accueil qui recense les boutons pour naviguer ainsi que quelques informations utiles.
  * 
  * PHP version 8
  * 
@@ -8,6 +8,9 @@
  * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
  * @version 1.1
  */
+
+// Importe les fonctions
+require('../fonctions/functions.php');
 ?>
 
 <!DOCTYPE html>
@@ -23,14 +26,12 @@
 
 <body>
 	<?php
-		require('../fonctions/functions.php');
-		require("../fonctions/connexion_DB.php");
-		//Si on possède le role = 3, on est admin
+		// Si l'utilisateur connecté est un administrateur, on inclut la bannière d'administrateur
 		if ($_SESSION['role'] == 3) {
 			include('../visu/BanniereAdmin.html');
 		}
 		
-		//Sinon, nous sommes Etudiant/Prof
+		//Sinon on inclut la bannière pour les étudiants/professeurs
 		else {
 			include('../visu/Banniere.html');
 		}
@@ -38,6 +39,7 @@
 
 	<h1>Accueil</h1>
 	<?php if($_SESSION['role'] != 3): ?>
+	<!-- Si l'utilisateur connecté n'est pas un administrateur, on affiche le nombre de messages non lus -->
 	<div class="inclusion">
 		Vous avez <?php echo number($db);
 									if (number($db) == 1) {
@@ -45,6 +47,7 @@
 									} else {
 										echo " nouveaux messages.";
 									} ?>
+		<!-- Bouton pour accéder à la page de messagerie -->
 		<form action="../back/Page_messagerie.php" method="POST">
 			<input class="bouton" type="submit" value="Voir les messages">
 		</form>

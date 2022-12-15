@@ -7,6 +7,8 @@
  * @author Thomas Sandra <thomas.sandra@uphf.fr>
  * @version 1.0
  */
+
+// Déclaration de la page HTML
 ?>
 
 <!DOCTYPE html>
@@ -19,10 +21,15 @@
 <body>
 
 <?php 
+	// Inclusion du fichier de bannière
 	include('../visu/Banniere.html');
+
+	// Inclusion du fichier de fonctions
 	require('../fonctions/functions.php');
 ?>
 <h1>Ajout d'un historique</h1>
+
+<!-- Formulaire pour ajouter un historique de soins -->
 <div class="ajout_colonne">
 	<form method="POST">
 		<input class="ajout_histo_input" type="text" placeholder="Entrez l'historique..." name="histo" />
@@ -32,14 +39,18 @@
 </div>
 
 <?php 
-//Ajouter un historique de soin pour le professeur (historiqueSoins) ou pour l'étudiant (historiquesimu)
+// Ajout de l'historique de soin au patient
 if(isset($_POST['addHisto'])) {
+	// Si l'utilisateur est un professeur, ajout de l'historique dans la table historiquesoins
 	if($_SESSION['role'] == 2) {
 		insertDPI("historiquesoins(soin, ipp, idScenario)", "(?,?,?)", array($_POST['histo'], $_SESSION['ipp'], $_SESSION['idScenario'], $_SESSION['idUtil']), $db);
-	} else {
+	}
+	// Sinon, si l'utilisateur est un étudiant, ajout de l'historique dans la table historiquesimu
+	else {
 		insertDPI("historiquesimu(soin, ipp, idScenario, idUtilisateur)", "(?,?,?)", array($_POST['histo'], $_SESSION['ipp'], $_SESSION['idScenario']), $db);
 	}
-	header("Location: diagrammeSoins.php");
+	// Redirection vers la page diagrammeSoins.php
+	page('diagrammeSoins.php');
 } ?>
 
 </body>

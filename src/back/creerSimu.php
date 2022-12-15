@@ -1,6 +1,6 @@
 <?php 
 /**
- * Page permettant au professeur de crée une simulation pour les étudiants
+ * Page permettant au professeur de créer une simulation pour les étudiants
  * 
  * PHP version 8
  * 
@@ -9,6 +9,8 @@
  * @author Théo Vesque <theo.vesque@uphf.fr>
  * @author Anthony Williame <anthony.williame@uphf.fr>
  */
+
+// Affiche les erreurs dans le navigateur
 error_reporting(E_ALL);
 ini_set("display_errors", 1);
 ?>
@@ -23,7 +25,10 @@ ini_set("display_errors", 1);
     <title>Créer Simulation</title>
 </head>
 <body>
-    <?php include('../visu/Banniere.html'); ?>
+    <?php
+    // Inclut le contenu de la bannière dans la page
+    include('../visu/Banniere.html');
+    ?>
     <h1>Créer une simulation</h1>
     <div class="container">
     <form method="POST">
@@ -31,7 +36,7 @@ ini_set("display_errors", 1);
             <input type="text" placeholder="Mot de Passe" name="acces" class="input_mdp">
             <textarea rows="4" cols="50" name="description" placeholder="Entrez votre description ..." class="input_description"></textarea>
             <div id="newQ">
-                <!-- Ajout des nouvelles quesitons dans cette div-->
+                <!-- Ajout des nouvelles questions dans cette div-->
             </div>
         <div class="center">
             <p>Voulez-vous publier votre scénario aux étudiants ?</p>
@@ -41,8 +46,6 @@ ini_set("display_errors", 1);
             </label>
         </div>
         <div class="container_button">
-            <!--<input type="submit" value="ajouter un dossier patient" class="button" name="addPatient">
-            <input type="button" value="supprimer un dossier patient" class="button">-->
             <input type="submit" value="Accéder aux dossiers patient" class="button" name="submit">
             <input type="submit" value="Quitter et Sauvegarder" name="back" class="button">
         </div>
@@ -53,54 +56,61 @@ ini_set("display_errors", 1);
     </form>
     </div>
     <?php
-    
+    // Inclut les fonctions utilisées dans la page
     require("../fonctions/functions.php");
-    session_start();
-
+    // Vérifie si le formulaire a été soumis
     if(isset($_POST['back']) || isset($_POST['submit'])){
+        // Récupère les données du formulaire
         $mdp = $_POST['acces'];
         $name=$_POST['name'];
         $idC=$_SESSION['idUtil'];
         $desc=$_POST['description'];
+        // Vérifie si la case "publier" a été cochée
         if($_POST['etat']=='on'){
             $etat=1;
         }
+        // Sinon, la simulation restera privée
         else{
             $etat=0;
         }
+        // Si aucun nom n'a été entré, utilise un nom par défaut
         if ($name==null){
             $name="ScenarioSansNom";
         }
+        // Récupère l'ID du dernier scénario créé
         $sql_requete=$db->prepare("SELECT max(idScenario) FROM simulation");
         $sql_requete->execute();
         $idscenario=$sql_requete->fetch()[0];
+        // Met à jour les informations du scénario avec les données du formulaire
         $sql=$db->prepare("UPDATE simulation SET nom=?,cle=?,etat=?,`description`=? WHERE idScenario=?");
         $sql->execute(array($name,$mdp,$etat,$desc,$idscenario));
+        // Vérifie s'il y a des questions dans le formulaire
         $ok = true;
         $j=0;
+        // Ajoute chaque question à la base de données
         while ($ok) {
             $question=$_POST["question".$j];
             if($question != NULL){
                 addQuestions($question, $idscenario, $db);
-                $j=$j+1;
+                $j++;
             }
             else {
                 $ok = false;
             }
-
+        // Redirige vers la page des dossiers patients si le bouton "Accéder aux dossiers patient" a été cliqué
         if (isset($_POST['submit'])){
             $_SESSION['idScenario'] = $idscenario;
-            header("Location: selectionDPI.php");
+            page("selectionDPI.php");
         }
+        // Sinon, redirige vers la page de création de simulation
         else{
-            header("Location: Simulation.php");
+            page("Simulation.php");
         }
     }
     }
-
-
+    // Si le bouton "Annuler" a été cliqué, redirige vers la page de création de simulation
     if(isset($_POST['cancel'])){
-        header("Location: Simulation.php"); 
+        page("Simulation.php"); 
     }
 
 
