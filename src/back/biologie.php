@@ -29,23 +29,20 @@
     <?php
     require('../fonctions/functions.php');
     require('../fonctions/connexion_DB.php');
-    if($_SESSION['role'] == 1) {
-        $_SESSION['visu'] == 'on';
-    }
     ?>
 
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <script>
-        <?php $donnees = showBiologie($db,(double)$_SESSION['ipp']); ?>
+        <?php $donnees = showBiologie($db,$_SESSION['ipp']); ?>
         let donnees = <?php echo json_encode($donnees) ?>;
         if (donnees.length != 0) {
             document.write('<div class="doc">');
             for (let i = 0; i < donnees.length; i++) {
                 document.write('<div class="doc_child">');
                 document.write('<img class="img" src="' + donnees[i][0] + '" alt="img_not_found"/>');
-                if ($_SESSION['visu']=="off"){
+                <?php if ($_SESSION['visu']=="off"){ ?>
                     document.write('<button onclick="deleteImg(' + i + ')" >supprimer</button>');
-                }
+                <?php } ?>
                 document.write('</div>');
             }
             document.write('</div>');
@@ -71,6 +68,7 @@
     <form class="ajout_doc" method="POST" enctype="multipart/form-data">
         <input class="bouton" type="file" id="fichier" name="fichier" />
         <input class="bouton" type="submit" name="submit" value="Valider">
+        <input class="bouton" type="button" onclick="window.open('patient-formulaireBiologie.php')" value="Créer un fichier manuellement">
     </form>
     <?php } ?>
     <div class="quitter">
@@ -92,7 +90,7 @@
                     mkdir($nomDir,0750,true);
                 }
                 $insert = $db->prepare("INSERT INTO biologie(idPatient,idImage,`chemin`) VALUES (?,?,?)");
-                $insert->execute(array((double)$_SESSION['ipp'], $idIma, $nomDestination));
+                $insert->execute(array($_SESSION['ipp'], $idIma, $nomDestination));
                 move_uploaded_file($fichier, $nomDestination);
                 $_FILES['fichier'] = null;
                 header("location:biologie.php");
