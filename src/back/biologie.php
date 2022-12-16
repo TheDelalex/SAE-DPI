@@ -6,7 +6,7 @@
  * 
  * @author Nathan Lermigeaux <nathan.lermigeaux@uphf.fr>
  * @author Alexandre Delloue <alexandre.delloue@uphf.fr>
- * @version 1.0
+ * @version 1.1
  */
 
 // On inclut le fichier BanniereDPI.html à l'emplacement indiqué

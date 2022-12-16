@@ -61,7 +61,7 @@
 
 			//vérifie si l'utilisateur peut réaliser un scénario et vérifie la clé
 			if ($access['access'] == null) { //L'étudiant à encore accès au scénario
-				echo "<input type='password' name='cle' placeholder='Entrer le mot de passe si nécessaire/>";
+				echo "<input type='password' name='cle' placeholder='Entrer le mot de passe si nécessaire'>";
 				echo "<br>";
 				echo "<input type='submit' name='rea' value='Lancer le scénario' class='bouton'/>";
 			}
