@@ -193,7 +193,7 @@
 				<td colspan = <?php echo $selectNbDates->rowCount(); ?>><?php echo $heures[$i]['date']; ?></td>
 				<?php
 				// On incrémente la date de début (DDE) d'un jour
-				$_SESSION['dde'] = date('Y-m-d', strtotime($_SESSION['dde']. ' + 1 day')); ?>
+				$_SESSION['dde'] = date('Y-m-d', strtotime($_SESSION['dde']. ' + 1 day'));
 			endfor;
 		?>
 		</tr>
