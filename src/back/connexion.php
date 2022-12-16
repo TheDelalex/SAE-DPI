@@ -47,13 +47,13 @@ $_SESSION['mdp'] = null;
             <a href="reinitialiser.php">Mot de passe oublié</a><br><br>
         </div>
 
-        // Vérifier les informations de connexion
+        <!-- Vérifier les informations de connexion -->
         <input type="submit" value="Se connecter" name="connexion" class="button input_margin_bottom"><br>
-        // Lien pour s'inscrire
+        <!-- Lien pour s'inscrire -->
         <a href="inscription.php">S'inscrire</a>
     </form>
 
-    // Lien pour le support technique
+    <!-- Lien pour le support technique -->
     <a href="support_technique.php" class="support"><img src="../visu/support_technique.png" alt="icon support technique"></a>
 
 </div>
