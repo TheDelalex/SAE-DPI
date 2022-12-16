@@ -25,11 +25,14 @@ require '../phpmailer/includes/Exception.php';
 
 /**
 * Fonction de relocalisation de page
+* Cette fonction permet de rediriger l'utilisateur vers une autre page
+* 
 * @version 1.0
 * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
 * @param string $name nom de la page que l'on veut atteindre
 */
 function page($name){
+    // On affiche un script qui redirige vers la page spécifiée
     echo "<script type='text/javascript'>document.location.replace('" . $name . "');</script>";
 }
 
@@ -43,16 +46,22 @@ function page($name){
 */
 function checkConnection($mail, $password, $db): void
 {
+    // Initialisation du message d'erreur
     $errorMessage = "";
+
+    // Si le mail et le mot de passe sont renseignés
     if($mail != null && $password != null) {
-        // selection des utilisateurs correspondant au mail et au mot de passe
+        // Sélection des utilisateurs correspondant au mail et au mot de passe
         $selectUser = $db->prepare("SELECT * FROM utilisateur where mail = ? and mdp = ?");
         $selectUser->execute(array($mail, $password));
+        // Vérification de l'existence de l'utilisateur dans la base de données
         $userExist = $selectUser->rowCount();
 
+        // Si l'utilisateur existe
         if($userExist == 1) {
-            // entrée des données utilisateur dans la session en cours
+            // Récupération des informations de l'utilisateur
             $userInfo = $selectUser->fetch();
+            // Enregistrement des informations de l'utilisateur dans la session en cours
             $_SESSION['idUtil'] = $userInfo['idUtil'];
             $_SESSION['prenom'] = $userInfo['prenom'];
             $_SESSION['nom'] = $userInfo['nom'];
@@ -60,13 +69,17 @@ function checkConnection($mail, $password, $db): void
             $_SESSION['mail'] = $userInfo['mail'];
             $_SESSION['mdp'] = $userInfo['mdp'];
 
-            header('Location: accueil.php'); // redirection vers la page d'accueil du site
+            // Redirection vers la page d'accueil du site
+            page('accueil.php');
         } else {
+            // Si l'utilisateur n'existe pas, affichage d'un message d'erreur
             $errorMessage = "Veuillez vérifier votre email ou votre mot de passe.";
         }
     } else {
+        // Si le mail ou le mot de passe sont vide, affichage d'un message d'erreur
         $errorMessage = "Veuillez vérifier votre email ou votre mot de passe.";
     }
+    // Affichage du message d'erreur
     echo $errorMessage;
 }
 
@@ -75,46 +88,65 @@ function checkConnection($mail, $password, $db): void
 * @version 2.5
 * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
 * @author Alexandre Delloue <alexandre.delloue@uphf.fr>
-* @param string $password Mot de passe
+* 
+* @param string $password Mot de passe à valider
 * @param string $confirmPassword Confirmation du mot de passe
 * @return boolean Un booléen confirmant la sécurité du mot de passe
 */
 function checkPassword($password, $confirmPassword) {
-    $checkMajuscule = preg_match("/[ABCDEFGHIJKLMNOPQRSTUVWXYZ]/", $password); //Vérification d'une majucscule dans le mot de passe
-    $checkMinuscule = preg_match("/[abcdefghijklmnopqrstuvwxyz]/", $password); //Vérification d'une minuscule dans le mot de passe
-    $checkChiffre = preg_match("/[0123456789]/", $password); //Vérification d'un chiffre dans le mot de passe
+    // Vérifie si le mot de passe contient au moins une majuscule
+    $checkMajuscule = preg_match("/[ABCDEFGHIJKLMNOPQRSTUVWXYZ]/", $password);
+    // Vérifie si le mot de passe contient au moins une minuscule
+    $checkMinuscule = preg_match("/[abcdefghijklmnopqrstuvwxyz]/", $password);
+    // Vérifie si le mot de passe contient au moins un chiffre
+    $checkChiffre = preg_match("/[0123456789]/", $password);
 
+    // Si le mot de passe contient une majuscule, une minuscule et un chiffre,
+    // et si la longueur du mot de passe est d'au moins 8 caractères,
+    // et si le mot de passe et sa confirmation correspondent,
+    // la fonction retourne vrai
     if ($checkMajuscule && $checkMinuscule && $checkChiffre && strlen($password) >= 8 && $password == $confirmPassword) {
         return true;
     }
 
+    // Dans tous les autres cas, la fonction retourne faux
     return false;
 }
 
 /**
-* fonctions de vérification de l'email
+* Vérifie si un email est valide et n'existe pas déjà dans la base de données
+* 
 * @version 2.0
 * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
 * @author Alexandre Delloue <alexandre.delloue@uphf.fr>
-* @param string $mail Adresse mail
-* @param pdo $db Base de données
-* @return boolean Un booléen confirmant la non-existence d'un mail dans la base de données
+* 
+* @param string $mail Adresse mail à vérifier
+* @param pdo $db Connexion à la base de données
+* @return boolean Un booléen confirmant la non-existence d'un mail dans la base de données et sa validité
 */
 function checkEmail($mail,$db) {
+    // Préparation de la requête SQL pour sélectionner tous les utilisateurs ayant l'email spécifié
     $selectMail = $db->prepare("SELECT * FROM utilisateur where mail = ?");
+    // Exécution de la requête avec l'email en paramètre
     $selectMail->execute(array($mail));
+    // Récupération du nombre de lignes retournées par la requête
     $mailExist = $selectMail->rowCount();
+
+    // Si l'email contient le symbole "@" et qu'il n'existe pas déjà dans la base de données
     if ((strpos($mail, "@") !== false) && ($mailExist == 0)) {
+        // Alors on retourne vrai
         return true;     
     }
+    // Dans tous les autres cas, on retourne faux
     return false;
 }
 
 /**
-* fonctions d'inscription utilisateur
+* Fonction d'inscription utilisateur
 * @version 3.0
 * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
 * @author Alexandre Delloue <alexandre.delloue@uphf.fr>
+* 
 * @param string $surname Prénom de l'utilisateur qui s'inscrit
 * @param string $name Nom de l'utilisateur qui s'inscrit
 * @param int $role Rôle de l'utilisateur (étudiant = 1, professeur = 2)
@@ -122,10 +154,15 @@ function checkEmail($mail,$db) {
 * @param string $password Mot de passe de l'utilisateur
 * @param string $confirmPassword Confirmation du mot de passe de l'utilisateur
 * @param pdo $db Base de données
+* 
+* @return void
 */
 function sinscrire($surname, $name, $role, $mail, $password, $db): void
 {
+    // Préparation de la requête d'insertion d'un nouvel utilisateur dans la base de données
     $insertUser = $db->prepare("INSERT INTO utilisateur(prenom, nom, `role`, mail, mdp) VALUES (?,?,?,?,?)");
+
+    // Exécution de la requête avec les valeurs passées en paramètre
     $insertUser->execute(array($surname, $name, $role, $mail, $password));
 }
 
@@ -136,45 +173,70 @@ function sinscrire($surname, $name, $role, $mail, $password, $db): void
  * @param string $mail Mail de l'utilisateur
 */
 function sendMailAtPerson($mail, $message, $subject) {
+    // Création d'une instance de PHPMailer
     $email = new PHPMailer();
     try {
+        // Activation du débogage SMTP
         $email->SMTPDebug = 1;
+        // Utilisation de SMTP
         $email->isSMTP();
+        // Jeu de caractères UTF-8
         $email->CharSet = "UTF-8";
+        // Serveur SMTP
         $email->Host = "smtp.gmail.com";
+        // Authentification SMTP requise
         $email->SMTPAuth = true;
+        // Connexion sécurisée au serveur SMTP
         $email->SMTPSecure = "tls";
+        // Port SMTP
         $email->Port = "25";
+        // Nom d'utilisateur pour l'authentification SMTP
         $email->Username = "sae.dpi12345678@gmail.com";
+        // Mot de passe pour l'authentification SMTP
         $email->Password = "xxbvaabkkrccueqr";
+        // Sujet de l'email
         $email->Subject = $subject;
+        // Expéditeur de l'email
         $email->setFrom("sae.dpi12345678@gmail.com", "Admin DPI");
+        // Format HTML pour le contenu de l'email
         $email->isHTML(true);
+        // Contenu de l'email
         $email->Body = $message;
+        // Contenu alternatif de l'email (texte brut)
         $email->AltBody = $message;
+        // Ajout du destinataire
         $email->addAddress($mail);
+        // Envoi de l'email
         $email->Send();
     } catch (Exception $e) {
+        // Si un problème technique survient, affichage d'un message d'erreur
         echo "Un problème technique est survenu !" . $e;
     }
 }
 
 /**
-* Fonction d'envoie d'email pour réinitialiser le mot de passe utilisateur
+* Fonction d'envoi d'un email de réinitialisation de mot de passe pour un utilisateur
 * @version 2.0
 * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
 * @param string $mail Mail de l'utilisateur
-* @param pdo $db Base de données
+* @param pdo $db Connexion à la base de données
 */
 function sendReinitialisationMail($mail,$db) {
+    // Vérifie si l'adresse mail est enregistrée dans la base de données
     if(checkEmail($mail, $db) == false) {
+        // Si l'adresse mail est enregistrée, envoie un email avec un lien de réinitialisation de mot de passe à l'utilisateur
         $message = "Si vous voulez réinitialiser votre mot de passe, merci de suivre ce lien : http://localhost/SAE-DPI/src/back/reinitialisation.php.\nSi vous n'êtes pas à l'origine de la demande, prévenez le support technique.";
         $subject = "Réinitialisation du mot de passe";
         sendMailAtPerson($mail, $message, $subject);
+
+        // Enregistre l'adresse mail dans la table mailtemp de la base de données
         $setMail = $db->prepare("INSERT INTO mailtemp(mail) VALUES (?)");
         $setMail->execute(array($mail));
-        header("Location: connexion.php");
+
+        // Redirige l'utilisateur vers la page de connexion
+        page("connexion.php");
     } else {
+        // Si l'adresse mail n'est pas enregistrée, affiche un message d'erreur
         echo "Compte inexistant.";
     }
 }
