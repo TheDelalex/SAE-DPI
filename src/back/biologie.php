@@ -31,6 +31,12 @@
     require('../fonctions/connexion_DB.php');
     ?>
 
+    <div class="page_suivante">
+        <form action="selectionDPI.php">
+            <input class="bouton" type="submit" value="Quitter et Sauvegarder">
+        </form>
+    </div>
+
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <script>
         <?php $donnees = showBiologie($db,$_SESSION['ipp']); ?>
@@ -68,14 +74,10 @@
     <form class="ajout_doc" method="POST" enctype="multipart/form-data">
         <input class="bouton" type="file" id="fichier" name="fichier" />
         <input class="bouton" type="submit" name="submit" value="Valider">
+        <br><br>
         <input class="bouton" type="button" onclick="window.open('patient-formulaireBiologie.php')" value="Créer un fichier manuellement">
     </form>
     <?php } ?>
-    <div class="quitter">
-        <form action="selectionDPI.php">
-            <input class="bouton" type="submit" value="Quitter et Sauvegarder">
-        </form>
-    </div>
 
     <?php
     if (isset($_POST['submit'])) {
