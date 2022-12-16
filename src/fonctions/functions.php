@@ -251,20 +251,26 @@ function sendReinitialisationMail($mail,$db) {
 * @param string $confirm Confirmation du mot de passe
 */
 function updatePassword($db, $mdp, $confirm) {
+    // Vérifie si le mot de passe et la confirmation correspondent
     if(checkPassword($mdp, $confirm)) {
+        // Récupère l'adresse email de la table mailtemp
         $selectMaile = $db->prepare("SELECT mail FROM mailtemp");
         $selectMaile->execute();
         $mailes = $selectMaile->fetchAll();
         foreach($mailes as $truc) {
             $ema = $truc['mail'];
         }
+        // Met à jour le mot de passe de l'utilisateur avec l'adresse email récupérée
         $updatePassword = $db->prepare("UPDATE utilisateur SET mdp = ? WHERE mail = ?");
         $motdepasse = sha1($_POST['mdp']);
         $updatePassword->execute(array($motdepasse,$ema));
+        // Supprime l'adresse email de la table mailtemp
         $deleteMail = $db->prepare("DELETE FROM mailtemp WHERE mail = ?");
         $deleteMail->execute(array($ema));
-        header("Location: connexion.php");
+        // Redirige l'utilisateur vers la page de connexion
+        page("connexion.php");
     } else {
+        // Affiche un message d'erreur si le mot de passe et la confirmation ne correspondent pas
         echo "Mot de passe invalide.";
     }
 }
@@ -274,50 +280,69 @@ function updatePassword($db, $mdp, $confirm) {
  * @version 2.1
  * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
  * @author Théo Vesque <Theo.Vesque@uphf.fr>
- * @param string $destinataire
+ * 
+ * @param string $destinataire L'adresse email du destinataire à ajouter, ou la chaîne "etu" ou "prof" pour ajouter tous les utilisateurs étudiants ou professeurs à la liste des destinataires
+ * @param pdo $db Connexion à la base de données
 */
 function addDestinataire($destinataire, $db) {
     if($destinataire == "etu" || $destinataire == "prof") {
+        // Sélection des tuilisateurs dont le rôle est soit 1 (étudiant), soit 2 (professeur)
         $selectEtu = $db->prepare("SELECT * FROM utilisateur WHERE `role` = ?");
         $selectEtu->execute(array("3"));
         if($destinataire == "etu") {
+            // Sélection des utilisateurs étudiants (rôle = 1)
             $selectEtu->execute(array("1"));
         } else {
+            // Sélection des utilisateurs professeurs (rôle = 2)
             $selectEtu->execute(array("2"));
         }
+        // Récupération des lignes résultantes
         $mailsEtu = $selectEtu->fetchAll();
+        // Pour chaque ligne, ajout de l'adresse email à la liste des destinataires si elle n'y est pas déjà présente
         foreach($mailsEtu as $mailEtu) {
             if(!in_array($mailEtu['mail'], $_SESSION['destinataires'])) {
                 array_push($_SESSION['destinataires'], $mailEtu['mail']);
             }
         }
-        header("Location: message.php");
+        // Redirection vers la page message.php
+        page("message.php");
     } else {
+        // Si le paramètre $destinataire n'est pas "etu" ni "prof", ajout de la valeur à la liste des destinataires
+        // si elle n'y est pas déjà présente
         if(!in_array($destinataire, $_SESSION['destinataires'])) {
             array_push($_SESSION['destinataires'], $destinataire);
-            header("Location: message.php");
+            // Redirection vers la page message.php
+            page("message.php");
         }
     }
 }
 
 /**
  * Fonction de retrait de destinataire
+ * 
  * @version 1.0
  * @author Thomas Sandra
 */
 function deleteDestinataire() {
+    // Retire le dernier élément de l'array $_SESSION['destinataires']
     array_pop($_SESSION['destinataires']);
-    header("Location: message.php");
+
+    // Redirige l'utilisateur vers la page message.php
+    page("message.php");
 }
 
 /**
  * Fonction d'affichage des destinataires d'un mail
+ * 
  * @version 1.0
  * @author Thomas Sandra <THomas.Sandra@uphf.fr>
 */
 function afficheDestinataires() {
+    // Pour chaque élément dans le tableau des destinataires de la session en cours
     foreach($_SESSION['destinataires'] as $d) {
+        // Si la longueur de l'élément n'est pas égale à 1
         if(strlen($d) != 1) {
+            // Afficher l'élément suivi de " || "
             echo $d . " || ";
         }
     } 
@@ -325,6 +350,8 @@ function afficheDestinataires() {
 
 /**
  * Fonction d'envoie de validation à l'admin
+ * Cette fonction permet de s'inscrire en tant qu'utilisateur et de demander une validation par un administrateur
+ * 
  * @version 1.0
  * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
  * @param string $surname Prénom de l'utilisateur qui s'inscrit
@@ -336,29 +363,50 @@ function afficheDestinataires() {
  * @param pdo $db Base de données
 */
 function demanderValidation($surname, $name, $role, $mail, $password, $confirmPassword, $db) {
-    $errorMessage = "";
+    $errorMessage = ""; // Variable pour stocker un message d'erreur, qui sera affiché en cas d'échec de l'inscription
+
+    // On vérifie que tous les paramètres obligatoires ont été passés à la fonction
     if ($surname != null && $name != null && $role != null && $mail != null && $password != null
         && $confirmPassword != null) {
+        // On vérifie que le mot de passe et l'adresse mail sont valides en utilisant les fonctions checkPassword et checkEmail
         if (checkPassword($password, $confirmPassword) && checkEmail($mail, $db)) {
-            $password = sha1($_POST['mdp']); //On crypte le mot de passe après l'avoir fait vérifier
-            $confirmPassword = sha1($_POST['confirm_mdp']); //Idem
+            // On crypte le mot de passe et la confirmation du mot de passe
+            $password = sha1($_POST['mdp']);
+            $confirmPassword = sha1($_POST['confirm_mdp']);
+            // On insère les informations de l'utilisateur dans la table checkUtilisateur de la base de données
             $insertUser = $db->prepare("INSERT INTO checkUtilisateur(prenom, nom, `role`, mail, mdp) VALUES (?,?,?,?,?)");
             $insertUser->execute(array($surname, $name, $role, $mail, $password));
 
-            header("Location: connexion.php");
+            // On redirige l'utilisateur vers la page de connexion
+            page("connexion.php");
         } else {
+            // Si le mot de passe ou l'adresse mail sont invalides, on affiche un message d'erreur
             $errorMessage = "Une erreur est survenue. Faites attention à bien entrer les bonnes informations. N'oubliez
             pas de mettre au moins une majuscule, une minuscule et un chiffre et surtout 8 caractères.";
         }
     } else {
+        // Si un des paramètres obligatoires est manquant, on affiche un message d'erreur
         $errorMessage = "Une erreur est survenue. Faites attention à bien entrer les bonnes informations. N'oubliez pas
         de mettre au moins une majuscule, une minuscule et un chiffre et surtout 8 caractères.";
     }
+    // On affiche le message d'erreur (qu'il s'agisse d'une erreur de mot de passe ou d'un paramètre manquant)
     echo $errorMessage;
 }
 
+/**
+ * Permet d'ajouter un nouveau scénario à une base de données
+ * 
+ * @param string $name Le nom du scénario
+ * @param string $mdp Le mot de passe du scénario
+ * @param int $etat L'état du scénario
+ * @param string $desc La description du scénario
+ * @param int $idC L'ID du créateur du scénario
+ * @param pdo $db Un objet de connexion à la base de données
+ */
 function addScenario($name,$mdp,$etat,$desc,$idC,$db):void{
+    // Prépare une requête d'insertion de données dans la table "simulation"
     $insertSce=$db->prepare("INSERT INTO simulation(nom, cle, etat, description, idCreateur) VALUES (?,?,?,?,?)");
+    // Exécute la requête avec les valeurs fournies en argument
     $insertSce->execute(array($name, $mdp,$etat,$desc, $idC));
 }
 
@@ -370,40 +418,50 @@ function addScenario($name,$mdp,$etat,$desc,$idC,$db):void{
  * @param string $mdp clé du scénario
  * @param int $etat publié ou non publié
  * @param string $desc description du scénario
- * @param pdo $db base de donnée
+ * @param pdo $db base de données
 */
-
 function updateScenario($name,$mdp,$etat,$desc,$db):void {
+    // Préparation de la requête de mise à jour du scénario
     $updateSce=$db->prepare("UPDATE simulation SET nom = ?, cle = ?, etat = ?, description = ? WHERE idScenario = ?");
+    // Exécution de la requête en utilisant les valeurs fournies en paramètres et l'idScenario de la session actuelle
     $updateSce->execute(array($name, $mdp, $etat, $desc, $_SESSION['idScenario']));
 }
 
 /**
+ * Ajoute une nouvelle question à la table "questions" de la base de données
  * 
  * @version 1.0
  * @author Anthony Williame <Anthony.williame@uphf.fr>
- * @param string
+ * @param string $question La question à ajouter
+ * @param int $idScenario L'ID du scénario auquel la question appartient
+ * @param pdo $db L'objet PDO représentant la connexion à la base de données
  */
-
 function addQuestions($question,$idScenario, $db):void{
-
-    /*foreach ($listeQuestion as $question) {
-        $insertQuestion=$db->prepare("INSERT INTO questions(idQuestion,idScenario,Qscenario) VALUES (?,?,?)");
-        $insertQuestion->execute(array($j,$idScenario,$question));
-    }*/
-
-        //$questions="question$j : $question";
+    // Prépare la requête d'insertion de la nouvelle question dans la table "questions"
     $insertQuestion=$db->prepare("INSERT INTO questions(idScenario,Qscenario) VALUES (?,?)");
+
+    // Exécute la requête avec les valeurs de $idScenario et $question
     $insertQuestion->execute(array($idScenario,$question));
 }
 
+/**
+ * Met à jour la colonne Qscenario d'une ligne de la table questions dans la base de données
+ * 
+ * @param int $j Valeur de la colonne idQuestion de la ligne à mettre à jour
+ * @param string $question Nouvelle valeur de la colonne Qscenario
+ * @param int $idScenario Valeur de la colonne idScenario de la ligne à mettre à jour
+ * @param PDO $db Connexion à la base de données
+ */
 function updateQuestions($j, $question, $idScenario, $db) {
+    // Prépare la requête UPDATE
     $updateQuestion = $db->prepare("UPDATE questions SET Qscenario = ? WHERE idQuestion = ? AND idScenario = ?");
+
+    // Exécute la requête en remplaçant les paramètres par les valeurs passées en argument
     $updateQuestion->execute(array($question, $j, $idScenario));
 }
 
 /**
- * Fonction pour inséré les valeurs dans le DPI peut importe la table
+ * Fonction pour insérer les valeurs dans le DPI, peu importe la table
  * 
  * PHP version 8
  * 
@@ -411,27 +469,42 @@ function updateQuestions($j, $question, $idScenario, $db) {
  * @author Anthony WILLIAME <anthony.williame@uphf.fr>
  * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
  * 
+ * @param string $insert Le nom de la table dans laquelle les valeurs seront insérées
+ * @param string $nbValues La chaîne de caractères contenant les placeholders pour les valeurs à insérer
+ * @param array $values Un tableau contenant les valeurs à insérer, qui seront liées aux placeholders dans l'ordre où elles apparaissent dans le tableau
+ * @param PDO $db La connexion à la base de données à utiliser pour exécuter la requête
  */
-
 function insertDPI($insert, $nbValues, $values,$db){
+    // Préparation de la requête INSERT avec placeholders pour les valeurs à insérer
     $sql=$db->prepare("INSERT INTO " . $insert . " VALUES " . $nbValues);
+
+    // Exécution de la requête préparée avec les valeurs fournies
     $sql->execute($values);
 }
 
 /**
  * 
- * Permet de récuperer le dernier scénario créer
+ * Récupère le dernier scénario créé en se basant sur l'ID le plus élevé dans la table simulation
  * 
  * PHP version 8
  * 
  * @version 1.0
  * @author anthony williame <anthony.williame@uphf.fr>
  * 
+ * @param pdo $db Connexion à la base de données
+ * @return int Valeur de l'ID du scénario le plus récent
  */
 function selectMaxIdscenar($db){
+        // Préparation de la requête SQL qui sélectionne le maximum de l'ID du scénario dans la table simulation
         $sql_requete=$db->prepare("SELECT max(idScenario) FROM simulation");
+
+        // Exécution de la requête
         $sql_requete->execute();
+
+        // Récupération de la valeur de l'ID du scénario
         $idscenario=$sql_requete->fetch();
+
+        // Renvoi de la valeur de l'ID du scénario
         return $idscenario[0];
 }
 
@@ -440,35 +513,73 @@ function selectMaxIdscenar($db){
  * @version 2.0
  * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
  * @param string $mail Mail de l'utilisateur
+ * @param pdo $db Connexion à la base de données
 */
 function validerUtilisateur($mail, $db) {
+    // Récupère les informations de l'utilisateur dans la table checkutilisateur
     $selectUser = $db->prepare("SELECT * FROM checkutilisateur WHERE mail = ?");
     $selectUser->execute(array($mail));
     $user = $selectUser->fetch();
+
+    // Appelle la fonction s'inscrire avec les informations de l'utilisateur
     sinscrire($user['prenom'], $user['nom'], $user['role'], $mail, $user['mdp'], $db);
-    $message = "Votre inscription a été accepté. Veuillez vous connecter grâce à l'adresse suivante : http://localhost/SAE-DPI/src/Valider.php";
+
+    // Envoie un email de confirmation à l'utilisateur
+    $message = "Votre inscription a été accepté. Veuillez vous connecter grâce à l'adresse suivante : http://localhost/SAE-DPI/src/back/connexion.php";
     sendMailAtPerson($mail, $message, "Inscription accepté");
+
+    // Supprime les informations de l'utilisateur de la table checkUtilisateur
     $deleteMail = $db->prepare("DELETE FROM checkUtilisateur WHERE mail = ?");
     $deleteMail->execute(array($mail));
-    header("Location: Valider.php");
+
+    // Redirige l'utilisateur vers la page Valider.php
+    page("Valider.php");
 }
 
+/**
+ * Supprime un scénario dans la table "simulation" de la base de données
+ * 
+ * @param int $idScenario L'identifiant du scénario à supprimer
+ * @param pdo $db Connexion à la base de données
+ */
 function deleteSimu($idScenario,$db) {
+    // Préparation de la requête SQL pour supprimer une entrée dans la table "simulation"
     $deleteMail = $db->prepare("DELETE FROM simulation WHERE idScenario = ?");
+    // Exécution de la requête en passant l'identifian du scénario en paramètre
     $deleteMail->execute(array($idScenario));
 }
 
+/**
+ * Cette fonction permet de réinitialiser les utilisateurs ayant le rôle étudiant dans la base de données
+ * 
+ * @param pdo $db Connexion à la base de données
+ */
 function resetIns($db){
+    // Préparation de la requête SQL pour supprimer tous les utilisateurs ayant le rôle étudiant
     $resetI=$db-> prepare("DELETE FROM utilisateur WHERE role=1");
+    // Exécution de la requête SQL
     $resetI->execute();
 }
 
+/**
+ * Cette fonction supprime un utilisateur de la base de données et envoie un email de notification
+ * 
+ * @param string $mail Mail de l'utilisateur qui va être refusé
+ * @param pdo $db Connexion à la base de données
+ */
 function effacerUtilisateur($mail,$db) {
+    // Préparation de la requête SQL pour supprimer l'utilisateur de la base de données
     $deleteMail = $db->prepare("DELETE FROM checkUtilisateur WHERE mail = ?");
+    // Exécution de la requête en remplaçant le "?" par l'adresse email de l'utilisateur
     $deleteMail->execute(array($mail));
+
+    // Préparation du message de notification à envoyer par email
     $message = "Votre inscription n'est pas légitime et a donc été refusé.";
-    sendMailAtPerson($mail, $message);
-    header("Location: Valider.php");
+    // Envoie de l'email à l'utilisateur
+    sendMailAtPerson($mail, $message, "Refus d'inscription");
+
+    // Redirection de l'utilisateur vers la page "Valider.php"
+    page("Valider.php");
 }
 
 function number($db) {
