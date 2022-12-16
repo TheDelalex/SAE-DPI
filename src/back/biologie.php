@@ -1,6 +1,6 @@
 <?php 
 /**
- * Fichier permettant d'inserer les images attendu dans biologie
+ * Ce fichier permet d'afficher les images associées à la biologie d'un patient dans une page web.
  * 
  * PHP version 8
  * 
@@ -8,6 +8,11 @@
  * @author Alexandre Delloue <alexandre.delloue@uphf.fr>
  * @version 1.0
  */
+
+// On inclut le fichier BanniereDPI.html à l'emplacement indiqué
+include_once('../visu/BanniereDPI.html');
+
+// On récupère les fonctions depuis le fichier correspondant
 ?>
 
 <!DOCTYPE html>
@@ -23,29 +28,31 @@
 </head>
 
 <body>
-
-    <?php include_once('../visu/BanniereDPI.html'); ?>
     <h1>Biologie</h1>
-    <?php
-    require('../fonctions/functions.php');
-    require('../fonctions/connexion_DB.php');
-    ?>
 
+    <!-- Bouton permettant de quitter et de sauvegarder -->
     <div class="page_suivante">
         <form action="selectionDPI.php">
             <input class="bouton" type="submit" value="Quitter et Sauvegarder">
         </form>
     </div>
 
+
+    <!-- Script jQuery permettabt de générer le contenue de la page en fonction des données récupérées depuis la base de données -->
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <script>
-        <?php $donnees = showBiologie($db,$_SESSION['ipp']); ?>
+        <?php
+        // On récupère les données de la biologie du patient depuis la base de données
+        $donnees = showBiologie($db,$_SESSION['ipp']); ?>
         let donnees = <?php echo json_encode($donnees) ?>;
+        // Si des données ont été récupérées
         if (donnees.length != 0) {
+            // On génère une div contenant chaque image et éventuellement un bouton de suppression
             document.write('<div class="doc">');
             for (let i = 0; i < donnees.length; i++) {
                 document.write('<div class="doc_child">');
                 document.write('<img class="img" src="' + donnees[i][0] + '" alt="img_not_found"/>');
+                // Si l'option de visualisation est désactivée, on affiche le bouton de suppression d'image
                 <?php if ($_SESSION['visu']=="off"){ ?>
                     document.write('<button onclick="deleteImg(' + i + ')" >supprimer</button>');
                 <?php } ?>
@@ -54,7 +61,12 @@
             document.write('</div>');
         }
 
+        /**
+         * Fonction permettant de supprimer une image de la page et du serveur
+         * @param {int} i - L'index de l'image à supprimer dans le tableau données
+         */
         function deleteImg(i) {
+            // On envoie une requête AJAX avec les données de l'image à supprimer
             $.ajax({
                 type: "POST",
                 url: "#",
@@ -63,13 +75,16 @@
                 },
                 success: function(data) {}
             });
+            // On supprime l'image de la base de données
             <?php
             deleteImage($db, $_POST['value']);
             ?>
+            // On recharge la page après 500ms
             setTimeout(() => {window.location.replace("biologie.php"); }, 500);
         }
     </script>
 
+    <!-- Formulaire permettant d'ajouter une nouvelle image ou de créer un fichier manuellement -->
     <?php if ($_SESSION['visu']=="off"){?>
     <form class="ajout_doc" method="POST" enctype="multipart/form-data">
         <input class="bouton" type="file" id="fichier" name="fichier" />
@@ -80,12 +95,17 @@
     <?php } ?>
 
     <?php
+    // Si le formulaire a été soumis
     if (isset($_POST['submit'])) {
+        // Si un fichier a été téléchargé
         if (is_uploaded_file($_FILES['fichier']['tmp_name'])) {
+            // On récupère le nom et le chemin du fichier téléchargé
             $fichier = $_FILES['fichier']['tmp_name'];
             $nom = basename($_FILES['fichier']['name']);
+            // On crée le chemin du dossier où stocker le fichier
             $nomDir = "../Fichiers/".$_SESSION['ipp']."/"."Biologie/";
             $nomDestination = $nomDir.$nom;
+            // Si le dossier n'existe pas, on crée un dossier correspondant au $nomDir
             if (!file_exists($nomDestination)) {
                 $idIma = $donnees[0][1] + 1;
                 if (!is_dir($nomDir)){
@@ -93,6 +113,7 @@
                 }
                 $insert = $db->prepare("INSERT INTO biologie(idPatient,idImage,`chemin`) VALUES (?,?,?)");
                 $insert->execute(array($_SESSION['ipp'], $idIma, $nomDestination));
+                // On ajoute le fichier téléchargé au dossier correspondant
                 move_uploaded_file($fichier, $nomDestination);
                 $_FILES['fichier'] = null;
                 header("location:biologie.php");
