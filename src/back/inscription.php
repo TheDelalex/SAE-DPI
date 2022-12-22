@@ -9,8 +9,9 @@
  * @author Alexandre Delloue <alexandre.delloue@uphf.fr>
  * @author Thomas Sandra <thomas.sandra@uphf.fr>
  */
+
+// Inclusion du fichier contenant les fonctions
 require("../fonctions/functions.php");
-session_start();
 ?>
 
 <!DOCTYPE html>
@@ -51,14 +52,21 @@ session_start();
 </div>
 
 <?php
+// Vérifie si le formulaire a été soumis
 if(isset($_POST['inscrire'])) {
+    // Si le rôle sélectionné est "étudiant" ou le rôle sélectionné est "professeur" et que le champ "Prof'Code" est correct
     if($_POST['role'] == "1" || ($_POST['role'] == "2" && $_POST['profCode'] == '589203')){
+        // Conversion du rôle en entier
         $role = intval($_POST['role']);
+        // Sanitation des données du nom et du prénom
         $name = htmlspecialchars($_POST['nom']);
         $surname = htmlspecialchars($_POST['prenom']);
+        // Sanitation de l'adresse email
         $mail = htmlspecialchars($_POST['email']);
+        // Récupération du mot de passe et de la confirmation du mot de passe
         $password = $_POST['mdp'];
         $confirmPassword = $_POST['confirm_mdp'];
+        // Appel de la fonction pour demander la validation de l'inscription
         demanderValidation($surname, $name, $role, $mail, $password, $confirmPassword, $db);
     }
 }
