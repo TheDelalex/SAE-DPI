@@ -560,20 +560,20 @@
 
 <?php 
 if(isset($_POST['addHisto'])) {
-	header('Location: addHisto.php');
+	page('addHisto.php');
 } 
 
 if(isset($_POST['addCol'])) {
 	if($_SESSION['dde'] != date('Y-m-d', strtotime($date['dds']. ' + 1 day'))) {
 		$_SESSION['heure'] = "08:00";
 		$_SESSION['i'] = 1;
-		header('Location: addCol.php');
+		page('addCol.php');
 	}
 }
 
 if(isset($_POST['modif'])) {
 	$_SESSION['idSoins'] = $_POST['id'];
-	header("Location: modifSoins.php");
+	page("modifSoins.php");
 }
 ?>
 

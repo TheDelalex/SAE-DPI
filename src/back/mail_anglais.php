@@ -9,9 +9,13 @@
  * @author Thomas Sandra <thomas.sandra@uphf.fr>
  */ 
 		
+		// Démarrage de la session PHP
 		session_start();
-		
+
+		// Connexion à la base de données
 		require('../fonctions/connexion_DB.php');
+
+		// Préparation et exécution de la requête SQL pour récupérer le message en utilisant l'id du message stocké dans la variable de session
 		$query = $db->prepare("SELECT * FROM mail WHERE idMail = ?");
 		$query->execute(array($_SESSION['idMail']));
 		$mail = $query->fetch();
@@ -29,29 +33,39 @@
 
 <body>
 <?php
+// Inclusion de la bannière
 include("../visu/Banniere_anglais.html");
 ?>
 
 	
 	<div class="container">
+		<!-- Affichage de l'objet du message -->
 		<p class="p_objet">
 			<?php echo $mail['objet']; ?>
 		</p>
+		<!-- Affichage de l'expéditeur du message -->
 		<p>Sender :
-			<?php $idUtilD = $db->prepare("SELECT * FROM utilisateur where idUtil = ?");
+			<?php
+			// Récupération des données de l'expéditeur à partir de la table "utilisateur"
+			$idUtilD = $db->prepare("SELECT * FROM utilisateur where idUtil = ?");
         $idUtilD->execute(array($mail['expediteur']));
         $destinataire = $idUtilD->fetch();
         echo $destinataire['mail']; ?>
 		</p>
+		<!-- Affichage du destinataire du message -->
 		<p>To :
-			<?php $idUtilD = $db->prepare("SELECT * FROM utilisateur where idUtil = ?");
+			<?php
+			// Récupération des données du destinataire à partir de la table "utilisateur"
+			$idUtilD = $db->prepare("SELECT * FROM utilisateur where idUtil = ?");
         $idUtilD->execute(array($mail['destinataire']));
         $destinataire = $idUtilD->fetch();
         echo $destinataire['mail']; ?>
 		</p>
+		<!-- Affichage de la pièce jointe du message, s'il y en a une -->
 		<p><a href="download.php?path=Fichiers/<?php echo $mail['pj']; ?>">
 				<?php echo $mail['pj']; ?>
 			</a></p>
+		<!-- Affichage du message -->
 		<p>
 			<?php echo $mail['message']; ?>
 		</p>
@@ -70,9 +84,11 @@ include("../visu/Banniere_anglais.html");
 	</form>
 </div>
 
-<?php 
+<?php
+// Si le bouton "retour" est cliqué 
 if(isset($_POST['retour'])){
-	header('Location: Page_messagerie_anglais.php');
+	// Redirection vers la page de la messagerie
+	page('Page_messagerie_anglais.php');
 }
 ?>
 
