@@ -582,9 +582,20 @@ function effacerUtilisateur($mail,$db) {
     page("Valider.php");
 }
 
+/**
+ * Cette fonction renvoie le nombre de messages non lus par l'utilisateur
+ * 
+ * @version 1.0
+ * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
+ * @param pdo $db Connexion à la base de données
+ * @return int Nombre de messages non lus
+ */
 function number($db) {
+    // On prépare une requête SQL qui sélectionne tous les enregistrements de la table "mail" où le champ "lu" est égal à 0 et où le champ "destinataire" est égal à l'ID de l'utilisateur enregistré dans la variable de session
     $selectMailsNonLus = $db->prepare("SELECT * FROM mail WHERE lu = ? AND destinataire = ?");
+    // On exécute la requête en remplaçant les marqueurs "?" par les valeurs 0 et l'ID de l'utilisateur enregistré dans la variable de session
     $selectMailsNonLus->execute(array(0, $_SESSION['idUtil']));
+    // On retourne le nombre de lignes retournées par la requête
     return $selectMailsNonLus->rowCount();
 }
 
