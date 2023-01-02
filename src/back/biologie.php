@@ -10,7 +10,7 @@
  */
 
 // On inclut le fichier BanniereDPI.html à l'emplacement indiqué
-include_once('../visu/BanniereDPI.html');
+
 
 // On récupère les fonctions depuis le fichier correspondant
 ?>
@@ -28,6 +28,11 @@ include_once('../visu/BanniereDPI.html');
 </head>
 
 <body>
+    <?php
+    include_once('../visu/BanniereDPI.html');
+    require('../fonctions/functions.php');
+    require('../fonctions/connexion_DB.php');
+    ?>
     <h1>Biologie</h1>
 
     <!-- Bouton permettant de quitter et de sauvegarder -->

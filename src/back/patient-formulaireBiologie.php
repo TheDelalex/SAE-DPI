@@ -11,19 +11,15 @@
     <!-- import de tout les fichiers nécessaire -->
     
     <?php
-        include('../visu/BanniereDPI.html');
         require('../fonctions/functions.php');
         require('../fonctions/connexion_DB.php');
     ?>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
 
     <!-- Selection du type de document -->
 
     <form method="POST">
         <fieldset>
-            <div>
-                <label>Nom du Fichier : </label>
-                <input type="text" name="nom">
-            </div>
             <legend>Quel type de document voulez vous ajouter ?</legend>
                 <div>
                     <input type="radio" id="hemato" name="type" value="hematologie">
@@ -74,6 +70,7 @@
         function loadHema(){
             let hema=document.getElementById('doc');
             hema.innerHTML=(
+                "<?php $type='Hemo'?>"+
                 "<fieldset>"+
                     "<legend>Hématologie</legend>"+
                     "<form method='POST'>"+
@@ -81,7 +78,7 @@
                         "<h3>Numération Globulaire</h3>"+
                         "<div>"+
                             "<label>Leucocytes : </label>"+
-                            "<input type='text'>"+
+                            "<input type='text' name='2'>"+
                             "<input type='text'>"+
                             "<input type='text'>"+
                             "<input type='text'>"+
@@ -196,6 +193,7 @@
                     "</form>"+
                 "</fieldset>");
         }
+        
     </script>
 
     <!-- Génération du Formulaire de type biochimie -->
@@ -255,7 +253,7 @@
                             "<input type='text'>"+
                             "<input type='text'>"+
                         "</div>"+
-                        "<input type='submit' value='Confirmer Formulaire'>"+
+                        "<input type='submit' value='Confirmer Formulaire' onclick='window.print()'>"+
                     "</form>"+
                 "</fieldset>");
         }
@@ -309,7 +307,7 @@
                             "<input type='text'>"+
                             "<input type='text'>"+
                         "<div>"+
-                        "<input type='submit' value='Confirmer Formulaire'>"+
+                        "<input type='submit' value='Confirmer Formulaire' onclick='window.print()'>"+
                     "</form>"+
                 "</fieldset>");
         }
