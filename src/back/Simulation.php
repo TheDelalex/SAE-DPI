@@ -123,9 +123,10 @@
 		<input class="bouton" type="submit" name="modifier" value="Modifier" class="button">
 		<input class="bouton" type="submit" name="supprimer" value="Supprimer" class="button">
 	<br><br>
+	</div>
 	<?php endforeach; ?>
 		</form>
-		</div>
+		
 
 	<?php
     }
