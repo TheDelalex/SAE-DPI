@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Dec 06, 2022 at 02:27 PM
+-- Generation Time: Jan 03, 2023 at 11:08 AM
 -- Server version: 5.7.24
--- PHP Version: 8.1.0
+-- PHP Version: 8.0.1
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -38,7 +38,8 @@ CREATE TABLE `biologie` (
 --
 
 INSERT INTO `biologie` (`idPatient`, `idImage`, `chemin`) VALUES
-(1, 1, 'Fichiers/1/Biologie/Capture d\'écran_20221028_163609.png');
+(1, 1, '../Fichiers/1/Biologie/test.pdf'),
+(1, 2, '../Fichiers/1/Biologie/UPHF_logo.png');
 
 -- --------------------------------------------------------
 
@@ -237,7 +238,11 @@ INSERT INTO `donneesadministratives` (`ipp`, `idScenario`, `adresse`, `tel_perso
 ('a', 14, 'a', 'a', 'a', 'a', 'a', 'a', 'a', 'a'),
 ('aa', 17, 'a', 'a', 'a', 'a', 'a', 'a', 'a', 'a'),
 ('1', 18, '1', '1', '1', '1', '1', '1', '1', '1'),
-('a', 19, 'a', 'a', 'a', 'a', 'a', 'a', 'a', 'a');
+('a', 19, 'a', 'a', 'a', 'a', 'a', 'a', 'a', 'a'),
+('1', 19, '1', '1', '1', '1', '1', '1', '1', '1'),
+('1', 19, '1', '1', '1', '1', '11', '1', '1', '1'),
+('1', 19, '1', '1', '1', '1', '1', '1', '1', '1'),
+('12', 19, '1', '11', '1', '1', '1', '1', '1', '1');
 
 -- --------------------------------------------------------
 
@@ -263,7 +268,11 @@ INSERT INTO `donneesmedicales` (`ipp`, `idScenario`, `allergies`, `antecedents`,
 ('a', 14, 'a', 'a', 'a', 'a', 'a'),
 ('aa', 17, 'a', 'a', 'aa', 'a', 'a'),
 ('1', 18, '1', '1', '1', '1', '1'),
-('a', 19, 'a', 'a', 'a', 'a', 'a');
+('a', 19, 'a', 'a', 'a', 'a', 'a'),
+('1', 19, '1', '1', '1', '1', '1'),
+('1', 19, '1', '1', '1', '1', '1'),
+('1', 19, '1', '1', '1', '1', '1'),
+('12', 19, '1', '1', '1', '1', '1');
 
 -- --------------------------------------------------------
 
@@ -285,7 +294,11 @@ INSERT INTO `donneesphysiquespsychologiques` (`ipp`, `idScenario`, `infos`) VALU
 ('a', 14, 'a'),
 ('aa', 17, 'a'),
 ('1', 18, '1'),
-('a', 19, 'a');
+('a', 19, 'a'),
+('1', 19, '1'),
+('1', 19, '1'),
+('1', 19, '1'),
+('12', 19, '1');
 
 -- --------------------------------------------------------
 
@@ -309,7 +322,11 @@ INSERT INTO `donnees_sociales` (`ipp`, `idScenario`, `mesure_protection`, `suivi
 ('a', 14, 'a', 'a', 'a'),
 ('aa', 17, 'a', 'a', 'a'),
 ('1', 18, '1', '1', '1'),
-('a', 19, 'a', 'a', 'a');
+('a', 19, 'a', 'a', 'a'),
+('1', 19, '1', '1', '1'),
+('1', 19, '1', '1', '1'),
+('1', 19, '1', '1', '1'),
+('12', 19, '1', '11', '1');
 
 -- --------------------------------------------------------
 
@@ -369,7 +386,11 @@ INSERT INTO `informationsmedicale` (`ipp`, `idScenario`, `medecin_traitant`, `ad
 ('a', 14, 'a', 'a', 'a', 'a'),
 ('aa', 17, 'a', 'a', 'a', 'a'),
 ('1', 18, '1', '1', '1', '1'),
-('a', 19, 'a', 'a', 'a', 'a');
+('a', 19, 'a', 'a', 'a', 'a'),
+('1', 19, '1', '1', '1', '1'),
+('1', 19, '1', '1', '1', '1'),
+('1', 19, '1', '1', '1', '1'),
+('12', 19, '1', '1', '1', '1');
 
 -- --------------------------------------------------------
 
@@ -393,6 +414,28 @@ INSERT INTO `intervenant` (`ipp`, `idScenario`, `date`, `professionnel`, `compte
 ('0', '0', '2022-11-10', 'zegdb', 'refdsb'),
 ('a', '15', '2022-11-02', 'zdgbfe', 'erh'),
 ('a', '15', '2022-11-02', 'erh', 'rehf');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `intervenant_simu`
+--
+
+CREATE TABLE `intervenant_simu` (
+  `ipp` text NOT NULL,
+  `idScenario` int(11) NOT NULL,
+  `idUtilisateur` int(11) NOT NULL,
+  `date` date NOT NULL,
+  `professionnel` text NOT NULL,
+  `compterendu` text NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+--
+-- Dumping data for table `intervenant_simu`
+--
+
+INSERT INTO `intervenant_simu` (`ipp`, `idScenario`, `idUtilisateur`, `date`, `professionnel`, `compterendu`) VALUES
+('aa', 17, 22, '2011-11-19', 'Teest', 'Test');
 
 -- --------------------------------------------------------
 
@@ -481,7 +524,11 @@ INSERT INTO `macrocibleentree` (`ipp`, `idScenario`, `syntheseentree`, `hygienec
 ('a', 14, 'a', 'a', 'a', 'a', 'a', 'a', 'a'),
 ('aa', 17, 'a', 'a', 'a', 'aa', 'a', 'a', 'a'),
 ('1', 18, '1', '1', '1', '1', '1', '1', '1'),
-('a', 19, 'a', 'a', 'a', 'a', 'a', 'a', 'a');
+('a', 19, 'a', 'a', 'a', 'a', 'a', 'a', 'a'),
+('1', 19, '', '1', '1', '1', '1', '1', '1'),
+('1', 19, '1', '1', '1', '1', '1', '1', '1'),
+('1', 19, '1', '1', '1', '1', '1', '1', '1'),
+('12', 19, '1', '1', '11', '1', '1', '1', '1');
 
 -- --------------------------------------------------------
 
@@ -562,6 +609,25 @@ INSERT INTO `observetrans` (`ipp`, `idScenario`, `observationmedic`, `date`, `in
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `observtrans_simu`
+--
+
+CREATE TABLE `observtrans_simu` (
+  `ipp` text NOT NULL,
+  `idScenario` int(11) NOT NULL,
+  `idUtilisateur` int(11) NOT NULL,
+  `observationmedic` text NOT NULL,
+  `date` date NOT NULL,
+  `initiales` text NOT NULL,
+  `cibles` text NOT NULL,
+  `donnees` text NOT NULL,
+  `action` text NOT NULL,
+  `resultat` text NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `patient`
 --
 
@@ -588,7 +654,11 @@ INSERT INTO `patient` (`ipp`, `idScenario`, `nom`, `prenom`, `ddn`, `poids`, `ag
 ('a', 14, 'a', 'a', '2022-11-10', 'a', 'a', 'a', 'a', '2022-11-16', '2022-10-31', 'a'),
 ('aa', 17, 'a', 'a', '2022-11-24', 'a', 'a', 'a', 'a', '2022-11-24', '2022-11-24', 'a'),
 ('1', 18, '1', '1', '2022-11-01', '1', '1', '1', '1', '2022-11-08', '2022-11-25', '1'),
-('a', 19, 'a', 'a', '2022-01-01', 'a', 'a', 'a', 'a', '2022-01-01', '2022-02-01', 'a');
+('a', 19, 'a', 'a', '2022-01-01', 'a', 'a', 'a', 'a', '2022-01-01', '2022-02-01', 'a'),
+('1', 19, '1', '1', '0001-01-01', '1', '1', '1', '1', '0001-01-01', '0011-01-11', '1'),
+('1', 19, '1', '1', '0001-01-01', '1', '1', '1', '1', '0001-01-01', '0001-01-01', '1'),
+('1', 19, '1', '1', '0001-01-01', '1', '1', '1', '1', '0001-01-01', '0001-01-01', '1'),
+('12', 19, '12', '1', '0001-11-01', '11', '1', '1', '1', '0001-01-01', '0001-01-01', '11');
 
 -- --------------------------------------------------------
 
@@ -817,7 +887,11 @@ INSERT INTO `traitementdomicile` (`traitement`, `ipp`, `idScenario`) VALUES
 ('a', 'a', 14),
 ('a', 'aa', 17),
 ('1', '1', 18),
-('a', 'a', 19);
+('a', 'a', 19),
+('1', '1', 19),
+('1', '1', 19),
+('1', '1', 19),
+('1', '12', 19);
 
 -- --------------------------------------------------------
 
