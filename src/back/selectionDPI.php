@@ -100,8 +100,8 @@
         }
 
         if(isset($_POST['suppDPI'])) {
-            $delete = $db->prepare("DELETE FROM patient WHERE idScenario = ?");
-            $delete->execute(array($_POST['id']));
+            $delete = $db->prepare("DELETE FROM patient WHERE ipp = ? AND idScenario = ?");
+            $delete->execute(array($_POST['id'], $_SESSION['idScenario']));
         }
     ?>
 </body>

@@ -111,21 +111,21 @@
 	<!--Mets de l'espace entre le bouton "crée scénario" et les scénarios-->
 
 	<!--Le nom des scénarios-->
+	<form method="POST">
 	<?php
 	    foreach ($simulation as $s):
 		    echo "<div class='item'> <p>" . $s['nom'] . "</p>";
     ?>
 
 	<!--Les 3 boutons doivent être affiché pour chaque scénarios -->
-	<form method='POST'>
-		<input type="hidden" name="id" value=<?php echo $s['idScenario'] ?> />
+		<input type="hidden" id="id" name="id" value=<?php echo $s['idScenario'] ?> />
 		<input class="bouton" type="submit" name="corriger" value="Corriger" class="button">
 		<input class="bouton" type="submit" name="modifier" value="Modifier" class="button">
 		<input class="bouton" type="submit" name="supprimer" value="Supprimer" class="button">
-	</form>
 	<br><br>
-	</div>
 	<?php endforeach; ?>
+		</form>
+		</div>
 
 	<?php
     }
