@@ -128,7 +128,6 @@
 
     function deleteImage($db, $donnees)
     {
-        
         $delete = $db->prepare("DELETE FROM biologie WHERE idImage=? AND chemin=?");
         $delete->execute(array($donnees[1], $donnees[0]));
         unlink($donnees[0]);
