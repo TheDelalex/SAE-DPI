@@ -15,6 +15,9 @@ require('../fonctions/functions.php');
 $selectHistorique = $db->prepare("SELECT * FROM historiquesoins WHERE ipp = ? AND idScenario = ?");
 $selectHistorique->execute(array($_SESSION['ipp'], $_SESSION['idScenario']));
 $soins = $selectHistorique->fetchAll();
+
+error_reporting(E_ALL);
+ini_set("display_errors", 1);   
 ?>
 
 <!DOCTYPE html>
@@ -97,13 +100,13 @@ $soins = $selectHistorique->fetchAll();
                             echo ("<td><input type='text' name='profession" .$j . "' value='" . $row['professionnel'] . "'></td>");
                         } 
                         else {
-                            echo ("<td><input type='text' value='profession" . $row['professionnel'] . "'></td>");
+                            echo ("<td><input type='text' name='profession" . $j . "'></td>");
                         }
                         if ($row['compterendu'] != NULL) {
-                            echo ("<td><input type='text' name='compte_rendu" .$j . "' value='" . $row['compterendu'] . "'></td>");
+                            echo ("<td><input type='text' name='compte-rendu" .$j . "' value='" . $row['compterendu'] . "'></td>");
                         } 
                         else {
-                            echo ("<td><input type='text' value='compte_rendu" . $row['compte_rendu'] . "'></td>");
+                            echo ("<td><input type='text' name='compte-rendu" . $j . "'></td>");
                         }
                         $j++;
                     }
@@ -116,19 +119,19 @@ $soins = $selectHistorique->fetchAll();
                                 echo ("<td><input type='date' name='date" .$j . "' value='" . $row['date'] . "'></td>");
                             } 
                             else {
-                                echo ("<td><input type='date' value='date" . $row['date'] . "'></td>");
+                                echo ("<td><input type='date' name='date" . $j . "'></td>");
                                    }
                             if ($row['professionnel'] != NULL) {
                                 echo ("<td><input type='text' name='profession" .$j . "' value='" . $row['professionnel'] . "'></td>");
                             } 
                             else {
-                                echo ("<td><input type='text' value='profession" . $row['professionnel'] . "'></td>");
+                                echo ("<td><input type='text' name='profession" . $j . "'></td>");
                             }
                             if ($row['compterendu'] != NULL) {
-                                echo ("<td><input type='text' name='compte_rendu" .$j . "' value='" . $row['compterendu'] . "'></td>");
+                                echo ("<td><input type='text' name='compte-rendu" .$j . "' value='" . $row['compterendu'] . "'></td>");
                             } 
                             else {
-                                echo ("<td><input type='text' value='compte_rendu" . $row['compte_rendu'] . "'></td>");
+                                echo ("<td><input type='text' name='compte-rendu" . $j . "'></td>");
                             }
                             $j++;
                         }
@@ -161,8 +164,8 @@ $soins = $selectHistorique->fetchAll();
             if(isset($_POST["date".$j])){
                 $date=$_POST["date".$j];
                 $profession=$_POST["profession".$j];
-                $compteRendu=$_POST["compte_rendu".$j];
-                if($data==null){
+                $compteRendu=$_POST["compte-rendu".$j];
+                if($date==null){
                     insertDPI("intervenant(ipp,idScenario,`date`,professionnel,compterendu)","(?,?,?,?,?)", 
                     array($ipp,$idscenario,$date,$profession,$compteRendu), $db);
                 }
@@ -181,6 +184,7 @@ $soins = $selectHistorique->fetchAll();
     }
 
         if($_SESSION['role']==1){
+            $j=0;
             while ($ok) {
                 if(isset($_POST["date".$j])){
                     $date=$_POST["date".$j];

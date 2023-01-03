@@ -14,6 +14,8 @@ require('../fonctions/functions.php');
 $selectHistorique = $db->prepare("SELECT * FROM historiquesoins WHERE ipp = ? AND idScenario = ?");
 $selectHistorique->execute(array($_SESSION['ipp'], $_SESSION['idScenario']));
 $soins = $selectHistorique->fetchAll();
+error_reporting(E_ALL);
+ini_set("display_errors", 1);   
 ?>
 
 <!DOCTYPE html>
@@ -22,7 +24,6 @@ $soins = $selectHistorique->fetchAll();
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../visu/observations_trans.css">
     <link rel="stylesheet" href="../visu/observations_trans.css">
     <link rel="stylesheet" href="../visu/historique.css">
     <title>Observations</title>
@@ -97,29 +98,30 @@ $soins = $selectHistorique->fetchAll();
                         if($observ_t['initiales']!=NULL){
                             echo("<td><input type='text' name='initiales".$j."' value='".$observ_t['initiales']."'></td>");
                         }else{
-                            echo("<td><input type='text' name='initiales".$observ_t['initiales']."'></td>");
+                            echo("<td><input type='text' name='initiales".$j."'></td>");
                         }
                         if($observ_t['cible']!=NULL){
                             echo("<td><input type='text' name='cibles".$j."' value='".$observ_t['cible']."'></td>");
                         }else{
-                            echo("<td><input type='text' name='cibles".$observ_t['cible']."'></td>");
+                            echo("<td><input type='text' name='cibles".$j."'></td>");
                         }
                         if($observ_t['donnees']!=NULL){
                             echo("<td><input type='text' name='donnees".$j."' value='".$observ_t['donnees']."'></td>");
                         }else{
-                            echo("<td><input type='text' name='donnees".$observ_t['donnees']."'></td>");
+                            echo("<td><input type='text' name='donnees".$j."'></td>");
                         }
                         if($observ_t['action']!=NULL){
                             echo("<td><input type='text' name='actions".$j."' value='".$observ_t['action']."'></td>");
                         }else{
-                            echo("<td><input type='text' name='actions".$observ_t['action']."'></td>");
+                            echo("<td><input type='text' name='actions".$j."'></td>");
                         }
                         if($observ_t['resultat']!=NULL){
                             echo("<td><input type='text' name='resultats".$j."' value='".$observ_t['resultat']."'></td>");
                         }else{
-                            echo("<td><input type='text' name='resultats".$observ_t['resultat']."'></td>");
+                            echo("<td><input type='text' name='resultats".$j."'></td>");
                         }
                         echo("</tr>");
+                        $j++;
                     endforeach;
                 }
                 else if($_SESSION['role']==1 && $value!=null){
@@ -134,29 +136,30 @@ $soins = $selectHistorique->fetchAll();
                         if($observ_t['initiales']!=NULL){
                             echo("<td><input type='text' name='initiales".$j."' value='".$observ_t['initiales']."'></td>");
                         }else{
-                            echo("<td><input type='text' name='initiales".$observ_t['initiales']."'></td>");
+                            echo("<td><input type='text' name='initiales".$j."'></td>");
                         }
                         if($observ_t['cibles']!=NULL){
                             echo("<td><input type='text' name='cibles".$j."' value='".$observ_t['cibles']."'></td>");
                         }else{
-                            echo("<td><input type='text' name='cibles".$observ_t['cible']."'></td>");
+                            echo("<td><input type='text' name='cibles".$j."'></td>");
                         }
                         if($observ_t['donnees']!=NULL){
                             echo("<td><input type='text' name='donnees".$j."' value='".$observ_t['donnees']."'></td>");
                         }else{
-                            echo("<td><input type='text' name='donnees".$observ_t['donnees']."'></td>");
+                            echo("<td><input type='text' name='donnees".$j."'></td>");
                         }
                         if($observ_t['action']!=NULL){
                             echo("<td><input type='text' name='actions".$j."' value='".$observ_t['action']."'></td>");
                         }else{
-                            echo("<td><input type='text' name='actions".$observ_t['action']."'></td>");
+                            echo("<td><input type='text' name='actions".$j."'></td>");
                         }
                         if($observ_t['resultat']!=NULL){
                             echo("<td><input type='text' name='resultats".$j."' value='".$observ_t['resultat']."'></td>");
                         }else{
-                            echo("<td><input type='text' name='resultats".$observ_t['resultat']."'></td>");
+                            echo("<td><input type='text' name='resultats".$j."'></td>");
                         }
                         echo("</tr>");
+                        $j++;
                     endforeach;
                 }
                 ?>
@@ -165,42 +168,40 @@ $soins = $selectHistorique->fetchAll();
     </div>
     <?php if ($_SESSION['visu'] == 'off' && $_SESSION['role'] == 2): ?>
         <div class="block_bouton">
-            <input class="bouton" type="button" value="Ajouter une action" name="addAction" onclick="addLigneObserv()">
-        </div>
-        <div class="page_suivante">
-            <input class="bouton" type="submit" name="valider" value="Page suivante">
+            <input class="bouton" type="button" value="Ajouter une action" name="addAction" onclick="addLigneObserv(<?php echo json_encode($j)?>)">
         </div>
     <?php endif;?>
+    <div class="page_suivante">
+            <input class="bouton" type="submit" name="valider" value="Page suivante">
+        </div>
     </form>    
 
 
 
 <?php
 if(isset($_POST['valider'])){
-    echo("Bouton valider appuyé");
     $ipp=$_SESSION['ipp'];
     $idscenario=$_SESSION['idScenario'];
+    echo("Bouton valider appuyé");
+
     $ok = true;
-    $j=0;
+    $i=0;
     if($_SESSION['role']==2){
+        $requete=$db->prepare("DELETE FROM observetrans WHERE ipp=$ipp AND idScenario=$idscenario");
+        $requete->execute();
         while ($ok) {
-            if(isset($_POST['date'.$j])){
+            if(isset($_POST['date'.$i])){
                 echo("session prof + si date");
-                $date=$_POST["date".$j];
-                $initiales=$_POST["initiales".$j];
-                $cibles=$_POST["cibles".$j];
-                $donnees=$_POST["donnees".$j];
-                $action=$_POST["actions".$j];
-                $resultat=$_POST["resultats".$j];
+                $date=$_POST["date".$i];
+                $initiales=$_POST["initiales".$i];
+                $cibles=$_POST["cibles".$i];
+                $donnees=$_POST["donnees".$i];
+                $action=$_POST["actions".$i];
+                $resultat=$_POST["resultats".$i];
                 echo("observation medicale : ". $_POST['observationmedic']);
-                if($data==null){
-                    insertDPI("observetrans(ipp,idScenario,observationmedic,`date`,initiales,cible,donnees,`action`,resultat)","(?,?,?,?,?,?,?,?,?)",
-                    array($ipp,$idscenario,$_POST['observationmedic'],$date,$initiales,$cibles,$donnees,$action,$resultat),$db);
-                }else{
-                    $sql=$db->prepare("UPDATE observetrans SET observationmedic=?,`date`=?,initiales=?,cible=?,donnees=?,`action`=?,resultat=? WHERE ipp=? AND idScenario=?");
-                    $sql->execute(array($_POST['observationmedic'],$date,$initiales,$cibles,$donnees,$action,$resultat,$ipp,$idscenario));
-                }
-                $j=$j+1;
+                insertDPI("observetrans(ipp,idScenario,observationmedic,`date`,initiales,cible,donnees,`action`,resultat)","(?,?,?,?,?,?,?,?,?)",
+                array($ipp,$idscenario,$_POST['observationmedic'],$date,$initiales,$cibles,$donnees,$action,$resultat),$db); 
+                $i=$i+1;
                 }
             else {
                 $ok = false;
@@ -210,6 +211,9 @@ if(isset($_POST['valider'])){
 header("Location: intervenants.php");
     }
     if($_SESSION['role']==1){
+        $j=0;
+        $requete = $db->prepare("DELETE FROM observtrans_simu WHERE ipp=$ipp AND idScenario=$idscenario");
+        $requete->execute();
         echo("session elève");
         while ($ok) {
             if(isset($_POST['date'.$j])){
@@ -220,15 +224,10 @@ header("Location: intervenants.php");
                 $donnees=$_POST["donnees".$j];
                 $action=$_POST["actions".$j];
                 $resultat=$_POST["resultats".$j];
-                if($value==null){
-                    echo("observation medicale : ". $_POST['observationmedic']);
-                    echo("boucle pour inserer");
+                echo("observation medicale : ". $_POST['observationmedic']);
+                echo("boucle pour inserer");
                 insertDPI("observtrans_simu(ipp,idScenario,idUtilisateur,observationmedic,`date`,initiales,cibles,donnees,`action`,resultat)","(?,?,?,?,?,?,?,?,?,?)",
                 array($ipp,$idscenario,$_SESSION['idUtil'],$_POST['observationmedic'],$date,$initiales,$cibles,$donnees,$action,$resultat),$db);
-                }else{
-                    $sql=$db->prepare("UPDATE observtrans_simu SET observationmedic=?,`date`=?,initiales=?,cibles=?,donnees=?,`action`=?,resultat=? WHERE ipp=? AND idScenario=? AND idUtilisateur=?");
-                    $sql->execute(array($_POST['observationmedic'],$date,$initiales,$cibles,$donnees,$action,$resultat,$ipp,$idscenario,$_SESSION['iddUtil']));
-                }
                 $j=$j+1;
                 }
             else {
@@ -236,7 +235,7 @@ header("Location: intervenants.php");
             }
         
     }
-//header("Location: intervenants.php");
+header("Location: intervenants.php");
     }
 }
 ?>

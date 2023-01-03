@@ -26,9 +26,7 @@ function addQuestion(){
     i = i + 1;
 }
 
-j=-1;
-function addLigneObserv(){
-    j++;
+function addLigneObserv(j){
     var table = document.getElementById("tableau");
     var row = table.insertRow(-1);
     var cell1 = row.insertCell(0);
@@ -44,6 +42,7 @@ function addLigneObserv(){
     cell4.innerHTML = '<input type="text" name="donnees'+j+'" " placeholder="Données">';
     cell5.innerHTML = '<input type="text" name="actions'+j+'" " placeholder="Actions">';
     cell6.innerHTML = '<input type="text" name="resultats'+j+'" " placeholder="Résultat">';
+    j++;
 }
 
 g=0;
@@ -55,7 +54,7 @@ function addLigneIntervants() {
     var cell3 = row.insertCell(2);
     cell1.innerHTML = '<input type="date" name="date'+g+'" placeholder="Date">';
     cell2.innerHTML = '<input type="text" name="profession'+g+'" placeholder="Profession">';
-    cell3.innerHTML = '<textarea rows="5" cols="80" type="text" name="compte-rendu'+g+'" placeholder="Compte-rendu" oninput="AgrandirTailleTextarea(this);"></textarea>';
+    cell3.innerHTML = '<input type="text" name="compte-rendu'+g+'" placeholder="Compte-rendu">';
     g++;
 }
 
