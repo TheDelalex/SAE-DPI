@@ -10,8 +10,6 @@ require('../fonctions/functions.php');
  * @author Anthony WILLIAME <anthony.williame@uphf.fr
  * @author Alexandre DELLOUE <alexandre.delloue@uphf.fr>
  */
-error_reporting(E_ALL);
-ini_set("display_errors", 1);
 ?>
 
 <!DOCTYPE html>
@@ -108,7 +106,7 @@ ini_set("display_errors", 1);
 </form>
 <?php
 if(isset($_POST['valider'])){
-    $idscenario=selectMaxIdscenar($db);
+    $idscenario=$_SESSION['idScenario'];
     //valeur pour insérer dans la table patient
     $ipp=$_POST['ipp'];
     $_SESSION['ipp']=$ipp;

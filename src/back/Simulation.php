@@ -111,9 +111,9 @@
 	<!--Mets de l'espace entre le bouton "crée scénario" et les scénarios-->
 
 	<!--Le nom des scénarios-->
-	<form method="POST">
 	<?php
 	    foreach ($simulation as $s):
+			echo "<form method='POST'>";
 		    echo "<div class='item'> <p>" . $s['nom'] . "</p>";
     ?>
 
@@ -123,9 +123,9 @@
 		<input class="bouton" type="submit" name="modifier" value="Modifier" class="button">
 		<input class="bouton" type="submit" name="supprimer" value="Supprimer" class="button">
 	<br><br>
+	</form>
 	</div>
 	<?php endforeach; ?>
-		</form>
 		
 
 	<?php
