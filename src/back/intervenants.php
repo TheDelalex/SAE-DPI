@@ -45,11 +45,7 @@ $soins = $selectHistorique->fetchAll();
 
     ?>
 
-    <form method="POST">    
-        <div class="page_suivante">
-            <input class="bouton" type="submit" name="valider" value="Page suivante">
-        </div>
-    </form>
+
 
     <div class="table_histo">
         <table class="histo">
@@ -148,7 +144,7 @@ $soins = $selectHistorique->fetchAll();
         </div>
         <?php endif; ?>
         <div class="block_bouton">
-            <input class="bouton" type="submit" name="valider" value="Valider">
+            <input class="bouton" type="submit" name="valider" value="Page suivante">
         </div>
         
     </form>

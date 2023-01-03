@@ -12,8 +12,8 @@ require('../fonctions/functions.php');
  * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
  */
 $selectHistorique = $db->prepare("SELECT * FROM historiquesoins WHERE ipp = ? AND idScenario = ?");
-    $selectHistorique->execute(array($_SESSION['ipp'], $_SESSION['idScenario']));
-    $soins = $selectHistorique->fetchAll();
+$selectHistorique->execute(array($_SESSION['ipp'], $_SESSION['idScenario']));
+$soins = $selectHistorique->fetchAll();
 ?>
 
 <!DOCTYPE html>
@@ -43,12 +43,6 @@ $selectHistorique = $db->prepare("SELECT * FROM historiquesoins WHERE ipp = ? AN
         
     ?>
 
-    <form method="POST">
-        <div class="page_suivante">
-            <input class="bouton" type="submit" name="valider" value="Page suivante">
-        </div>
-    </form>
-
     <div class="table_histo">
         <table class="histo">
             <tr>
@@ -68,12 +62,13 @@ $selectHistorique = $db->prepare("SELECT * FROM historiquesoins WHERE ipp = ? AN
         <?php endif; ?>
         </table>
     </div>
+
+
     <form method="POST">
     <div class="observation block">
         <textarea placeholder="Observation médicale" rows='5' clos='80' type='text' name='observationmedic'><?php echo $data[0]['observationmedic'] == null ? "" : $data[0]['observationmedic']; ?></textarea>
     </div>
     
-    <form method="POST">
     <div class="table block">
         <table id="tableau">
             <thead>
@@ -97,7 +92,7 @@ $selectHistorique = $db->prepare("SELECT * FROM historiquesoins WHERE ipp = ? AN
                         if($observ_t['date']!=NULL){
                             echo("<td><input type='date' name='date".$j."' value='".$observ_t['date']."'></td>");
                         }else{
-                            echo("<td><input type='date' value='date".$observ_t['date']."'></td>");
+                            echo("<td><input type='date' name= 'date".$j."' value='date".$observ_t['date']."'></td>");
                         }
                         if($observ_t['initiales']!=NULL){
                             echo("<td><input type='text' name='initiales".$j."' value='".$observ_t['initiales']."'></td>");
@@ -127,14 +122,14 @@ $selectHistorique = $db->prepare("SELECT * FROM historiquesoins WHERE ipp = ? AN
                         echo("</tr>");
                     endforeach;
                 }
-                else if(($_SESSION['role']==1 && $value!=null)){
+                else if($_SESSION['role']==1 && $value!=null){
                     $j=0;
                     foreach($value as $observ_t):
                         echo("<tr>");
                         if($observ_t['date']!=NULL){
                             echo("<td><input type='date' name='date".$j."' value='".$observ_t['date']."'></td>");
                         }else{
-                            echo("<td><input type='date' value='date".$observ_t['date']."'></td>");
+                            echo("<td><input type='date' name='date".$j."' value='date".$observ_t['date']."'></td>");
                         }
                         if($observ_t['initiales']!=NULL){
                             echo("<td><input type='text' name='initiales".$j."' value='".$observ_t['initiales']."'></td>");
@@ -169,11 +164,13 @@ $selectHistorique = $db->prepare("SELECT * FROM historiquesoins WHERE ipp = ? AN
         </table>
     </div>
     <?php if ($_SESSION['visu'] == 'off' && $_SESSION['role'] == 2): ?>
-    <div class="block_bouton">
-        <input class="bouton" type="button" value="Ajouter une action" name="addAction" onclick="addLigneObserv()">
-    </div>
+        <div class="block_bouton">
+            <input class="bouton" type="button" value="Ajouter une action" name="addAction" onclick="addLigneObserv()">
+        </div>
+        <div class="page_suivante">
+            <input class="bouton" type="submit" name="valider" value="Page suivante">
+        </div>
     <?php endif;?>
-    </form>
     </form>    
 
 
@@ -186,7 +183,6 @@ if(isset($_POST['valider'])){
     $ok = true;
     $j=0;
     if($_SESSION['role']==2){
-        echo("Session prof");
         while ($ok) {
             if(isset($_POST['date'.$j])){
                 echo("session prof + si date");
@@ -198,8 +194,8 @@ if(isset($_POST['valider'])){
                 $resultat=$_POST["resultats".$j];
                 echo("observation medicale : ". $_POST['observationmedic']);
                 if($data==null){
-                insertDPI("observetrans(ipp,idScenario,observationmedic,`date`,initiales,cible,donnees,`action`,resultat)","(?,?,?,?,?,?,?,?,?)",
-                array($ipp,$idscenario,$_POST['observationmedic'],$date,$initiales,$cibles,$donnees,$action,$resultat),$db);
+                    insertDPI("observetrans(ipp,idScenario,observationmedic,`date`,initiales,cible,donnees,`action`,resultat)","(?,?,?,?,?,?,?,?,?)",
+                    array($ipp,$idscenario,$_POST['observationmedic'],$date,$initiales,$cibles,$donnees,$action,$resultat),$db);
                 }else{
                     $sql=$db->prepare("UPDATE observetrans SET observationmedic=?,`date`=?,initiales=?,cible=?,donnees=?,`action`=?,resultat=? WHERE ipp=? AND idScenario=?");
                     $sql->execute(array($_POST['observationmedic'],$date,$initiales,$cibles,$donnees,$action,$resultat,$ipp,$idscenario));
@@ -240,7 +236,7 @@ header("Location: intervenants.php");
             }
         
     }
-header("Location: intervenants.php");
+//header("Location: intervenants.php");
     }
 }
 ?>

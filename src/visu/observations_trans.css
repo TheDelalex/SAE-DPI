@@ -51,7 +51,6 @@
 textarea {
     width: fit-content;
     height: fit-content;
-    resize: none;
     margin: 10px;
 }
 
@@ -60,6 +59,5 @@ textarea {
 }
 
 .page_suivante {
-    text-align: right;
-    margin-right: 10px;
+    text-align: center;
 }
