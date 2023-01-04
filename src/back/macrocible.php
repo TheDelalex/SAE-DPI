@@ -45,38 +45,16 @@ require('../fonctions/functions.php');
         <p>Date de naissance : <input type="date" name="ddn"></p>
     </div>
 
-    <div class="donnee sociale">
-        <h2>Données Sociales</h2>
-        <p>Mesure de protection : <input type="text" name="mesure_protection"></p>
-        <p>Suivi assistant sociale : <input type="text" name="suivi_assistant_sociale"></p>
-        <p>Mode de vie : <input type="text" name="mode_vie"></p>
-    </div>
-
-    <div class="donnee physique">
-        <h2>Données Physique et Psychologique</h2>
-        <p>Information du patient : <input type="text" name="infos"></p>
-    </div>
-
-    <div class="donnee medicale">
-        <h2>Informations Médicales</h2>
-        <p>Medecin traitant du patient : <input type="text" name="medecintraitent"></p>
-        <p>Adresse du médecin traitant : <input type="text" name="adresse"></p>
-        <p>Médecin spécialisé du patient : <input type="text" name="medecinSpe"></p>
-        <p>Médecin référent du patient : <input type="text" name="medecinReferent"></p>
-    </div>
-
-    <div class="donnee medicale2">
-        <h2>Données Médicale</h2>
-        <p>Allergies du patient : <input type="text" name="allergies"></p>
-        <p>Antécédents du patient : <input type="text" name="antecedents"></p>
-        <p>Soins obstericaux du patient : <input type="text" name="obstericaux"></p>
-        <p>Informations médicaux du patient : <input type="text" name="medicaux"></p>
-        <p>Information chirugicaux du patient : <input type="text" name="chirugicaux"></p>
-    </div>
-
-    <div class="donnee domicile">
-        <h2>Traitements à domicile</h2>
-        <p>Traitement à domicile du patient : <input type="text" name="traitement"></p>
+    <div class="donnee admin">
+        <h2>Données Administratives</h2>
+        <p>Adresse du patient : <input type="text" name="adresse"></p>
+        <p>Téléphone portable du patient : <input type="text" name="tel_perso"></p>
+        <p>Téléphone professionnel du patient (sinon non) : <input type="text" name="tel_pro"></p>
+        <p>Personne à prévenir en cas d'urgence lié au patient : <input type="text" name="pap"></p>
+        <p>Numéro de téléphone de la personne a prévenir : <input type="text" name="pap_tel"></p>
+        <p>Personne a prévenir : <input type="text" name="pc"></p>
+        <p>Lien de parenté : <input type="text" name="lien_p"></p>
+        <p>Formulaire signé : <input type="boolean" name="formulaire_signe"></p>
     </div>
 
     <div class="donnee dentree">
@@ -90,19 +68,41 @@ require('../fonctions/functions.php');
         <p>Repas du patient : <input type="text" name="repas"></p>
     </div>
 
-    <div class="donnee admin">
-        <h2>Données Administratives</h2>
-        <p>Adresse du patient : <input type="text" name="adresse"></p>
-        <p>Téléphone portable du patient : <input type="text" name="tel_perso"></p>
-        <p>Téléphone professionnel du patient (sinon non) : <input type="text" name="tel_pro"></p>
-        <p>Personne à prévenir en cas d'urgence lié au patient : <input type="text" name="pap"></p>
-        <p>Numéro de téléphone de la personne a prévenir : <input type="text" name="pap_tel"></p>
-        <p>Personne a prévenir : <input type="text" name="pc"></p>
-        <p>Lien de parenté : <input type="text" name="lien_p"></p>
-        <p>Formulaire signé : <input type="boolean" name="formulaire_signe"></p>
+    <div class="donnee medicale2">
+        <h2>Données Médicale</h2>
+        <p>Allergies du patient : <input type="text" name="allergies"></p>
+        <p>Antécédents du patient : <input type="text" name="antecedents"></p>
+        <p>Soins obstericaux du patient : <input type="text" name="obstericaux"></p>
+        <p>Informations médicaux du patient : <input type="text" name="medicaux"></p>
+        <p>Information chirugicaux du patient : <input type="text" name="chirugicaux"></p>
     </div>
 
-    <input type="submit" name="valider" value="Valider" class="donnee bouton">
+    <div class="donnee medicale">
+        <h2>Informations Médicales</h2>
+        <p>Medecin traitant du patient : <input type="text" name="medecintraitent"></p>
+        <p>Adresse du médecin traitant : <input type="text" name="adresse"></p>
+        <p>Médecin spécialisé du patient : <input type="text" name="medecinSpe"></p>
+        <p>Médecin référent du patient : <input type="text" name="medecinReferent"></p>
+    </div>
+
+    <div class="donnee sociale">
+        <h2>Données Sociales</h2>
+        <p>Mesure de protection : <input type="text" name="mesure_protection"></p>
+        <p>Suivi assistant sociale : <input type="text" name="suivi_assistant_sociale"></p>
+        <p>Mode de vie : <input type="text" name="mode_vie"></p>
+    </div>
+
+    <div class="donnee physique">
+        <h2>Données Physique et Psychologique</h2>
+        <p>Information du patient : <input type="text" name="infos"></p>
+    </div>
+
+    <div class="donnee domicile">
+        <h2>Traitements à domicile</h2>
+        <p>Traitement à domicile du patient : <input type="text" name="traitement"></p>
+    </div>
+
+    <input type="submit" name="valider" value="Crée le DPI" class="donnee bouton" onclick="alerteCreationDpi()">
 </form>
 <?php
 if(isset($_POST['valider'])){
@@ -270,12 +270,18 @@ if(isset($_POST['valider'])){
     </div>
     <input type="submit" name="valider" value="Valider" class="donnee bouton"> 
 </form>
+
 <?php
 if(isset($_POST['valider'])){
-
     header("Location: observation_medicales.php");
-    
 } endif;
 ?>
+
+<script>
+    function alerteCreationDpi() {
+        window.alert("Le DPI va être crée, remplissez les informations qui vous semble nécessaire")
+    }
+</script>
+
 </body>
 </html>
