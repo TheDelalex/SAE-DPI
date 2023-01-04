@@ -51,7 +51,7 @@
         <?php  
         $j=0;
         foreach($heures as $he): ?>
-            <td colspan="3"><?php echo $heures[$j][1]; ?></td>
+            <td colspan="3"><?php echo $heures[$j][2]; ?></td>
         <?php
         $j+=1;
         endforeach; ?>
@@ -85,7 +85,7 @@
       ?>
         <tr> 
           <td onclick="changeColor(this)">
-          <?php echo $prescriptions[$a][2]; ?>
+          <?php echo $prescriptions[$a][3]; ?>
         </td>    
           <?php
             foreach ($heures as $h):
@@ -141,12 +141,13 @@
 
       <?php
 
-      if($_SESSION['role'] == 2 && $_SESSION['correction'] == "on")
+        
+      if($_SESSION['role'] == 2)
       { ?>
         <form method="post">
           <textarea rows="4" cols="50" name="commentaire" placeholder="Entrez votre commentaire ..." class="commentaire"></textarea>
         </form>
-      <?php } ?>
+      <?php }
 
 
         if(isset($_POST['retour'])){
