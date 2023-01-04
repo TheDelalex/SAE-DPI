@@ -49,7 +49,10 @@ $mails = $selectMail->fetchAll();
 
 <form method="post" enctype="multipart/form-data">
 	<div>
-		<input type="text" name="destinataire" placeholder="Destinataire" class="input_destinataire" list="items" />
+		
+		<?php $mail_etu = $_SESSION['mail_etu']; ?>
+		<input type="text" name="destinataire" placeholder="Destinataire" class="input_destinataire" list="items" /> 
+
 		<datalist id="items">
 			<?php foreach($mails as $mail): ?>
 				<option value=<?php echo $mail['mail'] ?>>
@@ -59,7 +62,9 @@ $mails = $selectMail->fetchAll();
 		<input type="submit" value="Ajouter destinataire" name="enregistrer" class="button1">
 		<input type="submit" value="Effacer destinataire" name="effacer" class="button2">
 	</div>
-	<input type="text" name="objet" placeholder="Objet" class="input_destinataire_objet">
+	<?php if($_SESSION['role'] == 3) { 
+	echo '<input type="text" name="objet" value="Réponse à votre question " placeholder="Objet" class="input_destinataire_objet">';} else { ?>
+	<input type="text" name="objet" placeholder="Objet" class="input_destinataire_objet"> <?php } ?>
 	<textarea rows="4" cols="50" name="message" placeholder="Entrez votre message ..." class="input_message"></textarea>
 	<input type="hidden" name="MAX_FILE_SIZE" value="10000000000000" />
 	<input type="file" id="piece_jointe" name="piece_jointe" />
@@ -73,6 +78,12 @@ $mails = $selectMail->fetchAll();
 </div>
 
 <?php
+
+if($_SESSION['role'] == 3)
+{
+	addDestinataire($_SESSION['mail_etu'], $db);
+}
+
 if(isset($_POST['enregistrer'])) {
 	if($_POST['destinataire'] != null) {
 		addDestinataire($_POST['destinataire'], $db);

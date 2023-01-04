@@ -78,8 +78,17 @@
             $i=0;
             foreach($q_etu as $q) {
                 echo "<input type='checkbox' name='sup[]' value='".$q_etu[$i][0]."'/>" ;
-                echo $q_etu[$i][1]."<br>";
+                echo $q_etu[$i][1]."<br>". $q_etu[$i][2]. 
+                    "<input type='submit' name='envoyer_mail' value='envoyer mail'/>"
+                    ."<br><br>";
+                $mail_etu = $q_etu[$i][2];
                 $i+=1;
+            }
+
+            if(isset($_POST['envoyer_mail']))
+            {
+                $_SESSION['mail_etu'] = $mail_etu;
+                header("Location: message.php");
             }
 
             echo "<input class='bouton' type='submit' name='supprimer' value='Supprimer'/>" ;
@@ -180,9 +189,8 @@
                 if($_POST['question_etu']=="") {
                     echo "Veuillez entrer une question";
                 }
-                $insert = $db->prepare("INSERT INTO question_etu(idQuestion, question) VALUES(?, ?)");
-                $insert->execute(array(null, $_POST['question_etu']));
-
+                $insert = $db->prepare("INSERT INTO question_etu(idQuestion, question, mail_etu) VALUES(?, ?, ?)");
+                $insert->execute(array(null, $_POST['question_etu'], $_SESSION['mail']));
             }
         } //Fin de la partie étudiante/enseignante
     ?>
