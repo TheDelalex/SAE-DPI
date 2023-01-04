@@ -145,9 +145,16 @@
       if($_SESSION['role'] == 2)
       { ?>
         <form method="post">
-          <textarea rows="4" cols="50" name="commentaire" placeholder="Entrez votre commentaire ..." class="commentaire"></textarea>
+          <textarea rows="4" cols="50" name="commentaire" placeholder="Entrez votre commentaire ..." class="commentaire"></textarea><br>
+          <input type="submit" name="valider_com" value="Valider commentaire">
         </form>
       <?php }
+
+        if(isset($_POST['valider_com']))
+        {
+          $insert_com = $db->prepare("INSERT INTO prescription_simu(commentaire) WHERE idScenario = ? and idUtilisateur = ?  VALUES(?)");
+          $insert_com->execute(array($_SESSION['idScenario'], $_SESSION['idUtil'], $_POST['commentaire']));
+        }
 
 
         if(isset($_POST['retour'])){
