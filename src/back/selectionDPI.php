@@ -28,10 +28,14 @@
         $sql->execute(array($_SESSION['idScenario']));
         $patient = $sql->fetchAll();
         //pour chaque patient, on regarde si ce patient est déjà dans la base de donnée de l'étudiant, si ce n'est pas le cas, on l'ajoute
-        if($_SESSION['role'] == 1) {
+        if($_SESSION['role'] == 1 || $_SESSION['correction'] != "off") {
         foreach($patient as $p) {
             $query = $db->prepare("SELECT * FROM patientsimu WHERE ipp = ? AND idScenario = ? AND idUtilisateur = ?");
-            $query->execute(array($p['ipp'], $_SESSION['idScenario'], $_SESSION['idUtil']));
+            if($_SESSION['correction'] == "off") {
+                $query->execute(array($p['ipp'], $_SESSION['idScenario'], $_SESSION['idUtil']));
+            } else {
+                $query->execute(array($p['ipp'], $_SESSION['idScenario'], $_SESSION['userId']));
+            }
             $res = $query->fetch();
             if($res == null) {
                 insertDPI("patientsimu(ipp,idScenario,idUtilisateur,etat,nom,prenom, ddn,poids,age,taille,iep,dde,dds,lieuHP)", "(?,?,?,?,?,?,?,?,?,?,?,?,?,?)", array($p['ipp'], $_SESSION['idScenario'], $_SESSION['idUtil'], 1, $p['nom'], $p['prenom'], $p['ddn'], $p['poids'], $p['age'], $p['taille'], $p['iep'], $p['dde'], $p['dds'], $p['lieuHP']),$db);

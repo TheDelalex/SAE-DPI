@@ -55,8 +55,8 @@ $select = $db->prepare("SELECT * FROM utilisateur WHERE idUtil = ?");
     if($_POST['submit']) {
         // On enregistre l'ID de l'étudiant sélectionné en session
         $_SESSION['userId'] = $_POST['id'];
-        // On redirige vers la page de sélection des DPI
-        page("selectionDPI");
+        // On redirige vers la page de correction de scénario
+        page("correctionSimu.php");
     }
     ?>
 </body>
