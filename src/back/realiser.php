@@ -20,8 +20,7 @@
 </head>
 <body>
     <?php include ('../visu/Banniere.html'); 
-    require("../fonctions/functions.php"); 
-    session_start();
+    require("../fonctions/functions.php");
 
     $scenarios = $db->prepare("SELECT * FROM simulation WHERE idScenario = ?");
     $scenarios->execute(array($_SESSION['idScenario']));
@@ -63,7 +62,7 @@
                 $query->execute(array($_POST['reponse' . $question['idQuestion']], $question['idQuestion'], $_SESSION['idScenario'], $_SESSION['idUtil']));
             }
         }
-        header('Location: selectionDPI.php');
+        page('selectionDPI.php');
     }
     if(isset($_POST['back'])) {
         foreach($questions as $question) {
@@ -77,7 +76,7 @@
             }
         }
         insertDPI("simuaccess(idScenario,idUtilisateur,access)", "(?,?,?)", array($_SESSION['idScenario'], $_SESSION['idUtil'], 1), $db);
-        header("Location: Simulation.php");
+        page("Simulation.php");
     } ?>
 </body>
 </html>
