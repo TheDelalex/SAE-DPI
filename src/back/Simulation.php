@@ -35,6 +35,8 @@
     //error_reporting(E_ALL);
     //ini_set("display_errors", 1);
 
+    $_SESSION['correction'] = 'off';
+
     //affichage si l'utilisateur est un étudiant
     if ($_SESSION['role'] == '1') {
 	    $selectSimulation = $db->prepare("SELECT * FROM simulation WHERE etat=1");
@@ -120,7 +122,9 @@
 	<!--Les 3 boutons doivent être affiché pour chaque scénarios -->
 		<input type="hidden" id="id" name="id" value=<?php echo $s['idScenario'] ?> />
 		<input class="bouton" type="submit" name="corriger" value="Corriger" class="button">
-		<input class="bouton" type="submit" name="modifier" value="Modifier" class="button">
+		<?php if($s['etat'] == 0): ?>
+			<input class="bouton" type="submit" name="modifier" value="Modifier" class="button">
+		<?php endif; ?>
 		<input class="bouton" type="submit" name="supprimer" value="Supprimer" class="button">
 	<br><br>
 	</form>
@@ -137,23 +141,24 @@
 	    $idC = $_SESSION['idUtil'];
 	    $desc = $_POST['description'];
 	    addScenario($name, $mdp, $etat, $desc, $idC, $db);
-	    header("Location: creerSimu.php");
+	    page("creerSimu.php");
     }
 
     if (isset($_POST['corriger'])) {
 	    $_SESSION['idScenario'] = $_POST['id'];
-	    header("Location: correction.php");
+	    $_SESSION['correction'] = 'on';
+	    page("correction.php");
     }
 
     if (isset($_POST['modifier'])) {
 	    $_SESSION['idScenario'] = $_POST['id'];
-	    header("Location: modification.php");
+	    page("modification.php");
     }
 
     if (isset($_POST['supprimer'])) {
 	    $id = $_POST['id'];
 	    deleteSimu($id, $db);
-	    header("Location: Simulation.php");
+	    page("Simulation.php");
     }
     ?>
 
