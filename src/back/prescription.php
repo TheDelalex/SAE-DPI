@@ -14,8 +14,7 @@
         include('../visu/BanniereDPI.html');
         require('../fonctions/connexion_DB.php');
         require('../fonctions/functions.php'); 
-
-        
+      
         $selectPrescription = $db->prepare("SELECT * FROM prescription WHERE ipp = ? AND idScenario = ?");
 	      $selectPrescription->execute(array($_SESSION['ipp'], $_SESSION['idScenario']));
 	      $prescription = $selectPrescription->fetchAll();
@@ -306,12 +305,12 @@
       if(isset($_POST['ajout'])){
           //insert une ligne vide dans la table prescription
           insertDPI("prescription(idScenario, ipp, medicament)","(?,?,?)",array($_SESSION['idScenario'], $_SESSION['ipp'], null),$db);
-          header("Location: prescription.php");    
           foreach ($heures as $h) {
             insertDPI("valeur_medicament(idScenario, ipp, valeur1)","(?,?,?)",array($_SESSION['idScenario'], $_SESSION['ipp'], null),$db);
             insertDPI("valeur_medicament(idScenario, ipp, valeur1)","(?,?,?)",array($_SESSION['idScenario'], $_SESSION['ipp'], null),$db);
             insertDPI("valeur_medicament(idScenario, ipp, valeur1)","(?,?,?)",array($_SESSION['idScenario'], $_SESSION['ipp'], null),$db);
           }
+          header("Location: prescription.php");    
         }
 
       if(isset($_POST['supprimer'])){
@@ -382,8 +381,9 @@
           }
         }
         header("Location: prescription.php");
-      } ?>
-      
+      }
+        
+        ?>
 
 
         <script>
