@@ -15,10 +15,6 @@
         require('../fonctions/connexion_DB.php');
         require('../fonctions/functions.php'); 
 
-
-        if($_SESSION['visu'] == "on") {
-            header("Location: tab_prescription.php"); 
-        }
         
         $selectPrescription = $db->prepare("SELECT * FROM prescription WHERE ipp = ? AND idScenario = ?");
 	      $selectPrescription->execute(array($_SESSION['ipp'], $_SESSION['idScenario']));
@@ -386,9 +382,8 @@
           }
         }
         header("Location: prescription.php");
-      }
-        
-        ?>
+      } ?>
+      
 
 
         <script>

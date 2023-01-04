@@ -9,10 +9,16 @@
 </head>
 <body>
 
-    <?php 
+    <?php
+         require('../fonctions/functions.php');
+        if ($_SESSION['role']!=3){
+            include('../visu/Banniere.html');
+        }
+        else{
         include('../visu/BanniereAdmin.html'); 
+        }
         require('../fonctions/connexion_DB.php');
-        require('../fonctions/functions.php');
+       
     ?>
 
     <h1>Support technique</h1>
