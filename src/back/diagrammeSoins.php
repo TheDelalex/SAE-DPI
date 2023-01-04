@@ -143,7 +143,7 @@
 		?>
 	<?php
 		// vérifie si l'option de visualisation est désactivée et si l'utilisateur a le rôle adéquat
-		if($_SESSION['visu'] == 'off' && ($_SESSION['role'] == 2 || ($_SESSION['role'] == 1 && $v == null))):
+		if($_SESSION['role'] == 2 || ($_SESSION['role'] == 1 && $v == null)):
 	?>
 		<form method="POST">
 			<tr>
@@ -158,17 +158,9 @@
 </div>
 
 <div class="ajout_col">
-	<?php
-	// Vérifie si l'utilisateur a activé la visualisation
-	if($_SESSION['visu'] == "off"):
-	?>
-		<form method="POST">
-			<input class="bouton" type="submit" name="addCol" value="Ajouter une date / colonne" />
-		</form>
-	<?php
-	// Ferme la condition
-	endif;
-	?>
+	<form method="POST">
+		<input class="bouton" type="submit" name="addCol" value="Ajouter une date / colonne" />
+	</form>
 </div>
 
 <div class="table">
@@ -509,50 +501,47 @@
 			<?php endforeach; ?>
 		</tr>
 		<?php
-		// Vérifie si la variable de session 'visu' est égale à 'off'
-		if($_SESSION['visu'] == 'off'):
-			// Prépare et exécute une requête SQL pour récupérer des lignes de la table 'diagrammesoins' où la colonne 'ipp' et 'idScenario' correspondent à des valeurs stockées dans le tableau de la session
-			$vals = $db->prepare("SELECT * FROM diagrammesoins where ipp = ? AND idScenario = ?");
-			$vals->execute(array($_SESSION['ipp'], $_SESSION['idScenario']));
-			$v = $vals->fetchAll();
+		// Prépare et exécute une requête SQL pour récupérer des lignes de la table 'diagrammesoins' où la colonne 'ipp' et 'idScenario' correspondent à des valeurs stockées dans le tableau de la session
+		$vals = $db->prepare("SELECT * FROM diagrammesoins where ipp = ? AND idScenario = ?");
+		$vals->execute(array($_SESSION['ipp'], $_SESSION['idScenario']));
+		$v = $vals->fetchAll();
 
-			// Prépare une autre requête SQL pour récupérer des lignes de la table 'diagrammesoins' où les colonnes 'ipp', 'idScenario', 'date' et 'heure' correspondent à des valeurs sotckées dans le tableau de session et dans un tableau 'heure'
-			$valu = $db->prepare("SELECT * FROM diagrammesoins WHERE ipp = ? AND idScenario = ? AND `date` = ? AND heure = ?");
+		// Prépare une autre requête SQL pour récupérer des lignes de la table 'diagrammesoins' où les colonnes 'ipp', 'idScenario', 'date' et 'heure' correspondent à des valeurs sotckées dans le tableau de session et dans un tableau 'heure'
+		$valu = $db->prepare("SELECT * FROM diagrammesoins WHERE ipp = ? AND idScenario = ? AND `date` = ? AND heure = ?");
 
-			// Génère une ligne de tableau HTML
-			echo '<tr>';
-			echo '<td></td>';
+		// Génère une ligne de tableau HTML
+		echo '<tr>';
+		echo '<td></td>';
 
-			// Si la variable de session 'role' est égale à 1, génère une cellule vide pour chaque ligne de la variable $v
-			if($_SESSION['role'] == 1) :
-				foreach($v as $val):
-					echo '<td></td>';
-				endforeach;
+		// Si la variable de session 'role' est égale à 1, génère une cellule vide pour chaque ligne de la variable $v
+		if($_SESSION['role'] == 1) :
+			foreach($v as $val):
+				echo '<td></td>';
+			endforeach;
 
-				// Pour chaque ligne dans le tableau 'heures', vérifie si une ligne avec les mêmes valeurs de 'ipp', 'idScenario', 'date', et 'heure' existe dans la table 'diagrammesoins'. Si aucune ligne correspondante n'est trouvée, génère un formulaire avec un bouton à soumettre permettant de modifier la colonne
-				foreach($heures as $heure):
-					$valu->execute(array($_SESSION['ipp'], $_SESSION['idScenario'], $heure['date'], $heure['heure']));
-					$vu = $valu->fetch();
-					if($vu == null):
-						echo '<form method="POST">';
-							echo '<input type="hidden" name="id" value='.$heure['id'].' />';
-							echo '<td><input type="submit" name="modif" value="Modifier colonne" /></td>';
-						echo '</form>';
-					endif;
-				endforeach;
-			endif;
-			
-			// Si la variable de session 'role' est égale à 2, génère un formulaire avec un bouton soumettre pour chaque ligne du tableau 'heures', permettant de modifier la colonne
+			// Pour chaque ligne dans le tableau 'heures', vérifie si une ligne avec les mêmes valeurs de 'ipp', 'idScenario', 'date', et 'heure' existe dans la table 'diagrammesoins'. Si aucune ligne correspondante n'est trouvée, génère un formulaire avec un bouton à soumettre permettant de modifier la colonne
 			foreach($heures as $heure):
-				if($_SESSION['role'] == 2):
-				echo '<form method="POST">';
-					echo '<input type="hidden" name="id" value='.$heure['id'].' />';
-					echo '<td><input type="submit" name="modif" value="Modifier colonne" /></td>';
-				echo '</form>';
+				$valu->execute(array($_SESSION['ipp'], $_SESSION['idScenario'], $heure['date'], $heure['heure']));
+				$vu = $valu->fetch();
+				if($vu == null):
+					echo '<form method="POST">';
+						echo '<input type="hidden" name="id" value='.$heure['id'].' />';
+						echo '<td><input type="submit" name="modif" value="Modifier colonne" /></td>';
+					echo '</form>';
 				endif;
 			endforeach;
-		echo '</tr>';
-		endif; ?>
+		endif;
+			
+		// Si la variable de session 'role' est égale à 2, génère un formulaire avec un bouton soumettre pour chaque ligne du tableau 'heures', permettant de modifier la colonne
+		foreach($heures as $heure):
+			if($_SESSION['role'] == 2):
+			echo '<form method="POST">';
+				echo '<input type="hidden" name="id" value='.$heure['id'].' />';
+				echo '<td><input type="submit" name="modif" value="Modifier colonne" /></td>';
+			echo '</form>';
+			endif;
+		endforeach;
+		echo '</tr>'; ?>
 	</table>
 </div>
 
