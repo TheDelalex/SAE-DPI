@@ -7,6 +7,18 @@
  * @version 1.0
  * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
  */
+
+// Inclusion de la bannière de la page
+include '../visu.Banniere.html';
+
+//On se connecte à la base de données et on pépare la requête pour sélectionner les étudiants ayant accédé au scénario
+require("../fonctions/functions.php");
+$select = $db->prepare("SELECT * FROM simuaccess WHERE idScenario = ? AND access = 1");
+$select->execute(array($_SESSION['idScenario']));
+$idsEtu = $select->fetchAll();
+
+// On prépare la requête pour récupérer les informations sur un étudiant à partir de son ID
+$select = $db->prepare("SELECT * FROM utilisateur WHERE idUtil = ?");
 ?>
 
 
@@ -21,23 +33,31 @@
 </head>
 
 <body>
-    <?php
-    include '../visu/Banniere.html';
-    ?>
     <h1>Correction</h1>
     <?php
-    require("../fonctions/functions.php");
-
-    $select = $db->prepare("SELECT * FROM simuaccess WHERE idScenario = ? AND access = 1");
-    $select->execute(array($_SESSION['idScenario']));
-    $idsEtu = $select->fetchAll();
-
-    $select = $db->prepare("SELECT * FROM utilisateur WHERE idUtil = ?");
-    
+    // Pour chaque étudiant ayant accédé au scénario
     foreach($idsEtu as $idEtu):
+        // On exécute la requête pour récupérer les informations sur l'étudiant
         $select->execute(array($idEtu['idUtilisateur']));
-        $etudiant = $select->fetch(); ?>
+        $etudiant = $select->fetch();
 
-        
+        // On affiche un formulaire avec le nom et le prénom de l'étudiant et un bouton pour sélectionner l'étudiant
+        ?>
+
+        <form method="POST">
+            <p><input type="hidden" name="id" value=<?php echo $etudiant['idUtil']; ?> />
+                <?php echo $etudiant['prenom']; ?> <?php echo $etudiant['nom']; ?>
+                <input type="submit" name="submit" value="Choisir Étudiant" /></p>
+        </form>
+    <?php endforeach;
+
+    // Si le bouton "Choisir Étudiant" est cliqué
+    if($_POST['submit']) {
+        // On enregistre l'ID de l'étudiant sélectionné en session
+        $_SESSION['userId'] = $_POST['id'];
+        // On redirige vers la page de sélection des DPI
+        page("selectionDPI");
+    }
+    ?>
 </body>
 </html>
