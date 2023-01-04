@@ -58,9 +58,7 @@
                 document.write('<div class="doc_child">');
                 document.write('<iframe class="img" src="' + donnees[i][0] + '" alt="img_not_found"></iframe>');
                 // Si l'option de visualisation est désactivée, on affiche le bouton de suppression d'image
-                <?php if ($_SESSION['visu']=="off"){ ?>
-                    document.write('<button onclick="deleteImg(' + i + ')" >supprimer</button>');
-                <?php } ?>
+                document.write('<button onclick="deleteImg(' + i + ')" >supprimer</button>');
                 document.write('</div>');
             }
             document.write('</div>');
@@ -90,14 +88,12 @@
     </script>
 
     <!-- Formulaire permettant d'ajouter une nouvelle image ou de créer un fichier manuellement -->
-    <?php if ($_SESSION['visu']=="off"){?>
     <form class="ajout_doc" method="POST" enctype="multipart/form-data">
         <input class="bouton" type="file" id="fichier" name="fichier" />
         <input class="bouton" type="submit" name="submit" value="Valider">
         <br><br>
         <input class="bouton" type="button" onclick="window.open('patient-formulaireBiologie.php')" value="Créer un fichier manuellement">
     </form>
-    <?php } ?>
 
     <?php
     // Si le formulaire a été soumis

@@ -27,7 +27,6 @@
         $sql = $db->prepare("SELECT * from patient WHERE idScenario = ?");
         $sql->execute(array($_SESSION['idScenario']));
         $patient = $sql->fetchAll();
-        $_SESSION['visu'] = "off";
         //pour chaque patient, on regarde si ce patient est déjà dans la base de donnée de l'étudiant, si ce n'est pas le cas, on l'ajoute
         if($_SESSION['role'] == 1) {
         foreach($patient as $p) {
@@ -69,7 +68,6 @@
                         <?php if($patients['etat'] == 0): ?>
                             <td><input class="bouton" type="submit" value="Supprimer le DPI" name="suppDPI"></td>
                         <?php endif; ?>
-                        <td><input class="bouton" type="submit" value="Visualiser le DPI" name="visuDPI"></td>
                         <td><input class="bouton" type="submit" value="Modifier le DPI" name="modifDPI"></td>
                     </tr>
                 <?php } ?>
@@ -83,12 +81,6 @@
             if($_SESSION['role'] == 1) {
                 $_SESSION['etu'] = "oui";
             }
-            header("Location: macrocible.php");
-        }
-
-        if (isset($_POST['visuDPI'])) {
-            $_SESSION['visu'] = "on";
-            $_SESSION['ipp'] = $_POST['id'];
             header("Location: macrocible.php");
         }
 
