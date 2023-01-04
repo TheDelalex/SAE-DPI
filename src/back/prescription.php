@@ -382,17 +382,8 @@
           }
         }
         header("Location: prescription.php");
-      }
-       
-
-      if($_SESSION['role'] == 2 && $_SESSION['correction'] == "on")
-      { ?>
-        <form method="post">
-          <textarea rows="4" cols="50" name="commentaire" placeholder="Entrez votre commentaire ..." class="commentaire"></textarea>
-        </form>
-      <?php } ?>
-
-
+      } ?>
+      
 
 
         <script>

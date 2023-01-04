@@ -140,6 +140,15 @@
     </div>
 
       <?php
+
+      if($_SESSION['role'] == 2 && $_SESSION['correction'] == "on")
+      { ?>
+        <form method="post">
+          <textarea rows="4" cols="50" name="commentaire" placeholder="Entrez votre commentaire ..." class="commentaire"></textarea>
+        </form>
+      <?php } ?>
+
+
         if(isset($_POST['retour'])){
           header("Location: prescription.php");
         }
