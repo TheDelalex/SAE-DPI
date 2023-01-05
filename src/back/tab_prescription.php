@@ -16,8 +16,11 @@
     include('../visu/BanniereDPI.html');
     require('../fonctions/connexion_DB.php');
     require('../fonctions/functions.php');
-    //error_reporting(E_ALL);
-    //ini_set("display_errors", 1); 
+    error_reporting(E_ALL);
+    ini_set("display_errors", 1); 
+
+    $_SESSION['userId'] = 21;
+    echo ($_SESSION['idScenario']);
 
     //récupère les lignes de la table prescription (nombre de lignes du tableau)
     $prescription= $db->prepare("SELECT * FROM prescription");
@@ -152,8 +155,8 @@
 
         if(isset($_POST['valider_com']))
         {
-          $insert_com = $db->prepare("INSERT INTO prescription_simu(commentaire) WHERE idScenario = ? and idUtilisateur = ?  VALUES(?)");
-          $insert_com->execute(array($_SESSION['idScenario'], $_SESSION['idUtil'], $_POST['commentaire']));
+          $insert_com = $db->prepare("UPDATE prescription_simu SET commentaire = ? WHERE idScenario = ? and idUtilisateur = ?");
+          $insert_com->execute(array( $_POST['commentaire'], $_SESSION['idScenario'], $_SESSION['userId']));
         }
 
 

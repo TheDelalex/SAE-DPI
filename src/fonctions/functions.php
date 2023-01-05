@@ -482,6 +482,16 @@ function insertDPI($insert, $nbValues, $values,$db){
     $sql->execute($values);
 }
 
+
+
+function insertLOG($insert, $nbValues, $values, $db){
+    $sql=$db->prepare("INSERT INTO " . $insert . " VALUES " . $nbValues);
+    $sql->execute($values);
+}
+
+
+
+
 /**
  * 
  * Récupère le dernier scénario créé en se basant sur l'ID le plus élevé dans la table simulation
