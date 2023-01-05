@@ -7,6 +7,20 @@
  * @version 1.0
  * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
  */
+
+// Inclure le fichier 'Banniere.html' et le fichier 'functions.php'
+include ('../visu/Banniere.html');
+require ("../fonctions/functions.php");
+
+// Préparer et exécuter une requête SQL pour récupérer les informations d'un scénario avec un idScenario spécifique de la table 'simulation'
+$scenarios = $db->prepare("SELECT * FROM simulation WHERE idScenario = ?");
+$scenarios->execute(array($_SESSION['idScenario']));
+$scenario = $scenarios->fetch();
+
+// Préparer et exécuter une autre requête SQL pour récupérer les lignes de la table 'reponse' qui correspondent à l'idScenario courant et l'idUtilisateur de l'utilisateur que l'on veut corriger
+$afficheReponse = $db->prepare("SELECT * FROM reponse WHERE idScenario = ? AND idUtilisateur = ?");
+$afficheReponse->execute(array($_SESSION['idScenario'], $_SESSION['userId']));
+$reponses = $afficheReponse->fetchAll();
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -18,24 +32,15 @@
     <title>Corriger Simulation</title>
 </head>
 <body>
-    <?php include ('../visu/Banniere.html'); 
-    require("../fonctions/functions.php");
-
-    $scenarios = $db->prepare("SELECT * FROM simulation WHERE idScenario = ?");
-    $scenarios->execute(array($_SESSION['idScenario']));
-    $scenario = $scenarios->fetch();
-
-    $afficheReponse = $db->prepare("SELECT * FROM reponse WHERE idScenario = ? AND idUtilisateur = ?");
-    $afficheReponse->execute(array($_SESSION['idScenario'], $_SESSION['userId']));
-    $reponses = $afficheReponse->fetchAll();
-    ?>
     <div class="container">
         <p>Nom : <?php echo $scenario['nom']; ?></p>
         <p>Description : <?php echo $scenario['description']; ?></p>
         <form method="POST">
-        	<?php foreach($reponses as $reponse): ?>
+        	<?php 
+            // Générer un formulaire HTML qui contient un champ caché pour chaque question, avec l'idQuestion en tant que valeur, et une case à cocher et un champ de texte pour chaque réponse
+            foreach($reponses as $reponse): ?>
             	<input type="hidden" name="idQuestion" value=<?php echo $reponse['idQuestion']; ?> />
-                <p><?php echo $reponse['question']; ?> : <?php echo $reponse['reponse']; ?> <input type="checkbox" name="reponse" /> <input type="text" name=name=<?php echo "commentaire" . $reponse['idReponse']; ?> placeholder="Entrez votre commentaire ici..." /></p>
+                <p><?php echo $reponse['question']; ?> : <?php echo $reponse['reponse']; ?> <input type="checkbox" name=<?php echo "correct" . $reponse['idReponse']; ?> /> <input type="text" name=name=<?php echo "commentaire" . $reponse['idReponse']; ?> placeholder="Entrez votre commentaire ici..." /></p>
             <?php endforeach; ?>
             <div class="container_button">
                 <input type="submit" value="Accéder aux dossiers patient" class="button" name="submit">
@@ -43,31 +48,29 @@
             </div>
         </form>
     </div>
-    <?php if(isset($_POST['submit'])) {
-    	$commentaire = $db->prepare("UPDATE reponse SET commentaire = ? WHERE idReponse = ?")
+    <?php
+    // Si le bouton 'Accéder aux dossiers patient' est cliqué, boucler sur toutes les réponses et exécuter une requête SQL pour mettre à jour les champs 'commentaire' et 'correct' de la table 'reponse' pour chaque réponse
+    if(isset($_POST['submit'])) {
+    	$commentaire = $db->prepare("UPDATE reponse SET commentaire = ?, correct = ? WHERE idReponse = ?")
         foreach($reponses as $reponse) {
-            $commentaire->execute(array($_POST['commentaire' . $reponse['idReponse']], $reponse['idReponse']));
-            if($reponse == null) {
-                insertDPI("reponse(idQuestion, idUtilisateur, idScenario, question)","(?,?,?,?)",array($question['idQuestion'],$_SESSION['idUtil'], $_SESSION['idScenario'], $question['question']), $db);
+            if(empty($_POST['correct' . $reponse['idReponse']])) {
+                $commentaire->execute(array($_POST['commentaire' . $reponse['idReponse']], 0, $reponse['idReponse']));
             } else {
-                $query = $db->prepare("UPDATE reponse SET reponse = ? WHERE idQuestion = ? AND idScenario = ? AND idUtilisateur = ?");
-                $query->execute(array($_POST['reponse' . $question['idQuestion']], $question['idQuestion'], $_SESSION['idScenario'], $_SESSION['idUtil']));
+                $commentaire->execute(array($_POST['commentaire' . $reponse['idReponse']], 1, $reponse['idReponse']));
             }
         }
         page('selectionDPI.php');
     }
+    // Si le bouton 'Enregistrer et Quitter' est cliqué, boucler sur toutes les réponses et exécuter une requête SQL pour mettre à jour le champ 'commentaire' et 'correct' de la table 'reponse' pour chaque réponse
     if(isset($_POST['back'])) {
-        foreach($questions as $question) {
-            $afficheReponse->execute(array($_SESSION['idUtil'], $_SESSION['idScenario'], $question['idQuestion']));
-            $reponse = $afficheReponse->fetch();
-            if($reponse == null) {
-                insertDPI("reponse(idQuestion, idUtilisateur, idScenario, question)","(?,?,?,?)",array($question['idQuestion'],$_SESSION['idUtil'], $_SESSION['idScenario'], $question['question']), $db);
+        $commentaire = $db->prepare("UPDATE reponse SET commentaire = ?, correct = ? WHERE idReponse = ?")
+        foreach($reponses as $reponse) {
+            if(empty($_POST['correct' . $reponse['idReponse']])) {
+                $commentaire->execute(array($_POST['commentaire' . $reponse['idReponse']], 0, $reponse['idReponse']));
             } else {
-                $query = $db->prepare("UPDATE reponse SET reponse = ? WHERE idQuestion = ? AND idScenario = ? AND idUtilisateur = ?");
-                $query->execute(array($_POST['reponse' . $question['idQuestion']], $question['idQuestion'], $_SESSION['idScenario'], $_SESSION['idUtil']));
+                $commentaire->execute(array($_POST['commentaire' . $reponse['idReponse']], 1, $reponse['idReponse']));
             }
         }
-        insertDPI("simuaccess(idScenario,idUtilisateur,access)", "(?,?,?)", array($_SESSION['idScenario'], $_SESSION['idUtil'], 1), $db);
         page("Simulation.php");
     } ?>
 </body>
