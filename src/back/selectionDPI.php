@@ -69,10 +69,10 @@
                         <td><?php echo $patients['ddn'] ?></td>
                         <td><?php echo $patients['ipp'] ?></td>
                         <input type="hidden" name="id" value=<?php echo $patients['ipp']; ?>>
-                        <?php if($patients['etat'] == 0 && $_SESSION['correction'] == null): ?>
+                        <?php if($patients['etat'] == 0 && $_SESSION['correction'] == "off"): ?>
                             <td><input class="bouton" type="submit" value="Supprimer le DPI" name="suppDPI"></td>
                         <?php endif; ?>
-                        <td><input class="bouton" type="submit" <?php echo $_SESSION['correction'] == null ? "value = Modifier le DPI" : "value = Corriger le DPI"; ?> name="modifDPI"></td>
+                        <td><input class="bouton" type="submit" <?php echo $_SESSION['correction'] == "off" ? "value = Modifier le DPI" : "value = Corriger le DPI"; ?> name="modifDPI"></td>
                     </tr>
                 <?php } ?>
             </tbody>
