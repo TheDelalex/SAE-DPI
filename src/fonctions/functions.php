@@ -484,8 +484,8 @@ function insertDPI($insert, $nbValues, $values,$db){
 
 
 
-function insertLOG($insert, $nbValues, $values, $db){
-    $sql=$db->prepare("INSERT INTO " . $insert . " VALUES " . $nbValues);
+function insertLOG($values, $db){
+    $sql=$db->prepare("INSERT INTO log(idUtil, actions) VALUES (?,?)");
     $sql->execute($values);
 }
 
