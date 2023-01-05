@@ -73,6 +73,7 @@
                             <td><input class="bouton" type="submit" value="Supprimer le DPI" name="suppDPI"></td>
                         <?php endif; ?>
                         <td><input class="bouton" type="submit" value="Modifier le DPI" name="modifDPI"></td>
+                        
                     </tr>
                 <?php } ?>
             </tbody>

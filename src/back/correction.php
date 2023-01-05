@@ -9,7 +9,7 @@
  */
 
 // Inclusion de la bannière de la page
-include '../visu.Banniere.html';
+include '../visu/Banniere.html';
 
 //On se connecte à la base de données et on pépare la requête pour sélectionner les étudiants ayant accédé au scénario
 require("../fonctions/functions.php");
