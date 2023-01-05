@@ -59,6 +59,7 @@ $_SESSION['mdp'] = null;
 </div>
 
 <?php
+
 // Si le formulaire est soumis
 if (isset($_POST['connexion'])) {
     // Récupérer les données du formulaire

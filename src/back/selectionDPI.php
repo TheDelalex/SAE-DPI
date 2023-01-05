@@ -97,6 +97,7 @@
             $delete = $db->prepare("DELETE FROM patient WHERE ipp = ? AND idScenario = ?");
             $delete->execute(array($_POST['id'], $_SESSION['idScenario']));
             page("selectionDPI.php");
+            insertLOG(array($_SESSION['idUtil'], "Suppression du DPI"), $db);
         }
     ?>
 </body>

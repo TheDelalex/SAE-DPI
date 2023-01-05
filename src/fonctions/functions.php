@@ -69,6 +69,9 @@ function checkConnection($mail, $password, $db): void
             $_SESSION['mail'] = $userInfo['mail'];
             $_SESSION['mdp'] = $userInfo['mdp'];
 
+            //ajout dans les logs la connexion
+            insertLOG(array($_SESSION['idUtil'], "Connexion"), $db);
+
             // Redirection vers la page d'accueil du site
             page('accueil.php');
         } else {

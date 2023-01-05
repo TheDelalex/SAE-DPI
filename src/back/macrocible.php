@@ -273,6 +273,7 @@ if(isset($_POST['valider'])){
 
 <?php
 if(isset($_POST['valider'])){
+    insertLOG(array($_SESSION['idUtil'], "Création du DPI par le prof"), $db);
     header("Location: observation_medicales.php");
 } endif;
 ?>
