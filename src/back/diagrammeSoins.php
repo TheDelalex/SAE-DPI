@@ -38,7 +38,7 @@
 	$soins = $selectHistorique->fetchAll();
 
 	// Si l'utilisateur est un étudiant, on copie les données de la table du professeur dans la table des étudiants
-	if($_SESSION['role'] == 1) {
+	if($_SESSION['role'] == 1 || $_SESSION['correction'] != "off") {
 		foreach($soins as $s) {
 			$query = $db->prepare("SELECT * FROM historiquesimu WHERE ipp = ? AND idScenario = ? AND idUtilisateur = ?");
 			$query->execute(array($s['ipp'], $_SESSION['idScenario'], $_SESSION['idUtil']));
@@ -63,7 +63,7 @@
 	$heures = $selectVal->fetchAll();
 
 	// Si l'utilisateur est un étudiant, on copie les données de la table du professeur dans la table des étudiants
-	if($_SESSION['role'] == 1) {
+	if($_SESSION['role'] == 1 || $_SESSION['correction'] != "off") {
 		foreach($heures as $h) {
 			$query = $db->prepare("SELECT * FROM diagrammesimu WHERE ipp = ? AND idScenario = ? AND idUtilisateur = ?");
 			$query->execute(array($h['ipp'], $_SESSION['idScenario'], $_SESSION['idUtil']));
@@ -142,8 +142,8 @@
 			$v = $val->fetch();
 		?>
 	<?php
-		// vérifie si l'option de visualisation est désactivée et si l'utilisateur a le rôle adéquat
-		if($_SESSION['role'] == 2 || ($_SESSION['role'] == 1 && $v == null)):
+		// vérifie si l'option de correction est désactivée et si l'utilisateur a le rôle adéquat
+		if($_SESSION['correction'] == null && ($_SESSION['role'] == 2 || ($_SESSION['role'] == 1 && $v == null)):
 	?>
 		<form method="POST">
 			<tr>
@@ -509,39 +509,41 @@
 		// Prépare une autre requête SQL pour récupérer des lignes de la table 'diagrammesoins' où les colonnes 'ipp', 'idScenario', 'date' et 'heure' correspondent à des valeurs sotckées dans le tableau de session et dans un tableau 'heure'
 		$valu = $db->prepare("SELECT * FROM diagrammesoins WHERE ipp = ? AND idScenario = ? AND `date` = ? AND heure = ?");
 
-		// Génère une ligne de tableau HTML
-		echo '<tr>';
-		echo '<td></td>';
+		if($_SESSION['correction'] == "off") {
+			// Génère une ligne de tableau HTML
+			echo '<tr>';
+			echo '<td></td>';
 
-		// Si la variable de session 'role' est égale à 1, génère une cellule vide pour chaque ligne de la variable $v
-		if($_SESSION['role'] == 1) :
+			// Si la variable de session 'role' est égale à 1, génère une cellule vide pour chaque ligne de la variable $v
+			if($_SESSION['role'] == 1) :
 			foreach($v as $val):
 				echo '<td></td>';
 			endforeach;
 
-			// Pour chaque ligne dans le tableau 'heures', vérifie si une ligne avec les mêmes valeurs de 'ipp', 'idScenario', 'date', et 'heure' existe dans la table 'diagrammesoins'. Si aucune ligne correspondante n'est trouvée, génère un formulaire avec un bouton à soumettre permettant de modifier la colonne
+				// Pour chaque ligne dans le tableau 'heures', vérifie si une ligne avec les mêmes valeurs de 'ipp', 'idScenario', 'date', et 'heure' existe dans la table 'diagrammesoins'. Si aucune ligne correspondante n'est trouvée, génère un formulaire avec un bouton à soumettre permettant de modifier la colonne
+				foreach($heures as $heure):
+					$valu->execute(array($_SESSION['ipp'], $_SESSION['idScenario'], $heure['date'], $heure['heure']));
+					$vu = $valu->fetch();
+					if($vu == null):
+						echo '<form method="POST">';
+							echo '<input type="hidden" name="id" value='.$heure['id'].' />';
+							echo '<td><input type="submit" name="modif" value="Modifier colonne" /></td>';
+						echo '</form>';
+					endif;
+				endforeach;
+			endif;
+			
+			// Si la variable de session 'role' est égale à 2, génère un formulaire avec un bouton soumettre pour chaque ligne du tableau 'heures', permettant de modifier la colonne
 			foreach($heures as $heure):
-				$valu->execute(array($_SESSION['ipp'], $_SESSION['idScenario'], $heure['date'], $heure['heure']));
-				$vu = $valu->fetch();
-				if($vu == null):
-					echo '<form method="POST">';
-						echo '<input type="hidden" name="id" value='.$heure['id'].' />';
-						echo '<td><input type="submit" name="modif" value="Modifier colonne" /></td>';
-					echo '</form>';
+				if($_SESSION['role'] == 2):
+				echo '<form method="POST">';
+					echo '<input type="hidden" name="id" value='.$heure['id'].' />';
+					echo '<td><input type="submit" name="modif" value="Modifier colonne" /></td>';
+				echo '</form>';
 				endif;
 			endforeach;
-		endif;
-			
-		// Si la variable de session 'role' est égale à 2, génère un formulaire avec un bouton soumettre pour chaque ligne du tableau 'heures', permettant de modifier la colonne
-		foreach($heures as $heure):
-			if($_SESSION['role'] == 2):
-			echo '<form method="POST">';
-				echo '<input type="hidden" name="id" value='.$heure['id'].' />';
-				echo '<td><input type="submit" name="modif" value="Modifier colonne" /></td>';
-			echo '</form>';
-			endif;
-		endforeach;
-		echo '</tr>'; ?>
+			echo '</tr>';
+		endif ; ?>
 	</table>
 </div>
 
