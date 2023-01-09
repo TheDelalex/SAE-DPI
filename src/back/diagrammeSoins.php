@@ -143,7 +143,7 @@
 		?>
 	<?php
 		// vérifie si l'option de correction est désactivée et si l'utilisateur a le rôle adéquat
-		if($_SESSION['correction'] == null && ($_SESSION['role'] == 2 || ($_SESSION['role'] == 1 && $v == null)):
+		if($_SESSION['correction'] == "off" && ($_SESSION['role'] == 2 || ($_SESSION['role'] == 1 && $v == null)):
 	?>
 		<form method="POST">
 			<tr>
@@ -509,6 +509,11 @@
 		// Prépare une autre requête SQL pour récupérer des lignes de la table 'diagrammesoins' où les colonnes 'ipp', 'idScenario', 'date' et 'heure' correspondent à des valeurs sotckées dans le tableau de session et dans un tableau 'heure'
 		$valu = $db->prepare("SELECT * FROM diagrammesoins WHERE ipp = ? AND idScenario = ? AND `date` = ? AND heure = ?");
 
+			$select = $db->prepare("SELECT commentaire FROM diagrammesimu WHERE idUtilisateur = ? AND idScenario = ? AND ipp = ?");
+			$select->execute(array($_SESSION['idUtil'], $_SESSION['idScenario'], $_SESSION['ipp']));
+			$commentaires = $select->fetchAll();
+			$commentaire = $commentaires[0]['commentaire'];
+
 		if($_SESSION['correction'] == "off") {
 			// Génère une ligne de tableau HTML
 			echo '<tr>';
@@ -543,7 +548,15 @@
 				endif;
 			endforeach;
 			echo '</tr>';
-		endif ; ?>
+		elseif($_SESSION['correction'] != "off" && $_SESSION['role'] == 2):
+				?>
+			<form method="POST">
+				<input type="text" name="commentaire" placeholder="Entrez un commentaire si vous le souhaitez..." <?php echo $commentaire == null ? "" : "value = ".$commentaire; ?> />
+				<input type="submit" name="submit" value="Enregistrer le commentaire" />
+			</form>
+		<?php elseif($_SESSION['correction'] != "off" && $_SESSION['role'] == 1): ?>
+			<p><?php echo $commentaire; ?></p>
+		<?php endif; ?>
 	</table>
 </div>
 
@@ -565,6 +578,12 @@ if(isset($_POST['addCol'])) {
 if(isset($_POST['modif'])) {
 	$_SESSION['idSoins'] = $_POST['id'];
 	page("modifSoins.php");
+}
+
+if(isset($_POST['submit'])) {
+	$update = $db->prepare("UPDATE diagrammesimu SET commentaire = ? WHERE ipp = ? AND idScenario = ? AND idUtilisateur = ?");
+	$update->execute(array($_POST['commentaire'], $_SESSION['ipp'], $_SESSION['idScenario'], $_SESSION['idUtil']));
+	page('diagrammeSoins.php');
 }
 ?>
 
