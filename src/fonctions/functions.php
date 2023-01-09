@@ -493,6 +493,15 @@ function insertLOG($values, $db){
 }
 
 
+function afficheUtilisateurs($values, $db)
+{
+    $query = $db->prepare("SELECT prenom, nom FROM utilisateur WHERE idUtil = ?");
+    $query->execute($values);
+    $utilisateurs = $query->fetch();
+
+    echo $values[0];
+    echo "Prénom : " . $utilisateurs[0] . " Nom : " . $utilisateurs[1];
+}
 
 
 /**

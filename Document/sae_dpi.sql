@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Jan 04, 2023 at 03:01 PM
+-- Generation Time: Jan 09, 2023 at 10:40 AM
 -- Server version: 5.7.24
 -- PHP Version: 8.1.0
 
@@ -491,6 +491,37 @@ INSERT INTO `jours_prescriptions_simu` (`id`, `idScenario`, `idUtilisateur`, `da
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `log`
+--
+
+CREATE TABLE `log` (
+  `idLog` int(11) NOT NULL,
+  `date` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `idUtil` int(11) NOT NULL,
+  `actions` text NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+--
+-- Dumping data for table `log`
+--
+
+INSERT INTO `log` (`idLog`, `date`, `idUtil`, `actions`) VALUES
+(1, '2023-01-05 11:05:17', 21, 'Connexion'),
+(2, '2023-01-05 11:09:40', 22, 'Connexion'),
+(3, '2023-01-05 11:11:33', 22, 'Lancement du scénario par l\'étudiant'),
+(4, '2023-01-05 11:12:08', 21, 'Connexion'),
+(5, '2023-01-05 11:13:15', 21, 'Suppression du scénario par l\'enseignant'),
+(6, '2023-01-05 11:16:11', 21, 'Modification du scénario'),
+(7, '2023-01-05 11:18:12', 21, 'Suppression du DPI'),
+(8, '2023-01-09 08:39:23', 21, 'Connexion'),
+(9, '2023-01-09 08:46:35', 21, 'Suppression du DPI : '),
+(10, '2023-01-09 09:03:47', 0, 'Connexion'),
+(11, '2023-01-09 10:18:01', 21, 'Connexion'),
+(12, '2023-01-09 10:18:45', 0, 'Connexion');
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `macrocible`
 --
 
@@ -656,11 +687,7 @@ INSERT INTO `patient` (`ipp`, `idScenario`, `nom`, `prenom`, `ddn`, `poids`, `ag
 ('a', 14, 'a', 'a', '2022-11-10', 'a', 'a', 'a', 'a', '2022-11-16', '2022-10-31', 'a'),
 ('aa', 17, 'a', 'a', '2022-11-24', 'a', 'a', 'a', 'a', '2022-11-24', '2022-11-24', 'a'),
 ('1', 18, '1', '1', '2022-11-01', '1', '1', '1', '1', '2022-11-08', '2022-11-25', '1'),
-('a', 19, 'a', 'a', '2022-01-01', 'a', 'a', 'a', 'a', '2022-01-01', '2022-02-01', 'a'),
-('1', 19, '1', '1', '0001-01-01', '1', '1', '1', '1', '0001-01-01', '0011-01-11', '1'),
-('1', 19, '1', '1', '0001-01-01', '1', '1', '1', '1', '0001-01-01', '0001-01-01', '1'),
-('1', 19, '1', '1', '0001-01-01', '1', '1', '1', '1', '0001-01-01', '0001-01-01', '1'),
-('12', 19, '12', '1', '0001-11-01', '11', '1', '1', '1', '0001-01-01', '0001-01-01', '11');
+('a', 19, 'a', 'a', '2022-01-01', 'a', 'a', 'a', 'a', '2022-01-01', '2022-02-01', 'a');
 
 -- --------------------------------------------------------
 
@@ -704,17 +731,16 @@ CREATE TABLE `prescription` (
   `idMedicament` int(11) NOT NULL,
   `idScenario` int(11) NOT NULL,
   `ipp` text,
-  `medicament` text,
-  `commentaire` text
+  `medicament` text
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
 -- Dumping data for table `prescription`
 --
 
-INSERT INTO `prescription` (`idMedicament`, `idScenario`, `ipp`, `medicament`, `commentaire`) VALUES
-(21, 19, '12', '', ''),
-(22, 19, '12', 'k', '');
+INSERT INTO `prescription` (`idMedicament`, `idScenario`, `ipp`, `medicament`) VALUES
+(21, 19, '12', ''),
+(22, 19, '12', 'k');
 
 -- --------------------------------------------------------
 
@@ -727,18 +753,19 @@ CREATE TABLE `prescription_simu` (
   `idScenario` int(11) NOT NULL,
   `idUtilisateur` text NOT NULL,
   `ipp` text,
-  `medicament` text
+  `medicament` text,
+  `commentaire` text NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
 -- Dumping data for table `prescription_simu`
 --
 
-INSERT INTO `prescription_simu` (`idMedicament`, `idScenario`, `idUtilisateur`, `ipp`, `medicament`) VALUES
-(8, 17, '21', 'aa', 'hua'),
-(9, 17, '21', 'aa', 'ahau'),
-(10, 17, '22', 'aa', 'hua'),
-(11, 17, '22', 'aa', 'ahau');
+INSERT INTO `prescription_simu` (`idMedicament`, `idScenario`, `idUtilisateur`, `ipp`, `medicament`, `commentaire`) VALUES
+(8, 19, '21', 'aa', 'hua', 'zjfenvzie'),
+(9, 19, '21', 'aa', 'ahau', 'zjfenvzie'),
+(10, 17, '22', 'aa', 'hua', ''),
+(11, 17, '22', 'aa', 'ahau', '');
 
 -- --------------------------------------------------------
 
@@ -935,8 +962,8 @@ INSERT INTO `utilisateur` (`idUtil`, `prenom`, `nom`, `role`, `mail`, `mdp`) VAL
 (18, 'Thomas', 'Sandra', 2, 'thomassandradu0059@gmail.com', '22f734cb29a085992374edd3cf2a7e2876777ae1'),
 (19, 'Anthony', 'Williame', 1, 'anthony.williame@gmail.com', '48702402390800348772c2161b6c1d0336e84122'),
 (20, 'Nathan', 'Lermigeaux', 2, 'nathanlermigeaux@gmail.com', '64022ea6c38a335ea56c2c6b4666d4f901e343b8'),
-(21, 'Theo', 'Theo Vesque', 2, 'theo@gmail.com', '15035ea2261c520ccabda771d17fe522667d7dd5'),
-(22, 'Theo', 'Theo Vesque', 1, 'theo1@gmail.com', '15035ea2261c520ccabda771d17fe522667d7dd5');
+(21, 'Theo', 'Vesque', 2, 'theo@gmail.com', '15035ea2261c520ccabda771d17fe522667d7dd5'),
+(22, 'Theo', 'Vesque', 1, 'theo1@gmail.com', '15035ea2261c520ccabda771d17fe522667d7dd5');
 
 -- --------------------------------------------------------
 
@@ -1074,6 +1101,12 @@ ALTER TABLE `jours_prescriptions_simu`
   ADD UNIQUE KEY `date` (`id`);
 
 --
+-- Indexes for table `log`
+--
+ALTER TABLE `log`
+  ADD PRIMARY KEY (`idLog`);
+
+--
 -- Indexes for table `mail`
 --
 ALTER TABLE `mail`
@@ -1203,6 +1236,12 @@ ALTER TABLE `jours_prescriptions`
 --
 ALTER TABLE `jours_prescriptions_simu`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=60;
+
+--
+-- AUTO_INCREMENT for table `log`
+--
+ALTER TABLE `log`
+  MODIFY `idLog` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
 -- AUTO_INCREMENT for table `mail`
