@@ -48,9 +48,11 @@
     ?>
     <h1>Sélection du DPI</h1>
 
-    <form method="POST" class="cree_dpi">
-        <input type="submit" value="Créer un DPI" name="creerDPI" class="bouton">
-    </form>
+    <?php if($_SESSION['correction'] == "off"): ?>
+        <form method="POST" class="cree_dpi">
+            <input type="submit" value="Créer un DPI" name="creerDPI" class="bouton">
+        </form>
+    <?php endif; ?>
     <form method="POST" class="form_main">
         <table class="tableau">
             <thead>
@@ -73,6 +75,19 @@
                             <td><input class="bouton" type="submit" value="Supprimer le DPI" name="suppDPI"></td>
                         <?php endif; ?>
                         <td><input class="bouton" type="submit" <?php echo $_SESSION['correction'] == "off" ? "value = Modifier le DPI" : "value = Corriger le DPI"; ?> name="modifDPI"></td>
+                        <?php 
+                        $select = $db->prepare("SELECT commentaire FROM patientsimu WHERE idUtilisateur = ? AND idScenario = ? AND ipp = ?");
+                        $select->execute(array($_SESSION['idUtil'], $_SESSION['idScenario'], $_SESSION['ipp']));
+                        $commentaires = $select->fetchAll();
+                        $commentaire = $commentaires[0]['commentaire'];
+                        if($_SESSION['correction'] != "off" && $_SESSION['role'] == 2): ?>
+                            <form method="POST">
+                                <input type="text" name="commentaire" placeholder="Entrez un commentaire si vous le souhaitez..." <?php echo $commentaire == null ? "" : "value = ".$commentaire; ?> />
+                                <input type="submit" name="submit" value="Enregistrer le commentaire" />
+                            </form>
+                        <?php elseif($_SESSION['correction'] != "off" && $_SESSION['role'] == 1): ?>
+                            <p><?php echo $commentaire; ?></p>
+                        <?php endif; ?>
                     </tr>
                 <?php } ?>
             </tbody>
@@ -90,6 +105,10 @@
 
         if(isset($_POST['modifDPI'])){
             $_SESSION['ipp'] = $_POST['id'];
+            if($_SESSION['correction'] != "off") {
+                $update = $db->prepare("UPDATE diagrammesimu SET commentaire = ? WHERE ipp = ? AND idScenario = ? AND idUtilisateur = ?");
+                $update->execute(array($_POST['commentaire'], $_SESSION['ipp'], $_SESSION['idScenario'], $_SESSION['idUtil']));
+            }
             header("Location: observation_medicales.php");
         }
 
@@ -98,6 +117,12 @@
             $delete->execute(array($_POST['id'], $_SESSION['idScenario']));
             page("selectionDPI.php");
             insertLOG(array($_SESSION['idUtil'], "Suppression du DPI : " . $_SESSION['ipp']), $db);
+        }
+
+        if(isset($_POST['submit'])) {
+            $update = $db->prepare("UPDATE diagrammesimu SET commentaire = ? WHERE ipp = ? AND idScenario = ? AND idUtilisateur = ?");
+            $update->execute(array($_POST['commentaire'], $_SESSION['ipp'], $_SESSION['idScenario'], $_SESSION['idUtil']));
+            page('selectionDPI.php');
         }
     ?>
 </body>
