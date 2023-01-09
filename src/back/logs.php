@@ -76,7 +76,7 @@
             {
                 foreach ($logs as $l) {
                     afficheUtilisateurs(array($l[2]), $db);
-                    echo "<br/>" . $l[0] . " " . $l[1] . " " . $l[3] . "<br/>";
+                    echo "<br/>" . $l[1] . "<br/> " . $l[3] . "<br/>";
                     echo "<br/>";
                 }
             }
@@ -85,7 +85,9 @@
             if($_POST['type_log'] == "connexion") //connexion
             {
                 foreach ($logs_connexion as $l) {
-                    echo $l[0] . " " . $l[1] . " " . $l[2] . " " . $l[3] . "<br/>";
+                    afficheUtilisateurs(array($l[2]), $db);
+                    echo "<br/>" . $l[1] . "<br/>" . $l[3] . "<br/>";
+                    echo "<br/>";
                 }
             }
 
@@ -94,7 +96,9 @@
             {
                 foreach($logs_lancement as $l)
                 {
-                    echo $l[0] . " " . $l[1] . " " . $l[2] . " " . $l[3] . "<br/>";
+                    afficheUtilisateurs(array($l[2]), $db);
+                    echo "<br/>" . $l[1] . "<br/> " . $l[3] . "<br/>";
+                    echo "<br/>";
                 }
             }
 
@@ -103,7 +107,9 @@
             {
                 foreach($logs_modification_s as $l)
                 {
-                    echo $l[0] . " " . $l[1] . " " . $l[2] . " " . $l[3] . "<br/>";
+                    afficheUtilisateurs(array($l[2]), $db);
+                    echo "<br/>" . $l[1] . "<br/> " . $l[3] . "<br/>";
+                    echo "<br/>";
                 }
             }
 
@@ -112,7 +118,9 @@
             {
                 foreach($logs_suppression_dpi as $l)
                 {
-                    echo $l[0] . " " . $l[1] . " " . $l[2] . " " . $l[3] . "<br/>";
+                    afficheUtilisateurs(array($l[2]), $db);
+                    echo "<br/>" .  $l[1] . "<br/> " . $l[3] . "<br/>";
+                    echo "<br/>";
                 }
             }
 
@@ -121,7 +129,9 @@
             {
                 foreach($logs_suppression_scenario as $l)
                 {
-                    echo $l[0] . " " . $l[1] . " " . $l[2] . " " . $l[3] . "<br/>";
+                    afficheUtilisateurs(array($l[2]), $db);
+                    echo "<br/>" . $l[1] . "<br/>" . $l[3] . "<br/>";
+                    echo "<br/>";
                 }
             }
         }

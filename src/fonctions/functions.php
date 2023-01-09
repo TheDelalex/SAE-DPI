@@ -499,7 +499,6 @@ function afficheUtilisateurs($values, $db)
     $query->execute($values);
     $utilisateurs = $query->fetch();
 
-    echo $values[0];
     echo "Prénom : " . $utilisateurs[0] . " Nom : " . $utilisateurs[1];
 }
 
