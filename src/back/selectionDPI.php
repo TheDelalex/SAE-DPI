@@ -95,7 +95,6 @@
     </form>
 
     <?php
-
         if (isset($_POST['creerDPI'])) {
             if($_SESSION['role'] == 1) {
                 $_SESSION['etu'] = "oui";
@@ -116,7 +115,7 @@
             $delete = $db->prepare("DELETE FROM patient WHERE ipp = ? AND idScenario = ?");
             $delete->execute(array($_POST['id'], $_SESSION['idScenario']));
             page("selectionDPI.php");
-            insertLOG(array($_SESSION['idUtil'], "Suppression du DPI : " . $_SESSION['ipp']), $db);
+            insertLOG(array($_SESSION['idUtil'], "Suppression du DPI"), $db);
         }
 
         if(isset($_POST['submit'])) {
