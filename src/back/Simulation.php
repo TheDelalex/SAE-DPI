@@ -36,6 +36,7 @@
     //ini_set("display_errors", 1);
 
     $_SESSION['correction'] = 'off';
+    $_SESSION['visu'] = 'off';
 
     //affichage si l'utilisateur est un étudiant
     if ($_SESSION['role'] == '1') {
@@ -68,7 +69,7 @@
 				echo "<input type='submit' name='rea' value='Lancer le scénario' class='bouton'/>";
 			}
 			else { //L'étudiant n'as plus l'accès au scénario
-			    echo "<p>Vous n'avez plus accès au scénario</p>";
+			    echo "<input type='submit' name='correct' value='visualiser la correction class'bouton' />";
 			}
 			?>
 
@@ -90,14 +91,17 @@
 	    $scenario = $scenarios->fetch();
 	    if ($scenario['cle'] == $_POST['cle']) {
 			insertLOG(array($_SESSION['idUtil'], "Lancement du scénario par l'étudiant"), $db);
-		    header('Location: realiser.php');
+		    page('realiser.php');
 	    } else {
 		    echo "Ce n'est pas la bonne clé pour ce scénario.";
-		    header('Location: Simulation.php');
 	    }
     }
 
-
+    if(isset($_POST['correct'])) {
+    	$_SESSION['idScenario'] = $_POST['idE'];
+    	$_SESSION['visu'] = 'on';
+    	page('correctionSimu.php');
+    }
 
     //affichage si l'utilisateur est un enseignant
     if ($_SESSION['role'] == '2') {
