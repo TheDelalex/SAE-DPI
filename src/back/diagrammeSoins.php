@@ -554,7 +554,7 @@
 				<input type="text" name="commentaire" placeholder="Entrez un commentaire si vous le souhaitez..." <?php echo $commentaire == null ? "" : "value = ".$commentaire; ?> />
 				<input type="submit" name="submit" value="Enregistrer le commentaire" />
 			</form>
-		<?php elseif($_SESSION['correction'] != "off" && $_SESSION['role'] == 1): ?>
+		<?php elseif($_SESSION['visu'] != "off"): ?>
 			<p><?php echo $commentaire; ?></p>
 		<?php endif; ?>
 	</table>
