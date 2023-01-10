@@ -29,7 +29,7 @@ $reponses = $afficheReponse->fetchAll();
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="../visu/creerSimuCSS.css">
     <script src="../fonctions/functions.js"></script>
-    <title>Corriger Simulation</title>
+    <title>Correction Simulation</title>
 </head>
 <body>
     <div class="container">
@@ -40,35 +40,42 @@ $reponses = $afficheReponse->fetchAll();
             // Générer un formulaire HTML qui contient un champ caché pour chaque question, avec l'idQuestion en tant que valeur, et une case à cocher et un champ de texte pour chaque réponse
             foreach($reponses as $reponse): ?>
             	<input type="hidden" name="idQuestion" value=<?php echo $reponse['idQuestion']; ?> />
-                <p><?php echo $reponse['question']; ?> : <?php echo $reponse['reponse']; ?> <input type="checkbox" name=<?php echo "correct" . $reponse['idReponse']; ?> /> <input type="text" name=name=<?php echo "commentaire" . $reponse['idReponse']; ?> placeholder="Entrez votre commentaire ici..." /></p>
+                <p><?php echo $reponse['question']; ?> : <?php echo $reponse['reponse']; ?> <input type="checkbox" name=<?php echo "correct" . $reponse['idReponse']; ?> /> <?php if($_SESSION['visu'] == 'off'): ?>
+                <input type="text" name=<?php echo "commentaire" . $reponse['idReponse']; ?> placeholder="Entrez votre commentaire ici..." <?php echo $reponse['commentaire'] == null ? "" : "value = ".$reponse['commentaire']; ?> /></p>
+            <?php else: ?>
+
             <?php endforeach; ?>
             <div class="container_button">
                 <input type="submit" value="Accéder aux dossiers patient" class="button" name="submit">
-                <input type="submit" value="Enregistrer et Quitter" name="back" class="button">
+                <input type="submit" <?php echo $_SESSION['role'] == 2 ? "value='Enregistrer et Quitter'" : "value='Quitter'"; ?> name="back" class="button">
             </div>
         </form>
     </div>
     <?php
     // Si le bouton 'Accéder aux dossiers patient' est cliqué, boucler sur toutes les réponses et exécuter une requête SQL pour mettre à jour les champs 'commentaire' et 'correct' de la table 'reponse' pour chaque réponse
     if(isset($_POST['submit'])) {
-    	$commentaire = $db->prepare("UPDATE reponse SET commentaire = ?, correct = ? WHERE idReponse = ?")
-        foreach($reponses as $reponse) {
-            if(empty($_POST['correct' . $reponse['idReponse']])) {
-                $commentaire->execute(array($_POST['commentaire' . $reponse['idReponse']], 0, $reponse['idReponse']));
-            } else {
+        if($_SESSION['role'] == 2) {
+    	   $commentaire = $db->prepare("UPDATE reponse SET commentaire = ?, correct = ? WHERE idReponse = ?")
+            foreach($reponses as $reponse) {
+                if(empty($_POST['correct' . $reponse['idReponse']])) {
+                    $commentaire->execute(array($_POST['commentaire' . $reponse['idReponse']], 0, $reponse['idReponse']));
+                } else {
                 $commentaire->execute(array($_POST['commentaire' . $reponse['idReponse']], 1, $reponse['idReponse']));
+                }
             }
         }
         page('selectionDPI.php');
     }
     // Si le bouton 'Enregistrer et Quitter' est cliqué, boucler sur toutes les réponses et exécuter une requête SQL pour mettre à jour le champ 'commentaire' et 'correct' de la table 'reponse' pour chaque réponse
     if(isset($_POST['back'])) {
-        $commentaire = $db->prepare("UPDATE reponse SET commentaire = ?, correct = ? WHERE idReponse = ?")
-        foreach($reponses as $reponse) {
-            if(empty($_POST['correct' . $reponse['idReponse']])) {
-                $commentaire->execute(array($_POST['commentaire' . $reponse['idReponse']], 0, $reponse['idReponse']));
-            } else {
-                $commentaire->execute(array($_POST['commentaire' . $reponse['idReponse']], 1, $reponse['idReponse']));
+        if($_SESSION['role'] == 2) {
+            $commentaire = $db->prepare("UPDATE reponse SET commentaire = ?, correct = ? WHERE idReponse = ?")
+            foreach($reponses as $reponse) {
+                if(empty($_POST['correct' . $reponse['idReponse']])) {
+                    $commentaire->execute(array($_POST['commentaire' . $reponse['idReponse']], 0, $reponse['idReponse']));
+                } else {
+                    $commentaire->execute(array($_POST['commentaire' . $reponse['idReponse']], 1, $reponse['idReponse']));
+                }
             }
         }
         page("Simulation.php");
