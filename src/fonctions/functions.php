@@ -503,6 +503,7 @@ function afficheUtilisateurs($values, $db)
 }
 
 
+
 /**
  * 
  * Récupère le dernier scénario créé en se basant sur l'ID le plus élevé dans la table simulation
