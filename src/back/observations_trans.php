@@ -30,8 +30,8 @@ ini_set("display_errors", 1);
     <script src="../fonctions/functions.js"></script>
 </head>
 <body>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <?php include("../visu/BanniereDPI.html");?>
-    <?php if($_SESSION['visu']=='off'):?>
     <?php 
         $sql=$db->prepare("SELECT * FROM observetrans WHERE ipp=? AND idScenario=?");
         $sql->execute(array($_SESSION['ipp'],$_SESSION['idScenario']));
@@ -41,7 +41,8 @@ ini_set("display_errors", 1);
         $requete=$db->prepare("SELECT * FROM observtrans_simu WHERE ipp=? AND idScenario= ? AND idUtilisateur = ?");
         $requete->execute(array($_SESSION['ipp'],$_SESSION['idScenario'],$_SESSION['idUtil']));
         $value= $requete->fetchAll();
-        
+
+    $_POST['newg'] = 0;
     ?>
 
     <div class="table_histo">
@@ -54,7 +55,7 @@ ini_set("display_errors", 1);
                     <td><?php echo "-->  " . $soin['soin']; ?></td>
                 </tr>
             <?php endforeach; ?>
-        <?php if($_SESSION['visu'] == 'off' && $_SESSION['role'] == 2): ?>
+        <?php if($_SESSION['role'] == 2): ?>
             <form method="POST">
                 <tr>
                     <td><input class="bouton" type="submit" name="addHisto" value="Ajouter un historique" /></td>
@@ -87,41 +88,41 @@ ini_set("display_errors", 1);
 
                 <?php 
                 if($_SESSION['role']==2 || ($_SESSION['role']==1 && $value==null)){
-                    $j=0;
-                    foreach($data as $observ_t):
+                    $g=0;
+                    foreach ($data as $observ_t):
                         echo("<tr>");
                         if($observ_t['date']!=NULL){
-                            echo("<td><input type='date' name='date".$j."' value='".$observ_t['date']."'></td>");
+                            echo("<td><input type='date' name='date".$g."' value='".$observ_t['date']."'></td>");
                         }else{
-                            echo("<td><input type='date' name= 'date".$j."' value='date".$observ_t['date']."'></td>");
+                            echo("<td><input type='date' name= 'date".$g."' value='date".$observ_t['date']."'></td>");
                         }
                         if($observ_t['initiales']!=NULL){
-                            echo("<td><input type='text' name='initiales".$j."' value='".$observ_t['initiales']."'></td>");
+                            echo("<td><input type='text' name='initiales".$g."' value='".$observ_t['initiales']."'></td>");
                         }else{
-                            echo("<td><input type='text' name='initiales".$j."'></td>");
+                            echo("<td><input type='text' name='initiales".$g."'></td>");
                         }
                         if($observ_t['cible']!=NULL){
-                            echo("<td><input type='text' name='cibles".$j."' value='".$observ_t['cible']."'></td>");
+                            echo("<td><input type='text' name='cibles".$g."' value='".$observ_t['cible']."'></td>");
                         }else{
-                            echo("<td><input type='text' name='cibles".$j."'></td>");
+                            echo("<td><input type='text' name='cibles".$g."'></td>");
                         }
                         if($observ_t['donnees']!=NULL){
-                            echo("<td><input type='text' name='donnees".$j."' value='".$observ_t['donnees']."'></td>");
+                            echo("<td><input type='text' name='donnees".$g."' value='".$observ_t['donnees']."'></td>");
                         }else{
-                            echo("<td><input type='text' name='donnees".$j."'></td>");
+                            echo("<td><input type='text' name='donnees".$g."'></td>");
                         }
                         if($observ_t['action']!=NULL){
-                            echo("<td><input type='text' name='actions".$j."' value='".$observ_t['action']."'></td>");
+                            echo("<td><input type='text' name='actions".$g."' value='".$observ_t['action']."'></td>");
                         }else{
-                            echo("<td><input type='text' name='actions".$j."'></td>");
+                            echo("<td><input type='text' name='actions".$g."'></td>");
                         }
                         if($observ_t['resultat']!=NULL){
-                            echo("<td><input type='text' name='resultats".$j."' value='".$observ_t['resultat']."'></td>");
+                            echo("<td><input type='text' name='resultats".$g."' value='".$observ_t['resultat']."'></td>");
                         }else{
-                            echo("<td><input type='text' name='resultats".$j."'></td>");
+                            echo("<td><input type='text' name='resultats".$g."'></td>");
                         }
                         echo("</tr>");
-                        $j++;
+                        $g++;
                     endforeach;
                 }
                 else if($_SESSION['role']==1 && $value!=null){
@@ -166,9 +167,9 @@ ini_set("display_errors", 1);
             </tbody>
         </table>
     </div>
-    <?php if ($_SESSION['visu'] == 'off' && $_SESSION['role'] == 2): ?>
+    <?php if ($_SESSION['role'] == 2): ?>
         <div class="block_bouton">
-            <input class="bouton" type="button" value="Ajouter une action" name="addAction" onclick="addLigneObserv(<?php echo json_encode($j)?>)">
+            <input class="bouton" type="button" value="Ajouter une action" name="addAction" onclick="test()">
         </div>
     <?php endif;?>
     <div class="page_suivante">
@@ -176,7 +177,13 @@ ini_set("display_errors", 1);
         </div>
     </form>    
 
-
+<script>
+    let g = <?php echo json_encode($g)?>; //On encode 
+    function test(){
+        addLigneObserv(g);
+        g++; //On incrémente pour les prochains appel de la fonction
+    }
+</script>
 
 <?php
 if(isset($_POST['valider'])){
@@ -187,8 +194,8 @@ if(isset($_POST['valider'])){
     $ok = true;
     $i=0;
     if($_SESSION['role']==2){
-        $requete=$db->prepare("DELETE FROM observetrans WHERE ipp=$ipp AND idScenario=$idscenario");
-        $requete->execute();
+        $requete=$db->prepare("DELETE FROM observetrans WHERE ipp=? AND idScenario=?");
+        $requete->execute(array($ipp,$idscenario));
         while ($ok) {
             if(isset($_POST['date'.$i])){
                 echo("session prof + si date");
@@ -239,49 +246,4 @@ header("Location: intervenants.php");
     }
 }
 ?>
-<?php else:?>
-<?php 
-
-    $ipp=$_SESSION['ipp'];
-    $observation_trans= $db->prepare("SELECT * FROM  observetrans WHERE ipp=?");
-    $observation_trans->execute(array($ipp));
-    $observ= $observation_trans->fetchAll();
-    ?>
-    <div class="table block">
-    <table id="tableau">
-        <thead>
-            <tr>
-                <th>Dates</th>
-                <th>Initiales</th>
-                <th>Cibles</th>
-                <th>Données</th>
-                <th>Actions</th>
-                <th>Résultats</th>
-            </tr>
-        </thead>
-        
-        <?php
-    foreach($observ as $observ_t):
-        echo("<tr>");
-        echo ("<th>" ."<p>". $observ_t["date"]."</p>"."</th>");
-        echo ("<th>" ."<p>". $observ_t["initiales"]."</p>"."</th>");
-        echo ("<th>" ."<p>". $observ_t["cible"]."</p>"."</th>");
-        echo ("<th>" ."<p>". $observ_t["donnees"]."</p>"."</th>");
-        echo ("<th>" ."<p>". $observ_t["action"]."</p>"."</th>");
-        echo ("<th>" ."<p>". $observ_t["resultat"]."</p>"."</th>");
-        echo("</tr>");
-    endforeach;
-?>
-<form method="POST">
-    <div class="page_suivante">
-        <input class="bouton" type="submit" name="valider" value="Page suivante">
-    </div>
-</form> 
-</body>
-<?php
-    if(isset($_POST['valider'])){
-            header("Location: prescription.php");
-    }
-?>
-<?php endif; ?>
 </html>
