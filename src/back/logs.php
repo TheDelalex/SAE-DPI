@@ -15,8 +15,6 @@
 
 	include '../visu/BanniereAdmin.html';
  
-    error_reporting(E_ALL);
-ini_set("display_errors", 1);  
 ?>
 
     <form method="post">
@@ -135,7 +133,7 @@ ini_set("display_errors", 1);
                 }
             } 
 
-            if(($_POST['type_log'] == "") && ($_POST['nom'] != ""))
+            if(($_POST['type_log'] == "") && ($_POST['nom'] != "")) //tout les logs et seulement nom 
             {
                 foreach ($logs2 as $l)
                 {
@@ -159,7 +157,7 @@ ini_set("display_errors", 1);
             {
                 foreach ($logs_connexion2 as $l) {
                     afficheUtilisateurs(array($l[2]), $db);
-                    echo "<br/>" . $l[1] . "<br/>" . $l[3] . "<br/>";
+                    echo "<br/>" . $l[1] . "<br/>" . $l[3] . "<br/>"; // connexion et nom
                     echo "<br/>";
                 }
             }
@@ -171,12 +169,12 @@ ini_set("display_errors", 1);
                 foreach($logs_lancement as $l)
                 {
                     afficheUtilisateurs(array($l[2]), $db);
-                    echo "<br/>" . $l[1] . "<br/> " . $l[3] . "<br/>";
+                    echo "<br/>" . $l[1] . "<br/> " . $l[3] . "<br/>"; // lancement et nom
                     echo "<br/>";
                 }
             }
 
-            if($_POST['type_log'] == "lancement" && ($_POST['nom'] != "")) //connexion
+            if($_POST['type_log'] == "lancement" && ($_POST['nom'] != "")) 
             {
                 foreach ($logs_lancement2 as $l) {
                     afficheUtilisateurs(array($l[2]), $db);
@@ -191,12 +189,12 @@ ini_set("display_errors", 1);
                 foreach($logs_modification_s as $l)
                 {
                     afficheUtilisateurs(array($l[2]), $db);
-                    echo "<br/>" . $l[1] . "<br/> " . $l[3] . "<br/>";
+                    echo "<br/>" . $l[1] . "<br/> " . $l[3] . "<br/>"; // modification scenario et nom
                     echo "<br/>";
                 }
             }
 
-            if($_POST['type_log'] == "modification_scenario" && ($_POST['nom'] != "")) //connexion
+            if($_POST['type_log'] == "modification_scenario" && ($_POST['nom'] != "")) 
             {
                 foreach ($logs_modification_s2 as $l) {
                     afficheUtilisateurs(array($l[2]), $db);
@@ -216,7 +214,7 @@ ini_set("display_errors", 1);
                 }
             }
 
-            if($_POST['type_log'] == "suppression_dpi" && ($_POST['nom'] != "")) //connexion
+            if($_POST['type_log'] == "suppression_dpi" && ($_POST['nom'] != "")) // suppression DPI et nom
             {
                 foreach ($logs_suppression_dpi2 as $l) {
                     afficheUtilisateurs(array($l[2]), $db);
@@ -236,7 +234,7 @@ ini_set("display_errors", 1);
                 }
             }
 
-            if($_POST['type_log'] == "suppression_scenario" && ($_POST['nom'] != "")) //connexion
+            if($_POST['type_log'] == "suppression_scenario" && ($_POST['nom'] != "")) // suppression scenario et nom
             {
                 foreach ($logs_suppression_scenario2 as $l) {
                     afficheUtilisateurs(array($l[2]), $db);
