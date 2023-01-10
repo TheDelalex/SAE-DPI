@@ -27,6 +27,7 @@ function addQuestion(){
 }
 
 function addLigneObserv(j){
+  
     var table = document.getElementById("tableau");
     var row = table.insertRow(-1);
     var cell1 = row.insertCell(0);
@@ -42,7 +43,7 @@ function addLigneObserv(j){
     cell4.innerHTML = '<input type="text" name="donnees'+j+'" " placeholder="Données">';
     cell5.innerHTML = '<input type="text" name="actions'+j+'" " placeholder="Actions">';
     cell6.innerHTML = '<input type="text" name="resultats'+j+'" " placeholder="Résultat">';
-    j++;
+    
 }
 
 g=0;
