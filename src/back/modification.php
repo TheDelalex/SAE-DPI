@@ -155,7 +155,8 @@
                 $ok = false;
             }
         }	
-        insertLOG(array($_SESSION['idUtil'], "Modification du scénario"), $db);
+        $str = "Modification du scénario : " . $_SESSION['idScenario'];
+        insertLOG(array($_SESSION['idUtil'], $str), $db);
         header("Location: Simulation.php");
     }
 

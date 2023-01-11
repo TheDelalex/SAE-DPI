@@ -90,7 +90,8 @@
 	    $scenarios->execute(array($_POST['idE']));
 	    $scenario = $scenarios->fetch();
 	    if ($scenario['cle'] == $_POST['cle']) {
-			insertLOG(array($_SESSION['idUtil'], "Lancement du scénario par l'étudiant"), $db);
+			$str = "Lancement du scénario " . $_SESSION['idScenario'] . " par l'étudiant";
+			insertLOG(array($_SESSION['idUtil'], $str), $db);
 		    page('realiser.php');
 	    } else {
 		    echo "Ce n'est pas la bonne clé pour ce scénario.";
@@ -162,7 +163,8 @@
 
     if (isset($_POST['supprimer'])) {
 	    $id = $_POST['id'];
-		insertLOG(array($_SESSION['idUtil'], "Suppression du scénario par l'enseignant"), $db);
+		$str = "Suppression du scénario par l'enseignant : " . $_SESSION['idScenario'];
+		insertLOG(array($_SESSION['idUtil'], $str), $db);
 
 	    deleteSimu($id, $db);
 	    page("Simulation.php");
