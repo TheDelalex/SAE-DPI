@@ -369,10 +369,10 @@
         function txtBio(){
             $path="../Fichiers/1/Biologie/".$_POST['filename']."-Biochimie.txt";
             $file=fopen($path,"w"); 
-            fwrite($file,"2\n")
+            fwrite($file,"2\n");
             for($i=0;$i<8;$i++){
                 if($i==4 || $i==6){
-                    for ($j=0;j<2;j++){
+                    for ($j=0;$j<2;$j++){
                         fwrite($file,$_POST['l'.$i.'c'.$j]."|");
                     }
                 }
@@ -396,22 +396,22 @@
 
     <?php
         function txtHemo(){
-        $path="../Fichiers/1/Biologie/".$_POST['filename']."-Hémostase.txt";
-        $file=fopen($path,"w");
-        fwrite($file,"1\n");
-        for($i=0;$i<18;$i++){
-            if ($i==2 || $i==6){
-                for($j=0; $j<2;$j++){
-                    fwrite($file,$_POST['l'.$i.'c'.$j]."|");
+            $path="../Fichiers/1/Biologie/".$_POST['filename']."-Hémostase.txt";
+            $file=fopen($path,"w");
+            fwrite($file,"1\n");
+            for($i=0;$i<18;$i++){
+                if ($i==2 || $i==6){
+                    for($j=0; $j<2;$j++){
+                        fwrite($file,$_POST['l'.$i.'c'.$j]."|");
+                    }
                 }
+                else {
+                    fwrite($file,$_POST['l'.$i]."|");     
+                }
+                fwrite($file,"*\n");
             }
-            else {
-                fwrite($file,$_POST['l'.$i]."|");     
-            }
-            fwrite($file,"*\n");
+            fclose($path);
         }
-        fclose($path);
-        }
-    ?>
+    ?>  
 </body>
 </html>
