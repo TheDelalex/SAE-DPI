@@ -36,7 +36,6 @@ ini_set("display_errors", 1);
     <!--Démarrage de la page non visu-->
     <?php 
     include("../visu/BanniereDPI.html");
-    if ($_SESSION['visu'] == 'off'):
         $sql = $db->prepare("SELECT * FROM intervenant WHERE ipp = ? AND idScenario = ?");
         $sql->execute(array($_SESSION['ipp'], $_SESSION['idScenario']));
         $data = $sql->fetchAll();
@@ -62,7 +61,7 @@ ini_set("display_errors", 1);
                 </td>
             </tr>
             <?php endforeach; ?>
-            <?php if ($_SESSION['visu'] == 'off' && $_SESSION['role'] == 2): ?>
+            <?php if ($_SESSION['role'] == 2): ?>
             <form method="POST">
                 <tr>
                     <td><input class="bouton" type="submit" name="addHisto" value="Ajouter un historique" /></td>
@@ -87,28 +86,28 @@ ini_set("display_errors", 1);
                 <tbody>
                     <?php
                     if($_SESSION['role']==2 || ($_SESSION['role']==1 && $value==null)){
-                    $j=0; 
+                    $g=0; 
                     foreach ($data as $row) {
                         echo "<tr>";
                         if ($row['date'] != NULL) {
-                            echo ("<td><input type='date' name='date" .$j . "' value='" . $row['date'] . "'></td>");
+                            echo ("<td><input type='date' name='date" .$g . "' value='" . $row['date'] . "'></td>");
                         } 
                         else {
                             echo ("<td><input type='date' value='date" . $row['date'] . "'></td>");
                                }
                         if ($row['professionnel'] != NULL) {
-                            echo ("<td><input type='text' name='profession" .$j . "' value='" . $row['professionnel'] . "'></td>");
+                            echo ("<td><input type='text' name='profession" .$g . "' value='" . $row['professionnel'] . "'></td>");
                         } 
                         else {
-                            echo ("<td><input type='text' name='profession" . $j . "'></td>");
+                            echo ("<td><input type='text' name='profession" . $g . "'></td>");
                         }
                         if ($row['compterendu'] != NULL) {
-                            echo ("<td><input type='text' name='compte-rendu" .$j . "' value='" . $row['compterendu'] . "'></td>");
+                            echo ("<td><input type='text' name='compte-rendu" .$g . "' value='" . $row['compterendu'] . "'></td>");
                         } 
                         else {
-                            echo ("<td><input type='text' name='compte-rendu" . $j . "'></td>");
+                            echo ("<td><input type='text' name='compte-rendu" . $g . "'></td>");
                         }
-                        $j++;
+                        $g++;
                     }
                     echo "</tr>";}
                     else if ($_SESSION['role']==1 && $value!=null){
@@ -140,10 +139,10 @@ ini_set("display_errors", 1);
                 </tbody>
             </table>
         </div>
-        <?php if ($_SESSION['visu'] == 'off' && $_SESSION['role'] == 2): ?>
+        <?php if ($_SESSION['role'] == 2): ?>
         <div class="block_bouton">
             <input class="bouton" type="button" value="Ajouter un intervenant" name="addAction"
-                onclick="addLigneIntervants()">
+                onclick="test()">
         </div>
         <?php endif; ?>
         <div class="block_bouton">
@@ -152,6 +151,13 @@ ini_set("display_errors", 1);
         
     </form>
 
+    <script>
+    let g = <?php echo json_encode($g)?>; //On encode 
+    function test(){
+        addLigneIntervants(g);
+        g++; //On incrémente pour les prochains appel de la fonction
+    }
+</script>
 
     <?php 
     if(isset($_POST['valider'])){
@@ -160,51 +166,39 @@ ini_set("display_errors", 1);
         $ok=true;
         $j=0;
         if($_SESSION['role']==2){
+            $requete = $db->prepare("DELETE FROM intervenant WHERE ipp=? AND idScenario=?");
+            $requete->execute(array($ipp, $idscenario));
         while ($ok) {
             if(isset($_POST["date".$j])){
                 $date=$_POST["date".$j];
                 $profession=$_POST["profession".$j];
                 $compteRendu=$_POST["compte-rendu".$j];
-                if($date==null){
-                    insertDPI("intervenant(ipp,idScenario,`date`,professionnel,compterendu)","(?,?,?,?,?)", 
-                    array($ipp,$idscenario,$date,$profession,$compteRendu), $db);
-                }
-                else{
-                    $sql=$db->prepare("UPDATE intervenant SET `date`=?,professionnel=?,compterendu=? WHERE ipp=? AND idScenario=?");
-                    $sql->execute(array($date,$profession,$compteRendu,$ipp,$idscenario));
-                }
+                insertDPI("intervenant(ipp,idScenario,`date`,professionnel,compterendu)","(?,?,?,?,?)", 
+                array($ipp,$idscenario,$date,$profession,$compteRendu), $db);
                 $j=$j+1;
-                echo $j;
-            }
+            } 
             else {
-            $ok = false;
-            }    
+                $ok = false;
+            }  
         }
         header("Location: prescription.php");
     }
 
         if($_SESSION['role']==1){
+            $requete = $db->prepare("DELETE FROM intervenant_simu WHERE ipp=? AND idScenario=? AND idUtilisateur=?");
+            $requete->execute(array($ipp, $idscenario, $_SEESION['idUtil']));
             $j=0;
             while ($ok) {
                 if(isset($_POST["date".$j])){
                     $date=$_POST["date".$j];
                     $profession=$_POST["profession".$j];
                     $compteRendu=$_POST["compte_rendu".$j];
-                    if($value==null){
-                        echo("On est dans le si");
-                        insertDPI("intervenant_simu(ipp,idScenario,idUtilisateur,`date`,professionnel,compterendu)","(?,?,?,?,?,?)", 
-                        array($ipp,$idscenario,$_SESSION['idUtil'],$date,$profession,$compteRendu), $db);
-                    }
-                    else{
-                        $sql=$db->prepare("UPDATE intervenant_simu SET `date`=?,professionnel=?,compterendu=? WHERE ipp=? AND idScenario=? AND idUtilisateur=?");
-                        $sql->execute(array($date,$profession,$compteRendu,$ipp,$idscenario,$_SESSION['idUtil']));
-                    }
+                    insertDPI("intervenant_simu(ipp,idScenario,idUtilisateur,`date`,professionnel,compterendu)","(?,?,?,?,?,?)", 
+                    array($ipp,$idscenario,$_SESSION['idUtil'],$date,$profession,$compteRendu), $db);
                     $j=$j+1;
-                    echo $j;
+                } else {
+                    $ok = false;
                 }
-                else {
-                $ok = false;
-                }    
             }
             header("Location: prescription.php");
             
@@ -212,43 +206,4 @@ ini_set("display_errors", 1);
     }
     
     ?>
-
-    <!--Démarrage de la page visu-->
-    <?php else :?>
-        <?php 
-            $ipp=$_SESSION['ipp'];
-            $intervenant= $db->prepare("SELECT * FROM  intervenant WHERE ipp=?");
-            $intervenant->execute(array($ipp));
-            $inter= $intervenant->fetchAll();
-        ?>
-        <div class="table block">
-        <table id="tableau">
-            <thead>
-                <tr>
-                    <th>Dates</th>
-                    <th>Professionnel</th></th>
-                    <th>Compte-rendu</th>
-                </tr>
-            </thead>
-            
-            <?php
-        foreach($inter as $intervenants):
-            echo("<tr>");
-            echo ("<th>"  . $intervenants["date"]."</th>");
-            echo ("<th>" . $intervenants["professionnel"]."</th>");
-            echo ("<th>" . $intervenants["compterendu"]."</th>");
-            echo("</tr>");
-        endforeach;
-    ?>
-            </tbody>
-        </table>
-    </div>
-</body>
-
-<?php
-    if(isset($_POST['valider'])){
-            header("Location: prescription.php");
-    }
-?>
-<?php endif; ?>
 </html>
