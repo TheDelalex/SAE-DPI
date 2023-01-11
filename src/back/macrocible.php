@@ -102,10 +102,11 @@ require('../fonctions/functions.php');
         <p>Traitement à domicile du patient : <input type="text" name="traitement"></p>
     </div>
 
-    <input type="submit" name="valider" value="Crée le DPI" class="donnee bouton" onclick="alerteCreationDpi()">
+    <input type="submit" name="valider" value="Créer le DPI" class="donnee bouton" onclick="alerteCreationDpi()">
 </form>
 <?php
 if(isset($_POST['valider'])){
+
     $idscenario=$_SESSION['idScenario'];
     //valeur pour insérer dans la table patient
     $ipp=$_POST['ipp'];
@@ -122,6 +123,11 @@ if(isset($_POST['valider'])){
     $lieuHP=$_POST['lieuHP'];
 
     insertDPI("patient(ipp,idScenario,nom,prenom,ddn,poids,age,taille,iep,dde,dds,lieuHP)","(?,?,?,?,?,?,?,?,?,?,?,?)",array($ipp,$idscenario,$nom,$prenom,$ddn,$poids,$age,$taille,$iep,$dde,$dds,$lieuHP),$db);
+
+
+    //insert dans la table log lors de la création du DPI
+    $str = "Création du DPI du patient " . $_SESSION['ipp'] . " par le prof";
+    insertLOG(array($_SESSION['idUtil'], $str), $db);
 
     //valeur pour insérer dans la table donnée administrative
     $adresse=$_POST['adresse'];
@@ -273,7 +279,7 @@ if(isset($_POST['valider'])){
 
 <?php
 if(isset($_POST['valider'])){
-    insertLOG(array($_SESSION['idUtil'], "Création du DPI par le prof"), $db);
+
     header("Location: observation_medicales.php");
 } endif;
 ?>
@@ -283,6 +289,8 @@ if(isset($_POST['valider'])){
         window.alert("Le DPI va être crée, remplissez les informations qui vous semble nécessaire")
     }
 </script>
+
+
 
 </body>
 </html>
