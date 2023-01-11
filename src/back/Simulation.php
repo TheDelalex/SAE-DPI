@@ -69,7 +69,7 @@
 				echo "<input type='submit' name='rea' value='Lancer le scénario' class='bouton'/>";
 			}
 			else { //L'étudiant n'as plus l'accès au scénario
-			    echo "<input type='submit' name='correct' value='visualiser la correction' class'bouton' />";
+			    echo "<input type='submit' name='correct' value='visualiser la correction' class='bouton' />";
 			}
 			?>
 
