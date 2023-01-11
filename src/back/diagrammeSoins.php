@@ -143,7 +143,7 @@
 		?>
 	<?php
 		// vérifie si l'option de correction est désactivée et si l'utilisateur a le rôle adéquat
-		if($_SESSION['correction'] == "off" && ($_SESSION['role'] == 2 || ($_SESSION['role'] == 1 && $v == null)):
+		if($_SESSION['correction'] == "off" && ($_SESSION['role'] == 2 || ($_SESSION['role'] == 1 && $v == null))):
 	?>
 		<form method="POST">
 			<tr>
@@ -514,7 +514,7 @@
 			$commentaires = $select->fetchAll();
 			$commentaire = $commentaires[0]['commentaire'];
 
-		if($_SESSION['correction'] == "off") {
+		if($_SESSION['correction'] == "off") :
 			// Génère une ligne de tableau HTML
 			echo '<tr>';
 			echo '<td></td>';
@@ -551,7 +551,7 @@
 		elseif($_SESSION['correction'] != "off" && $_SESSION['role'] == 2):
 				?>
 			<form method="POST">
-				<input type="text" name="commentaire" placeholder="Entrez un commentaire si vous le souhaitez..." <?php echo $commentaire == null ? "" : "value = ".$commentaire; ?> />
+				<textarea rows="4" cols="50" name="commentaire" placeholder="Entrez un commentaire si vous le souhaitez..." <?php echo $commentaire == null ? "" : "value = ".$commentaire; ?>></textarea>
 				<input type="submit" name="submit" value="Enregistrer le commentaire" />
 			</form>
 		<?php elseif($_SESSION['visu'] != "off"): ?>
@@ -582,7 +582,7 @@ if(isset($_POST['modif'])) {
 
 if(isset($_POST['submit'])) {
 	$update = $db->prepare("UPDATE diagrammesimu SET commentaire = ? WHERE ipp = ? AND idScenario = ? AND idUtilisateur = ?");
-	$update->execute(array($_POST['commentaire'], $_SESSION['ipp'], $_SESSION['idScenario'], $_SESSION['idUtil']));
+	$update->execute(array($_POST['commentaire'], $_SESSION['ipp'], $_SESSION['idScenario'], $_SESSION['idUtilisateur']));
 	page('diagrammeSoins.php');
 }
 ?>

@@ -47,7 +47,7 @@ function addLigneObserv(j){
 }
 
 g=0;
-function addLigneIntervants() {
+function addLigneIntervants(g) {
     var table = document.getElementById("tableau");
     var row = table.insertRow(-1);
     var cell1 = row.insertCell(0);
@@ -56,7 +56,6 @@ function addLigneIntervants() {
     cell1.innerHTML = '<input type="date" name="date'+g+'" placeholder="Date">';
     cell2.innerHTML = '<input type="text" name="profession'+g+'" placeholder="Profession">';
     cell3.innerHTML = '<input type="text" name="compte-rendu'+g+'" placeholder="Compte-rendu">';
-    g++;
 }
 
 function AgrandirTailleTextarea(textarea) {
