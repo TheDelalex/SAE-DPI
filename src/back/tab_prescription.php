@@ -41,6 +41,8 @@
     $valeurs2->execute(array($_SESSION['idScenario'], $_SESSION['idUtil'], $_SESSION['ipp']));
     $v2 = $valeurs2->fetchAll();
 
+
+
     $nb_jours = 0;
     foreach($heures as $heure):
       $nb_jours += 1;
@@ -145,18 +147,34 @@
       <?php
 
         
-      if($_SESSION['role'] == 2)
-      { ?>
+      if($_SESSION['role'] == 2 && $_SESSION['correction'] == 'on')
+      { 
+        //récupère le commentaire
+        $commentaire = $db->prepare("SELECT commentaire FROM prescription_simu WHERE idScenario = ? AND idUtilisateur = ? AND ipp = ? ");
+        $valeurs2->execute(array($_SESSION['idScenario'], $_SESSION['idUtil'], $_SESSION['ipp']));
+        $com = $commentaire->fetch();
+        
+        ?>
         <form method="post">
-          <textarea rows="4" cols="50" name="commentaire" placeholder="Entrez votre commentaire ..." class="commentaire"></textarea><br>
+          <textarea rows="4" cols="50" name="commentaire" placeholder="Entrez votre commentaire ..." <?php echo $com == null ? "" : "value = ".$com; ?> class="commentaire"></textarea><br>
           <input type="submit" name="valider_com" value="Valider commentaire">
         </form>
-      <?php }
+      <?php 
+      
+      }
+
 
         if(isset($_POST['valider_com']))
         {
           $insert_com = $db->prepare("UPDATE prescription_simu SET commentaire = ? WHERE idScenario = ? and idUtilisateur = ?");
           $insert_com->execute(array( $_POST['commentaire'], $_SESSION['idScenario'], $_SESSION['userId']));
+        }
+
+        if($_SESSION['role'] == 1 && $_SESSION['visu'] == 'on')
+        {
+
+
+          echo $com;
         }
 
 
