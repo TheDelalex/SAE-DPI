@@ -20,7 +20,6 @@
     ini_set("display_errors", 1); 
 
     $_SESSION['userId'] = 21;
-    echo ($_SESSION['idScenario']);
 
     //récupère les lignes de la table prescription (nombre de lignes du tableau)
     $prescription= $db->prepare("SELECT * FROM prescription");
@@ -49,7 +48,7 @@
     endforeach;
 ?>
 
-<table width="100%" class="table" id="_addFiveTable">
+<table width="100%" class="table info" id="_addFiveTable">
     <thead>
       <tr>
         <td></td>
@@ -121,13 +120,8 @@
           ?>      
             </tr>
         <?php endforeach; 
-        
-        
 
         ?>
-
-
-
         </form>
           
 
@@ -172,8 +166,6 @@
 
         if($_SESSION['role'] == 1 && $_SESSION['visu'] == 'on')
         {
-
-
           echo $com;
         }
 

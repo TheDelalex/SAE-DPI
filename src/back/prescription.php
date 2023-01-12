@@ -165,7 +165,7 @@
 
     
     
-    <table width="100%" class="table">
+    <table width="100%" class="table info">
       <!-- Head tu tableau qui se génère par rapport au nombre de jours et aux horaires saisies dans le premier formulaire -->
     <thead>
       <tr>
@@ -206,7 +206,7 @@
         <tr> 
           <form method="POST">
             <?php if($_SESSION['role'] == 2) { ?>
-              <td><input type="text" name="medicament[]"></td>  
+              <td><input type="text" name="medicament[]" placeholder="Médicament ..."></td>  
             <?php } else {
               echo '<td>'.  $p['medicament']. '</td>'; } ?>
           <?php
@@ -217,13 +217,13 @@
              ?>
                 <!-- Génère 3 input pour chaques jours (horaire 1 / horaire 2 / horairz 3 ) -->
                 <td>
-                  <input type="text" name="test[]">
+                  <input type="text" name="test[]" placeholder="...">
                 </td>
                 <td>
-                  <input type="text" name="test[]">
+                  <input type="text" name="test[]" placeholder="...">
                 </td>
                 <td>
-                  <input type="text" name="test[]">
+                  <input type="text" name="test[]" placeholder="...">
                 </td>
             <?php 
             

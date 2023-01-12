@@ -2,6 +2,11 @@ table, th, td {
     border: 1px solid;
 }
 
+thead {
+  font-weight: bold;
+  text-align: center;
+}
+
 .entre_info {
   border: 5px solid black;
   width: fit-content;
@@ -18,7 +23,6 @@ h2 {
 }
 
 .bouton {
-    
   background-color: #24303d;
   color: white;
   font-size: 16px;
@@ -50,4 +54,15 @@ h2 {
 
 .commentaire {
   height: fit-content;
+}
+
+
+.info {
+  margin:5px;
+  border: solid black;
+  background-color: beige;;
+}
+
+td {
+  border: 1px solid black;
 }
