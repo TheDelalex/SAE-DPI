@@ -56,9 +56,31 @@
             document.write('<div class="doc">');
             for (let i = 0; i < donnees.length; i++) {
                 document.write('<div class="doc_child">');
-                document.write('<iframe class="img" src="' + donnees[i][0] + '" alt="img_not_found"></iframe>');
+                document.write('<img class="img" src="' + donnees[i][0] + '" alt="img_not_found">');
                 // Si l'option de visualisation est désactivée, on affiche le bouton de suppression d'image
-                document.write('<button onclick="deleteImg(' + i + ')" >supprimer</button>');
+                <?php if ($_SESSION['role']==2){ ?>
+                document.write('<button onclick="deletefile(' + i + ')" >supprimer</button>');
+                <?php } ?>
+                document.write('</div>');
+            }
+            document.write('</div>');
+        }
+        <?php
+        // On récupère les données de la biologie du patient depuis la base de données
+        $infos = showBiologietxt($db,$_SESSION['ipp']); ?>
+        let infos = <?php echo json_encode($infos) ?>;
+        // Si des données ont été récupérées
+        if (infos.length != 0) {
+            // On génère une div contenant chaque image et éventuellement un bouton de suppression
+            document.write('<div class="doc">');
+            for (let i = 0; i < infos.length; i++) {
+                document.write('<div class="doc_child">');
+                document.write('<img class="img" src="' + infos[i][0] + '" alt="img_not_found">');;
+                // Si l'option de visualisation est désactivée, on affiche le bouton de suppression d'image
+                document.write('<button onclick="deleteImg(' + i + ')" >visualiser</button>');
+                <?php if ($_SESSION['role']==2){ ?>
+                document.write('<button onclick="deletefile(' + i + ')" >supprimer</button>');
+                <?php } ?>
                 document.write('</div>');
             }
             document.write('</div>');
@@ -68,7 +90,7 @@
          * Fonction permettant de supprimer une image de la page et du serveur
          * @param {int} i - L'index de l'image à supprimer dans le tableau données
          */
-        function deleteImg(i) {
+        function deletefile(i) {
             // On envoie une requête AJAX avec les données de l'image à supprimer
             $.ajax({
                 type: "POST",
