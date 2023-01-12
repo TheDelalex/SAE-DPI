@@ -26,7 +26,7 @@
 
 	<meta charset="utf-8">
 	<title><?php echo $mail['objet']; ?></title>
-	<link rel="stylesheet" href="../visu/mail.css">
+	<link rel="stylesheet" href="../visu/visu_mail.css">
 
 
 </head>

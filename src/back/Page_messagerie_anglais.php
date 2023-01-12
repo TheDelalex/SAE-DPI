@@ -181,7 +181,7 @@ if(isset($_POST['submit'])) {
 		$update = $db->prepare("UPDATE mail SET lu = 1 WHERE idMail = ?");
 		$update->execute(array($_POST['id']));
 	}
-	header("Location: mail_anglais.php");
+	header("Location: visu_mail_anglais.php");
 }
 $test = array();
 array_push($test, ' ');

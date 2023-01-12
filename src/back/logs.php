@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../visu/logs.css">
     <title>Logs</title>
 </head>
 <body>
@@ -17,7 +18,7 @@
  
 ?>
 
-    <form method="post">
+    <form method="post" class="form">
         <select name="type_log">
             <option value="">-- Chosissez une catégorie --</option>
             <option value="connexion">Connexion</option>
@@ -119,48 +120,59 @@
 
 ?>
 
-   
+   <div class="container">
 
     <?php
         if(isset($_POST['type_log']))
         {
             if($_POST['type_log'] == "" && ($_POST['nom'] == "")) //tous les logs
             {
-                foreach ($logs as $l) {
-                    afficheUtilisateurs(array($l[2]), $db);
-                    echo "<br/>" . $l[1] . "<br/> " . $l[3] . "<br/>";
-                    echo "<br/>";
-                }
-            } 
+                foreach ($logs as $l) { ?>
+                	<p class="logs">
+                        <?php 
+                            afficheUtilisateurs(array($l[2]), $db);
+                            echo  "&emsp;&emsp;&emsp;&emsp;&emsp;" . $l[1] . "&emsp;&emsp;&emsp;&emsp;&emsp;    " . $l[3];
+                            echo "<br/>";} ?> 
+                    </p>
+      <?php } 
 
             if(($_POST['type_log'] == "") && ($_POST['nom'] != "")) //tout les logs et seulement nom 
             {
                 foreach ($logs2 as $l)
                 {
-                    afficheUtilisateurs(array($l[2]), $db);
-                    echo "<br/>" . $l[1] . "<br/> " . $l[3] . "<br/>";
-                    echo "<br/>";
-                }
-            } 
+                    ?>
+                	<p class="logs">
+                        <?php 
+                            afficheUtilisateurs(array($l[2]), $db);
+                            echo  "&emsp;&emsp;&emsp;&emsp;&emsp;" . $l[1] . "&emsp;&emsp;&emsp;&emsp;&emsp;    " . $l[3];
+                            echo "<br/>";} ?> 
+                    </p>
+      <?php } 
 
         
             if($_POST['type_log'] == "connexion" && ($_POST['nom'] == "")) //connexion
             {
                 foreach ($logs_connexion as $l) {
-                    afficheUtilisateurs(array($l[2]), $db);
-                    echo "<br/>" . $l[1] . "<br/>" . $l[3] . "<br/>";
-                    echo "<br/>";
-                }
-            }
+                    ?>
+                	<p class="logs">
+                        <?php 
+                            afficheUtilisateurs(array($l[2]), $db);
+                            echo  "&emsp;&emsp;&emsp;&emsp;&emsp;" . $l[1] . "&emsp;&emsp;&emsp;&emsp;&emsp;    " . $l[3];
+                            echo "<br/>";} ?> 
+                    </p>
+      <?php } 
 
             if($_POST['type_log'] == "connexion" && ($_POST['nom'] != "")) //connexion
             {
                 foreach ($logs_connexion2 as $l) {
-                    afficheUtilisateurs(array($l[2]), $db);
-                    echo "<br/>" . $l[1] . "<br/>" . $l[3] . "<br/>"; // connexion et nom
-                    echo "<br/>";
-                }
-            }
+                    ?>
+                	<p class="logs">
+                        <?php 
+                            afficheUtilisateurs(array($l[2]), $db);
+                            echo  "&emsp;&emsp;&emsp;&emsp;&emsp;" . $l[1] . "&emsp;&emsp;&emsp;&emsp;&emsp;    " . $l[3];
+                            echo "<br/>";} ?> 
+                    </p>
+      <?php } 
 
 
 
@@ -168,82 +180,106 @@
             {
                 foreach($logs_lancement as $l)
                 {
-                    afficheUtilisateurs(array($l[2]), $db);
-                    echo "<br/>" . $l[1] . "<br/> " . $l[3] . "<br/>"; // lancement et nom
-                    echo "<br/>";
-                }
-            }
+                    ?>
+                	<p class="logs">
+                        <?php 
+                            afficheUtilisateurs(array($l[2]), $db);
+                            echo  "&emsp;&emsp;&emsp;&emsp;&emsp;" . $l[1] . "&emsp;&emsp;&emsp;&emsp;&emsp;    " . $l[3];
+                            echo "<br/>";} ?> 
+                    </p>
+      <?php } 
 
             if($_POST['type_log'] == "lancement" && ($_POST['nom'] != "")) 
             {
                 foreach ($logs_lancement2 as $l) {
-                    afficheUtilisateurs(array($l[2]), $db);
-                    echo "<br/>" . $l[1] . "<br/>" . $l[3] . "<br/>";
-                    echo "<br/>";
-                }
-            }
+                    ?>
+                	<p class="logs">
+                        <?php 
+                            afficheUtilisateurs(array($l[2]), $db);
+                            echo  "&emsp;&emsp;&emsp;&emsp;&emsp;" . $l[1] . "&emsp;&emsp;&emsp;&emsp;&emsp;    " . $l[3];
+                            echo "<br/>";} ?> 
+                    </p>
+      <?php } 
 
 
             if($_POST['type_log'] == "modification_scenario" && ($_POST['nom'] == "")) //modiciation scenario
             {
                 foreach($logs_modification_s as $l)
                 {
-                    afficheUtilisateurs(array($l[2]), $db);
-                    echo "<br/>" . $l[1] . "<br/> " . $l[3] . "<br/>"; // modification scenario et nom
-                    echo "<br/>";
-                }
-            }
+                    ?>
+                	<p class="logs">
+                        <?php 
+                            afficheUtilisateurs(array($l[2]), $db);
+                            echo  "&emsp;&emsp;&emsp;&emsp;&emsp;" . $l[1] . "&emsp;&emsp;&emsp;&emsp;&emsp;    " . $l[3];
+                            echo "<br/>";} ?> 
+                    </p>
+      <?php } 
 
             if($_POST['type_log'] == "modification_scenario" && ($_POST['nom'] != "")) 
             {
                 foreach ($logs_modification_s2 as $l) {
-                    afficheUtilisateurs(array($l[2]), $db);
-                    echo "<br/>" . $l[1] . "<br/>" . $l[3] . "<br/>";
-                    echo "<br/>";
-                }
-            }
+                    ?>
+                	<p class="logs">
+                        <?php 
+                            afficheUtilisateurs(array($l[2]), $db);
+                            echo  "&emsp;&emsp;&emsp;&emsp;&emsp;" . $l[1] . "&emsp;&emsp;&emsp;&emsp;&emsp;    " . $l[3];
+                            echo "<br/>";} ?> 
+                    </p>
+      <?php } 
 
 
             if($_POST['type_log'] == "suppression_dpi" && ($_POST['nom'] == "")) //suppression DPI
             {
                 foreach($logs_suppression_dpi as $l)
                 {
-                    afficheUtilisateurs(array($l[2]), $db);
-                    echo "<br/>" .  $l[1] . "<br/> " . $l[3] . "<br/>";
-                    echo "<br/>";
-                }
-            }
+                    ?>
+                	<p class="logs">
+                        <?php 
+                            afficheUtilisateurs(array($l[2]), $db);
+                            echo  "&emsp;&emsp;&emsp;&emsp;&emsp;" . $l[1] . "&emsp;&emsp;&emsp;&emsp;&emsp;    " . $l[3];
+                            echo "<br/>";} ?> 
+                    </p>
+      <?php } 
 
             if($_POST['type_log'] == "suppression_dpi" && ($_POST['nom'] != "")) // suppression DPI et nom
             {
                 foreach ($logs_suppression_dpi2 as $l) {
-                    afficheUtilisateurs(array($l[2]), $db);
-                    echo "<br/>" . $l[1] . "<br/>" . $l[3] . "<br/>";
-                    echo "<br/>";
-                }
-            }
+                    ?>
+                	<p class="logs">
+                        <?php 
+                            afficheUtilisateurs(array($l[2]), $db);
+                            echo  "&emsp;&emsp;&emsp;&emsp;&emsp;" . $l[1] . "&emsp;&emsp;&emsp;&emsp;&emsp;    " . $l[3];
+                            echo "<br/>";} ?> 
+                    </p>
+      <?php } 
 
 
             if($_POST['type_log'] == "suppression_scenario" && ($_POST['nom'] == "")) //suppression scenario
             {
                 foreach($logs_suppression_scenario as $l)
                 {
-                    afficheUtilisateurs(array($l[2]), $db);
-                    echo "<br/>" . $l[1] . "<br/>" . $l[3] . "<br/>";
-                    echo "<br/>";
-                }
-            }
+                    ?>
+                	<p class="logs">
+                        <?php 
+                            afficheUtilisateurs(array($l[2]), $db);
+                            echo  "&emsp;&emsp;&emsp;&emsp;&emsp;" . $l[1] . "&emsp;&emsp;&emsp;&emsp;&emsp;    " . $l[3];
+                            echo "<br/>";} ?> 
+                    </p>
+      <?php } 
 
             if($_POST['type_log'] == "suppression_scenario" && ($_POST['nom'] != "")) // suppression scenario et nom
             {
                 foreach ($logs_suppression_scenario2 as $l) {
-                    afficheUtilisateurs(array($l[2]), $db);
-                    echo "<br/>" . $l[1] . "<br/>" . $l[3] . "<br/>";
-                    echo "<br/>";
-                }
-            }
+                    ?>
+                	<p class="logs">
+                        <?php 
+                            afficheUtilisateurs(array($l[2]), $db);
+                            echo  "&emsp;&emsp;&emsp;&emsp;&emsp;" . $l[1] . "&emsp;&emsp;&emsp;&emsp;&emsp;    " . $l[3];
+                            echo "<br/>";} ?> 
+                    </p>
+      <?php } 
         }
     ?>
-    
+   </div>
 </body>
 </html>
