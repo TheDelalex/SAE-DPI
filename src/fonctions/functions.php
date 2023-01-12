@@ -635,6 +635,13 @@ function showBiologie ($db,$ipp){
     return $donnees;
 }
 
+function showBiologietxt ($db,$ipp){
+    $donnees=$db->prepare("SELECT `chemin`, idTxt FROM `biologietxt` WHERE idPatient = ? ORDER BY idTxt  DESC");
+    $donnees->execute(array($ipp));
+    $donnees=$donnees->fetchAll();
+    return $donnees;
+}
+
 function showCourriers ($db,$ipp){
     $donnees=$db->prepare("SELECT `chemin`, idImage FROM `courriers` WHERE idPatient = ? ORDER BY idImage  DESC");
     $donnees->execute(array($ipp));
@@ -649,4 +656,101 @@ function showObserTrans ($db,$ipp){
     return $donnees;
 }
 
+    //création d'une fonction permettant de stocker les informations d'hématologie dans un txt 
+
+    
+    function txtHema($path, $name){
+        if (!is_dir($path)){
+              mkdir($path,0750,true);
+        }
+        $file=fopen($path.$name,"w");
+        fwrite($file,"1\n");
+        for($i=0;$i<18;$i++){
+            if ($i==7 || $i==11 || $i==13 || $i==15 || $i==17){
+                for($j=0; $j<3;$j++){
+                    fwrite($file,$_POST['l'.$i.'c'.$j]."|");
+                }
+            }
+            else if($i==10 || $i==12 || $i==14 || $i==16){
+                    fwrite($file,$_POST['l'.$i]."|");
+            }
+            else {
+                for($j=0; $j<4;$j++){
+                    fwrite($file,$_POST['l'.$i.'c'.$j]."|");
+                }
+            }
+            fwrite($file,"*\n");
+        }
+        fclose($path,$name);
+        addNewFileInBiologie($path.$name);
+    }
+    
+
+    //création d'une fonction permettant de stocker les informations d'hématologie dans un txt
+
+    
+        function txtBio($path,$name){
+            if (!is_dir($path)){
+                mkdir($path,0750,true);
+            }
+            $file=fopen($path.$name,"w"); 
+            fwrite($file,"2\n");
+            for($i=0;$i<8;$i++){
+                if($i==4 || $i==6){
+                    for ($j=0;$j<2;$j++){
+                        fwrite($file,$_POST['l'.$i.'c'.$j]."|");
+                    }
+                }
+                else if ($i==7) {
+                    for($j=0; $j<4;$j++){
+                        fwrite($file,$_POST['l'.$i.'c'.$j]."|");
+                    }
+                }
+                else {
+                    for($j=0; $j<3;$j++){
+                        fwrite($file,$_POST['l'.$i.'c'.$j]."|");
+                    }
+                }
+                fwrite($file,"*\n");
+            }
+            fclose($path.$name);
+            addNewFileInBiologie($path.$name);
+        }
+    
+
+    //création d'une fonction permettant de stocker les informations d'hématologie dans un txt
+
+    
+        function txtHemo($path,$name){
+            if (!is_dir($path)){
+                mkdir($path,0750,true);
+            } 
+            $file=fopen($path.$name,"w");
+            fwrite($file,"1\n");
+            for($i=0;$i<18;$i++){
+                if ($i==2 || $i==6){
+                    for($j=0; $j<2;$j++){
+                        fwrite($file,$_POST['l'.$i.'c'.$j]."|");
+                    }
+                }
+                else {
+                    fwrite($file,$_POST['l'.$i]."|");     
+                }
+                fwrite($file,"*\n");
+            }
+            fclose($path.$name);
+            addNewFileInBiologie($path.$name);
+        }
+
+        function maxBioTxt(){
+            $select=$db->prepare("SELECT max(idTxt) FROM biologietxt WHERE idPatient=?");
+            $select->execute(array($_SESSION['ipp']));
+            $select= $select->fetchAll();
+            return $select[0][1];
+        }
+
+function addNewFileInBiologie($path){
+    $insert=$db->prepare("INSERT INTO biologietxt(idPatient,idTxt,chemin) values (?,?,?)");
+    $insert->execute(array($_SESSION['ipp'],maxBioTxt(),$path));
+}
 
