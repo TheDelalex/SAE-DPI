@@ -325,93 +325,26 @@
     <script>
         function createDoc(){
             if (t==1){
-                <?php txtHema() ?>;
+                $name=$_POST['filename']."-Hématologie.txt";
+                $path="../Fichiers/".$_SESSION['ipp']"./Biologie/";
+                <?php txtHema($path,$name) ?>;
             }
             else if (t==2){
-                <?php txtBio() ?>;
+                $name=$_POST['filename']."-Biochimie.txt";
+                $path="../Fichiers/".$_SESSION['ipp']"./Biologie/";
+                <?php txtBio($path,$name) ?>;
+            }
+            else if (t==3){
+                $name=.$_POST['filename']."-Hémostase.txt";
+                $path="../Fichiers/".$_SESSION['ipp']"./Biologie/";
+                <?php txtHemo($path,$name) ?>
             }
             else {
-                alert("c kc");
+                alert("Oupsss cela n'a pas fonctionné !");
             }
         }
     </script>
 
-    <!-- création d'une fonction permettant de stocker les informations d'hématologie dans un txt -->
-
-    <?php
-    function txtHema(){
-        $path="../Fichiers/1/Biologie/".$_POST['filename']."-Hématologie.txt";
-        $file=fopen($path,"w");
-        fwrite($file,"1\n");
-        for($i=0;$i<18;$i++){
-            if ($i==7 || $i==11 || $i==13 || $i==15 || $i==17){
-                for($j=0; $j<3;$j++){
-                    fwrite($file,$_POST['l'.$i.'c'.$j]."|");
-                }
-            }
-            elseif($i==100 || $i==12 || $i==14 || $i==16){
-                    fwrite($file,$_POST['l'.$i]."|");
-            }
-            else {
-                for($j=0; $j<4;$j++){
-                    fwrite($file,$_POST['l'.$i.'c'.$j]."|");
-                }
-            }
-            fwrite($file,"*\n");
-        }
-        fclose($path);
-    }
-    ?>
-
-    <!-- création d'une fonction permettant de stocker les informations d'hématologie dans un txt -->
-
-    <?php
-        function txtBio(){
-            $path="../Fichiers/1/Biologie/".$_POST['filename']."-Biochimie.txt";
-            $file=fopen($path,"w"); 
-            fwrite($file,"2\n");
-            for($i=0;$i<8;$i++){
-                if($i==4 || $i==6){
-                    for ($j=0;$j<2;$j++){
-                        fwrite($file,$_POST['l'.$i.'c'.$j]."|");
-                    }
-                }
-                elseif ($i==7) {
-                    for($j=0; $j<4;$j++){
-                        fwrite($file,$_POST['l'.$i.'c'.$j]."|");
-                    }
-                }
-                else {
-                    for($j=0; $j<3;$j++){
-                        fwrite($file,$_POST['l'.$i.'c'.$j]."|");
-                    }
-                }
-                fwrite($file,"*\n");
-            }
-            fclose($path);
-        }
-    ?>
-
-    <!-- création d'une fonction permettant de stocker les informations d'hématologie dans un txt -->
-
-    <?php
-        function txtHemo(){
-            $path="../Fichiers/1/Biologie/".$_POST['filename']."-Hémostase.txt";
-            $file=fopen($path,"w");
-            fwrite($file,"1\n");
-            for($i=0;$i<18;$i++){
-                if ($i==2 || $i==6){
-                    for($j=0; $j<2;$j++){
-                        fwrite($file,$_POST['l'.$i.'c'.$j]."|");
-                    }
-                }
-                else {
-                    fwrite($file,$_POST['l'.$i]."|");     
-                }
-                fwrite($file,"*\n");
-            }
-            fclose($path);
-        }
-    ?>  
+    
 </body>
 </html>
