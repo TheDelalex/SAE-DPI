@@ -37,7 +37,7 @@ require('../fonctions/functions.php');
 		}
 	?>
 
-	<h1>Accueil</h1>
+	<h1>Bienvenue dans le DPI</h1>
 	<?php if($_SESSION['role'] != 3): ?>
 	<!-- Si l'utilisateur connecté n'est pas un administrateur, on affiche le nombre de messages non lus -->
 	<div class="inclusion">

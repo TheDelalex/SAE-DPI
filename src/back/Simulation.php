@@ -9,6 +9,9 @@
  * @author Alexandre Delloue <alexandre.delloue@uphf.fr>
  * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
  */
+
+ error_reporting(E_ALL);
+ ini_set("display_errors", 1);   
 ?>
 
 
@@ -123,6 +126,14 @@
 	    foreach ($simulation as $s):
 			echo "<form method='POST'>";
 		    echo "<div class='item'> <p>" . $s['nom'] . "</p>";
+			echo "<p><strong>Auteur du scénario : </strong>" . $_SESSION['nom'] . " " . $_SESSION['prenom'] . "</p>";
+			echo "<p><strong>Etat du scénario : </strong>";
+			if ($s['etat'] == 0) {
+				echo "En cours de création</p>";
+			} else {
+			echo "Publié</p>";
+			}
+			
     ?>
 
 	<!--Les 3 boutons doivent être affiché pour chaque scénarios -->

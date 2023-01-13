@@ -110,6 +110,7 @@
 
     ?>
 
+    <h1>Prescriptions</h1>
     <!-- Premier formulaire qui permet de donner le nombre de jours, la date du premier jour et les 3 horaires -->
     <?php if($_SESSION['role'] == 2 || $_SESSION['etu'] == "oui"): ?>
       <div class="entre_info">

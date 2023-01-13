@@ -23,7 +23,13 @@
 <body>
 
 	<?php
-		include('../visu/Banniere.html');
+		session_start();
+		if($_SESSION['role'] == '3') {
+			include("../visu/BanniereAdmin.html");
+		}
+		else {
+			include("../visu/Banniere.html");
+		}
 	?>
 
 	<div class="drapeau">
@@ -50,7 +56,6 @@
 
 
 	<?php 
-		session_start();
 		require('../fonctions/connexion_DB.php');
 
 		//requête pour voir les mails reçu et envoyé.

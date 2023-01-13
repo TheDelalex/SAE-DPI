@@ -46,10 +46,15 @@
         $patient = $query->fetchAll();
     }
     ?>
+
+
+
+
     <h1>Sélection du DPI</h1>
 
     <?php if($_SESSION['correction'] == "off"): ?>
         <form method="POST" class="cree_dpi">
+            <input type="submit" value="Retour" name="retour" class="bouton">
             <input type="submit" value="Créer un DPI" name="creerDPI" class="bouton">
         </form>
     <?php endif; ?>
@@ -95,6 +100,11 @@
     </form>
 
     <?php
+    
+        if(isset($_POST['retour'])) {
+            page("modification.php");
+        }
+
         if (isset($_POST['creerDPI'])) {
             if($_SESSION['role'] == 1) {
                 $_SESSION['etu'] = "oui";
@@ -114,9 +124,8 @@
         if(isset($_POST['suppDPI'])) {
             $delete = $db->prepare("DELETE FROM patient WHERE ipp = ? AND idScenario = ?");
             $delete->execute(array($_POST['id'], $_SESSION['idScenario']));
-            $str = "Suppression du DPI : " . $_POST['id'];
-            insertLOG(array($_SESSION['idUtil'], $str), $db);
             page("selectionDPI.php");
+            insertLOG(array($_SESSION['idUtil'], "Suppression du DPI"), $db);
         }
 
         if(isset($_POST['submit'])) {

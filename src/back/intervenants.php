@@ -49,6 +49,7 @@ ini_set("display_errors", 1);
 
 
 
+    <h1>Intervenants</h1>
     <div class="table_histo">
         <table class="histo">
             <tr>

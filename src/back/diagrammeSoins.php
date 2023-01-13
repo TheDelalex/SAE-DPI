@@ -108,6 +108,8 @@
 	$_SESSION['dde'] = $date['dde'];
 ?>
 
+<h1>Diagramme de soins</h1>
+
 <!-- Formulaire pour passer à la page suivante -->
 <div class="page_suivante">
 	<form method="POST" action="biologie.php">

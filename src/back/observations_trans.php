@@ -32,6 +32,7 @@ ini_set("display_errors", 1);
 <body>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <?php include("../visu/BanniereDPI.html");?>
+    <h1>Observation transmission</h1>
     <?php 
         $sql=$db->prepare("SELECT * FROM observetrans WHERE ipp=? AND idScenario=?");
         $sql->execute(array($_SESSION['ipp'],$_SESSION['idScenario']));
