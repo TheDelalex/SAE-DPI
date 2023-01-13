@@ -102,7 +102,12 @@
     <?php
     
         if(isset($_POST['retour'])) {
-            page("modification.php");
+            if($_SESSION['role'] == 2) {
+                page("modification.php");
+            }
+            else {
+                page("realiser.php");
+            }
         }
 
         if (isset($_POST['creerDPI'])) {
