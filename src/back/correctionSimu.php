@@ -56,7 +56,7 @@ $reponses = $afficheReponse->fetchAll();
     // Si le bouton 'Accéder aux dossiers patient' est cliqué, boucler sur toutes les réponses et exécuter une requête SQL pour mettre à jour les champs 'commentaire' et 'correct' de la table 'reponse' pour chaque réponse
     if(isset($_POST['submit'])) {
         if($_SESSION['role'] == 2) {
-    	   $commentaire = $db->prepare("UPDATE reponse SET commentaire = ?, correct = ? WHERE idReponse = ?")
+    	   $commentaire = $db->prepare("UPDATE reponse SET commentaire = ?, correct = ? WHERE idReponse = ?");
             foreach($reponses as $reponse) {
                 if(empty($_POST['correct' . $reponse['idReponse']])) {
                     $commentaire->execute(array($_POST['commentaire' . $reponse['idReponse']], 0, $reponse['idReponse']));
@@ -70,7 +70,7 @@ $reponses = $afficheReponse->fetchAll();
     // Si le bouton 'Enregistrer et Quitter' est cliqué, boucler sur toutes les réponses et exécuter une requête SQL pour mettre à jour le champ 'commentaire' et 'correct' de la table 'reponse' pour chaque réponse
     if(isset($_POST['back'])) {
         if($_SESSION['role'] == 2) {
-            $commentaire = $db->prepare("UPDATE reponse SET commentaire = ?, correct = ? WHERE idReponse = ?")
+            $commentaire = $db->prepare("UPDATE reponse SET commentaire = ?, correct = ? WHERE idReponse = ?");
             foreach($reponses as $reponse) {
                 if(empty($_POST['correct' . $reponse['idReponse']])) {
                     $commentaire->execute(array($_POST['commentaire' . $reponse['idReponse']], 0, $reponse['idReponse']));
