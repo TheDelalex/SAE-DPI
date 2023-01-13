@@ -43,7 +43,8 @@ $reponses = $afficheReponse->fetchAll();
                 <p><?php echo $reponse['question']; ?> : <?php echo $reponse['reponse']; ?> <input type="checkbox" name=<?php echo "correct" . $reponse['idReponse']; ?> /> <?php if($_SESSION['visu'] == 'off'): ?>
                 <input type="text" name=<?php echo "commentaire" . $reponse['idReponse']; ?> placeholder="Entrez votre commentaire ici..." <?php echo $reponse['commentaire'] == null ? "" : "value = ".$reponse['commentaire']; ?> /></p>
             <?php else: ?>
-
+                <?php echo $reponse['commentaire']; ?>
+            <?php endif; ?>
             <?php endforeach; ?>
             <div class="container_button">
                 <input type="submit" value="Accéder aux dossiers patient" class="button" name="submit">
