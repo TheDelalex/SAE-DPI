@@ -34,6 +34,7 @@ ini_set("display_errors", 1);
     <?php include("../visu/BanniereDPI.html");?>
     <h1>Observation transmission</h1>
     <?php 
+        //On récupère les données de la table observtrans rempli par le professeur
         $sql=$db->prepare("SELECT * FROM observetrans WHERE ipp=? AND idScenario=?");
         $sql->execute(array($_SESSION['ipp'],$_SESSION['idScenario']));
         $data=$sql->fetchAll();
@@ -88,8 +89,11 @@ ini_set("display_errors", 1);
             <tbody>
 
                 <?php 
+                //On regarde si la personne est un étudiant ou un professeur, si la personne est un étudiant mais n'a rien dans sa table
+                //On affiche les données du professeur
                 if($_SESSION['role']==2 || ($_SESSION['role']==1 && $value==null)){
                     $g=0;
+                    //Pour chaque donnée dans la table observtrans, on affiche les données dans le tableau
                     foreach ($data as $observ_t):
                         echo("<tr>");
                         if($observ_t['date']!=NULL){
@@ -127,6 +131,7 @@ ini_set("display_errors", 1);
                     endforeach;
                 }
                 else if($_SESSION['role']==1 && $value!=null){
+                    //On affiche les données de l'étudiant dans le tableau
                     $j=0;
                     foreach($value as $observ_t):
                         echo("<tr>");
@@ -188,13 +193,14 @@ ini_set("display_errors", 1);
 
 <?php
 if(isset($_POST['valider'])){
+    //On associe les valeurs ipp et idScenario à des variables
     $ipp=$_SESSION['ipp'];
     $idscenario=$_SESSION['idScenario'];
-    echo("Bouton valider appuyé");
 
     $ok = true;
     $i=0;
     if($_SESSION['role']==2){
+        //Si le prof est connecté, on supprime les données de la table observetrans
         $requete=$db->prepare("DELETE FROM observetrans WHERE ipp=? AND idScenario=?");
         $requete->execute(array($ipp,$idscenario));
         while ($ok) {
@@ -206,6 +212,7 @@ if(isset($_POST['valider'])){
                 $donnees=$_POST["donnees".$i];
                 $action=$_POST["actions".$i];
                 $resultat=$_POST["resultats".$i];
+                //On insère les données dans la table observetrans
                 echo("observation medicale : ". $_POST['observationmedic']);
                 insertDPI("observetrans(ipp,idScenario,observationmedic,`date`,initiales,cible,donnees,`action`,resultat)","(?,?,?,?,?,?,?,?,?)",
                 array($ipp,$idscenario,$_POST['observationmedic'],$date,$initiales,$cibles,$donnees,$action,$resultat),$db); 
@@ -219,10 +226,10 @@ if(isset($_POST['valider'])){
 header("Location: intervenants.php");
     }
     if($_SESSION['role']==1){
+        //Si l'élève est connecté, on supprime les données de la table observetrans_simu
         $j=0;
         $requete = $db->prepare("DELETE FROM observtrans_simu WHERE ipp=$ipp AND idScenario=$idscenario");
         $requete->execute();
-        echo("session elève");
         while ($ok) {
             if(isset($_POST['date'.$j])){
                 echo("boucle if eleve");
@@ -232,8 +239,7 @@ header("Location: intervenants.php");
                 $donnees=$_POST["donnees".$j];
                 $action=$_POST["actions".$j];
                 $resultat=$_POST["resultats".$j];
-                echo("observation medicale : ". $_POST['observationmedic']);
-                echo("boucle pour inserer");
+                //On insère les données dans la table observetrans_simu
                 insertDPI("observtrans_simu(ipp,idScenario,idUtilisateur,observationmedic,`date`,initiales,cibles,donnees,`action`,resultat)","(?,?,?,?,?,?,?,?,?,?)",
                 array($ipp,$idscenario,$_SESSION['idUtil'],$_POST['observationmedic'],$date,$initiales,$cibles,$donnees,$action,$resultat),$db);
                 $j=$j+1;
