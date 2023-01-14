@@ -14,8 +14,8 @@ require('../fonctions/functions.php');
 $selectHistorique = $db->prepare("SELECT * FROM historiquesoins WHERE ipp = ? AND idScenario = ?");
 $selectHistorique->execute(array($_SESSION['ipp'], $_SESSION['idScenario']));
 $soins = $selectHistorique->fetchAll();
-error_reporting(E_ALL);
-ini_set("display_errors", 1);   
+//error_reporting(E_ALL);
+//ini_set("display_errors", 1);   
 ?>
 
 <!DOCTYPE html>

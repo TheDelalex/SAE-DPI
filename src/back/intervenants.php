@@ -16,8 +16,8 @@ $selectHistorique = $db->prepare("SELECT * FROM historiquesoins WHERE ipp = ? AN
 $selectHistorique->execute(array($_SESSION['ipp'], $_SESSION['idScenario']));
 $soins = $selectHistorique->fetchAll();
 
-error_reporting(E_ALL);
-ini_set("display_errors", 1);   
+//error_reporting(E_ALL);
+//ini_set("display_errors", 1);   
 ?>
 
 <!DOCTYPE html>
@@ -36,6 +36,7 @@ ini_set("display_errors", 1);
     <!--Démarrage de la page non visu-->
     <?php 
     include("../visu/BanniereDPI.html");
+        //On récupère les données rentré dans la table intervenant.
         $sql = $db->prepare("SELECT * FROM intervenant WHERE ipp = ? AND idScenario = ?");
         $sql->execute(array($_SESSION['ipp'], $_SESSION['idScenario']));
         $data = $sql->fetchAll();
@@ -46,10 +47,6 @@ ini_set("display_errors", 1);
         $value= $requete->fetchAll();
 
     ?>
-
-
-
-    <h1>Intervenants</h1>
     <div class="table_histo">
         <table class="histo">
             <tr>
@@ -87,6 +84,9 @@ ini_set("display_errors", 1);
                 <tbody>
                     <?php
                     if($_SESSION['role']==2 || ($_SESSION['role']==1 && $value==null)){
+                        //On regarde si la personne connecté est un prof ou un étudiant
+                        //Si la personne est un prof on affiche les données de la table intervenant
+                        //Si la personne est un étudiant on affiche les données de la table intervenant si la table intervenant_simu est vide
                     $g=0; 
                     foreach ($data as $row) {
                         echo "<tr>";
@@ -112,6 +112,7 @@ ini_set("display_errors", 1);
                     }
                     echo "</tr>";}
                     else if ($_SESSION['role']==1 && $value!=null){
+                        //On affiche les données de la table intervenant_simu
                         $j=0; 
                         foreach ($value as $row) {
                             echo "<tr>";
@@ -167,6 +168,7 @@ ini_set("display_errors", 1);
         $ok=true;
         $j=0;
         if($_SESSION['role']==2){
+            //On supprime les données de la table intervenant
             $requete = $db->prepare("DELETE FROM intervenant WHERE ipp=? AND idScenario=?");
             $requete->execute(array($ipp, $idscenario));
         while ($ok) {
@@ -174,6 +176,7 @@ ini_set("display_errors", 1);
                 $date=$_POST["date".$j];
                 $profession=$_POST["profession".$j];
                 $compteRendu=$_POST["compte-rendu".$j];
+                //On insère les données dans la table intervenant
                 insertDPI("intervenant(ipp,idScenario,`date`,professionnel,compterendu)","(?,?,?,?,?)", 
                 array($ipp,$idscenario,$date,$profession,$compteRendu), $db);
                 $j=$j+1;
@@ -186,6 +189,7 @@ ini_set("display_errors", 1);
     }
 
         if($_SESSION['role']==1){
+            //On supprime les données de la table intervenant_simu
             $requete = $db->prepare("DELETE FROM intervenant_simu WHERE ipp=? AND idScenario=? AND idUtilisateur=?");
             $requete->execute(array($ipp, $idscenario, $_SEESION['idUtil']));
             $j=0;
@@ -194,6 +198,7 @@ ini_set("display_errors", 1);
                     $date=$_POST["date".$j];
                     $profession=$_POST["profession".$j];
                     $compteRendu=$_POST["compte_rendu".$j];
+                    //On insère les données dans la table intervenant_simu
                     insertDPI("intervenant_simu(ipp,idScenario,idUtilisateur,`date`,professionnel,compterendu)","(?,?,?,?,?,?)", 
                     array($ipp,$idscenario,$_SESSION['idUtil'],$date,$profession,$compteRendu), $db);
                     $j=$j+1;
@@ -207,4 +212,51 @@ ini_set("display_errors", 1);
     }
     
     ?>
+    <?php if($_SESSION['correction']=='off') :?>
+
+        
+        <!-- On affiche ce que l'étudiant a rentrer comme information afin que le prof puisse le corriger -->
+        <!-- On récupère les donn"es de l'étudiant précisement afin que le prof puisse les voirs -->
+
+        <?php
+        $requete = $db->prepare('SELECT * FROM intervenant_simu WHERE idUtilisateur=?');
+        $requete->execute(array($_SESSION['user_id']));
+        $reponse= $requete->fetchAll();
+
+        ?>
+        <?php if($_SESSION['role']==2 && $_SESSION['visu']=="off"): ?>
+            <?php 
+            //Boucle afin d'afficher ce que l'étudiant a rentrer dans sa base de donnée 
+            $j=0;
+            echo "<tr>";
+            foreach($reponse as $row){
+                echo("<td>".$row['date']."</td>");
+                echo("<td>".$row['professionnel']."</td>");
+                echo("<td>".$row['compterendu']."</td>");
+                $j++;
+            }
+            echo "</tr>";
+            ?>
+            
+            <!-- Input permettant au prof de donner une correction -->
+
+            <form method POST>
+                <div class="block_bouton">
+                    <input type="text" name="correction">
+                </div>
+            </form>
+            
+
+        <?php 
+            
+
+        ?>
+        <?php else: ?>
+
+        <?php endif; ?>
+    
+
+<?php endif; ?>
+
+
 </html>
