@@ -15,6 +15,7 @@
         require('../fonctions/connexion_DB.php');
         require('../fonctions/functions.php'); 
       
+        //récupère les valeurs dans les 3 tables avec les valeurs entrées de base par l'enseignant
         $selectPrescription = $db->prepare("SELECT * FROM prescription WHERE ipp = ? AND idScenario = ?");
 	      $selectPrescription->execute(array($_SESSION['ipp'], $_SESSION['idScenario']));
 	      $prescription = $selectPrescription->fetchAll();
@@ -67,6 +68,7 @@
 
 
 
+        //récupère les valeurs dans les 3 tables de l'étudiant 
         $selectPrescription2 = $db->prepare("SELECT * FROM prescription_simu WHERE ipp = ? AND idScenario = ? AND idUtilisateur = ?");
 	      $selectPrescription2->execute(array($_SESSION['ipp'], $_SESSION['idScenario'], $_SESSION['idUtil']));
 	      $prescription2 = $selectPrescription2->fetchAll();
@@ -365,6 +367,7 @@
             header("Location: prescription.php");
           }
 
+            //récupère les données dans la table valeur_medicament de l'étudiant demandé
             $val_medic = $db->prepare("SELECT * FROM valeur_medicament_simu WHERE idScenario = ? AND idUtilisateur = ? AND ipp = ? ");
             $val_medic->execute(array($_SESSION['idScenario'], $_SESSION['idUtil'], $_SESSION['ipp']));
             $val_m = $val_medic->fetchAll();
