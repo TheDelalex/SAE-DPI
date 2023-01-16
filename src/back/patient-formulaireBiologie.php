@@ -11,6 +11,7 @@
     <!-- import de tout les fichiers nécessaire -->
     
     <?php
+        session_start();
         require('../fonctions/functions.php');
         require('../fonctions/connexion_DB.php');
     ?>
@@ -196,7 +197,7 @@
                             "<input type='text' name='l17c1'>"+
                             "<input type='text' name='l17c2'>"+
                         "</div>"+
-                        "<input type='submit' value='Confirmer Formulaire' onclick='createDoc()'>"+
+                        "<input type='submit' name='insert' value='Confirmer Formulaire' onclick='createDoc()'>"+
                     "</form>"+
                 "</fieldset>");
         }
@@ -260,7 +261,7 @@
                             "<input type='text' name='l7c2'>"+
                             "<input type='text' name='l7c3'>"+
                         "</div>"+
-                        "<input type='submit' value='Confirmer Formulaire' onclick='createDoc()'>"+
+                        "<input type='submit' name='insert' value='Confirmer Formulaire' onclick='createDoc()'>"+
                     "</form>"+
                 "</fieldset>");
         }
@@ -314,7 +315,7 @@
                             "<input type='text' name='l6c0'>"+
                             "<input type='text' name='l6c1'>"+
                         "<div>"+
-                        "<input type='submit' value='Confirmer Formulaire' onclick='createDoc()'>"+
+                        "<input type='submit' name='insert' value='Confirmer Formulaire' onclick='createDoc()'>"+
                     "</form>"+
                 "</fieldset>");
         }
@@ -360,6 +361,7 @@
             fwrite($file,"*\n");
         }
         fclose($path);
+        $_SESSION['path']=$path;
     }
     ?>    
 
@@ -387,6 +389,7 @@
                 fwrite($file,"*\n");
             }
             fclose($path);
+            $_SESSION['path']=$path;
         }
     ?>
 
@@ -407,8 +410,12 @@
                 fwrite($file,"*\n");
             }
             fclose($path);
-        }
-    ?>  
+            $_SESSION['path']=$path;
+        }  
+    ?>
+
+
+
     
 </body>
 </html>

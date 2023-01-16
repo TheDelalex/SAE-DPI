@@ -656,20 +656,12 @@ function showObserTrans ($db,$ipp){
     return $donnees;
 }
 
-    //création d'une fonction permettant de stocker les informations d'hématologie dans un txt 
-
-    
-    
-
-        function maxBioTxt(){
-            $select=$db->prepare("SELECT max(idTxt) FROM biologietxt WHERE idPatient=?");
-            $select->execute(array($_SESSION['ipp']));
-            $select= $select->fetchAll();
-            return $select[0][1];
-        }
-
-function addNewFileInBiologie($path){
-    $insert=$db->prepare("INSERT INTO biologietxt(idPatient,idTxt,chemin) values (?,?,?)");
-    $insert->execute(array($_SESSION['ipp'],maxBioTxt(),$path));
+    function maxBioTxt(){
+    $select=$db->prepare("SELECT max(idTxt) FROM biologietxt WHERE idPatient=?");
+    $select->execute(array($_SESSION['ipp']));
+    $select= $select->fetchAll();
+    return $select[0][1];
 }
+
+
 
