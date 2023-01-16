@@ -33,13 +33,13 @@
      ?>
     <div class="container">
     <form method="POST">
-            <input type="text" placeholder="<?php echo $scenario['nom']; if ($scenario['nom'] == null) echo "Nom du scénario"; ?>"name="name" class="input_message">
-            <input type="text" placeholder="<?php echo $scenario['cle']; if ($scenario['cle'] == null) echo "Clé"; ?>" name="acces" class="input_mdp">
-            <textarea rows="4" cols="50" name="description" placeholder="<?php echo $scenario['description']; if ($scenario['description'] == null) echo "Entrez votre description ...";?>" class="input_description"></textarea>
+            <input type="text" placeholder="Nom du scenario" name="name" <?php echo $scenario['nom'] == null ? "" : "value = ".$scenario['nom']; ?> class="input_message">
+            <input type="text" placeholder="Clé" name="acces" <?php echo $scenario['cle'] == null ? "" : "value = ".$scenario['cle']; ?> class="input_mdp">
+            <textarea rows="4" cols="50" name="description" placeholder="Entrez votre description ..." <?php echo $scenario['description'] == null ? "" : "value = ".$scenario['description']; ?> class="input_description"></textarea>
             <div id="newQ">
                	<?php foreach($questions as $question): ?>
                		<input type="hidden" name="idQuestion" value=<?php echo $question['idQuestion']; ?> />
-               		<input type="text" placeholder="<?php echo $question['Qscenario']; ?>" name=<?php echo "aquestion" . $question['idQuestion']; ?> />
+               		<input type="text" placeholder="Entrez votre question..." name=<?php echo "aquestion" . $question['idQuestion']; ?> <?php echo $scenario['Qscenario'] == null ? "" : "value = ".$scenario['Qscenario']; ?> />
                		<input type="submit" name="supprimerQuestion" value="Supprimer la question" /><br>
                 <?php endforeach; ?>
             </div>

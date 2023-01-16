@@ -102,7 +102,7 @@ require('../fonctions/functions.php');
         <p>Traitement à domicile du patient : <input type="text" name="traitement"></p>
     </div>
 
-    <input type="submit" name="valider" value="Créer le DPI" class="donnee bouton" onclick="alerteCreationDpi()">
+    <input type="submit" name="valider" value="Créer le DPI" class="donnee bouton">
 </form>
 <?php
 if(isset($_POST['valider'])){
@@ -283,12 +283,6 @@ if(isset($_POST['valider'])){
     header("Location: observation_medicales.php");
 } endif;
 ?>
-
-<script>
-    function alerteCreationDpi() {
-        window.alert("Le DPI va être crée, remplissez les informations qui vous semble nécessaire")
-    }
-</script>
 
 
 

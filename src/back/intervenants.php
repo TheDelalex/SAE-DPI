@@ -159,7 +159,7 @@ $soins = $selectHistorique->fetchAll();
         addLigneIntervants(g);
         g++; //On incrémente pour les prochains appel de la fonction
     }
-</script>
+    </script>
 
     <?php 
     if(isset($_POST['valider'])){
@@ -212,7 +212,7 @@ $soins = $selectHistorique->fetchAll();
     }
     
     ?>
-    <?php if($_SESSION['correction']=='off') :?>
+    <?php if($_SESSION['correction']=='on') :?>
 
         
         <!-- On affiche ce que l'étudiant a rentrer comme information afin que le prof puisse le corriger -->
