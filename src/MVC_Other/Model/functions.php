@@ -6,17 +6,10 @@
  * @author Delloue Alexandre <alexandre.delloue@uphf.fr>
  * @author Williame Anthony <Anthony.Williame@uphf.fr>
  */
-session_cache_expire(1);
-session_start(); // commencement de la session
-if(session_cache_expire() == 0) {
-    session_destroy();
-}
-//importation de phpMailer
-use PHPMailer\PHPMailer\PHPMailer;
-use PHPMailer\PHPMailer\SMTP;
-use PHPMailer\PHPMailer\Exception;
-error_reporting(0);
+session_start();
 
-require '../phpmailer/includes/PHPMailer.php';
-require '../phpmailer/includes/SMTP.php';
-require '../phpmailer/includes/Exception.php';
+function number($db) {
+    $selectMailsNonLus = $db->prepare("SELECT * FROM mail WHERE lu = ? AND destinataire = ?");
+    $selectMailsNonLus->execute(array(0, $_SESSION['idUtil']));
+    return $selectMailsNonLus->rowCount();
+}
