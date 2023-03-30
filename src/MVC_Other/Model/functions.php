@@ -13,3 +13,5 @@ function number($db) {
     $selectMailsNonLus->execute(array(0, $_SESSION['idUtil']));
     return $selectMailsNonLus->rowCount();
 }
+
+?>
