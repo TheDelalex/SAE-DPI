@@ -9,7 +9,7 @@ ini_set("display_errors", 1);
 /**
 * Vérifie que les données saisies lors de la connexion existent dans la base de données
 * 
-* @version 3.0
+* @insertUserAdminValidesion 3.0
 * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
 * @author Alexandre Delloue <alexandre.delloue@uphf.fr>
 * 

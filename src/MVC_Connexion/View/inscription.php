@@ -15,6 +15,9 @@
 require_once("../Model/connexion_DB.php");
 require_once("../Model/functions.php");
 require_once("../Controler/connexion.php");
+
+if($db) echo "1"; else echo "2";
+
 ?>
 
 <!DOCTYPE html>
