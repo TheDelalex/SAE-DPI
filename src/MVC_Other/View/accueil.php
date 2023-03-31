@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="website icon" href="UPHF_logo.png">
+	<link rel="stylesheet" href="accueil.css">
+	<title>Accueil</title>
+</head>
+
+<body>
+	<?php
+		include(userConnected());
+	?>
+
+	<h1>Accueil</h1>
+	<?php if($_SESSION['role'] != 3): ?>
+	<!-- Si l'utilisateur connecté n'est pas un administrateur, on affiche le nombre de messages non lus -->
+	<div class="inclusion">
+		Vous avez <?php echo $nbMailsNonLus;
+									if ($nbMailsNonLus == 1) {
+										echo " nouveau message.";
+									} else {
+										echo " nouveaux messages.";
+									} ?>
+		<!-- Bouton pour accéder à la page de messagerie -->
+		<form action="../../MVC_Messagerie/Controler" method="POST">
+			<input class="bouton" type="submit" value="Voir les messages">
+		</form>
+	</div>
+	<?php endif; ?>
+
+</body>
+</html>
