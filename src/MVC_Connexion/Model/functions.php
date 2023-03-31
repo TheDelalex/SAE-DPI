@@ -2,6 +2,8 @@
 
 session_start();
 
+error_reporting(E_ALL);
+ini_set("display_errors", 1);
 
 
 /**
@@ -44,6 +46,7 @@ function checkConnection_RequeteSelectUser($mail, $password, $db) {
     $selectUser->execute(array($mail, $password));
     // Select l'user
     $userInfo = $selectUser->fetch();
+    echo $userInfo[0];
 
     return $userInfo;
 }
@@ -93,4 +96,24 @@ function sinscrire($surname, $name, $role, $mail, $password, $db): void
 
     // Exécution de la requête avec les valeurs passées en paramètre
     $insertUser->execute(array($surname, $name, $role, $mail, $password));
+}
+
+
+
+
+
+
+//Ajoute l'user dans la BDD quand l'admin valide son inscription 
+function insertUserAdminValide($surname, $name, $role, $mail, $password, $db) {
+    $insertUser = $db->prepare("INSERT INTO checkUtilisateur(prenom, nom, `role`, mail, mdp) VALUES (?,?,?,?,?)");
+    $insertUser->execute(array($surname, $name, $role, $mail, $password));
+}
+
+
+
+
+//Ajoute dans les log 
+function insertLOG($values, $db){
+    $sql=$db->prepare("INSERT INTO log(idUtil, actions) VALUES (?,?)");
+    $sql->execute($values);
 }

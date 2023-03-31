@@ -10,9 +10,9 @@
  */
 
 // Inclure les fonctions
-require("../Model/connexion_DB.php");
-require("../Model/functions.php");
-require("../Controler/functions.php");
+require_once("../Model/connexion_DB.php");
+require_once("../Model/functions.php");
+require_once("../Controler/functions.php");
 
 // Initialiser les variables de session
 $_SESSION['idUtil'] = null;

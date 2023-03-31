@@ -1,6 +1,11 @@
 <?php
-require("../Model/connexion_DB.php");
-require("../Model/functions.php");
+
+// Inclure les fonctions
+require_once("../Model/connexion_DB.php");
+require_once("../Model/functions.php");
+
+error_reporting(E_ALL);
+ini_set("display_errors", 1);
 
 function userConnected() {
     if($_SESSION['role'] == 3) {
@@ -47,8 +52,7 @@ function checkConnection($mail, $password, $db): void
     // Si le mail et le mot de passe sont renseignés
     if($mail != null && $password != null) {
         
-        checkConnection_RequeteSelectUser($mail, $password, $db);
-        $userExist = checkConnection_RequeteSelectUser($mail, $password, $db);
+        $userExist = checkConnection_RequeteUserExist($mail, $password, $db);
 
         // Si l'utilisateur existe
         if($userExist == 1) {
@@ -66,7 +70,7 @@ function checkConnection($mail, $password, $db): void
             insertLOG(array($_SESSION['idUtil'], "Connexion"), $db);
 
             // Redirection vers la page d'accueil du site
-            page('accueil.php');
+            page('../../MVC_Other/Controler/accueil.php');
         } else {
             // Si l'utilisateur n'existe pas, affichage d'un message d'erreur
             $errorMessage = "Veuillez vérifier votre email ou votre mot de passe.";
@@ -185,3 +189,56 @@ function VerifFormulaireConnexion($db) {
         checkConnection($mail,$password, $db);
     }
 }
+
+
+
+
+
+
+
+/**
+ * Fonction d'envoie de validation à l'admin
+ * Cette fonction permet de s'inscrire en tant qu'utilisateur et de demander une validation par un administrateur
+ * 
+ * @version 1.0
+ * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
+ * @param string $surname Prénom de l'utilisateur qui s'inscrit
+ * @param string $name Nom de l'utilisateur qui s'inscrit
+ * @param int $role Rôle de l'utilisateur (étudiant = 1, professeur = 2)
+ * @param string $mail Mail de l'utilisateur
+ * @param string $password Mot de passe de l'utilisateur
+ * @param string $confirmPassword Confirmation du mot de passe de l'utilisateur
+ * @param pdo $db Base de données
+*/
+function demanderValidation($surname, $name, $role, $mail, $password, $confirmPassword, $db) {
+    $errorMessage = ""; // Variable pour stocker un message d'erreur, qui sera affiché en cas d'échec de l'inscription
+
+    // On vérifie que tous les paramètres obligatoires ont été passés à la fonction
+    if ($surname != null && $name != null && $role != null && $mail != null && $password != null
+        && $confirmPassword != null) {
+        // On vérifie que le mot de passe et l'adresse mail sont valides en utilisant les fonctions checkPassword et checkEmail
+        if (checkPassword($password, $confirmPassword) && checkEmail($mail, $db)) {
+            // On crypte le mot de passe et la confirmation du mot de passe
+            $password = sha1($_POST['mdp']);
+            $confirmPassword = sha1($_POST['confirm_mdp']);
+            // On insère les informations de l'utilisateur dans la table checkUtilisateur de la base de données
+            
+            insertUserAdminValide($surname, $name, $role, $mail, $password, $db);
+
+            // On redirige l'utilisateur vers la page de connexion
+            page("connexion.php");
+        } else {
+            // Si le mot de passe ou l'adresse mail sont invalides, on affiche un message d'erreur
+            $errorMessage = "Une erreur est survenue. Faites attention à bien entrer les bonnes informations. N'oubliez
+            pas de mettre au moins une majuscule, une minuscule et un chiffre et surtout 8 caractères.";
+        }
+    } else {
+        // Si un des paramètres obligatoires est manquant, on affiche un message d'erreur
+        $errorMessage = "Une erreur est survenue. Faites attention à bien entrer les bonnes informations. N'oubliez pas
+        de mettre au moins une majuscule, une minuscule et un chiffre et surtout 8 caractères.";
+    }
+    // On affiche le message d'erreur (qu'il s'agisse d'une erreur de mot de passe ou d'un paramètre manquant)
+    echo $errorMessage;
+}
+
+require_once("../View/connexion.php");
