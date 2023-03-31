@@ -61,7 +61,7 @@ $_SESSION['mdp'] = null;
 </div>
 
 <?php
-    VerifFormulaireConnexion($db);
+    VerifFormulaireConnexion($db, $_POST['mdp']);
 ?>
 
 </body>

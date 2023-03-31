@@ -189,11 +189,11 @@ function VerifFormulaireInscription($db) {
 
 
 // Si le formulaire est soumis
-function VerifFormulaireConnexion($db) {
+function VerifFormulaireConnexion($db, $mdp) {
     if (isset($_POST['connexion'])) {
         // Récupérer les données du formulaire
         $mail = htmlspecialchars($_POST['email']);
-        $password = sha1($_POST['mdp']);
+        $password = sha1($mdp);
         // Vérifier les informations de connexion
         checkConnection($mail,$password, $db);
     }
