@@ -41,4 +41,19 @@ function selectWhereWithoutValues($select, $table, $where, $fetchAll, $db) {
     return $query->fetch();
 }
 
+function insertInto($table, $values, $array, $db) {
+    $query = $db->prepare("INSERT INTO " . $table . " VALUES " . $values);
+    $query->execute($array);
+}
+
+function deleteWhere($table, $where, $values, $db) {
+    $query = $db->prepare("DELETE FROM " . $table . " WHERE " . $where);
+    $query->execute($values);
+}
+
+function deleteWhereWithoutValues($table, $where, $db) {
+    $query = $db->prepare("DELETE FROM " . $table . " WHERE " . $where);
+    $query->execute();
+}
+
 ?>

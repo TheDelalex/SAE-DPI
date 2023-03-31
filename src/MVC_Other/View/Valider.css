@@ -1,0 +1,67 @@
+body {
+  font-family: "Roboto", sans-serif;
+  color: #24303d;
+  background-color: #fafafa;
+}
+
+.container {
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 50px;
+  width: 45vw;
+  height: 500px;
+  border-radius: 3%;
+  background-color: white;
+  border: 2px solid #24303d;
+  padding: 20px;
+  background-color:#E8DCCA;
+}
+
+.container_button {
+  display: flex;
+  justify-content: center;
+}
+
+.container_button input {
+  margin-top: 30px;
+  margin-right: 10px;
+}
+
+.button {
+  background-color: #24303d;
+  color: white;
+  font-size: 15px;
+  width: 180px;
+}
+
+.button:hover {
+  background-color: #abbdff;
+  border: none;
+  color: #24303d;
+  font-weight: bold;
+  border: 1.5px solid #abbdff;
+}
+
+@media only screen and (max-width: 1100px) {
+  .container {
+    width: 60vw;
+  }
+}
+
+@media only screen and (max-width: 800px) {
+  .container {
+    width: 70vw;
+  }
+}
+
+@media only screen and (max-width: 680px) {
+  .container {
+    width: 80vw;
+  }
+}
+
+@media only screen and (max-width: 600px) {
+  .container {
+    width: 95vw;
+  }
+}
