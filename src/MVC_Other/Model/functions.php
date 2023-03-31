@@ -15,7 +15,7 @@ function number($db) {
 }
 
 function selectWhere($select, $table, $where, $values, $fetchAll, $db) {
-    $query = $db->prepare("SELECT " + $select + " FROM " + $table + " WHERE " + $where);
+    $query = $db->prepare("SELECT " . $select . " FROM " . $table . " WHERE " . $where);
     $query->execute($values);
     if($fetchAll) {
         return $query->fetchAll();
@@ -24,7 +24,7 @@ function selectWhere($select, $table, $where, $values, $fetchAll, $db) {
 }
 
 function select($select, $table, $fetchAll, $db) {
-    $query = $db->prepare("SELECT " + $select + " FROM " + $table);
+    $query = $db->prepare("SELECT " . $select . " FROM " . $table);
     $query->execute();
     if($fetchAll) {
         return $query->fetchAll();
@@ -33,7 +33,7 @@ function select($select, $table, $fetchAll, $db) {
 }
 
 function selectWhereWithoutValues($select, $table, $where, $fetchAll, $db) {
-    $query = $db->prepare("SELECT " + $select + " FROM " + $table + " WHERE " + $where);
+    $query = $db->prepare("SELECT " . $select . " FROM " . $table . " WHERE " . $where);
     $query->execute();
     if($fetchAll) {
         return $query->fetchAll();

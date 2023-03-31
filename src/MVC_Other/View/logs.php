@@ -1,3 +1,14 @@
+<?php
+/**
+ * Description
+ * 
+ * PHP version 8
+ * 
+ * @version 1.0.1
+ * @author Théo Vesque
+ * @author Thomas Sandra <thomas.sandra@uphf.fr>
+ */
+?>
 <!DOCTYPE html>
 <html lang="fr">
     <head>
