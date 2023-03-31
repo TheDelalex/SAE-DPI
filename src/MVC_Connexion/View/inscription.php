@@ -14,7 +14,7 @@
 // Inclure les fonctions
 require("../Model/connexion_DB.php");
 require("../Model/functions.php");
-require("../Controler/functions.php");
+require("../Controler/connexion.php");
 ?>
 
 <!DOCTYPE html>

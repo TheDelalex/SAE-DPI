@@ -7,8 +7,6 @@ require_once("../Model/functions.php");
 error_reporting(E_ALL);
 ini_set("display_errors", 1);
 
-session_cache_expire(1);
-session_start(); // commencement de la session
 if(session_cache_expire() == 0) {
     session_destroy();
 }
