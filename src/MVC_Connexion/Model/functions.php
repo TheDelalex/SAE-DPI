@@ -117,3 +117,45 @@ function insertLOG($values, $db){
     $sql=$db->prepare("INSERT INTO log(idUtil, actions) VALUES (?,?)");
     $sql->execute($values);
 }
+
+
+
+
+
+ // Enregistre l'adresse mail dans la table mailtemp de la base de données
+ function insertMailTemp($mail, $db) {
+    $setMail = $db->prepare("INSERT INTO mailtemp(mail) VALUES (?)");
+    $setMail->execute(array($mail));
+ }
+
+
+
+
+
+  // Récupère l'adresse email de la table mailtemp
+function selectMaileTemp($db) { 
+  $selectMaile = $db->prepare("SELECT mail FROM mailtemp");
+  $selectMaile->execute();
+  $mailes = $selectMaile->fetchAll();
+
+  return $mailes;
+}
+
+
+
+
+  // Met à jour le mot de passe de l'utilisateur avec l'adresse email récupérée
+function updatePasswordUser($ema, $db) {
+  $updatePassword = $db->prepare("UPDATE utilisateur SET mdp = ? WHERE mail = ?");
+  $motdepasse = sha1($_POST['mdp']);
+  $updatePassword->execute(array($motdepasse,$ema));
+}
+
+
+
+
+ // Supprime l'adresse email de la table mailtemp
+function deletaEmailTemp($ema, $db) {
+ $deleteMail = $db->prepare("DELETE FROM mailtemp WHERE mail = ?");
+ $deleteMail->execute(array($ema));
+}
