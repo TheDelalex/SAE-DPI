@@ -14,6 +14,9 @@ require_once("../Model/connexion_DB.php");
 require_once("../Model/functions.php");
 require_once("../Controler/connexion.php");
 
+ob_start();
+
+
 // Initialiser les variables de session
 $_SESSION['idUtil'] = null;
 $_SESSION['prenom'] = null;
@@ -46,13 +49,14 @@ $_SESSION['mdp'] = null;
         <div class="info_input">
             <p>Adresse email : </p><input type="text" name="email" placeholder="Entrez votre email"><br>
             <p>Mot de passe: </p><input type="password" name="mdp" placeholder="Entrez votre mot de passe" class="input_margin_bottom"><br>
-            <a href="reinitialiser.php">Mot de passe oublié</a><br><br>
+            <button name="reinitialiser">Réinitialiser</button>
         </div>
 
         <!-- Vérifier les informations de connexion -->
         <input type="submit" value="Se connecter" name="connexion" class="button input_margin_bottom"><br>
         <!-- Lien pour s'inscrire -->
         <a href="inscription.php">S'inscrire</a>
+        <button name="inscription">S'inscrire</button>
     </form>
 
     <!-- Lien pour le support technique -->
@@ -62,6 +66,13 @@ $_SESSION['mdp'] = null;
 
 <?php
     VerifFormulaireConnexion($db, $_POST['mdp']);
+
+    //$_POST reinitialisation
+    inputPourReinitialisation();
+
+
+    //$_POST inscription
+    inputPourInscription();
 ?>
 
 </body>

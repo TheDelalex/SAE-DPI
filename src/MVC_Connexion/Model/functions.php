@@ -17,6 +17,8 @@ ini_set("display_errors", 1);
 * @param pdo $db Connexion à la base de données
 * @return boolean Un booléen confirmant la non-existence d'un mail dans la base de données et sa validité
 */
+
+
 function checkConnection_RequeteUserExist($mail, $password, $db) {
      // Sélection des utilisateurs correspondant au mail et au mot de passe
      $selectUser = $db->prepare("SELECT * FROM utilisateur where mail = ? and mdp = ?");
@@ -46,7 +48,6 @@ function checkConnection_RequeteSelectUser($mail, $password, $db) {
     $selectUser->execute(array($mail, $password));
     // Select l'user
     $userInfo = $selectUser->fetch();
-    echo $userInfo[0];
 
     return $userInfo;
 }

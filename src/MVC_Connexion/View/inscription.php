@@ -12,9 +12,9 @@
  */
 
 // Inclure les fonctions
-require("../Model/connexion_DB.php");
-require("../Model/functions.php");
-require("../Controler/connexion.php");
+require_once("../Model/connexion_DB.php");
+require_once("../Model/functions.php");
+require_once("../Controler/connexion.php");
 ?>
 
 <!DOCTYPE html>
