@@ -31,6 +31,10 @@ $logs_suppression_scenario2 = selectWhere("*", "log", "actions LIKE 'Suppression
 
 $utilisateurs = select("*", "utilisateur", true, $db);
 
+function recupval($name, $db){
+    $nom = selectWhere("idUtil", "utilisateur", "nom = ?", array($name), false, $db);
+}
+
 function afficheUtilisateurs($values, $db) {
     $afficheUtilisateurs = selectWhere("prenom, nom", "utilisateur", "idUtil = ?", $values, false, $db);
     return "<strong>Nom</strong> : " . $afficheUtilisateurs[1] . " " . $afficheUtilisateurs[0] . " ";
