@@ -656,7 +656,7 @@ function showObserTrans ($db,$ipp){
     return $donnees;
 }
 
-    function maxBioTxt(){
+    function maxBioTxt($db){
     $select=$db->prepare("SELECT max(idTxt) FROM biologietxt WHERE idPatient=?");
     $select->execute(array($_SESSION['ipp']));
     $select= $select->fetchAll();

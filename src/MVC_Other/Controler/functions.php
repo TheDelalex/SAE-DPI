@@ -8,6 +8,14 @@ require '../../phpmailer/includes/PHPMailer.php';
 require '../../phpmailer/includes/SMTP.php';
 require '../../phpmailer/includes/Exception.php';
 
+function userConnected() {
+    if($_SESSION['role'] == 3) {
+        return 'BanniereAdmin.html';
+    } else {
+        return 'Banniere.html';
+    }
+}
+
 function sinscrire($surname, $name, $role, $mail, $password, $db): void
 {
     insertInto("utilisateur(prenom, nom, `role`, mail, mdp)", "(?,?,?,?,?)", array($surname, $name, $role, $mail, $password), $db);
