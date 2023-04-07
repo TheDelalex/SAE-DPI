@@ -55,7 +55,6 @@ $_SESSION['mdp'] = null;
         <!-- Vérifier les informations de connexion -->
         <input type="submit" value="Se connecter" name="connexion" class="button input_margin_bottom"><br>
         <!-- Lien pour s'inscrire -->
-        <a href="inscription.php">S'inscrire</a>
         <button name="inscription">S'inscrire</button>
     </form>
 

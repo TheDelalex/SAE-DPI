@@ -16,9 +16,20 @@ require_once("../Model/connexion_DB.php");
 require_once("../Model/functions.php");
 require_once("../Controler/connexion.php");
 
-if($db) echo "1"; else echo "2";
+
+try {
+    $db = new PDO('mysql:host=localhost;dbname=sae dpi; charset=utf8', 'root', 'root');
+} catch(Exception $e) {
+    die('Erreur : ' . $e->getMessage());
+}
+
+if (!$db) {
+    die('La connexion à la base de données a échoué : ' . mysqli_connect_error());
+}
 
 ?>
+
+
 
 <!DOCTYPE html>
 
@@ -54,11 +65,12 @@ if($db) echo "1"; else echo "2";
         <a href="connexion.php">Se connecter</a>
     </form>
 
-    <a href="support_technique.php" class="support"><img src="../visu/support_technique.png" alt="icon support technique"></a>
 </div>
 
 <?php
     VerifFormulaireInscription($db);
 ?>
+
+
 </body>
 </html>
