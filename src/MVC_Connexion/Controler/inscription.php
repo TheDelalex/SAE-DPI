@@ -109,25 +109,24 @@ function checkEmail($mail,$db) {
 
 // Vérifie si le formulaire a été soumis
 
-function VerifFormulaireInscription($db) {
-    if(isset($_POST['inscrire'])) {
+function VerifFormulaireInscription($role2, $name2, $prenom2, $email2, $password2, $confirmPassword2, $profcode2, $db) {
         // Si le rôle sélectionné est "étudiant" ou le rôle sélectionné est "professeur" et que le champ "Prof'Code" est correct
-        if($_POST['role'] == "1" || ($_POST['role'] == "2" && $_POST['profCode'] == '589203')){
+        if($role2== "1" || ($role2 == "2" && $profcode2 == '589203')){
             // Conversion du rôle en entier
-            $role = intval($_POST['role']);
+            $role = intval($role2);
             // Sanitation des données du nom et du prénom
-            $name = htmlspecialchars($_POST['nom']);
-            $surname = htmlspecialchars($_POST['prenom']);
+            $name = htmlspecialchars($name2);
+            $surname = htmlspecialchars($prenom2);
             // Sanitation de l'adresse email
-            $mail = htmlspecialchars($_POST['email']);
+            $mail = htmlspecialchars($email2);
             // Récupération du mot de passe et de la confirmation du mot de passe
-            $password = $_POST['mdp'];
-            $confirmPassword = $_POST['confirm_mdp'];
+            $password = $password2;
+            $confirmPassword = $confirmPassword2;
             // Appel de la fonction pour demander la validation de l'inscription
             demanderValidation($surname, $name, $role, $mail, $password, $confirmPassword, $db);
         }
     }
-}
+
 
 
 
@@ -158,8 +157,8 @@ function demanderValidation($surname, $name, $role, $mail, $password, $confirmPa
         // On vérifie que le mot de passe et l'adresse mail sont valides en utilisant les fonctions checkPassword et checkEmail
         if (checkPassword($password, $confirmPassword) && checkEmail($mail, $db)) {
             // On crypte le mot de passe et la confirmation du mot de passe
-            $password = sha1($_POST['mdp']);
-            $confirmPassword = sha1($_POST['confirm_mdp']);
+            $password = sha1($password);
+            $confirmPassword = sha1($confirmPassword);
             // On insère les informations de l'utilisateur dans la table checkUtilisateur de la base de données
             
             insertUserAdminValide($surname, $name, $role, $mail, $password, $db);

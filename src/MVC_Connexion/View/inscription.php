@@ -14,18 +14,7 @@
 // Inclure les fonctions
 require_once("../Model/connexion_DB.php");
 require_once("../Model/functions.php");
-require_once("../Controler/connexion.php");
-
-
-try {
-    $db = new PDO('mysql:host=localhost;dbname=sae dpi; charset=utf8', 'root', 'root');
-} catch(Exception $e) {
-    die('Erreur : ' . $e->getMessage());
-}
-
-if (!$db) {
-    die('La connexion à la base de données a échoué : ' . mysqli_connect_error());
-}
+require_once("../Controler/inscription.php");
 
 ?>
 
@@ -68,8 +57,11 @@ if (!$db) {
 </div>
 
 <?php
-    VerifFormulaireInscription($db);
+    if(isset($_POST['inscrire'])) {
+        VerifFormulaireInscription($_POST['role'], $_POST['nom'], $_POST['prenom'], $_POST['email'], $_POST['mdp'], $_POST['confirm_mdp'], $_POST['profCode'], $db);
+    }
 ?>
+
 
 
 </body>

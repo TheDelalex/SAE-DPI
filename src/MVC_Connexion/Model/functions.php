@@ -106,7 +106,7 @@ function sinscrire($surname, $name, $role, $mail, $password, $db): void
 
 //Ajoute l'user dans la BDD quand l'admin valide son inscription 
 function insertUserAdminValide($surname, $name, $role, $mail, $password, $db) {
-    $insertUser = $db->prepare("INSERT INTO checkUtilisateur(prenom, nom, `role`, mail, mdp) VALUES (?,?,?,?,?)");
+    $insertUser = $db->prepare("INSERT INTO checkutilisateur(prenom, nom, `role`, mail, mdp) VALUES (?,?,?,?,?)");
     $insertUser->execute(array($surname, $name, $role, $mail, $password));
     echo "1";
   }

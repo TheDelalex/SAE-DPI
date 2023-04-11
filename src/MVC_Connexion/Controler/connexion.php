@@ -244,8 +244,7 @@ function inputPourReinitialisation() {
 //$_POST pour reinitialisation
 function inputPourInscription() {
     if(isset($_POST['inscription'])) {
-        ob_get_clean();
-        require_once("inscription.php");
+        pageConnexion("inscription.php");
     }
 }
 
