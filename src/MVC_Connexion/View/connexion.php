@@ -49,12 +49,12 @@ $_SESSION['mdp'] = null;
         <div class="info_input">
             <p>Adresse email : </p><input type="text" name="email" placeholder="Entrez votre email"><br>
             <p>Mot de passe: </p><input type="password" name="mdp" placeholder="Entrez votre mot de passe" class="input_margin_bottom"><br>
-            <button name="reinitialiser">Réinitialiser</button>
         </div>
 
         <!-- Vérifier les informations de connexion -->
         <input type="submit" value="Se connecter" name="connexion" class="button input_margin_bottom"><br>
-        <!-- Lien pour s'inscrire -->
+        <!-- Lien pour s'inscrire et Réinitialiser mot de passe -->
+        <button name="reinitialiser">Réinitialiser</button>
         <button name="inscription">S'inscrire</button>
     </form>
 
