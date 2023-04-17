@@ -116,7 +116,8 @@
                                 echo "<br/>";
                         endforeach; ?>
                             </p>
-                    <?php endif;
+                    <?php endif; ?>
+                    <?php endif; ?>
             </div>
         </form>
     </body>
