@@ -27,7 +27,7 @@ require_once("../Model/functions.php");
     <h1>Réinitialiser mot de passe</h1>
     <form method="POST">
         <input type="text" name="email" placeholder="Entrez votre email"/></p>
-        <input type="submit" name="submit" value="Réinitialiser mot de passe" class="button"/>
+        <input type="submit" name="submit" value="Réinitialiser" class="button"/>
     </form>
 </div>
 <?php
