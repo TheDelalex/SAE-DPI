@@ -44,6 +44,7 @@ p {
 input {
   border: 2px solid #24303d;
   padding: 2%;
+  border-radius: 0.5vw;
 }
 
 input:hover {
@@ -61,6 +62,7 @@ input:hover {
 }
 
 .button_connexion_reinitialiser {
+  font-size: 16px;
   background-color: #ffffff;
   padding: 3%;
   border: none;
@@ -86,13 +88,15 @@ input:hover {
   opacity: 0.6;
 }
 
-a:hover {
-  background: #abbdff;
+a {
+  font-size: 16px;
+  font-weight: bold;
+  text-decoration: none;
 }
 
-a:active {
-  color: #24303d;
-  background: #abbdff;
+a:hover {
+  color: #abbdff;
+  text-decoration: underline;
 }
 
 a:visited {
@@ -111,10 +115,6 @@ a:visited {
   position: absolute;
   right: 0;
   bottom: 0;
-}
-
-img {
-  width: 50px;
 }
 
 .info_input {
