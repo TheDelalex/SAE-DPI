@@ -58,3 +58,4 @@ function addQuestion($question_etu, $db) {
 }
 
 require("../View/support_technique.php");
+?>
