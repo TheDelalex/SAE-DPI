@@ -57,10 +57,6 @@ $_SESSION['mdp'] = null;
         <button name="reinitialiser">Réinitialiser</button>
         <button name="inscription">S'inscrire</button>
     </form>
-
-    <!-- Lien pour le support technique -->
-    <a href="support_technique.php" class="support"><img src="../visu/support_technique.png" alt="icon support technique"></a>
-
 </div>
 
 <?php
