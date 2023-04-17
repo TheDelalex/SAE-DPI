@@ -2,7 +2,7 @@
 
 body {
   font-family: "Roboto", sans-serif;
-  background-color: #fafafa;
+  background-color: #ffffff;
   color: #24303d;
 }
 
@@ -18,7 +18,7 @@ h1 {
   width: 30vw;
   height: 80vh;
   border-radius: 3vw;
-  background-color: white;
+  background-color: rgb(255, 255, 255);
   text-align: center;
   border: 2px solid black;
 }
@@ -56,6 +56,21 @@ input:hover {
   margin-top: 20px;
   font-size: 16px;
   width: 180px;
+  padding: 3%;
+  border: none;
+}
+
+.button_connexion_reinitialiser {
+  background-color: #ffffff;
+  padding: 3%;
+  border: none;
+  color: #24303d;
+  font-weight: bold;
+}
+
+.button_connexion_reinitialiser:hover:hover {
+  color: #abbdff;
+  text-decoration: underline;
 }
 
 .button:hover {
@@ -104,6 +119,8 @@ img {
 
 .info_input {
   padding: 10px;
+  border: 2px solid #000000;
+  border-radius: 1vw;
 }
 
 @media only screen and (max-width: 1024px) {
@@ -125,5 +142,10 @@ img {
 @media screen and (max-width: 400px) {
   .main {
     width: 80vw;
+  }
+
+  .info_input {
+    width: 90%;
+    border: none;
   }
 }
