@@ -12,7 +12,7 @@ body {
   margin-top: 50px;
   width: 60%;
   min-height: fit-content;
-  border-radius: 3%;
+  border-radius: 2vw;
   background-color: white;
   border: 2px solid #24303d;
   padding: 20px;
@@ -43,6 +43,8 @@ p {
   margin-top: 10px;
   font-size: 16px;
   width: 180px;
+  padding: 3%;
+  border: none;
 }
 
 .button:hover {
@@ -70,6 +72,8 @@ strong {
   margin-left: 2%;
 }
 
-@media only screen and (max-width: 580) {
-  
+@media only screen and (max-width: 580px) {
+  .container {
+    width: 80vw;
+  }
 }
