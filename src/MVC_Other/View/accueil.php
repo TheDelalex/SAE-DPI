@@ -1,3 +1,14 @@
+<?php
+/**
+ * Page d'accueil qui recense les boutons pour naviguer ainsi que quelques informations utiles.
+ * 
+ * PHP version 8
+ * 
+ * @author Nathan Lermigeaux
+ * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
+ * @version 1.1.1
+ */
+?>
 <!DOCTYPE html>
 <html>
 

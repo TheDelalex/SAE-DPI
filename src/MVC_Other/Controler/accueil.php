@@ -1,14 +1,7 @@
 <?php
 require("../Model/connexion_DB.php");
 require("../Model/functions.php");
-
-function userConnected() {
-    if($_SESSION['role'] == 3) {
-        return 'BanniereAdmin.html';
-    } else {
-        return 'Banniere.html';
-    }
-}
+require("functions.php");
 
 $nbMailsNonLus = number($db);
 
