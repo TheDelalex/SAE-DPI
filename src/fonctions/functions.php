@@ -237,7 +237,7 @@ function sendReinitialisationMail($mail,$db) {
         $setMail->execute(array($mail));
 
         // Redirige l'utilisateur vers la page de connexion
-        page("connexion.php");
+        //page("connexion.php");
     } else {
         // Si l'adresse mail n'est pas enregistrée, affiche un message d'erreur
         echo "Compte inexistant.";

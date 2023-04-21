@@ -1,0 +1,198 @@
+<?php
+
+// Inclure les fonctions
+require_once("../Model/connexion_DB.php");
+require_once("../Model/functions.php");
+
+error_reporting(E_ALL);
+ini_set("display_errors", 1);
+
+if(session_cache_expire() == 0) {
+    session_destroy();
+}
+
+
+//importation de phpMailer
+use PHPMailer\PHPMailer\PHPMailer;
+use PHPMailer\PHPMailer\SMTP;
+use PHPMailer\PHPMailer\Exception;
+
+require '../../phpmailer/includes/PHPMailer.php';
+require '../../phpmailer/includes/SMTP.php';
+require '../../phpmailer/includes/Exception.php';
+
+
+
+
+function userConnected() {
+    if($_SESSION['role'] == 3) {
+        return 'BanniereAdmin.html';
+    } else {
+        return 'Banniere.html';
+    }
+}
+
+
+
+
+
+/**
+* Fonction de relocalisation de page
+* Cette fonction permet de rediriger l'utilisateur vers une autre page
+* 
+* @version 1.0
+* @author Thomas Sandra <Thomas.Sandra@uphf.fr>
+* @param string $name nom de la page que l'on veut atteindre
+*/
+function page($name){
+    // On affiche un script qui redirige vers la page spécifiée
+    echo "<script type='text/javascript'>document.location.replace('" . $name . "');</script>";
+}
+
+
+
+
+
+
+function sendReinitialisationMail($mail,$db) {
+    // Vérifie si l'adresse mail est enregistrée dans la base de données
+    if(checkEmail($mail, $db) == false) {
+        // Si l'adresse mail est enregistrée, envoie un email avec un lien de réinitialisation de mot de passe à l'utilisateur
+        $message = "Si vous voulez réinitialiser votre mot de passe, merci de suivre ce lien : http://localhost/SAE-DPI/src/back/reinitialisation.php.\nSi vous n'êtes pas à l'origine de la demande, prévenez le support technique.";
+        $subject = "Réinitialisation du mot de passe";
+        sendMailAtPerson($mail, $message, $subject);
+
+       insertMailTemp($mail, $db);
+
+        // Redirige l'utilisateur vers la page de connexion
+        //page("connexion.php");
+    } else {
+        // Si l'adresse mail n'est pas enregistrée, affiche un message d'erreur
+        echo "Compte inexistant.";
+    }
+}
+
+
+
+
+
+
+
+/**
+* Fonction de changement de mot de passe
+* @version 2.1
+* @author Thomas Sandra <Thomas.Sandra@uphf.fr>
+* @author Anthony Williame <Anthony.Williame@uphf.fr>
+* @param pdo $db Base de données
+* @param string $mdp Mot de passe
+* @param string $confirm Confirmation du mot de passe
+*/
+function updatePassword($db, $mdp, $confirm) {
+    // Vérifie si le mot de passe et la confirmation correspondent
+    if(checkPassword($mdp, $confirm)) {
+       
+        // Récupère l'adresse email de la table mailtemp
+        $mailes = selectMaileTemp($db);
+
+        foreach($mailes as $truc) {
+            $ema = $truc['mail'];
+        }
+      
+        // Met à jour le mot de passe de l'utilisateur avec l'adresse email récupérée
+        updatePasswordUser($ema, $db);
+
+        // Supprime l'adresse email de la table mailtemp
+        deletaEmailTemp($ema, $db);
+
+        // Redirige l'utilisateur vers la page de connexion
+        //page("connexion.php");
+    } else {
+        // Affiche un message d'erreur si le mot de passe et la confirmation ne correspondent pas
+        echo "Mot de passe invalide.";
+    }
+}
+
+
+
+
+
+/**
+ * Fonction permettant d'envoyer un mail à quelqu'un
+ * @version 1.0
+ * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
+ * @param string $mail Mail de l'utilisateur
+*/
+function sendMailAtPerson($mail, $message, $subject) {
+    // Création d'une instance de PHPMailer
+    $email = new PHPMailer();
+    try {
+        // Activation du débogage SMTP
+        $email->SMTPDebug = 1;
+        // Utilisation de SMTP
+        $email->isSMTP();
+        // Jeu de caractères UTF-8
+        $email->CharSet = "UTF-8";
+        // Serveur SMTP
+        $email->Host = "smtp.gmail.com";
+        // Authentification SMTP requise
+        $email->SMTPAuth = true;
+        // Connexion sécurisée au serveur SMTP
+        $email->SMTPSecure = "tls";
+        // Port SMTP
+        $email->Port = "25";
+        // Nom d'utilisateur pour l'authentification SMTP
+        $email->Username = "sae.dpi12345678@gmail.com";
+        // Mot de passe pour l'authentification SMTP
+        $email->Password = "xxbvaabkkrccueqr";
+        // Sujet de l'email
+        $email->Subject = $subject;
+        // Expéditeur de l'email
+        $email->setFrom("sae.dpi12345678@gmail.com", "Admin DPI");
+        // Format HTML pour le contenu de l'email
+        $email->isHTML(true);
+        // Contenu de l'email
+        $email->Body = $message;
+        // Contenu alternatif de l'email (texte brut)
+        $email->AltBody = $message;
+        // Ajout du destinataire
+        $email->addAddress($mail);
+        // Envoi de l'email
+        $email->Send();
+    } catch (Exception $e) {
+        // Si un problème technique survient, affichage d'un message d'erreur
+        echo "Un problème technique est survenu !" . $e;
+    }
+}
+
+
+
+
+
+/**
+* Vérifie si un email est valide et n'existe pas déjà dans la base de données
+* 
+* @version 3.0
+* @author Thomas Sandra <Thomas.Sandra@uphf.fr>
+* @author Alexandre Delloue <alexandre.delloue@uphf.fr>
+* 
+* @param string $mail Adresse mail à vérifier
+* @param pdo $db Connexion à la base de données
+* @return boolean Un booléen confirmant la non-existence d'un mail dans la base de données et sa validité
+*/
+function checkEmail($mail,$db) {
+
+    $mailExist = CheckEmail_mailExist($mail, $db);
+   
+    // Si l'email contient le symbole "@" et qu'il n'existe pas déjà dans la base de données
+    if ((strpos($mail, "@") !== false) && ($mailExist == 0)) {
+        // Alors on retourne vrai
+        return true;     
+    }
+    // Dans tous les autres cas, on retourne faux
+    return false;
+}
+
+
+
+
+require_once("../View/reinitialiser.php");
