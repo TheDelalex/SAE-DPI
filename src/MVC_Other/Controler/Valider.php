@@ -11,6 +11,7 @@ function validerUtilisateur($id, $db) {
     sinscrire($user['prenom'], $user['nom'], $user['role'], $mail['mail'], $user['mdp'], $db);
     $message = "Votre inscription a été accepté. Veuillez vous connecter grâce à l'adresse suivante : http://localhost/SAE-DPI/src/MVC_Connexion/Controler/connexion.php";
     sendMailAtPerson($mail['mail'], $message, "Inscription accepté");
+    deleteWhere("checkutilisateur", "mail = ?", array($mail['mail']), $db);
     page("Valider.php");
 }
 
