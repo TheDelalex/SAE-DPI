@@ -50,7 +50,7 @@
 	
 	<div class="ligne">
 		<form action="message.php">
-			<input type="submit" value="Nouveau Message" class="bouton">
+			<input type="submit" value="Nouveau Message" class="bouton bouton_responsive">
 		</form>
 	<div class="ligne">
 
@@ -71,7 +71,8 @@
 	?>
 
 <!-- affichage d'un tableau qui contient les données du mail -->
-<table>
+<div>
+	<table>
 	<tr>
 		<th><b>Objet</b></th>
 		<th><b>Date</b></th>
@@ -171,6 +172,8 @@
 	<?php endif; ?>
 	<?php endforeach; ?>
 </table>
+</div>
+
 
 <?php 
 

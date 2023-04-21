@@ -29,6 +29,7 @@ require('../fonctions/functions.php');
 	</div>
 <h1>Création de DPI</h1>
 <?php if( $_SESSION['visu'] == "off"): ?>
+    <div class="container">
 <form class="formulaire" method="POST">
     <div class="donnee perso">
         <h2>Données Personnelles</h2>
@@ -100,6 +101,7 @@ require('../fonctions/functions.php');
     <div class="donnee domicile">
         <h2>Traitements à domicile</h2>
         <p>Traitement à domicile du patient : <input type="text" name="traitement"></p>
+    </div>
     </div>
 
     <input type="submit" name="valider" value="Créer le DPI" class="donnee bouton">

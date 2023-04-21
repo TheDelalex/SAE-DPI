@@ -165,7 +165,7 @@
 	</form>
 </div>
 
-<div class="table">
+<div style="overflow-x: auto;" class="table scrollbar">
 	<table class="info">
 		<tr>
 			<th rowspan = "2">SOINS ET SURVEILLANCES</th>
