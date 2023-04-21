@@ -71,9 +71,3 @@ p {
 strong {
   margin-left: 2%;
 }
-
-@media only screen and (max-width: 580px) {
-  .container {
-    width: 80vw;
-  }
-}
