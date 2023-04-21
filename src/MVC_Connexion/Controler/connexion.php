@@ -75,7 +75,7 @@ function checkConnection($mail, $password, $db): void
             insertLOG(array($_SESSION['idUtil'], "Connexion"), $db);
 
             // Redirection vers la page d'accueil du site
-            pageConnexion('../../MVC_Other/View/accueil.php');
+            pageConnexion('../../MVC_Other/Controler/accueil.php');
         } else {
             // Si l'utilisateur n'existe pas, affichage d'un message d'erreur
             $errorMessage = "Veuillez vérifier votre email ou votre mot de passe.";
