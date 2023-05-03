@@ -36,55 +36,7 @@ function page($name){
     echo "<script type='text/javascript'>document.location.replace('" . $name . "');</script>";
 }
 
-/**
-* Fonction de connexion utilisateur
-* @version 1.0
-* @author Thomas Sandra <Thomas.Sandra@uphf.fr>
-* @param string $mail Le mail de l'utilisateur qui se connecte
-* @param string $password Le mot de passe de l'utilisateur qui se connecte
-* @param pdo $db Base de données
-*/
-function checkConnection($mail, $password, $db): void
-{
-    // Initialisation du message d'erreur
-    $errorMessage = "";
 
-    // Si le mail et le mot de passe sont renseignés
-    if($mail != null && $password != null) {
-        // Sélection des utilisateurs correspondant au mail et au mot de passe
-        $selectUser = $db->prepare("SELECT * FROM utilisateur where mail = ? and mdp = ?");
-        $selectUser->execute(array($mail, $password));
-        // Vérification de l'existence de l'utilisateur dans la base de données
-        $userExist = $selectUser->rowCount();
-
-        // Si l'utilisateur existe
-        if($userExist == 1) {
-            // Récupération des informations de l'utilisateur
-            $userInfo = $selectUser->fetch();
-            // Enregistrement des informations de l'utilisateur dans la session en cours
-            $_SESSION['idUtil'] = $userInfo['idUtil'];
-            $_SESSION['prenom'] = $userInfo['prenom'];
-            $_SESSION['nom'] = $userInfo['nom'];
-            $_SESSION['role'] = $userInfo['role'];
-            $_SESSION['mail'] = $userInfo['mail'];
-            $_SESSION['mdp'] = $userInfo['mdp'];
-
-            //ajout dans les logs la connexion
-            insertLOG(array($_SESSION['idUtil'], "Connexion"), $db);
-
-            // Redirection vers la page d'accueil du site
-            page('accueil.php');
-        } else {
-            // Si l'utilisateur n'existe pas, affichage d'un message d'erreur
-            $errorMessage = "Veuillez vérifier votre email ou votre mot de passe.";
-        }
-    } else {
-        // Si le mail ou le mot de passe sont vide, affichage d'un message d'erreur
-        $errorMessage = "Veuillez vérifier votre email ou votre mot de passe.";
-    }
-    // Affichage du message d'erreur
-    echo $errorMessage;
-}
 
 /**
 * fonctions de validation de mot de passe
@@ -228,7 +180,7 @@ function sendReinitialisationMail($mail,$db) {
     // Vérifie si l'adresse mail est enregistrée dans la base de données
     if(checkEmail($mail, $db) == false) {
         // Si l'adresse mail est enregistrée, envoie un email avec un lien de réinitialisation de mot de passe à l'utilisateur
-        $message = "Si vous voulez réinitialiser votre mot de passe, merci de suivre ce lien : http://localhost/SAE-DPI/src/back/reinitialisation.php.\nSi vous n'êtes pas à l'origine de la demande, prévenez le support technique.";
+        $message = "Si vous voulez réinitialiser votre mot de passe, merci de suivre ce lien : http://localhost/src/back/reinitialisation.php.\nSi vous n'êtes pas à l'origine de la demande, prévenez le support technique.";
         $subject = "Réinitialisation du mot de passe";
         sendMailAtPerson($mail, $message, $subject);
 
