@@ -126,6 +126,8 @@ if(session_cache_expire() == 0) {
 
 	<!--Le nom des scénarios-->
 	<?php
+		$simulation = SelectSimulation($db);
+
 	    foreach ($simulation as $s):
 			echo "<form method='POST'>";
 		    echo "<div class='item'> <p>" . $s['nom'] . "</p>";

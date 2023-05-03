@@ -85,4 +85,18 @@ function selectionneScenarioAvecId($id, $db) {
 
 
 
+/**
+ * Supprime un scénario dans la table "simulation" de la base de données
+ * 
+ * @param int $idScenario L'identifiant du scénario à supprimer
+ * @param pdo $db Connexion à la base de données
+ */
+function deleteSimu($idScenario,$db) {
+    // Préparation de la requête SQL pour supprimer une entrée dans la table "simulation"
+    $deleteMail = $db->prepare("DELETE FROM simulation WHERE idScenario = ?");
+    // Exécution de la requête en passant l'identifian du scénario en paramètre
+    $deleteMail->execute(array($idScenario));
+}
+
+
 ?>
