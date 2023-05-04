@@ -30,30 +30,21 @@ ini_set("display_errors", 0);
         include '../View/Banniere.html';
         $_SESSION['etu'] = null;
         $_SESSION['ipp'] = null;
-        $sql = $db->prepare("SELECT * from patient WHERE idScenario = ?");
-        $sql->execute(array($_SESSION['idScenario']));
-        $patient = $sql->fetchAll();
+        $patient = selectPatientSelectDPI($db);
         //pour chaque patient, on regarde si ce patient est déjà dans la base de donnée de l'étudiant, si ce n'est pas le cas, on l'ajoute
         if($_SESSION['role'] == 1 || $_SESSION['correction'] != "off") {
         foreach($patient as $p) {
-            $query = $db->prepare("SELECT * FROM patientsimu WHERE ipp = ? AND idScenario = ? AND idUtilisateur = ?");
-            if($_SESSION['correction'] == "off") {
-                $query->execute(array($p['ipp'], $_SESSION['idScenario'], $_SESSION['idUtil']));
-            } else {
-                $query->execute(array($p['ipp'], $_SESSION['idScenario'], $_SESSION['userId']));
-            }
-            $res = $query->fetch();
+            
+            $res = selectPatientSimuSelectionDPI($p['ipp'], $db);
+
             if($res == null) {
-                insertDPI("patientsimu(ipp,idScenario,idUtilisateur,etat,nom,prenom, ddn,poids,age,taille,iep,dde,dds,lieuHP)", "(?,?,?,?,?,?,?,?,?,?,?,?,?,?)", array($p['ipp'], $_SESSION['idScenario'], $_SESSION['idUtil'], 1, $p['nom'], $p['prenom'], $p['ddn'], $p['poids'], $p['age'], $p['taille'], $p['iep'], $p['dde'], $p['dds'], $p['lieuHP']),$db);
+                insertDPIselectionDPI($p, $db);
             }
         }
-        $query = $db->prepare("SELECT * FROM patientsimu WHERE idScenario = ? AND idUtilisateur = ?");
-        $query->execute(array($_SESSION['idScenario'], $_SESSION['idUtil']));
-        $patient = $query->fetchAll();
+       
+        $patient = selectPatientSimuSelectionDPI2($db);
     }
     ?>
-
-
 
 
     <h1>Sélection du DPI</h1>
