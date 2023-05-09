@@ -63,3 +63,6 @@ function insertLOG($values, $db){
 
 
 require_once("../View/macrocible.php");
+
+
+?>
