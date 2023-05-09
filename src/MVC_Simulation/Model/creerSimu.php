@@ -50,6 +50,8 @@ function updateScenarioInfos($acces, $name, $idUtil, $description, $etat, $db) {
   $sql=$db->prepare("UPDATE simulation SET nom=?,cle=?,etat=?,`description`=? WHERE idScenario=?");
   $sql->execute(array($name,$mdp,$etat,$desc,$idscenario));
 
+  return $idscenario;
+
 }
 
 

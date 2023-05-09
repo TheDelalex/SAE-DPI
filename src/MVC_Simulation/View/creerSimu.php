@@ -65,7 +65,7 @@ if(session_cache_expire() == 0) {
     <?php
     // Vérifie si le formulaire a été soumis
     if(isset($_POST['back']) || isset($_POST['submit'])){
- 
+        $idscenario = updateScenarioInfos($_POST['acces'], $_POST['name'], $_SESSION['idUtil'], $_POST['description'], $_POST['etat'], $db);
         updateScenarioInfos($_POST['acces'], $_POST['name'], $_SESSION['idUtil'], $_POST['description'], $_POST['etat'], $db);
 
         // Vérifie s'il y a des questions dans le formulaire
@@ -96,7 +96,6 @@ if(session_cache_expire() == 0) {
     if(isset($_POST['cancel'])){
         pageCreerSimu("Simulation.php"); 
     }
-
 
 	?>
 </body> 

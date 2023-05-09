@@ -48,7 +48,6 @@ if(session_cache_expire() == 0) {
 
 
 
-
     //affichage si l'utilisateur est un étudiant
     if ($_SESSION['role'] == '1') {
 	    SelectSimulation($db);
@@ -173,6 +172,7 @@ if(session_cache_expire() == 0) {
         IfIssetPostSupprimer($_POST['id'], $db);
     }
     ?>
+	
 
 </body>
 
