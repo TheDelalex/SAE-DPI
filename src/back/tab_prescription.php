@@ -49,6 +49,7 @@
 ?>
 
 <!-- Affichage du tableau avec les valeurs -->
+<div style="overflow-x: auto;" class="scrollbar">
 <table width="100%" class="table info" id="_addFiveTable">
     <thead>
       <tr>
@@ -129,6 +130,7 @@
        
       </tbody>
     </table>
+</div>
 
     <div class="tab_bouton">
     <form method="POST">

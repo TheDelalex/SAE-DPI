@@ -25,8 +25,7 @@
 include('../visu/Banniere.html');
 require('../fonctions/connexion_DB.php');
 require('../fonctions/functions.php');
-error_reporting(E_ALL);
-ini_set("display_errors", 1);
+
 $selectMail = $db->prepare("SELECT * FROM utilisateur");
 $selectMail->execute();
 $mails = $selectMail->fetchAll();

@@ -1,5 +1,5 @@
 .main2 {
-  width: 60vw;
+  width: 60%;
   height: 500px;
   border-radius: 3%;
   text-align: center;
@@ -26,15 +26,28 @@
 .input_message::placeholder {
   display: block;
   float: left;
-  margin-top: 10px;
-  margin-left: 10px;
 }
 
 .input_destinataire_objet::placeholder {
   display: block;
   float: left;
-  margin-top: 10px;
-  margin-left: 10px;
+}
+
+.button,
+.button1,
+.button2 {
+  border: none;
+  padding: 0.5%;
+}
+
+input,
+textarea {
+  padding: 1%;
+}
+
+input::placeholder,
+textarea::placeholder {
+  padding: 1%;
 }
 
 .button {
@@ -71,7 +84,8 @@
   border: 1.5px solid #abbdff;
 }
 
-.button1:hover, .button2:hover {
+.button1:hover,
+.button2:hover {
   background-color: #abbdff;
   border: none;
   color: #24303d;
@@ -89,16 +103,16 @@
   width: 90%;
   height: 30px;
   border: 1.5px solid #dddddd;
-  margin-bottom: 10px;  
+  margin-bottom: 10px;
 }
 
 .input_destinataire {
   width: 90%;
   height: 30px;
   border: 1.5px solid #dddddd;
-  margin-bottom: 10px; 
+  margin-bottom: 10px;
   margin-right: 90px;
-  margin-left: -130px
+  margin-left: -130px;
 }
 
 .fleche {
@@ -123,16 +137,17 @@ ul {
 }
 
 .drapeau {
-  position: absolute;;
+  position: absolute;
 }
 
 @media only screen and (max-width: 1200px) {
   .main2 {
-    width: 65vw;
-    height: 60vh;
-  }  
+    width: 90vw;
+    height: 60%;
+  }
 
-  .input_destinataire_objet, .input_destinataire {
+  .input_destinataire_objet,
+  .input_destinataire {
     height: 5vh;
   }
 
@@ -140,15 +155,11 @@ ul {
     height: 20vh;
   }
 
-  .button1, .button2 {
+  .button1,
+  .button2 {
     height: 2.5vh;
   }
 }
 
 @media only screen and (max-width: 600px) {
-  .main2 {
-    width: 70vh;
-  }
 }
-
-

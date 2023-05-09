@@ -1,63 +1,72 @@
 .bouton {
-    background-color: #24303d;
-    color: white;
-    font-size: 16px;
-    margin-left: auto;
-    margin-right: auto;
-    margin-top: 5px;
-    margin-bottom: 5px;
+  background-color: #24303d;
+  color: white;
+  font-size: 16px;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 5px;
+  margin-bottom: 5px;
 }
 
 .bouton:hover {
-    background-color: #abbdff;
-    border: none;
-    color: #24303d;
-    font-weight: bold;
-    border: 1.5px solid #abbdff;
+  background-color: #abbdff;
+  border: none;
+  color: #24303d;
+  font-weight: bold;
+  border: 1.5px solid #abbdff;
 }
 
 .block {
-    border: 5px solid black;
-    text-align: center;
-    margin-left:auto;
-    margin-right:auto;
-    margin-bottom: 10px;
-    margin-top: 10px;
-    width: fit-content;
+  border: 5px solid black;
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 10px;
+  margin-top: 10px;
+  width: fit-content;
 }
 
 .table {
-    background-color: #a7f3f3;
+  background-color: #a7f3f3;
 }
 
 #tableau {
-    margin: 10px;
-    padding: 5px;
+  margin: 10px;
+  padding: 5px;
 }
 
 #tableau p {
-    width: 200px;
-    word-wrap: break-word;
-
+  width: 200px;
+  word-wrap: break-word;
 }
 
 .block_bouton {
-    margin-left: auto;
-    margin-right: auto;
-    display: grid;
-    margin-top: 10px;
+  margin-left: auto;
+  margin-right: auto;
+  display: grid;
+  margin-top: 10px;
 }
 
 textarea {
-    width: fit-content;
-    height: fit-content;
-    margin: 10px;
+  width: fit-content;
+  height: fit-content;
+  margin: 10px;
 }
 
 .observation {
-    background-color: #cccccc;
+  background-color: #cccccc;
 }
 
 .page_suivante {
-    text-align: center;
+  text-align: center;
+}
+
+@media screen and (max-width: 600px) {
+  .block {
+    width: auto;
+  }
+
+  .block textarea {
+    width: 80%;
+  }
 }
