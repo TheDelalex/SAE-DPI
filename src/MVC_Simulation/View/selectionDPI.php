@@ -111,7 +111,7 @@ ini_set("display_errors", 0);
             if($_SESSION['role'] == 1) {
                 $_SESSION['etu'] = "oui";
             }
-            header("Location: macrocible.php");
+            header("Location: ../../MVC_DPI/Controler/macrocible.php");
         }
 
         if(isset($_POST['modifDPI'])){
