@@ -1,4 +1,12 @@
 <?php
+/**
+ * Page contenant les actions que les utilisateurs ont effectués sur le site
+ * 
+ * PHP version 8
+ * 
+ * @version 1.0
+ * @author Thomas Sandra <thomas.sandra@uphf.fr>
+ */
 require("../Model/connexion_DB.php");
 require("../Model/functions.php");
 

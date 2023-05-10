@@ -53,4 +53,8 @@ class FunctionsTest extends TestCase {
         $output = ob_get_clean();
         $this->assertStringContainsString('<script type=\'text/javascript\'>document.location.replace(\'example.php\');</script>', $output);
     }
+    
 }
+
+
+?>
