@@ -70,7 +70,7 @@ function insertIntervenants_simu($ipp, $idscenario, $date, $profession, $compteR
 } 
 
 //select intervenants_simu
-function insertIntervenant_simu($db) {
+function selectIntervenant_simu($db) {
     $requete = $db->prepare('SELECT * FROM intervenant_simu WHERE idUtilisateur=?');
     $requete->execute(array($_SESSION['user_id']));
     $reponse= $requete->fetchAll();
