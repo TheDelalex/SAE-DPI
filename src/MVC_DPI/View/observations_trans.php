@@ -26,8 +26,8 @@ ob_start();
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../View/observations_trans.css">
-    <link rel="stylesheet" href="../View/historique.css">
+    <link rel="stylesheet" href="../View/CSS/observations_trans.css">
+    <link rel="stylesheet" href="../View/CSS/historique.css">
     <title>Observations</title>
     <script src="../Controler/functions.js"></script>
 </head>
@@ -36,18 +36,14 @@ ob_start();
     <?php include("../View/BanniereDPI.html");?>
     <h1>Observation transmission</h1>
     <?php 
-        $selectHistorique = $db->prepare("SELECT * FROM historiquesoins WHERE ipp = ? AND idScenario = ?");
-        $selectHistorique->execute(array($_SESSION['ipp'], $_SESSION['idScenario']));
-        $soins = $selectHistorique->fetchAll();
         //On récupère les données de la table observtrans rempli par le professeur
-        $sql=$db->prepare("SELECT * FROM observetrans WHERE ipp=? AND idScenario=?");
-        $sql->execute(array($_SESSION['ipp'],$_SESSION['idScenario']));
-        $data=$sql->fetchAll();
+        $soins = selectHistoriqueObservations_trans($db);
+
+        //On récupère les données de la table observtrans rempli par le professeur
+        $data = selectObservetrans($db);
+
         //On regarde les données dans la table de l'étudiant : 
-        
-        $requete=$db->prepare("SELECT * FROM observtrans_simu WHERE ipp=? AND idScenario= ? AND idUtilisateur = ?");
-        $requete->execute(array($_SESSION['ipp'],$_SESSION['idScenario'],$_SESSION['idUtil']));
-        $value= $requete->fetchAll();
+        $value = selectObservetrans_simu($db);
 
     $_POST['newg'] = 0;
     ?>
@@ -205,9 +201,10 @@ if(isset($_POST['valider'])){
     $ok = true;
     $i=0;
     if($_SESSION['role']==2){
+
         //Si le prof est connecté, on supprime les données de la table observetrans
-        $requete=$db->prepare("DELETE FROM observetrans WHERE ipp=? AND idScenario=?");
-        $requete->execute(array($ipp,$idscenario));
+        deleteObservetrans($ipp, $idscenario, $db);
+
         while ($ok) {
             if(isset($_POST['date'.$i])){
                 echo("session prof + si date");

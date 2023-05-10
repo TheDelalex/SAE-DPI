@@ -10,6 +10,7 @@ if(session_cache_expire() == 0) {
     session_destroy();
 }
 
+require_once("../Model/functions.php");
 
 
 function userConnectedInscription() {
