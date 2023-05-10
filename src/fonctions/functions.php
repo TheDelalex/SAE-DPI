@@ -265,7 +265,7 @@ function updatePassword($db, $mdp, $confirm) {
         }
         // Met à jour le mot de passe de l'utilisateur avec l'adresse email récupérée
         $updatePassword = $db->prepare("UPDATE utilisateur SET mdp = ? WHERE mail = ?");
-        $motdepasse = sha1($_POST['mdp']);
+        $motdepasse = sha1($mdp);
         $updatePassword->execute(array($motdepasse,$ema));
         // Supprime l'adresse email de la table mailtemp
         $deleteMail = $db->prepare("DELETE FROM mailtemp WHERE mail = ?");
@@ -656,7 +656,7 @@ function showObserTrans ($db,$ipp){
     return $donnees;
 }
 
-    function maxBioTxt(){
+    function maxBioTxt($db){
     $select=$db->prepare("SELECT max(idTxt) FROM biologietxt WHERE idPatient=?");
     $select->execute(array($_SESSION['ipp']));
     $select= $select->fetchAll();
