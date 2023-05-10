@@ -1,4 +1,12 @@
 <?php
+/**
+ * Page de support technique où les utilisateurs peuvent poser des questions et l'administrateur y répondre, mais aussi voir toutes les réponses au question posé auparavant
+ * 
+ * PHP version 8
+ * 
+ * @version 1.0
+ * @author Thomas Sandra <thomas.sandra@uphf.fr>
+ */
 require("../Model/connexion_DB.php");
 require("../Model/functions.php");
 

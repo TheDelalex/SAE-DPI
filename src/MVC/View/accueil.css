@@ -1,0 +1,26 @@
+.inclusion {
+    width: fit-content;
+    border: 10px double black;
+    border-radius: 20px 20px 20px 20px;
+    margin-left: 1%;
+    padding: 10px;
+}
+
+.bouton {
+    background-color: #24303d;
+    color: white;
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+.bouton:hover {
+    background-color: #abbdff;
+    border: none;
+    color: #24303d;
+    font-weight: bold;
+    border: 1.5px solid #abbdff;
+}
+
+form {
+    text-align: center;
+}

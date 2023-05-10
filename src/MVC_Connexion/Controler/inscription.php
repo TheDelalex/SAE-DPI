@@ -1,6 +1,7 @@
 <?php
 
 // Inclure les fonctions
+require '../Model/functions.php';
 
 
 error_reporting(E_ALL);

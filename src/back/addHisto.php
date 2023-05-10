@@ -9,6 +9,8 @@
  */
 
 // Déclaration de la page HTML
+error_reporting(E_ALL);
+ini_set("display_errors", 1); 
 ?>
 
 <!DOCTYPE html>
@@ -43,13 +45,16 @@
 if(isset($_POST['addHisto'])) {
 	// Si l'utilisateur est un professeur, ajout de l'historique dans la table historiquesoins
 	if($_SESSION['role'] == 2) {
-		insertDPI("historiquesoins(soin, ipp, idScenario)", "(?,?,?)", array($_POST['histo'], $_SESSION['ipp'], $_SESSION['idScenario'], $_SESSION['idUtil']), $db);
+		echo "1";
+		insertDPI("historiquesoins(soin, ipp, idScenario)", "(?,?,?)", array($_POST['histo'], $_SESSION['ipp'], $_SESSION['idScenario']), $db);
+		echo "2";
 	}
 	// Sinon, si l'utilisateur est un étudiant, ajout de l'historique dans la table historiquesimu
 	else {
-		insertDPI("historiquesimu(soin, ipp, idScenario, idUtilisateur)", "(?,?,?)", array($_POST['histo'], $_SESSION['ipp'], $_SESSION['idScenario']), $db);
+		insertDPI("historiquesimu(soin, ipp, idScenario, idUtilisateur)", "(?,?,?)", array($_POST['histo'], $_SESSION['ipp'], $_SESSION['idScenario'], $_SESSION['idUtil']), $db);
 	}
 	// Redirection vers la page diagrammeSoins.php
+	echo "3";
 	page('diagrammeSoins.php');
 } ?>
 
