@@ -44,3 +44,8 @@ form {
 .cree {
   font-size: 20px;
 }
+
+input[type="password"] {
+  padding: 2%;
+  width: 90%;
+}

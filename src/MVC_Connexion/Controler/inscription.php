@@ -1,6 +1,7 @@
 <?php
 
 // Inclure les fonctions
+require '../Model/functions.php';
 
 
 error_reporting(E_ALL);
@@ -10,6 +11,7 @@ if(session_cache_expire() == 0) {
     session_destroy();
 }
 
+require_once("../Model/functions.php");
 
 
 function userConnectedInscription() {
