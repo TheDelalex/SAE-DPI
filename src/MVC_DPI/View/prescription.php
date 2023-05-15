@@ -1,16 +1,4 @@
 <?php
-/**
- * Page pour les intervenants
- * 
- * 
- *PHP version 8
- * 
- * @version 1.1
- * @author Theo Vesque
- * @author Anthony Williame <anthony.williame@uphf.fr>
- * @author Alexandre Delloue <alexandre.delloue@uphf.fr>
- * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
- */
 
 //error_reporting(E_ALL);
 //ini_set("display_errors", 1);   
