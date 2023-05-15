@@ -27,7 +27,7 @@ require_once("../Controler/biologie.php");
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../visu/Patient_Images.css">
+    <link rel="stylesheet" href="../View/CSS/Patient_Images.css">
     <title>Patient-Biologie</title>
 
 </head>
@@ -40,7 +40,7 @@ require_once("../Controler/biologie.php");
 
     <!-- Bouton permettant de quitter et de sauvegarder -->
     <div class="page_suivante">
-        <form action="selectionDPI.php">
+        <form action="../../MVC_Simulation/Controler/selectionDPI.php">
             <input class="bouton" type="submit" value="Quitter et Sauvegarder">
         </form>
     </div>
