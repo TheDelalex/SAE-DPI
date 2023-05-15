@@ -42,7 +42,7 @@ ob_start();
 
       
         //récupère les valeurs dans les 3 tables avec les valeurs entrées de base par l'enseignant
-        $prescription = selectFetchAll("prescription", "*", "ipp = ? AND idScenario = ?", array($_SESSION['ipp'], $_SESSION['idScenario']) ,$db);
+        $prescriptions = selectFetchAll("prescription", "*", "ipp = ? AND idScenario = ?", array($_SESSION['ipp'], $_SESSION['idScenario']) ,$db);
 
         $valeurMedicament = selectFetchAll("valeur_medicament", "*", "ipp = ? AND idScenario = ?", array($_SESSION['ipp'], $_SESSION['idScenario']), $db);
 
@@ -210,7 +210,6 @@ ob_start();
       <!-- Body du tableau-->
     <tbody>
       <?php 
-      
       //ajoute le nombre de lignes par rapport aux données de la table prescription
       foreach ($prescriptions as $p): ?> 
         <tr> 
@@ -259,12 +258,12 @@ ob_start();
           
 
         <?php 
-        
-        $k=0;
+          $k=0;
           //permet d'ajouter une ligne avec des données null au tableau
           if(isset($_POST['add'])){
             foreach($_POST['test'] as $t) {
-              update("valeur_medicament", "valeur1 = ?", "idScenario = ? && ipp = ? && id = ?", array($t, $_SESSION['idScenario'], $_SESSION['ipp'], $valeurMedicament), $db);
+              update("valeur_medicament", "valeur1 = ?", "idScenario = ? && ipp = ? && id = ?", array($t, $_SESSION['idScenario'], $_SESSION['ipp'], $valeurMedicament[$k][0]), $db);
+
             $k+=1;              
             header("Location: prescription.php");    
           }
@@ -275,11 +274,11 @@ ob_start();
           $p = 0;
           foreach($_POST['medicament'] as $m) {
             echo $prescriptions[$p][0];
-            update("prescription", "medicament = ?", "idMedicament = ? && ipp = ?", array($m, $prescriptions, $_SESSION['ipp']), $db);
+            update("prescription", "medicament = ?", "idMedicament = ? && ipp = ?", array($m, $prescriptions[$p][0], $_SESSION['ipp']), $db);
             $p+=1;
           }
           header("Location: prescription.php");    
-        }
+        } else echo "2";
 
         
         ?>
