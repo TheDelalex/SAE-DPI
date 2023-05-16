@@ -78,105 +78,107 @@ ob_start();
         <textarea placeholder="Observation médicale" rows='5' clos='80' type='text' name='observationmedic'><?php echo $data[0]['observationmedic'] == null ? "" : $data[0]['observationmedic']; ?></textarea>
     </div>
     
-    <div class="table block">
-        <table id="tableau">
-            <thead>
-                <tr>
-                    <th>Dates</th>
-                    <th>Initiales</th>
-                    <th>Cibles</th>
-                    <th>Donnees</th>
-                    <th>Actions</th>
-                    <th>Resultats</th>
-                </tr>
-            </thead>
-            
-            <tbody>
+    <div style="overflow-x: auto;" class="scrollbar">
+        <div class="table block">
+            <table id="tableau">
+                <thead>
+                    <tr>
+                        <th>Dates</th>
+                        <th>Initiales</th>
+                        <th>Cibles</th>
+                        <th>Donnees</th>
+                        <th>Actions</th>
+                        <th>Resultats</th>
+                    </tr>
+                </thead>
+                
+                <tbody>
 
-                <?php 
-                //On regarde si la personne est un étudiant ou un professeur, si la personne est un étudiant mais n'a rien dans sa table
-                //On affiche les données du professeur
-                if($_SESSION['role']==2 || ($_SESSION['role']==1 && $value==null)){
-                    $g=0;
-                    //Pour chaque donnée dans la table observtrans, on affiche les données dans le tableau
-                    foreach ($data as $observ_t):
-                        echo("<tr>");
-                        if($observ_t['date']!=NULL){
-                            echo("<td><input type='date' name='date".$g."' value='".$observ_t['date']."'></td>");
-                        }else{
-                            echo("<td><input type='date' name= 'date".$g."' value='date".$observ_t['date']."'></td>");
-                        }
-                        if($observ_t['initiales']!=NULL){
-                            echo("<td><input type='text' name='initiales".$g."' value='".$observ_t['initiales']."'></td>");
-                        }else{
-                            echo("<td><input type='text' name='initiales".$g."'></td>");
-                        }
-                        if($observ_t['cible']!=NULL){
-                            echo("<td><input type='text' name='cibles".$g."' value='".$observ_t['cible']."'></td>");
-                        }else{
-                            echo("<td><input type='text' name='cibles".$g."'></td>");
-                        }
-                        if($observ_t['donnees']!=NULL){
-                            echo("<td><input type='text' name='donnees".$g."' value='".$observ_t['donnees']."'></td>");
-                        }else{
-                            echo("<td><input type='text' name='donnees".$g."'></td>");
-                        }
-                        if($observ_t['action']!=NULL){
-                            echo("<td><input type='text' name='actions".$g."' value='".$observ_t['action']."'></td>");
-                        }else{
-                            echo("<td><input type='text' name='actions".$g."'></td>");
-                        }
-                        if($observ_t['resultat']!=NULL){
-                            echo("<td><input type='text' name='resultats".$g."' value='".$observ_t['resultat']."'></td>");
-                        }else{
-                            echo("<td><input type='text' name='resultats".$g."'></td>");
-                        }
-                        echo("</tr>");
-                        $g++;
-                    endforeach;
-                }
-                else if($_SESSION['role']==1 && $value!=null){
-                    //On affiche les données de l'étudiant dans le tableau
-                    $j=0;
-                    foreach($value as $observ_t):
-                        echo("<tr>");
-                        if($observ_t['date']!=NULL){
-                            echo("<td><input type='date' name='date".$j."' value='".$observ_t['date']."'></td>");
-                        }else{
-                            echo("<td><input type='date' name='date".$j."' value='date".$observ_t['date']."'></td>");
-                        }
-                        if($observ_t['initiales']!=NULL){
-                            echo("<td><input type='text' name='initiales".$j."' value='".$observ_t['initiales']."'></td>");
-                        }else{
-                            echo("<td><input type='text' name='initiales".$j."'></td>");
-                        }
-                        if($observ_t['cibles']!=NULL){
-                            echo("<td><input type='text' name='cibles".$j."' value='".$observ_t['cibles']."'></td>");
-                        }else{
-                            echo("<td><input type='text' name='cibles".$j."'></td>");
-                        }
-                        if($observ_t['donnees']!=NULL){
-                            echo("<td><input type='text' name='donnees".$j."' value='".$observ_t['donnees']."'></td>");
-                        }else{
-                            echo("<td><input type='text' name='donnees".$j."'></td>");
-                        }
-                        if($observ_t['action']!=NULL){
-                            echo("<td><input type='text' name='actions".$j."' value='".$observ_t['action']."'></td>");
-                        }else{
-                            echo("<td><input type='text' name='actions".$j."'></td>");
-                        }
-                        if($observ_t['resultat']!=NULL){
-                            echo("<td><input type='text' name='resultats".$j."' value='".$observ_t['resultat']."'></td>");
-                        }else{
-                            echo("<td><input type='text' name='resultats".$j."'></td>");
-                        }
-                        echo("</tr>");
-                        $j++;
-                    endforeach;
-                }
-                ?>
-            </tbody>
-        </table>
+                    <?php 
+                    //On regarde si la personne est un étudiant ou un professeur, si la personne est un étudiant mais n'a rien dans sa table
+                    //On affiche les données du professeur
+                    if($_SESSION['role']==2 || ($_SESSION['role']==1 && $value==null)){
+                        $g=0;
+                        //Pour chaque donnée dans la table observtrans, on affiche les données dans le tableau
+                        foreach ($data as $observ_t):
+                            echo("<tr>");
+                            if($observ_t['date']!=NULL){
+                                echo("<td><input type='date' name='date".$g."' value='".$observ_t['date']."'></td>");
+                            }else{
+                                echo("<td><input type='date' name= 'date".$g."' value='date".$observ_t['date']."'></td>");
+                            }
+                            if($observ_t['initiales']!=NULL){
+                                echo("<td><input type='text' name='initiales".$g."' value='".$observ_t['initiales']."'></td>");
+                            }else{
+                                echo("<td><input type='text' name='initiales".$g."'></td>");
+                            }
+                            if($observ_t['cible']!=NULL){
+                                echo("<td><input type='text' name='cibles".$g."' value='".$observ_t['cible']."'></td>");
+                            }else{
+                                echo("<td><input type='text' name='cibles".$g."'></td>");
+                            }
+                            if($observ_t['donnees']!=NULL){
+                                echo("<td><input type='text' name='donnees".$g."' value='".$observ_t['donnees']."'></td>");
+                            }else{
+                                echo("<td><input type='text' name='donnees".$g."'></td>");
+                            }
+                            if($observ_t['action']!=NULL){
+                                echo("<td><input type='text' name='actions".$g."' value='".$observ_t['action']."'></td>");
+                            }else{
+                                echo("<td><input type='text' name='actions".$g."'></td>");
+                            }
+                            if($observ_t['resultat']!=NULL){
+                                echo("<td><input type='text' name='resultats".$g."' value='".$observ_t['resultat']."'></td>");
+                            }else{
+                                echo("<td><input type='text' name='resultats".$g."'></td>");
+                            }
+                            echo("</tr>");
+                            $g++;
+                        endforeach;
+                    }
+                    else if($_SESSION['role']==1 && $value!=null){
+                        //On affiche les données de l'étudiant dans le tableau
+                        $j=0;
+                        foreach($value as $observ_t):
+                            echo("<tr>");
+                            if($observ_t['date']!=NULL){
+                                echo("<td><input type='date' name='date".$j."' value='".$observ_t['date']."'></td>");
+                            }else{
+                                echo("<td><input type='date' name='date".$j."' value='date".$observ_t['date']."'></td>");
+                            }
+                            if($observ_t['initiales']!=NULL){
+                                echo("<td><input type='text' name='initiales".$j."' value='".$observ_t['initiales']."'></td>");
+                            }else{
+                                echo("<td><input type='text' name='initiales".$j."'></td>");
+                            }
+                            if($observ_t['cibles']!=NULL){
+                                echo("<td><input type='text' name='cibles".$j."' value='".$observ_t['cibles']."'></td>");
+                            }else{
+                                echo("<td><input type='text' name='cibles".$j."'></td>");
+                            }
+                            if($observ_t['donnees']!=NULL){
+                                echo("<td><input type='text' name='donnees".$j."' value='".$observ_t['donnees']."'></td>");
+                            }else{
+                                echo("<td><input type='text' name='donnees".$j."'></td>");
+                            }
+                            if($observ_t['action']!=NULL){
+                                echo("<td><input type='text' name='actions".$j."' value='".$observ_t['action']."'></td>");
+                            }else{
+                                echo("<td><input type='text' name='actions".$j."'></td>");
+                            }
+                            if($observ_t['resultat']!=NULL){
+                                echo("<td><input type='text' name='resultats".$j."' value='".$observ_t['resultat']."'></td>");
+                            }else{
+                                echo("<td><input type='text' name='resultats".$j."'></td>");
+                            }
+                            echo("</tr>");
+                            $j++;
+                        endforeach;
+                    }
+                    ?>
+                </tbody>
+            </table>
+        </div>
     </div>
     <?php if ($_SESSION['role'] == 2): ?>
         <div class="block_bouton">

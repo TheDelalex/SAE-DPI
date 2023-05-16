@@ -9,6 +9,23 @@ td {
   border: 1px solid black;
 }
 
+table {
+  border-radius: 0.8em;
+}
+
+thead {
+  font-weight: bold;
+  text-align: center;
+}
+
+table {
+  padding: 0.2%;
+}
+
+th {
+  padding: 0.2%;
+}
+
 /* Global */
 .scrollbar::-webkit-scrollbar {
   width: 8px;
@@ -30,8 +47,11 @@ td {
   font-size: 16px;
   margin-left: auto;
   margin-right: auto;
-  margin-top: 10px;
-  margin-bottom: 10px;
+  margin-top: 5px;
+  margin-bottom: 5px;
+  border: none;
+  border-radius: 1em;
+  padding: 0.5em;
 }
 
 .bouton:hover {
@@ -43,6 +63,7 @@ td {
 }
 
 .modif_col {
+  border-radius: 1em;
   text-align: left;
   border: solid;
   width: fit-content;
@@ -50,8 +71,24 @@ td {
 }
 
 .modif_form {
+  border-radius: 1em;
   padding: 10px;
   background-color: beige;
+}
+
+input[type="text"],
+input[type="date"] {
+  border: 2px solid black;
+  margin-bottom: 3px;
+  padding: 2%;
+  margin-right: 10px;
+}
+
+input[type="text"]:hover,
+input[type="date"]:hover,
+input[type="text"]:focus,
+input[type="date"]:focus {
+  background: #d7d7d7;
 }
 
 tbody {
@@ -76,8 +113,8 @@ tbody {
 .ajout_colonne {
   width: fit-content;
   margin: auto;
-  border: 5px solid black;
-  border-radius: 20px;
+  border: 3px solid black;
+  border-radius: 1em;
   padding: 20px;
   text-align: center;
   background-color: beige;
@@ -87,4 +124,9 @@ tbody {
 
 .ajout_histo_input {
   font-size: 16px;
+}
+
+.ajout_colonne input[type="text"] {
+  margin-top: 10px;
+  border-radius: 1em;
 }
