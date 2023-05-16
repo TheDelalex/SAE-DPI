@@ -12,6 +12,7 @@
 
 // Inclure les fonctions
 require_once("../Model/connexion_DB.php");
+require_once("../Model/fonction.php");
 require_once("../Model/observations_trans.php");
 require_once("../Controler/observations_trans.php");
 
@@ -37,13 +38,16 @@ ob_start();
     <h1>Observation transmission</h1>
     <?php 
         //On récupère les données de la table observtrans rempli par le professeur
-        $soins = selectHistoriqueObservations_trans($db);
+        $soins = selectFetchAll("historiquesoins", "*", "ipp = ? AND idScenario = ?", array($_SESSION['ipp'], $_SESSION['idScenario']), $db);
 
         //On récupère les données de la table observtrans rempli par le professeur
-        $data = selectObservetrans($db);
+        $data = selectFetchAll("observetrans", "*", "ipp=? AND idScenario=?", array($_SESSION['ipp'],$_SESSION['idScenario']), $db);
 
         //On regarde les données dans la table de l'étudiant : 
-        $value = selectObservetrans_simu($db);
+        $value = selectFetchAll("observtrans_simu", "*", "ipp=? AND idScenario= ? AND idUtilisateur = ?", array($_SESSION['ipp'],$_SESSION['idScenario'],$_SESSION['idUtil']), $db);
+
+
+
 
     $_POST['newg'] = 0;
     ?>
