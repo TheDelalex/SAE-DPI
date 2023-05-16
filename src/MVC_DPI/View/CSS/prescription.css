@@ -1,0 +1,80 @@
+table,
+th,
+td {
+  border: 1px solid;
+}
+
+thead {
+  font-weight: bold;
+  text-align: center;
+}
+
+/* Global */
+.scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+
+/* Ascenseur */
+.scrollbar::-webkit-scrollbar-thumb {
+  background: #24303d;
+  border-radius: 8px;
+}
+
+.entre_info {
+  border: 5px solid black;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 15px;
+  text-align: center;
+  padding: 5px;
+  background-color: beige;
+}
+
+h2 {
+  margin-bottom: 15px;
+}
+
+.bouton {
+  background-color: #24303d;
+  color: white;
+  font-size: 16px;
+  margin: auto;
+}
+
+.bouton:hover {
+  background-color: #abbdff;
+  border: none;
+  color: #24303d;
+  font-weight: bold;
+  border: 1.5px solid #abbdff;
+}
+
+.valider_info_tab {
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 40px;
+  margin-bottom: 10px;
+  width: fit-content;
+}
+
+.gestion_tab {
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 10px;
+  width: fit-content;
+}
+
+.commentaire {
+  height: fit-content;
+}
+
+.info {
+  margin: 5px;
+  border: solid black;
+  background-color: beige;
+}
+
+td {
+  border: 1px solid black;
+}

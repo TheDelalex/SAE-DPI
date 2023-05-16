@@ -195,17 +195,12 @@ ob_start();
 
         if($_SESSION['role']==1){
             //On supprime les données de la table intervenant_simu
-            $requete = $db->prepare("DELETE FROM intervenant_simu WHERE ipp=? AND idScenario=? AND idUtilisateur=?");
-            $requete->execute(array($ipp, $idscenario, $_SEESION['idUtil']));
+            deleteIntervenants_simu($ipp, $idscenario, $db);
             $j=0;
             while ($ok) {
                 if(isset($_POST["date".$j])){
-                    $date=$_POST["date".$j];
-                    $profession=$_POST["profession".$j];
-                    $compteRendu=$_POST["compte_rendu".$j];
                     //On insère les données dans la table intervenant_simu
-                    insertDPI("intervenant_simu(ipp,idScenario,idUtilisateur,`date`,professionnel,compterendu)","(?,?,?,?,?,?)", 
-                    array($ipp,$idscenario,$_SESSION['idUtil'],$date,$profession,$compteRendu), $db);
+                    insertIntervenants_simu($ipp, $idscenario, $_POST["date".$j], $_POST["profession".$j], $_POST["compte_rendu".$j], $db);
                     $j=$j+1;
                 } else {
                     $ok = false;
@@ -224,9 +219,7 @@ ob_start();
         <!-- On récupère les donn"es de l'étudiant précisement afin que le prof puisse les voirs -->
 
         <?php
-        $requete = $db->prepare('SELECT * FROM intervenant_simu WHERE idUtilisateur=?');
-        $requete->execute(array($_SESSION['user_id']));
-        $reponse= $requete->fetchAll();
+        $reponse = selectIntervenant_simu($db);
 
         ?>
         <?php if($_SESSION['role']==2 && $_SESSION['visu']=="off"): ?>

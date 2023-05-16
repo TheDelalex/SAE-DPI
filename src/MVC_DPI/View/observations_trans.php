@@ -38,6 +38,7 @@ ob_start();
     <?php 
         //On récupère les données de la table observtrans rempli par le professeur
         $soins = selectHistoriqueObservations_trans($db);
+        
 
         //On récupère les données de la table observtrans rempli par le professeur
         $data = selectObservetrans($db);

@@ -54,4 +54,28 @@ function selectIntervenants_simu($db) {
     return $value;
 }
 
+
+//On supprime les données de la table intervenant_simu
+function deleteIntervenants_simu($ipp, $idscenario, $db) {
+    $requete = $db->prepare("DELETE FROM intervenant_simu WHERE ipp=? AND idScenario=? AND idUtilisateur=?");
+    $requete->execute(array($ipp, $idscenario, $_SESSION['idUtil']));
+}
+
+
+//insert intervenants_simu
+function insertIntervenants_simu($ipp, $idscenario, $date, $profession, $compteRendu, $db) {
+    //On insère les données dans la table intervenant_simu
+    insertDPI("intervenant_simu(ipp,idScenario,idUtilisateur,`date`,professionnel,compterendu)","(?,?,?,?,?,?)", 
+    array($ipp,$idscenario,$_SESSION['idUtil'],$date,$profession,$compteRendu), $db);
+} 
+
+//select intervenants_simu
+function selectIntervenant_simu($db) {
+    $requete = $db->prepare('SELECT * FROM intervenant_simu WHERE idUtilisateur=?');
+    $requete->execute(array($_SESSION['user_id']));
+    $reponse= $requete->fetchAll();
+    return $reponse;
+}
+
 ?>
+

@@ -120,7 +120,7 @@ ini_set("display_errors", 0);
                 $update = $db->prepare("UPDATE diagrammesimu SET commentaire = ? WHERE ipp = ? AND idScenario = ? AND idUtilisateur = ?");
                 $update->execute(array($_POST['commentaire'], $_SESSION['ipp'], $_SESSION['idScenario'], $_SESSION['idUtil']));
             }
-            pageSelectionDPI("../back/observation_medicales.php");
+            pageSelectionDPI("../../MVC_DPI/Controler/observation_medicales.php");
         }
 
         if(isset($_POST['suppDPI'])) {
