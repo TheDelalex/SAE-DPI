@@ -17,6 +17,7 @@
 
 // Inclure les fonctions
 require_once("../Model/connexion_DB.php");
+require_once("../Model/fonction.php");
 require_once("../Model/intervenants.php");
 require_once("../Controler/intervenants.php");
 
@@ -43,13 +44,13 @@ ob_start();
     include("../View/BanniereDPI.html");
         
         //select historique 
-        $soins = selectHistoriqueIntervenants($db);
+        $soins = selectFetchAll("historiquesoins", "*", "ipp = ? AND idScenario = ?", array($_SESSION['ipp'], $_SESSION['idScenario']), $db);
 
         //On récupère les données rentré dans la table intervenant.
-        $data = selectIntervenants($db);
+        $data = selectFetchAll("intervenant", "*", "ipp = ? AND idScenario = ?", array($_SESSION['ipp'], $_SESSION['idScenario']), $db);
 
-        //On regarde si il y a quelque chose dans la table de l'étudiant
-        $value = selectIntervenants_simu($db);
+        //On regarde si il y a quelque chose dans la table de l'étudiants
+        $value = selectFetchAll("intervenant_simu", "*", "ipp=? AND idScenario= ? AND idUtilisateur = ?", array($_SESSION['ipp'],$_SESSION['idScenario'],$_SESSION['idUtil']), $db);
 
     ?>
     <div class="table_histo">
@@ -195,14 +196,10 @@ ob_start();
 
         if($_SESSION['role']==1){
             //On supprime les données de la table intervenant_simu
-            $requete = $db->prepare("DELETE FROM intervenant_simu WHERE ipp=? AND idScenario=? AND idUtilisateur=?");
-            $requete->execute(array($ipp, $idscenario, $_SEESION['idUtil']));
+            deleteIntervenants_simu($ipp, $idscenario, $db);
             $j=0;
             while ($ok) {
                 if(isset($_POST["date".$j])){
-                    $date=$_POST["date".$j];
-                    $profession=$_POST["profession".$j];
-                    $compteRendu=$_POST["compte_rendu".$j];
                     //On insère les données dans la table intervenant_simu
                     insertDPI("intervenant_simu(ipp,idScenario,idUtilisateur,`date`,professionnel,compterendu)","(?,?,?,?,?,?)", 
                     array($ipp,$idscenario,$_SESSION['idUtil'],$date,$profession,$compteRendu), $db);
@@ -224,9 +221,7 @@ ob_start();
         <!-- On récupère les donn"es de l'étudiant précisement afin que le prof puisse les voirs -->
 
         <?php
-        $requete = $db->prepare('SELECT * FROM intervenant_simu WHERE idUtilisateur=?');
-        $requete->execute(array($_SESSION['user_id']));
-        $reponse= $requete->fetchAll();
+        $reponse = selectFetchAll("intervenant_simu", "*", "idUtilisateur=?", array($_SESSION['user_id']), $db);
 
         ?>
         <?php if($_SESSION['role']==2 && $_SESSION['visu']=="off"): ?>
