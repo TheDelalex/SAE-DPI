@@ -122,6 +122,54 @@ function sinscrire($surname, $name, $role, $mail, $password, $db): void
 }
 
 /**
+ * Fonction permettant d'envoyer un mail à quelqu'un
+ * @version 1.0
+ * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
+ * @param string $mail Mail de l'utilisateur
+*/
+function sendMailAtPerson($mail, $message, $subject) {
+    // Création d'une instance de PHPMailer
+    $email = new PHPMailer();
+    try {
+        // Activation du débogage SMTP
+        $email->SMTPDebug = 1;
+        // Utilisation de SMTP
+        $email->isSMTP();
+        // Jeu de caractères UTF-8
+        $email->CharSet = "UTF-8";
+        // Serveur SMTP
+        $email->Host = "smtp.gmail.com";
+        // Authentification SMTP requise
+        $email->SMTPAuth = true;
+        // Connexion sécurisée au serveur SMTP
+        $email->SMTPSecure = "tls";
+        // Port SMTP
+        $email->Port = "25";
+        // Nom d'utilisateur pour l'authentification SMTP
+        $email->Username = "sae.dpi12345678@gmail.com";
+        // Mot de passe pour l'authentification SMTP
+        $email->Password = "xxbvaabkkrccueqr";
+        // Sujet de l'email
+        $email->Subject = $subject;
+        // Expéditeur de l'email
+        $email->setFrom("sae.dpi12345678@gmail.com", "Admin DPI");
+        // Format HTML pour le contenu de l'email
+        $email->isHTML(true);
+        // Contenu de l'email
+        $email->Body = $message;
+        // Contenu alternatif de l'email (texte brut)
+        $email->AltBody = $message;
+        // Ajout du destinataire
+        $email->addAddress($mail);
+        // Envoi de l'email
+        $email->Send();
+    } catch (Exception $e) {
+        // Si un problème technique survient, affichage d'un message d'erreur
+        echo "Un problème technique est survenu !" . $e;
+    }
+}
+
+/**
 * Fonction d'envoi d'un email de réinitialisation de mot de passe pour un utilisateur
 * @version 2.0
 * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
@@ -180,6 +228,79 @@ function updatePassword($db, $mdp, $confirm) {
         // Affiche un message d'erreur si le mot de passe et la confirmation ne correspondent pas
         echo "Mot de passe invalide.";
     }
+}
+
+/**
+ * Fonction d'ajout de destinataire
+ * @version 2.1
+ * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
+ * @author Théo Vesque <Theo.Vesque@uphf.fr>
+ * 
+ * @param string $destinataire L'adresse email du destinataire à ajouter, ou la chaîne "etu" ou "prof" pour ajouter tous les utilisateurs étudiants ou professeurs à la liste des destinataires
+ * @param pdo $db Connexion à la base de données
+*/
+function addDestinataire($destinataire, $db) {
+    if($destinataire == "etu" || $destinataire == "prof") {
+        // Sélection des tuilisateurs dont le rôle est soit 1 (étudiant), soit 2 (professeur)
+        $selectEtu = $db->prepare("SELECT * FROM utilisateur WHERE `role` = ?");
+        $selectEtu->execute(array("3"));
+        if($destinataire == "etu") {
+            // Sélection des utilisateurs étudiants (rôle = 1)
+            $selectEtu->execute(array("1"));
+        } else {
+            // Sélection des utilisateurs professeurs (rôle = 2)
+            $selectEtu->execute(array("2"));
+        }
+        // Récupération des lignes résultantes
+        $mailsEtu = $selectEtu->fetchAll();
+        // Pour chaque ligne, ajout de l'adresse email à la liste des destinataires si elle n'y est pas déjà présente
+        foreach($mailsEtu as $mailEtu) {
+            if(!in_array($mailEtu['mail'], $_SESSION['destinataires'])) {
+                array_push($_SESSION['destinataires'], $mailEtu['mail']);
+            }
+        }
+        // Redirection vers la page message.php
+        page("message.php");
+    } else {
+        // Si le paramètre $destinataire n'est pas "etu" ni "prof", ajout de la valeur à la liste des destinataires
+        // si elle n'y est pas déjà présente
+        if(!in_array($destinataire, $_SESSION['destinataires'])) {
+            array_push($_SESSION['destinataires'], $destinataire);
+            // Redirection vers la page message.php
+            page("message.php");
+        }
+    }
+}
+
+/**
+ * Fonction de retrait de destinataire
+ * 
+ * @version 1.0
+ * @author Thomas Sandra
+*/
+function deleteDestinataire() {
+    // Retire le dernier élément de l'array $_SESSION['destinataires']
+    array_pop($_SESSION['destinataires']);
+
+    // Redirige l'utilisateur vers la page message.php
+    page("message.php");
+}
+
+/**
+ * Fonction d'affichage des destinataires d'un mail
+ * 
+ * @version 1.0
+ * @author Thomas Sandra <THomas.Sandra@uphf.fr>
+*/
+function afficheDestinataires() {
+    // Pour chaque élément dans le tableau des destinataires de la session en cours
+    foreach($_SESSION['destinataires'] as $d) {
+        // Si la longueur de l'élément n'est pas égale à 1
+        if(strlen($d) != 1) {
+            // Afficher l'élément suivi de " || "
+            echo $d . " || ";
+        }
+    } 
 }
 
 /**

@@ -17,6 +17,10 @@ require_once("../Controler/observation_medicales.php");
 
 ob_start();
 
+
+error_reporting(E_ALL);
+ini_set("display_errors", 1);
+
 ?>
 
 <!DOCTYPE html>
@@ -76,13 +80,11 @@ ob_start();
             setTimeout(() => {window.location.replace("observation_medicales.php"); }, 500);
         }
     </script>
-
-    <?php if ($_SESSION['visu']=="off"){?>
+    
     <form class="ajout_doc" method="POST" enctype="multipart/form-data">
         <input class="bouton" type="file" id="fichier" name="fichier" />
         <input class="bouton" type="submit" name="submit" value="Valider">
     </form>
-    <?php } ?>
     
     
 

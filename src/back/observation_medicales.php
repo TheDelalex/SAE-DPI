@@ -71,7 +71,7 @@
         }
     </script>
 
-    <?php if ($_SESSION['visu']=="off"){?>
+    <?php if ($_SESSION['visu']=="off") echo("visu : ". $_SESSION['visu']);{?>
     <form class="ajout_doc" method="POST" enctype="multipart/form-data">
         <input class="bouton" type="file" id="fichier" name="fichier" />
         <input class="bouton" type="submit" name="submit" value="Valider">
