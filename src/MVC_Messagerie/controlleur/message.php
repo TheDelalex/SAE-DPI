@@ -23,8 +23,8 @@
 
 <?php
 include('../visu/Banniere.html');
-require('../fonctions/connexion_DB.php');
-require('../fonctions/functions.php');
+require('../modele/connexion_DB.php');
+require('../modele/function_messagerie.php');
 error_reporting(E_ALL);
 ini_set("display_errors", 1);
 $selectMail = $db->prepare("SELECT * FROM utilisateur");
@@ -36,8 +36,8 @@ $mails = $selectMail->fetchAll();
 
 <div class="drapeau">
 	<ul>
-		<li><a href="../back/message_anglais.php" title="Mail"><img src="../visu/uk.png" alt="Flag United Kingdom"></a></li>
-		<li><a href="../back/message.php" title="Messagerie"><img src="../visu/fr.png" alt="Drapeau Francais"></a></li>
+		<li><a href="message_anglais.php" title="Mail"><img src="../vue/uk.png" alt="Flag United Kingdom"></a></li>
+		<li><a href="message.php" title="Messagerie"><img src="../vue/fr.png" alt="Drapeau Francais"></a></li>
 	</ul>
 </div>
 

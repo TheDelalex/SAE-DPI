@@ -13,7 +13,7 @@
 		session_start();
 
 		// Connexion à la base de données
-		require('../fonctions/connexion_DB.php');
+		require('../modele/connexion_DB.php');
 
 		// Préparation et exécution de la requête SQL pour récupérer le message en utilisant l'id du message stocké dans la variable de session
 		$query = $db->prepare("SELECT * FROM mail WHERE idMail = ?");
@@ -34,7 +34,7 @@
 <body>
 <?php
 // Inclusion de la bannière
-include("../visu/Banniere_anglais.html");
+include("../vue/Banniere_anglais.html");
 ?>
 
 	

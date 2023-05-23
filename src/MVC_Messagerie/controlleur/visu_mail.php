@@ -22,7 +22,7 @@ $mail = $query->fetch();
 	<meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Messagerie : <?php echo $mail['objet']; ?></title>
-	<link rel="stylesheet" href="../visu/visu_mail.css">
+	<link rel="stylesheet" href="../vue/visu_mail.css">
 </head>
 
 <body>

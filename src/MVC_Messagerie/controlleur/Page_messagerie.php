@@ -25,17 +25,17 @@
 	<?php
 		session_start();
 		if($_SESSION['role'] == '3') {
-			include("../visu/BanniereAdmin.html");
+			include("../vue/BanniereAdmin.html");
 		}
 		else {
-			include("../visu/Banniere.html");
+			include("../vue/Banniere.html");
 		}
 	?>
 
 	<div class="drapeau">
 		<ul>
-			<li><a href="../back/Page_messagerie_anglais.php" title="Mail"><img src="../visu/uk.png" alt="Flag United Kingdom"></a></li>
-			<li><a href="../back/Page_messagerie.php" title="Messagerie"><img src="../visu/fr.png" alt="Drapeau Francais"></a></li>
+			<li><a href="../modele/Page_messagerie_anglais.php" title="Mail"><img src="../visu/uk.png" alt="Flag United Kingdom"></a></li>
+			<li><a href="../modele/Page_messagerie.php" title="Messagerie"><img src="../visu/fr.png" alt="Drapeau Francais"></a></li>
 		</ul>
 	</div>
 
@@ -56,7 +56,7 @@
 
 
 	<?php 
-		require('../fonctions/connexion_DB.php');
+		require('../modele/connexion_DB.php');
 
 		//requête pour voir les mails reçu et envoyé.
 		$mail= $db-> prepare("SELECT * FROM mail WHERE destinataire=? ORDER BY `date` DESC");

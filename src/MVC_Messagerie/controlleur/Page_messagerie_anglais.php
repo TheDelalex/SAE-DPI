@@ -16,20 +16,20 @@
 <html>
 <head>
 	<meta charset="utf-8">
-	<link rel="stylesheet" href="../visu/PageMessagerieCSS.css">
+	<link rel="stylesheet" href="../vue/PageMessagerieCSS.css">
 	<link rel="website icon" href="../visu/UPHF_logo.png">
 	<title>Mail</title>
 </head>
 <body>
 
 	<?php
-		include('../visu/Banniere_anglais.html');
+		include('../vue/Banniere_anglais.html');
 	?>
 
 	<div class="drapeau">
 		<ul>
-			<li><a href="../back/Page_messagerie_anglais.php" title="Mail"><img src="../visu/uk.png" alt="Flag United Kingdom"></a></li>
-			<li><a href="../back/Page_messagerie.php" title="Messagerie"><img src="../visu/fr.png" alt="Drapeau Francais"></a></li>
+			<li><a href="Page_messagerie_anglais.php" title="Mail"><img src="../vue/uk.png" alt="Flag United Kingdom"></a></li>
+			<li><a href="Page_messagerie.php" title="Messagerie"><img src="../vue/fr.png" alt="Drapeau Francais"></a></li>
 		</ul>
 	</div>
 
@@ -50,7 +50,7 @@
 
 	<?php 
 		session_start();
-		require('../fonctions/connexion_DB.php');
+		require('../modele/connexion_DB.php');
 
 		//requête pour voir les mails reçu et envoyé.
 		$mail= $db-> prepare("SELECT * FROM mail WHERE destinataire=? ORDER BY `date` DESC");
@@ -190,7 +190,7 @@ $_SESSION['destinataires'] = $test;
 
 
  ?>
- <a href="support_technique.php" class="support"><img src="../visu/support_technique.png" class="img_support"></a>
+ <a href="support_technique.php" class="support"><img src="../vue/support_technique.png" class="img_support"></a>
 </table>
 </body>
 </html>
