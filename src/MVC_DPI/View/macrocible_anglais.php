@@ -2,7 +2,7 @@
 // Inclure les fonctions
 require_once("../Model/connexion_DB.php");
 require_once("../Model/macrocible.php");
-require_once("../Controler/macrocible.php");
+require_once("../Controler/macrocible_anglais.php");
 ob_start();
 ?>
 
@@ -21,8 +21,8 @@ ob_start();
 <?php include("../View/Banniere.html") ?>
 <div class="drapeau">
 		<ul>
-			<li><a href="../back/macrocible_anglais.php" title="Mail"><img src="../View/uk.png" alt="Flag United Kingdom"></a></li>
-			<li><a href="../back/macrocible.php" title="Messagerie"><img src="../View/fr.png" alt="Drapeau Francais"></a></li>
+			<li><a href="../Controler/macrocible_anglais.php" title="Mail"><img src="../View/uk.png" alt="Flag United Kingdom"></a></li>
+			<li><a href="../Controler/macrocible.php" title="Messagerie"><img src="../View/fr.png" alt="Drapeau Francais"></a></li>
 		</ul>
 	</div>
 <h1>IPR creation</h1>
