@@ -1,6 +1,31 @@
 Search.appendIndex(
     [
                 {
+            "fqsen": "\\deleteImage\u0028\u0029",
+            "name": "deleteImage",
+            "summary": "",
+            "url": "namespaces/default.html#function_deleteImage"
+        },                {
+            "fqsen": "\\txtHema\u0028\u0029",
+            "name": "txtHema",
+            "summary": "",
+            "url": "namespaces/default.html#function_txtHema"
+        },                {
+            "fqsen": "\\txtBio\u0028\u0029",
+            "name": "txtBio",
+            "summary": "",
+            "url": "namespaces/default.html#function_txtBio"
+        },                {
+            "fqsen": "\\txtHemo\u0028\u0029",
+            "name": "txtHemo",
+            "summary": "",
+            "url": "namespaces/default.html#function_txtHemo"
+        },                {
+            "fqsen": "\\page\u0028\u0029",
+            "name": "page",
+            "summary": "Fonction\u0020de\u0020relocalisation\u0020de\u0020page",
+            "url": "namespaces/default.html#function_page"
+        },                {
             "fqsen": "\\checkConnection\u0028\u0029",
             "name": "checkConnection",
             "summary": "Fonction\u0020de\u0020connexion\u0020utilisateur",
@@ -13,22 +38,17 @@ Search.appendIndex(
         },                {
             "fqsen": "\\checkEmail\u0028\u0029",
             "name": "checkEmail",
-            "summary": "fonctions\u0020de\u0020v\u00E9rification\u0020de\u0020l\u0027email",
+            "summary": "V\u00E9rifie\u0020si\u0020un\u0020email\u0020est\u0020valide\u0020et\u0020n\u0027existe\u0020pas\u0020d\u00E9j\u00E0\u0020dans\u0020la\u0020base\u0020de\u0020donn\u00E9es",
             "url": "namespaces/default.html#function_checkEmail"
         },                {
             "fqsen": "\\sinscrire\u0028\u0029",
             "name": "sinscrire",
-            "summary": "fonctions\u0020d\u0027inscription\u0020utilisateur",
+            "summary": "Fonction\u0020d\u0027inscription\u0020utilisateur",
             "url": "namespaces/default.html#function_sinscrire"
-        },                {
-            "fqsen": "\\sendMailAtPerson\u0028\u0029",
-            "name": "sendMailAtPerson",
-            "summary": "Fonction\u0020permettant\u0020d\u0027envoyer\u0020un\u0020mail\u0020\u00E0\u0020quelqu\u0027un",
-            "url": "namespaces/default.html#function_sendMailAtPerson"
         },                {
             "fqsen": "\\sendReinitialisationMail\u0028\u0029",
             "name": "sendReinitialisationMail",
-            "summary": "Fonction\u0020d\u0027envoie\u0020d\u0027email\u0020pour\u0020r\u00E9initialiser\u0020le\u0020mot\u0020de\u0020passe\u0020utilisateur",
+            "summary": "Fonction\u0020d\u0027envoi\u0020d\u0027un\u0020email\u0020de\u0020r\u00E9initialisation\u0020de\u0020mot\u0020de\u0020passe\u0020pour\u0020un\u0020utilisateur",
             "url": "namespaces/default.html#function_sendReinitialisationMail"
         },                {
             "fqsen": "\\updatePassword\u0028\u0029",
@@ -36,30 +56,50 @@ Search.appendIndex(
             "summary": "Fonction\u0020de\u0020changement\u0020de\u0020mot\u0020de\u0020passe",
             "url": "namespaces/default.html#function_updatePassword"
         },                {
-            "fqsen": "\\addDestinataire\u0028\u0029",
-            "name": "addDestinataire",
-            "summary": "Fonction\u0020d\u0027ajout\u0020de\u0020destinataire",
-            "url": "namespaces/default.html#function_addDestinataire"
-        },                {
-            "fqsen": "\\deleteDestinataire\u0028\u0029",
-            "name": "deleteDestinataire",
-            "summary": "Fonction\u0020de\u0020retrait\u0020de\u0020destinataire",
-            "url": "namespaces/default.html#function_deleteDestinataire"
-        },                {
-            "fqsen": "\\afficheDestinataires\u0028\u0029",
-            "name": "afficheDestinataires",
-            "summary": "Fonction\u0020d\u0027affichage\u0020des\u0020destinataires\u0020d\u0027un\u0020mail",
-            "url": "namespaces/default.html#function_afficheDestinataires"
-        },                {
             "fqsen": "\\demanderValidation\u0028\u0029",
             "name": "demanderValidation",
-            "summary": "Fonction\u0020d\u0027envoie\u0020de\u0020validation\u0020\u00E0\u0020l\u0027admin",
+            "summary": "Fonction\u0020d\u0027envoie\u0020de\u0020validation\u0020\u00E0\u0020l\u0027admin\nCette\u0020fonction\u0020permet\u0020de\u0020s\u0027inscrire\u0020en\u0020tant\u0020qu\u0027utilisateur\u0020et\u0020de\u0020demander\u0020une\u0020validation\u0020par\u0020un\u0020administrateur",
             "url": "namespaces/default.html#function_demanderValidation"
         },                {
             "fqsen": "\\addScenario\u0028\u0029",
             "name": "addScenario",
-            "summary": "",
+            "summary": "Permet\u0020d\u0027ajouter\u0020un\u0020nouveau\u0020sc\u00E9nario\u0020\u00E0\u0020une\u0020base\u0020de\u0020donn\u00E9es",
             "url": "namespaces/default.html#function_addScenario"
+        },                {
+            "fqsen": "\\updateScenario\u0028\u0029",
+            "name": "updateScenario",
+            "summary": "Fonction\u0020permettant\u0020de\u0020modifier\u0020les\u0020grandes\u0020lignes\u0020d\u0027un\u0020sc\u00E9nario",
+            "url": "namespaces/default.html#function_updateScenario"
+        },                {
+            "fqsen": "\\addQuestions\u0028\u0029",
+            "name": "addQuestions",
+            "summary": "Ajoute\u0020une\u0020nouvelle\u0020question\u0020\u00E0\u0020la\u0020table\u0020\u0022questions\u0022\u0020de\u0020la\u0020base\u0020de\u0020donn\u00E9es",
+            "url": "namespaces/default.html#function_addQuestions"
+        },                {
+            "fqsen": "\\updateQuestions\u0028\u0029",
+            "name": "updateQuestions",
+            "summary": "Met\u0020\u00E0\u0020jour\u0020la\u0020colonne\u0020Qscenario\u0020d\u0027une\u0020ligne\u0020de\u0020la\u0020table\u0020questions\u0020dans\u0020la\u0020base\u0020de\u0020donn\u00E9es",
+            "url": "namespaces/default.html#function_updateQuestions"
+        },                {
+            "fqsen": "\\insertDPI\u0028\u0029",
+            "name": "insertDPI",
+            "summary": "Fonction\u0020pour\u0020ins\u00E9rer\u0020les\u0020valeurs\u0020dans\u0020le\u0020DPI,\u0020peu\u0020importe\u0020la\u0020table",
+            "url": "namespaces/default.html#function_insertDPI"
+        },                {
+            "fqsen": "\\insertLOG\u0028\u0029",
+            "name": "insertLOG",
+            "summary": "",
+            "url": "namespaces/default.html#function_insertLOG"
+        },                {
+            "fqsen": "\\afficheUtilisateurs\u0028\u0029",
+            "name": "afficheUtilisateurs",
+            "summary": "",
+            "url": "namespaces/default.html#function_afficheUtilisateurs"
+        },                {
+            "fqsen": "\\selectMaxIdscenar\u0028\u0029",
+            "name": "selectMaxIdscenar",
+            "summary": "R\u00E9cup\u00E8re\u0020le\u0020dernier\u0020sc\u00E9nario\u0020cr\u00E9\u00E9\u0020en\u0020se\u0020basant\u0020sur\u0020l\u0027ID\u0020le\u0020plus\u0020\u00E9lev\u00E9\u0020dans\u0020la\u0020table\u0020simulation",
+            "url": "namespaces/default.html#function_selectMaxIdscenar"
         },                {
             "fqsen": "\\validerUtilisateur\u0028\u0029",
             "name": "validerUtilisateur",
@@ -68,18 +108,53 @@ Search.appendIndex(
         },                {
             "fqsen": "\\deleteSimu\u0028\u0029",
             "name": "deleteSimu",
-            "summary": "",
+            "summary": "Supprime\u0020un\u0020sc\u00E9nario\u0020dans\u0020la\u0020table\u0020\u0022simulation\u0022\u0020de\u0020la\u0020base\u0020de\u0020donn\u00E9es",
             "url": "namespaces/default.html#function_deleteSimu"
         },                {
             "fqsen": "\\resetIns\u0028\u0029",
             "name": "resetIns",
-            "summary": "",
+            "summary": "Cette\u0020fonction\u0020permet\u0020de\u0020r\u00E9initialiser\u0020les\u0020utilisateurs\u0020ayant\u0020le\u0020r\u00F4le\u0020\u00E9tudiant\u0020dans\u0020la\u0020base\u0020de\u0020donn\u00E9es",
             "url": "namespaces/default.html#function_resetIns"
         },                {
             "fqsen": "\\effacerUtilisateur\u0028\u0029",
             "name": "effacerUtilisateur",
-            "summary": "",
+            "summary": "Cette\u0020fonction\u0020supprime\u0020un\u0020utilisateur\u0020de\u0020la\u0020base\u0020de\u0020donn\u00E9es\u0020et\u0020envoie\u0020un\u0020email\u0020de\u0020notification",
             "url": "namespaces/default.html#function_effacerUtilisateur"
+        },                {
+            "fqsen": "\\number\u0028\u0029",
+            "name": "number",
+            "summary": "Cette\u0020fonction\u0020renvoie\u0020le\u0020nombre\u0020de\u0020messages\u0020non\u0020lus\u0020par\u0020l\u0027utilisateur",
+            "url": "namespaces/default.html#function_number"
+        },                {
+            "fqsen": "\\showImagerie\u0028\u0029",
+            "name": "showImagerie",
+            "summary": "",
+            "url": "namespaces/default.html#function_showImagerie"
+        },                {
+            "fqsen": "\\showBiologie\u0028\u0029",
+            "name": "showBiologie",
+            "summary": "",
+            "url": "namespaces/default.html#function_showBiologie"
+        },                {
+            "fqsen": "\\showBiologietxt\u0028\u0029",
+            "name": "showBiologietxt",
+            "summary": "",
+            "url": "namespaces/default.html#function_showBiologietxt"
+        },                {
+            "fqsen": "\\showCourriers\u0028\u0029",
+            "name": "showCourriers",
+            "summary": "",
+            "url": "namespaces/default.html#function_showCourriers"
+        },                {
+            "fqsen": "\\showObserTrans\u0028\u0029",
+            "name": "showObserTrans",
+            "summary": "",
+            "url": "namespaces/default.html#function_showObserTrans"
+        },                {
+            "fqsen": "\\maxBioTxt\u0028\u0029",
+            "name": "maxBioTxt",
+            "summary": "",
+            "url": "namespaces/default.html#function_maxBioTxt"
         },                {
             "fqsen": "\\PHPMailer\\PHPMailer\\Exception",
             "name": "Exception",
@@ -1730,6 +1805,26 @@ Search.appendIndex(
             "name": "last_reply",
             "summary": "The\u0020most\u0020recent\u0020reply\u0020received\u0020from\u0020the\u0020server.",
             "url": "classes/PHPMailer-PHPMailer-SMTP.html#property_last_reply"
+        },                {
+            "fqsen": "\\sendMailAtPerson\u0028\u0029",
+            "name": "sendMailAtPerson",
+            "summary": "Fonction\u0020permettant\u0020d\u0027envoyer\u0020un\u0020mail\u0020\u00E0\u0020quelqu\u0027un",
+            "url": "namespaces/default.html#function_sendMailAtPerson"
+        },                {
+            "fqsen": "\\addDestinataire\u0028\u0029",
+            "name": "addDestinataire",
+            "summary": "Fonction\u0020d\u0027ajout\u0020de\u0020destinataire",
+            "url": "namespaces/default.html#function_addDestinataire"
+        },                {
+            "fqsen": "\\deleteDestinataire\u0028\u0029",
+            "name": "deleteDestinataire",
+            "summary": "Fonction\u0020de\u0020retrait\u0020de\u0020destinataire",
+            "url": "namespaces/default.html#function_deleteDestinataire"
+        },                {
+            "fqsen": "\\afficheDestinataires\u0028\u0029",
+            "name": "afficheDestinataires",
+            "summary": "Fonction\u0020d\u0027affichage\u0020des\u0020destinataires\u0020d\u0027un\u0020mail",
+            "url": "namespaces/default.html#function_afficheDestinataires"
         },                {
             "fqsen": "\\",
             "name": "\\",

@@ -27,10 +27,6 @@
 	// Inclusion de la bannière de l'application et des fonctions utilitaires
 	include('../visu/BanniereDPI.html');
 	require('../fonctions/functions.php');
-
-	// Activation des messages d'erreur
-	error_reporting(E_ALL);
-	ini_set("display_errors", 1);
 	
 	// Récupération de l'historique des soins du patient depuis la base de données
 	$selectHistorique = $db->prepare("SELECT * FROM historiquesoins WHERE ipp = ? AND idScenario = ?");
