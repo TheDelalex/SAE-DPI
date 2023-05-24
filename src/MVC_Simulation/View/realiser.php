@@ -25,9 +25,13 @@ require_once("../Model/fonction.php");
 <body>
     <?php include ('../View/Banniere.html'); 
 
-    $scenario = selectFetch("simulation", "*", "idScenario = ?", array($_SESSION['idScenario']), $db);
-    $questions = selectFetchAll("questions", "*", "idScenario = ?", array($_SESSION['idScenario']), $db);
+    $scenarios = $db->prepare("SELECT * FROM simulation WHERE idScenario = ?");
+    $scenarios->execute(array($_SESSION['idScenario']));
+    $scenario = $scenarios->fetch();
 
+    $afficheQuestion = $db->prepare("SELECT * FROM questions WHERE idScenario = ?");
+    $afficheQuestion->execute(array($_SESSION['idScenario']));
+    $questions = $afficheQuestion->fetchAll();
     ?>
     <div class="container">
         <!-- visibilité du scénario pour l'étudiant -->
@@ -57,8 +61,8 @@ require_once("../Model/fonction.php");
             if($reponse == null) {
                 insertDPI("reponse(idQuestion, idUtilisateur, idScenario, question)","(?,?,?,?)",array($question['idQuestion'],$_SESSION['idUtil'], $_SESSION['idScenario'], $question['question']), $db);
             } else {
-                update("reponse", "reponse = ?", "idQuestion = ? AND idScenario = ? AND idUtilisateur = ?", array($_POST['reponse' . $question['idQuestion']], $question['idQuestion'], $_SESSION['idScenario'], $_SESSION['idUtil']), $db);
-
+                $query = $db->prepare("UPDATE reponse SET reponse = ? WHERE idQuestion = ? AND idScenario = ? AND idUtilisateur = ?");
+                $query->execute(array($_POST['reponse' . $question['idQuestion']], $question['idQuestion'], $_SESSION['idScenario'], $_SESSION['idUtil']));
             }
         }
         page('selectionDPI.php');
@@ -70,8 +74,8 @@ require_once("../Model/fonction.php");
             if($reponse == null) {
                 insertDPI("reponse(idQuestion, idUtilisateur, idScenario, question)","(?,?,?,?)",array($question['idQuestion'],$_SESSION['idUtil'], $_SESSION['idScenario'], $question['question']), $db);
             } else {
-                update("reponse", "reponse = ?", "idQuestion = ? AND idScenario = ? AND idUtilisateur = ?", array($_POST['reponse' . $question['idQuestion']], $question['idQuestion'], $_SESSION['idScenario'], $_SESSION['idUtil']), $db);
-
+                $query = $db->prepare("UPDATE reponse SET reponse = ? WHERE idQuestion = ? AND idScenario = ? AND idUtilisateur = ?");
+                $query->execute(array($_POST['reponse' . $question['idQuestion']], $question['idQuestion'], $_SESSION['idScenario'], $_SESSION['idUtil']));
             }
         }
         insertDPI("simuaccess(idScenario,idUtilisateur,access)", "(?,?,?)", array($_SESSION['idScenario'], $_SESSION['idUtil'], 1), $db);
