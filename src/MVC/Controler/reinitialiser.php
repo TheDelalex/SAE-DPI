@@ -26,14 +26,6 @@ function sendReinitialisationMail($mail,$db) {
     }
 }
 
-if(isset($_POST['submit'])) {
-    if($_POST['email'] != null) {
-        sendReinitialisationMail($_POST['email'],$db);
-    } else {
-        echo "Réessayez en entrant votre email !";
-    }
-}
-
 require_once("../View/reinitialiser.php");
 
 ?>

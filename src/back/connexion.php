@@ -9,10 +9,16 @@
  * @author Alexandre Delloue <alexandre.delloue@uphf.fr>
  */
 
-// Création d'un objet User pour la durée de la connexion
-include("../fonctions/connexion_DB.php");
-include("../fonctions/functions.php");
+// Inclure les fonctions
+require("../fonctions/functions.php");
 
+// Initialiser les variables de session
+$_SESSION['idUtil'] = null;
+$_SESSION['prenom'] = null;
+$_SESSION['nom'] = null;
+$_SESSION['role'] = null;
+$_SESSION['mail'] = null;
+$_SESSION['mdp'] = null;
 ?>
 
 <!DOCTYPE html>
@@ -53,17 +59,16 @@ include("../fonctions/functions.php");
 </div>
 
 <?php
-require("../back/class.User.php");
 
-//Si le formulaire est soumis
+// Si le formulaire est soumis
 if (isset($_POST['connexion'])) {
     // Récupérer les données du formulaire
     $mail = htmlspecialchars($_POST['email']);
     $password = sha1($_POST['mdp']);
     // Vérifier les informations de connexion
-    $User->login($mail,$password,$db);
+    checkConnection($mail,$password, $db);
 }
-?> 
+?>
 
 </body>
 </html>

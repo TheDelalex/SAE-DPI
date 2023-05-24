@@ -1,12 +1,14 @@
-<!--
+<?php
 /**
  * Page d'accueil qui recense les boutons pour naviguer ainsi que quelques informations utiles.
  * 
- * @author Nathan LERMIGEAUX <nathan.lermigeaux@uphf.fr>
+ * PHP version 8
+ * 
+ * @author Nathan Lermigeaux
  * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
- * @version 1.5
+ * @version 1.1.1
  */
--->
+?>
 <!DOCTYPE html>
 <html>
 
@@ -19,7 +21,9 @@
 </head>
 
 <body>
-	
+	<?php
+		include(userConnected());
+	?>
 
 	<h1>Accueil</h1>
 	<?php if($_SESSION['role'] != 3): ?>

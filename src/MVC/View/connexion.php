@@ -1,10 +1,23 @@
-<!--
- Permet aux utilisateurs de se connecter à leur compte 
- @version 1.5
- @author Nathan LERMIGEAUX <nathan.lermigeaux@uphf.fr>
- @author Thomas Sandra <thomas.sandra@uphf.fr>
- @author Alexandre Delloue <alexandre.delloue@uphf.fr>
--->
+<?php
+/**
+ * Permet aux utilisateurs de se connecter à leur compte
+ * 
+ * PHP version 8
+ * 
+ * @version 1.0
+ * @author Thomas Sandra <thomas.sandra@uphf.fr>
+ * @author Alexandre Delloue <alexandre.delloue@uphf.fr>
+ */
+
+ ob_start();
+
+$_SESSION['idUtil'] = null;
+$_SESSION['prenom'] = null;
+$_SESSION['nom'] = null;
+$_SESSION['role'] = null;
+$_SESSION['mail'] = null;
+$_SESSION['mdp'] = null;
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -37,5 +50,25 @@
         <button name="inscription">S'inscrire</button>
     </form>
 </div>
+
+<?php
+    if(isset($_POST['connexion'])) {
+        // Récupérer les données du formulaire
+        $mail = htmlspecialchars($_POST['email']);
+        $password = sha1($_POST['mdp']);
+        // Vérifier les informations de connexion
+        checkConnection($mail, $password, $db);
+    }
+
+    if(isset($_POST['reinitialiser'])) {
+        page("reinitialiser.php");
+    }
+
+
+    if(isset($_POST['inscription'])) {
+        page("inscription.php");
+    }
+?>
+
 </body>
 </html>

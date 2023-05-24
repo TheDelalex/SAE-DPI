@@ -30,8 +30,8 @@
 <body>
     <?php
     include_once('../visu/BanniereDPI.html');
-    require('../Model/functions.php');
-    require('../connexion_DB.php');
+    require('../fonctions/functions.php');
+    require('../fonctions/connexion_DB.php');
     ?>
     <h1>Biologie</h1>
 

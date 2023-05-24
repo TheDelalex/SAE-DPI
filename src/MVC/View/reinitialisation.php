@@ -1,11 +1,13 @@
-
-<!--
+<?php
+/**
  * Permet de réinitialiser son mot de passe en cas d'oublie en envoyant un mail à l'utilisateur
  * 
- * @version 1.5
- * @author Nathan LERMIGEAUX <nathan.lermigeaux@uphf.fr>
+ * PHP version 8
+ * 
+ * @version 1.3.1
  * @author Thomas Sandra <thomas.sandra@uphf.fr>
--->
+ */
+?>
 
 <!DOCTYPE html>
 <html lang="fr">
@@ -21,8 +23,17 @@
             <input type="password" name="mdp" placeholder="Entrez votre nouveau mot de passe">
             <p>Confirmer le mot de passe : </p>
             <input type="password" name="confirm_mdp" placeholder="Confirmez le mot de passe" class="confirmation"><br>
-            <input type="submit" name="submit" value="réinitialiser" class="button">
+            <input type="submit" name="submit" value="réinitialiser" class="button"/>
         </form>
     </div>
+    <?php
+    if(isset($_POST['submit'])) {
+        if($_POST['mdp'] != null && $_POST['confirm_mdp'] != null) {
+            updatePassword($db, $_POST['mdp'], $_POST['confirm_mdp']);
+        } else {
+            echo "Veuillez entrer votre mot de passe et la confirmation de celui-ci.";
+        }
+    }
+    ?>
 </body>
 </html>
