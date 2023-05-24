@@ -1,12 +1,13 @@
 .donnee {
   width: 20vw;
   min-width: 300px;
-  border: 5px solid black;
+  border: 3px solid black;
   text-align: center;
   margin-left: auto;
   margin-right: auto;
-  margin-top: 5px;
+  margin-top: 10px;
   margin-bottom: 5px;
+  display: block;
 }
 
 .container {
@@ -22,6 +23,9 @@ form {
 
 .donnee input {
   margin: 5px;
+  width: 60%;
+  border: 2px solid black;
+  padding: 1%;
 }
 
 .perso {
@@ -61,7 +65,9 @@ form {
   color: white;
   font-size: 16px;
   margin: auto;
-  margin-top: 10px;
+  margin-top: 5%;
+  padding: 0.5%;
+  border-radius: 1em;
   border: 1.5px solid black;
   width: 25%;
   margin-bottom: 5px;
@@ -76,6 +82,11 @@ form {
   margin-bottom: 5px;
 }
 
+.formulaire div {
+  border-radius: 1em;
+  padding: 0.5%;
+}
+
 ul {
   list-style-type: none;
   margin-top: -20px;
@@ -88,5 +99,11 @@ ul {
 
 @media only screen and (max-width: 1800px) {
   .donnee {
+  }
+}
+
+@media only screen and (max-width: 767px) {
+  .donnee {
+    width: 5vw;
   }
 }
