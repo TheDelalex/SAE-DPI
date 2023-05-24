@@ -8,6 +8,7 @@ require("functions.php");
 /**
 * Fonction de changement de mot de passe
 * @version 2.1
+* @author Nathan LERMIGEAUX <nathan.lermigeaux@uphf.fr>
 * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
 * @author Anthony Williame <Anthony.Williame@uphf.fr>
 * @param pdo $db Base de données
@@ -37,6 +38,14 @@ function updatePassword($db, $mdp, $confirm) {
     } else {
         // Affiche un message d'erreur si le mot de passe et la confirmation ne correspondent pas
         echo "Mot de passe invalide.";
+    }
+}
+
+if(isset($_POST['submit'])) {
+    if($_POST['mdp'] != null && $_POST['confirm_mdp'] != null) {
+        updatePassword($db, $_POST['mdp'], $_POST['confirm_mdp']);
+    } else {
+        echo "Veuillez entrer votre mot de passe et la confirmation de celui-ci.";
     }
 }
 
