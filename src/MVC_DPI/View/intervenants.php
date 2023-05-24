@@ -147,7 +147,11 @@ ob_start();
                 </tbody>
             </table>
         </div>
-        <?php if ($_SESSION['role'] == 2): ?>
+        <?php
+        
+        $selectIdCreateur = selectFetchAll("patientsimu", "*", "ipp = ? AND idUtilisateur = ?", array($_SESSION['ipp'], $_SESSION['idUtil']), $db);
+        
+        if ($_SESSION['role'] == 2 || $_SESSION['role'] == 1 && $selectIdCreateur[0]['idUtilisateur']): ?>
         <div class="block_bouton">
             <input class="bouton" type="button" value="Ajouter un intervenant" name="addAction"
                 onclick="test()">
