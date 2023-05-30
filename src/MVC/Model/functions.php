@@ -138,4 +138,15 @@ function updateWhere($table, $set, $where, $values, $db) {
     $update->execute($values);
 }
 
+//retourne un patient
+function selectPatientSimuSelectionDPI($p, $db) {
+    $query = $db->prepare("SELECT * FROM patientsimu WHERE ipp = ? AND idScenario = ? AND idUtilisateur = ?");
+    if($_SESSION['correction'] == "off") {
+        $query->execute(array($p, $_SESSION['idScenario'], $_SESSION['idUtil']));
+    } else {
+        $query->execute(array($p, $_SESSION['idScenario'], $_SESSION['idUtil']));
+    }
+    return $query->fetch();
+}
+
 ?>

@@ -1,0 +1,170 @@
+/*Style du switch avec les animations*/
+
+.switch {
+  display: inline-block;
+  position: relative;
+  width: 70px;
+  height: 40px;
+  cursor: pointer;
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+.switch input {
+  position: absolute;
+  top: -30px;
+  left: -30px;
+  width: 0;
+  height: 0;
+}
+
+.switch input + span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #99b4df;
+  border-radius: 20px;
+}
+
+.switch input:checked + span {
+  background: #346abf;
+}
+
+.switch input + span:before {
+  content: "Non";
+  font-size: 10px;
+  display: inline-block;
+  position: absolute;
+  top: 50%;
+  left: 4px;
+  width: 32px;
+  height: 32px;
+  background: white;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  transition: all 0.5s;
+}
+
+.switch input + span:after {
+  content: "Oui";
+  font-size: 10px;
+  display: inline-block;
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  width: 32px;
+  height: 32px;
+  background: white;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  transition: all 0.5s;
+  opacity: 0;
+}
+
+.switch input:checked + span:before {
+  opacity: 0;
+}
+
+.switch input:checked + span:after {
+  opacity: 1;
+}
+
+.switch input:checked + span:before {
+  left: 34px;
+}
+
+.switch input:checked + span:after {
+  right: 34px;
+}
+
+/*Style de la page général*/
+body {
+  font-family: "Roboto", sans-serif;
+  color: #24303d;
+  background-color: #fafafa;
+}
+
+.center {
+  text-align: center;
+}
+
+.centerbutton {
+  margin-left: auto;
+  margin-right: auto;
+  width: 30%;
+}
+
+.container {
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 50px;
+  width: 60%;
+  height: auto;
+  border-radius: 1em;
+  background-color: white;
+  border: 2px solid #24303d;
+  padding: 20px;
+}
+
+.container_button {
+  text-align: center;
+}
+
+.container_button input {
+  margin-top: 30px;
+  border-radius: 1em;
+}
+
+.button {
+  background-color: #24303d;
+  color: white;
+  margin-top: 20px;
+  font-size: 13px;
+  width: 100%;
+  border: none;
+  padding: 2%;
+}
+
+.button:hover {
+  background-color: #abbdff;
+  border: none;
+  color: #24303d;
+  font-size: 13px;
+  font-weight: bold;
+  border: none;
+  width: 100%;
+  font-size: 13px;
+}
+
+::placeholder {
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+.input_description {
+  width: 100%;
+  height: 300px;
+}
+
+.input_mdp {
+  width: 100%;
+  height: 30px;
+  margin-bottom: 10px;
+}
+
+.input_message {
+  width: 100%;
+  height: 30px;
+  margin-bottom: 10px;
+  margin-right: 90px;
+}
+
+.input_question {
+  width: 100%;
+  height: auto;
+}
+textarea {
+  resize: none;
+}
