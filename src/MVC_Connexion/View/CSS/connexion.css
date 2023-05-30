@@ -123,6 +123,10 @@ a:visited {
   border-radius: 1vw;
 }
 
+.div_mdp {
+  display: flex;
+}
+
 @media only screen and (max-width: 1024px) {
   .main {
     width: 70vw;
