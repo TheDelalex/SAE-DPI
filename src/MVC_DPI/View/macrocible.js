@@ -94,18 +94,20 @@ var donnee = [
 
 donnee.forEach(function (item) {
   if (item.value.length == 0) {
-    item.style.background = "#ff4949";
+    item.style.border = "3px solid #ff4f4f";
+    item.style.color = "#ff4f4f";
   } else {
-    //si toutes les variables sont sur true alors on affiche le bouton
-    item.style.background = "#2cd665";
+    item.style.border = "3px solid #4adb6e";
+    item.style.color = "#4adb6e";
   }
 
   form.addEventListener("input", function (event) {
     if (item.value.length == 0) {
-      item.style.background = "#ff4949";
+      item.style.border = "3px solid #ff4f4f";
+      item.style.color = "#ff4f4f";
     } else {
-      //si toutes les variables sont sur true alors on affiche le bouton
-      item.style.background = "#2cd665";
+      item.style.border = "3px solid #4adb6e";
+      item.style.color = "#4adb6e";
     }
   });
 });
