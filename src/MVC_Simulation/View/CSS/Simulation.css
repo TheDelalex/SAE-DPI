@@ -4,6 +4,13 @@
   margin: 8px;
   font-size: 16px;
   width: fit-content;
+  border: none;
+  border-radius: 1em;
+  padding: 0.5%;
+}
+
+.item .bouton {
+  padding: 1.5% 3% 1.5% 3%;
 }
 
 .bouton:hover {
@@ -16,8 +23,8 @@
 
 .item {
   background-color: beige;
-  border: 5px solid black;
-  border-radius: 20px 20px 20px 20px;
+  border: 3px solid black;
+  border-radius: 1em;
   width: fit-content;
   margin-left: auto;
   margin-right: auto;
@@ -48,4 +55,13 @@ form {
 input[type="password"] {
   padding: 2%;
   width: 90%;
+}
+
+@media screen and (max-width: 767px) {
+  .item {
+    width: 60vw;
+  }
+}
+
+@media screen and (max-width: 512px) {
 }
