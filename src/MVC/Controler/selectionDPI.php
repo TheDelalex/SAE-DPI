@@ -42,7 +42,7 @@ function creerDPI($role, $page) {
 function modifDPI($id, $correction, $execute, $page, $db) {
 	$_SESSION['ipp'] = $id;
 	if($correction != "off") {
-		update("diagrammesimu", "commentaire = ?", "ipp = ? AND idScenario = ? AND idUtilisateur = ?", $execute, $db);
+		updateWhere("diagrammesimu", "commentaire = ?", "ipp = ? AND idScenario = ? AND idUtilisateur = ?", $execute, $db);
 	}
 	page($page);
 }
@@ -54,7 +54,7 @@ function suppDPI($id, $idScenario, $db) {
 }
 
 function submit($execute, $page, $db) {
-	update("diagrammesimu", "commentaire = ?", "ipp = ? AND idScenario = ? AND idUtilisateur = ?", $execute, $db);
+	updateWhere("diagrammesimu", "commentaire = ?", "ipp = ? AND idScenario = ? AND idUtilisateur = ?", $execute, $db);
 	page($page);
 }
 

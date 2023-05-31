@@ -10,10 +10,6 @@
  * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
  */
 
-// Inclure les fonctions
-require_once("../Model/connexion_DB.php");
-require_once("../Model/Simulation.php");
-
 error_reporting(E_ALL);
 ini_set("display_errors", 1);
 
