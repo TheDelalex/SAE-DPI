@@ -20,7 +20,7 @@ function insertDPI($insert, $nbValues, $values, $db) {
 }
 
 function setResponse($table, $set, $where, $execute, $db) {
-	update($table, $set, $where, $execute, $db);
+	updateWhere($table, $set, $where, $execute, $db);
 }
 
 require_once("../View/realiser.php");

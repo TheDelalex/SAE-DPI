@@ -33,7 +33,7 @@ function updateScenarioInfos($acces, $name, $idUtil, $description, $etat, $db) {
 	// Récupère l'ID du dernier scénario créé
 	$idscenario = select("max(idScenario)", "simulation", false, $db)[0];
 	// Met à jour les informations du scénario avec les données du formulaire
-	update("simulation", "nom = ?, cle = ?, etat = ?, `description` = ?", "idScenario = ?", array($name, $mdp, $etat, $desc, $idscenario), $db);
+	updateWhere("simulation", "nom = ?, cle = ?, etat = ?, `description` = ?", "idScenario = ?", array($name, $mdp, $etat, $desc, $idscenario), $db);
 
 	return $idscenario;
 }
