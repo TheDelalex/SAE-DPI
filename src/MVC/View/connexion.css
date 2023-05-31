@@ -2,7 +2,7 @@
 
 body {
   font-family: "Roboto", sans-serif;
-  background-color: #fafafa;
+  background-color: #ffffff;
   color: #24303d;
 }
 
@@ -18,7 +18,7 @@ h1 {
   width: 30vw;
   height: 80vh;
   border-radius: 3vw;
-  background-color: white;
+  background-color: rgb(255, 255, 255);
   text-align: center;
   border: 2px solid black;
 }
@@ -44,6 +44,7 @@ p {
 input {
   border: 2px solid #24303d;
   padding: 2%;
+  border-radius: 0.5vw;
 }
 
 input:hover {
@@ -56,6 +57,22 @@ input:hover {
   margin-top: 20px;
   font-size: 16px;
   width: 180px;
+  padding: 3%;
+  border: none;
+}
+
+.button_connexion_reinitialiser {
+  font-size: 16px;
+  background-color: #ffffff;
+  padding: 3%;
+  border: none;
+  color: #24303d;
+  font-weight: bold;
+}
+
+.button_connexion_reinitialiser:hover:hover {
+  color: #abbdff;
+  text-decoration: underline;
 }
 
 .button:hover {
@@ -71,13 +88,15 @@ input:hover {
   opacity: 0.6;
 }
 
-a:hover {
-  background: #abbdff;
+a {
+  font-size: 16px;
+  font-weight: bold;
+  text-decoration: none;
 }
 
-a:active {
-  color: #24303d;
-  background: #abbdff;
+a:hover {
+  color: #abbdff;
+  text-decoration: underline;
 }
 
 a:visited {
@@ -98,12 +117,14 @@ a:visited {
   bottom: 0;
 }
 
-img {
-  width: 50px;
-}
-
 .info_input {
   padding: 10px;
+  border: 2px solid #000000;
+  border-radius: 1vw;
+}
+
+.div_mdp {
+  display: flex;
 }
 
 @media only screen and (max-width: 1024px) {
@@ -125,5 +146,10 @@ img {
 @media screen and (max-width: 400px) {
   .main {
     width: 80vw;
+  }
+
+  .info_input {
+    width: 90%;
+    border: none;
   }
 }
