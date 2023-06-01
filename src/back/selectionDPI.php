@@ -9,6 +9,8 @@
  * @author Anthony Williame <anthony.williame@uphf.fr>
  * @author Alexandre Delloue <alexandre.delloue@uphf.fr>
  */
+error_reporting(E_ALL);
+ini_set("display_errors", 0);
 ?>
 <html>
 <head>
@@ -123,7 +125,7 @@
                 $update = $db->prepare("UPDATE diagrammesimu SET commentaire = ? WHERE ipp = ? AND idScenario = ? AND idUtilisateur = ?");
                 $update->execute(array($_POST['commentaire'], $_SESSION['ipp'], $_SESSION['idScenario'], $_SESSION['idUtil']));
             }
-            header("Location: observation_medicales.php");
+            page("../back/observation_medicales.php");
         }
 
         if(isset($_POST['suppDPI'])) {

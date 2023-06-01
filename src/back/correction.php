@@ -8,8 +8,7 @@
  * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
  */
 
-// Inclusion de la bannière de la page
-include '../visu/Banniere.html';
+
 
 //On se connecte à la base de données et on pépare la requête pour sélectionner les étudiants ayant accédé au scénario
 require("../fonctions/functions.php");
@@ -35,6 +34,8 @@ $select = $db->prepare("SELECT * FROM utilisateur WHERE idUtil = ?");
 <body>
     <h1>Correction</h1>
     <?php
+    // Inclusion de la bannière de la page
+include '../visu/Banniere.html';
     // Pour chaque étudiant ayant accédé au scénario
     foreach($idsEtu as $idEtu):
         // On exécute la requête pour récupérer les informations sur l'étudiant

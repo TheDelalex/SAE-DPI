@@ -1,0 +1,144 @@
+table {
+  border-collapse: collapse;
+  margin: auto;
+  border: 5px solid;
+  border-radius: 20px 20px 20px 20px;
+  background-color: antiquewhite;
+}
+
+td,
+th {
+  padding: 5px;
+  max-width: 680px;
+  word-wrap: break-word;
+  text-align: center;
+}
+
+tr:nth-child(even) {
+  background-color: #c4bebe;
+}
+
+th {
+  width: 300px;
+  border-bottom: 5px solid;
+  font-size: x-large;
+}
+
+.bouton {
+  background-color: #24303d;
+  color: white;
+  margin-top: 10px;
+  margin-bottom: 20px;
+  font-size: 16px;
+  width: 180px;
+  margin-right: 10px;
+  margin: none;
+  padding: 0.2%;
+}
+
+.b {
+  display: flex;
+  justify-content: center;
+}
+
+.bouton:hover {
+  background-color: #abbdff;
+  border: none;
+  color: #24303d;
+  font-weight: bold;
+  border: 1.5px solid #abbdff;
+}
+
+.bouton_tableau {
+  background-color: #24303d;
+  color: white;
+  font-size: 16px;
+  width: 180px;
+}
+
+.bouton_tableau:hover {
+  background-color: #abbdff;
+  border: none;
+  color: #24303d;
+  font-weight: bold;
+  border: 1.5px solid #abbdff;
+}
+
+table {
+  display: flex;
+  justify-content: center;
+}
+
+.ligne {
+  text-align: center;
+}
+
+ul {
+  list-style-type: none;
+  margin-top: -20px;
+  margin-left: -40px;
+}
+
+.drapeau {
+  position: absolute;
+}
+
+@media screen and (max-width: 600px) {
+  table {
+    border: 0;
+    justify-content: flex-end;
+    border-radius: 0;
+  }
+
+  table caption {
+    font-size: 1.3em;
+  }
+
+  table thead {
+    border: none;
+    clip: rect(0 0 0 0);
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    padding: 0;
+    position: absolute;
+    width: 1px;
+  }
+
+  table tr {
+    border-bottom: 3px solid #ddd;
+    display: block;
+    margin-bottom: 0.625em;
+  }
+
+  table td {
+    border-bottom: 1px solid #000000;
+    display: block;
+    font-size: 0.8em;
+    text-align: right;
+  }
+
+  table td::before {
+    /*
+    * aria-label has no advantage, it won't be read inside a table
+    content: attr(aria-label);
+    */
+    content: attr(data-label);
+    float: left;
+    font-weight: bold;
+    text-transform: uppercase;
+  }
+
+  table td:last-child {
+    border-bottom: 0;
+  }
+
+  th {
+    padding: 0.5%;
+    font-size: 20px;
+  }
+
+  .bouton_responsive {
+    margin-top: 40px;
+  }
+}

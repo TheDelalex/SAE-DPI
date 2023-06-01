@@ -1,0 +1,165 @@
+.main2 {
+  width: 60%;
+  height: 500px;
+  border-radius: 3%;
+  text-align: center;
+  background-color: white;
+}
+
+.container {
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container2 {
+  display: flex;
+}
+
+::placeholder {
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+.input_message::placeholder {
+  display: block;
+  float: left;
+}
+
+.input_destinataire_objet::placeholder {
+  display: block;
+  float: left;
+}
+
+.button,
+.button1,
+.button2 {
+  border: none;
+  padding: 0.5%;
+}
+
+input,
+textarea {
+  padding: 1%;
+}
+
+input::placeholder,
+textarea::placeholder {
+  padding: 1%;
+}
+
+.button {
+  background-color: #24303d;
+  color: white;
+  margin-top: 20px;
+  font-size: 16px;
+  width: 180px;
+}
+
+.button1 {
+  background-color: #24303d;
+  color: white;
+  margin-top: 20px;
+  font-size: 12px;
+  width: 120px;
+  margin-left: -220px;
+}
+
+.button2 {
+  background-color: #24303d;
+  color: white;
+  margin-top: 20px;
+  font-size: 12px;
+  width: 120px;
+  margin-left: -250px;
+}
+
+.button:hover {
+  background-color: #abbdff;
+  border: none;
+  color: #24303d;
+  font-weight: bold;
+  border: 1.5px solid #abbdff;
+}
+
+.button1:hover,
+.button2:hover {
+  background-color: #abbdff;
+  border: none;
+  color: #24303d;
+  font-weight: bold;
+  border: 1.5px solid #abbdff;
+}
+
+.input_message {
+  width: 90%;
+  height: 200px;
+  border: 1.5px solid #dddddd;
+}
+
+.input_destinataire_objet {
+  width: 90%;
+  height: 30px;
+  border: 1.5px solid #dddddd;
+  margin-bottom: 10px;
+}
+
+.input_destinataire {
+  width: 90%;
+  height: 30px;
+  border: 1.5px solid #dddddd;
+  margin-bottom: 10px;
+  margin-right: 90px;
+  margin-left: -130px;
+}
+
+.fleche {
+  width: 70px;
+  background-color: transparent;
+  border: none;
+  margin-left: 70vw;
+  cursor: default;
+}
+
+/* Barre de navigation */
+.p_destinataire {
+  position: absolute;
+  margin-top: -80px;
+  margin-left: 40px;
+}
+
+ul {
+  list-style-type: none;
+  margin-top: -20px;
+  margin-left: -40px;
+}
+
+.drapeau {
+  position: absolute;
+}
+
+@media only screen and (max-width: 1200px) {
+  .main2 {
+    width: 90vw;
+    height: 60%;
+  }
+
+  .input_destinataire_objet,
+  .input_destinataire {
+    height: 5vh;
+  }
+
+  .input_message {
+    height: 20vh;
+  }
+
+  .button1,
+  .button2 {
+    height: 2.5vh;
+  }
+}
+
+@media only screen and (max-width: 600px) {
+}
