@@ -27,13 +27,13 @@ $select = $db->prepare("SELECT * FROM utilisateur WHERE idUtil = ?");
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="website icon" href="../visu/UPHF_logo.png">
     <title>Correction</title>
+    <link rel="stylesheet" href="../View/simulation.css">
 </head>
 
 <body>
     <h1>Correction</h1>
     <?php
-    // Inclusion de la bannière de la page
-include '../visu/Banniere.html';
+    require(userConnected());
     // Pour chaque étudiant ayant accédé au scénario
     foreach($idsEtu as $idEtu):
         // On exécute la requête pour récupérer les informations sur l'étudiant
@@ -44,9 +44,11 @@ include '../visu/Banniere.html';
         ?>
 
         <form method="POST">
-            <p><input type="hidden" name="id" value=<?php echo $etudiant['idUtil']; ?> />
+            <div class="item">
+                <p><input type="hidden" name="id" value=<?php echo $etudiant['idUtil']; ?> />
                 <?php echo $etudiant['prenom']; ?> <?php echo $etudiant['nom']; ?>
-                <input type="submit" name="submit" value="Choisir Étudiant" /></p>
+                <input type="submit" name="submit" value="Choisir Étudiant" class="bouton"/></p>
+            </div>
         </form>
     <?php endforeach;
 

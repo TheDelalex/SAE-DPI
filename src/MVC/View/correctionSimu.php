@@ -24,12 +24,12 @@ $reponses = selectWhere("*", "reponse", "idScenario = ? AND idUtilisateur = ?", 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="../visu/creerSimuCSS.css">
+    <link rel="stylesheet" href="../view/simulation.css">
     <script src="../fonctions/functions.js"></script>
     <title>Correction Simulation</title>
 </head>
 <body>
-    <div class="container">
+    <div class="item">
         <p>Nom : <?php echo $scenario['nom']; ?></p>
         <p>Description : <?php echo $scenario['description']; ?></p>
         <form method="POST">
@@ -44,8 +44,8 @@ $reponses = selectWhere("*", "reponse", "idScenario = ? AND idUtilisateur = ?", 
             <?php endif; ?>
             <?php endforeach; ?>
             <div class="container_button">
-                <input type="submit" value="Accéder aux dossiers patient" class="button" name="submit">
-                <input type="submit" <?php echo $_SESSION['role'] == 2 ? "value='Enregistrer et Quitter'" : "value='Quitter'"; ?> name="back" class="button">
+                <input type="submit" value="Accéder aux dossiers patient" class="bouton" name="submit">
+                <input type="submit" <?php echo $_SESSION['role'] == 2 ? "value='Enregistrer et Quitter'" : "value='Quitter'"; ?> name="back" class="bouton">
             </div>
         </form>
     </div>
