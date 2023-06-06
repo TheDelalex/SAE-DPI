@@ -126,4 +126,94 @@ function checkPassword($password, $confirmPassword) {
     // Dans tous les autres cas, la fonction retourne faux
     return false;
 }
+
+
+
+/**
+ * Fonction d'ajout de destinataire
+ * 
+ * Cette fonction permet d'ajouter un destinataire à la liste des destinataires de l'email
+ * 
+ * @version 2.1
+ * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
+ * @author Théo Vesque <Theo.Vesque@uphf.fr>
+ * 
+ * @param string $destinataire L'adresse email du destinataire à ajouter, ou la chaîne "etu" ou "prof" pour ajouter tous les utilisateurs étudiants ou professeurs à la liste des destinataires
+ * @param pdo $db Connexion à la base de données
+ * @return void
+*/
+function addDestinataire($destinataire, $db) {
+    if($destinataire == "etu" || $destinataire == "prof") {
+        // Sélection des utilisateurs dont le rôle est soit 1 (étudiant), soit 2 (professeur)
+        $selectEtuRequete = $db->prepare("SELECT * FROM utilisateur WHERE `role` = ?");
+        $selectEtuRequete->execute(array("3"));
+        if($destinataire == "etu") {
+            // Sélection des utilisateurs étudiants (rôle = 1)
+            $selectEtuRequete->execute(array("1"));
+        } else {
+            // Sélection des utilisateurs professeurs (rôle = 2)
+            $selectEtuRequete->execute(array("2"));
+        }
+        // Récupération des lignes résultantes
+        $selectEtu = $selectEtuRequete->fetchAll();
+        // Pour chaque ligne, ajout de l'adresse email à la liste des destinataires si elle n'y est pas déjà présente
+        foreach($selectEtu as $Etu) {
+            if(!in_array($Etu['mail'], $_SESSION['destinataires'])) {
+                array_push($_SESSION['destinataires'], $Etu['mail']);
+            }
+        }
+        // Redirection vers la page message.php
+        page("message.php");
+    } else {
+        // Si le paramètre $destinataire n'est pas "etu" ni "prof", ajout de la valeur à la liste des destinataires
+        // si elle n'y est pas déjà présente
+        if(!in_array($destinataire, $_SESSION['destinataires'])) {
+            array_push($_SESSION['destinataires'], $destinataire);
+            // Redirection vers la page message.php
+            page("message.php");
+        }
+    }
+}
+
+/**
+ * Fonction de retrait de destinataire
+ * 
+ * Cette fonction permet de retirer le dernier destinataire ajouté à la liste des destinataires de l'email
+ * 
+ * @version 1.0
+ * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
+ * @return void
+*/
+function deleteDestinataire() {
+    // Retire le dernier élément de l'array $_SESSION['destinataires']
+    array_pop($_SESSION['destinataires']);
+
+    // Redirige l'utilisateur vers la page message.php
+    page("message.php");
+}
+
+/**
+ * Fonction d'affichage des destinataires d'un mail
+ * 
+ * Cette fonction permet d'afficher la liste des destinataires d'un mail
+ * 
+ * @version 1.0
+ * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
+ * @return void
+*/
+function afficheDestinataires() {
+    // Pour chaque élément dans le tableau des destinataires de la session en cours
+    foreach($_SESSION['destinataires'] as $d) {
+        // Si la longueur de l'élément n'est pas égale à 1
+        if(strlen($d) != 1) {
+            // Afficher l'élément suivi de " || "
+            echo $d . " || ";
+        }
+    } 
+}
+
+
+
+
 ?>
+
