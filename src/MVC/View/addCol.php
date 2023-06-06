@@ -21,7 +21,7 @@
 
 <?php 
 	// Inclusion du fichier Banniere.html pour afficher la bannière du site
-	include(userConnected());
+	include("../View/BanniereDPI.html");
 
 	// Affichage de toutes les erreurs
 	error_reporting(E_ALL);

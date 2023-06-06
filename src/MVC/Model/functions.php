@@ -149,4 +149,19 @@ function selectPatientSimuSelectionDPI($p, $db) {
     return $query->fetch();
 }
 
+function selectSoins($db) {
+    if($_SESSION['role'] == 2) {
+        $selectSoins = $db->prepare("SELECT * FROM diagrammesoins WHERE id = ?");
+    } else {
+        $selectSoins = $db->prepare("SELECT * FROM diagrammesimu WHERE id = ?");
+    }
+    $selectSoins->execute(array($_SESSION['idSoins']));
+    return $selectSoins->fetch();
+}
+
+function deleteAll($table, $db) {
+    $sql = $db->prepare("DELETE FROM " . $table);
+    $sql->execute();
+}
+
 ?>

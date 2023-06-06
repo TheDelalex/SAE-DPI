@@ -126,4 +126,67 @@ function checkPassword($password, $confirmPassword) {
     // Dans tous les autres cas, la fonction retourne faux
     return false;
 }
+
+function deleteImage($db, $donnees) {
+    deleteWhere("biologie", "idImage = ? AND chemin = ?", array($donnees[1], $donnees[0]), $db);
+    unlink($donnees[0]);
+}
+
+function insertLOG($values, $db){
+    $sql=$db->prepare("INSERT INTO log(idUtil, actions) VALUES (?,?)");
+    $sql->execute($values);
+}
+
+function insertDPIMacrocible($ipp, $nom, $prenom, $ddn, $poids, $age, $taille, $iep, $dde, $dds, $lieuHP, $db) {
+    $idscenario = $_SESSION['idScenario'];
+    $_SESSION['ipp'] = $ipp;
+    insertInto("patient(ipp,idScenario,nom,prenom,ddn,poids,age,taille,iep,dde,dds,lieuHP)","(?,?,?,?,?,?,?,?,?,?,?,?)",array($ipp,$idscenario,$nom,$prenom,$ddn,$poids,$age,$taille,$iep,$dde,$dds,$lieuHP), $db);
+}
+
+function insertLogMacrocible($db) {
+    $str = "Création du DPI du patient " . $_SESSION['ipp'] . " par le prof";
+    insertInto("log(idUtil, actions)", "(?, ?)", array($_SESSION['idUtil'], $str), $db);
+}
+
+function insertDPIDonneesAdministratives($idscenario, $ipp, $adresse, $tel_perso, $tel_pro, $pap, $pap_tel, $pc, $lien_p, $formulaire_signe, $db) {        
+    //Insert les valeurs dans la table donnees administrative
+    insertInto("donneesadministratives (ipp,idScenario,adresse,tel_perso,tel_pro,pap,pap_tel,pc,lien_p,formulaire_signe)","(?,?,?,?,?,?,?,?,?,?)",array($ipp,$idscenario,$adresse,$tel_perso,$tel_pro,$pap,$pap_tel,$pc,$lien_p,$formulaire_signe),$db);
+}
+
+function insertDPIDonnees_sociales($idscenario, $ipp, $mesure_protection, $suivi_assistant_sociale, $mode_vie, $db) {
+    //Sinère les valeurs dans la table donnees sociales
+    insertInto("donnees_sociales(ipp,idScenario,mesure_protection,suivi_assistant_sociale,mode_vie)","(?,?,?,?,?)",array($ipp,$idscenario,$mesure_protection,$suivi_assistant_sociale,$mode_vie),$db);
+}
+
+function selectDPIPatientMacrocible($db) {
+    return selectWhere("*", "patient", "ipp = ?", array($_SESSION['ipp']), false, $db);
+}
+
+function selectDPIDonneesadministrativesMacrocible($db) {   
+    return selectWhere("*", "donneesadministratives", "ipp = ?", array($_SESSION['ipp']), false, $db);
+}
+
+function selectDPIdonnees_socialesMacrocible($db) {
+    return selectWhere("*", "donnees_sociales", "ipp = ?", array($_SESSION['ipp']), false, $db);
+}
+
+function selectDPIdonneesphysiquespsychologiquesMacrocible($db) {
+    return selectWhere("*", "donneesphysiquespsychologiques", "ipp = ?", array($_SESSION['ipp']), false, $db);
+}
+
+function selectDPIinformationsmedicaleMacroible($db) {
+    return selectWhere("*", "informationsmedicale", "ipp = ?", array($_SESSION['ipp']), false, $db);
+}
+
+function selectDPIdonneesmedicalesMacroible($db) { 
+    return selectWhere("*", "donneesmedicales", "ipp = ?", array($_SESSION['ipp']), false, $db);
+}
+
+function selectDPItraitementdomicileMacroible($db) { 
+    return selectWhere("*", "traitementdomicile", "ipp = ?", array($_SESSION['ipp']), false, $db);
+}
+
+function selectDPImacrocibleentreeMacrocible($db) { 
+    return selectWhere("*", "macrocibleentree", "ipp = ?", array($_SESSION['ipp']), false, $db);
+}
 ?>
