@@ -127,66 +127,93 @@ function checkPassword($password, $confirmPassword) {
     return false;
 }
 
-function deleteImage($db, $donnees) {
-    deleteWhere("biologie", "idImage = ? AND chemin = ?", array($donnees[1], $donnees[0]), $db);
-    unlink($donnees[0]);
+
+
+/**
+ * Fonction d'ajout de destinataire
+ * 
+ * Cette fonction permet d'ajouter un destinataire à la liste des destinataires de l'email
+ * 
+ * @version 2.1
+ * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
+ * @author Théo Vesque <Theo.Vesque@uphf.fr>
+ * 
+ * @param string $destinataire L'adresse email du destinataire à ajouter, ou la chaîne "etu" ou "prof" pour ajouter tous les utilisateurs étudiants ou professeurs à la liste des destinataires
+ * @param pdo $db Connexion à la base de données
+ * @return void
+*/
+function addDestinataire($destinataire, $db) {
+    if($destinataire == "etu" || $destinataire == "prof") {
+        // Sélection des utilisateurs dont le rôle est soit 1 (étudiant), soit 2 (professeur)
+        $selectEtuRequete = $db->prepare("SELECT * FROM utilisateur WHERE `role` = ?");
+        $selectEtuRequete->execute(array("3"));
+        if($destinataire == "etu") {
+            // Sélection des utilisateurs étudiants (rôle = 1)
+            $selectEtuRequete->execute(array("1"));
+        } else {
+            // Sélection des utilisateurs professeurs (rôle = 2)
+            $selectEtuRequete->execute(array("2"));
+        }
+        // Récupération des lignes résultantes
+        $selectEtu = $selectEtuRequete->fetchAll();
+        // Pour chaque ligne, ajout de l'adresse email à la liste des destinataires si elle n'y est pas déjà présente
+        foreach($selectEtu as $Etu) {
+            if(!in_array($Etu['mail'], $_SESSION['destinataires'])) {
+                array_push($_SESSION['destinataires'], $Etu['mail']);
+            }
+        }
+        // Redirection vers la page message.php
+        page("message.php");
+    } else {
+        // Si le paramètre $destinataire n'est pas "etu" ni "prof", ajout de la valeur à la liste des destinataires
+        // si elle n'y est pas déjà présente
+        if(!in_array($destinataire, $_SESSION['destinataires'])) {
+            array_push($_SESSION['destinataires'], $destinataire);
+            // Redirection vers la page message.php
+            page("message.php");
+        }
+    }
 }
 
-function insertLOG($values, $db){
-    $sql=$db->prepare("INSERT INTO log(idUtil, actions) VALUES (?,?)");
-    $sql->execute($values);
+/**
+ * Fonction de retrait de destinataire
+ * 
+ * Cette fonction permet de retirer le dernier destinataire ajouté à la liste des destinataires de l'email
+ * 
+ * @version 1.0
+ * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
+ * @return void
+*/
+function deleteDestinataire() {
+    // Retire le dernier élément de l'array $_SESSION['destinataires']
+    array_pop($_SESSION['destinataires']);
+
+    // Redirige l'utilisateur vers la page message.php
+    page("message.php");
 }
 
-function insertDPIMacrocible($ipp, $nom, $prenom, $ddn, $poids, $age, $taille, $iep, $dde, $dds, $lieuHP, $db) {
-    $idscenario = $_SESSION['idScenario'];
-    $_SESSION['ipp'] = $ipp;
-    insertInto("patient(ipp,idScenario,nom,prenom,ddn,poids,age,taille,iep,dde,dds,lieuHP)","(?,?,?,?,?,?,?,?,?,?,?,?)",array($ipp,$idscenario,$nom,$prenom,$ddn,$poids,$age,$taille,$iep,$dde,$dds,$lieuHP), $db);
+/**
+ * Fonction d'affichage des destinataires d'un mail
+ * 
+ * Cette fonction permet d'afficher la liste des destinataires d'un mail
+ * 
+ * @version 1.0
+ * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
+ * @return void
+*/
+function afficheDestinataires() {
+    // Pour chaque élément dans le tableau des destinataires de la session en cours
+    foreach($_SESSION['destinataires'] as $d) {
+        // Si la longueur de l'élément n'est pas égale à 1
+        if(strlen($d) != 1) {
+            // Afficher l'élément suivi de " || "
+            echo $d . " || ";
+        }
+    } 
 }
 
-function insertLogMacrocible($db) {
-    $str = "Création du DPI du patient " . $_SESSION['ipp'] . " par le prof";
-    insertInto("log(idUtil, actions)", "(?, ?)", array($_SESSION['idUtil'], $str), $db);
-}
 
-function insertDPIDonneesAdministratives($idscenario, $ipp, $adresse, $tel_perso, $tel_pro, $pap, $pap_tel, $pc, $lien_p, $formulaire_signe, $db) {        
-    //Insert les valeurs dans la table donnees administrative
-    insertInto("donneesadministratives (ipp,idScenario,adresse,tel_perso,tel_pro,pap,pap_tel,pc,lien_p,formulaire_signe)","(?,?,?,?,?,?,?,?,?,?)",array($ipp,$idscenario,$adresse,$tel_perso,$tel_pro,$pap,$pap_tel,$pc,$lien_p,$formulaire_signe),$db);
-}
 
-function insertDPIDonnees_sociales($idscenario, $ipp, $mesure_protection, $suivi_assistant_sociale, $mode_vie, $db) {
-    //Sinère les valeurs dans la table donnees sociales
-    insertInto("donnees_sociales(ipp,idScenario,mesure_protection,suivi_assistant_sociale,mode_vie)","(?,?,?,?,?)",array($ipp,$idscenario,$mesure_protection,$suivi_assistant_sociale,$mode_vie),$db);
-}
 
-function selectDPIPatientMacrocible($db) {
-    return selectWhere("*", "patient", "ipp = ?", array($_SESSION['ipp']), false, $db);
-}
-
-function selectDPIDonneesadministrativesMacrocible($db) {   
-    return selectWhere("*", "donneesadministratives", "ipp = ?", array($_SESSION['ipp']), false, $db);
-}
-
-function selectDPIdonnees_socialesMacrocible($db) {
-    return selectWhere("*", "donnees_sociales", "ipp = ?", array($_SESSION['ipp']), false, $db);
-}
-
-function selectDPIdonneesphysiquespsychologiquesMacrocible($db) {
-    return selectWhere("*", "donneesphysiquespsychologiques", "ipp = ?", array($_SESSION['ipp']), false, $db);
-}
-
-function selectDPIinformationsmedicaleMacroible($db) {
-    return selectWhere("*", "informationsmedicale", "ipp = ?", array($_SESSION['ipp']), false, $db);
-}
-
-function selectDPIdonneesmedicalesMacroible($db) { 
-    return selectWhere("*", "donneesmedicales", "ipp = ?", array($_SESSION['ipp']), false, $db);
-}
-
-function selectDPItraitementdomicileMacroible($db) { 
-    return selectWhere("*", "traitementdomicile", "ipp = ?", array($_SESSION['ipp']), false, $db);
-}
-
-function selectDPImacrocibleentreeMacrocible($db) { 
-    return selectWhere("*", "macrocibleentree", "ipp = ?", array($_SESSION['ipp']), false, $db);
-}
 ?>
+
