@@ -28,6 +28,28 @@ function selectWhere($select, $table, $where, $values, $fetchAll, $db) {
     return $query->fetch();
 }
 
+
+/**
+ * Requête SQL : SELECT quelquechose FROM maTable WHERE quelquechose
+ * @version 1.0
+ * @author Thomas Sandra <Thomas.Sandra@uphf.fr> Theo Vesque <Theo.Vesque@uphf.com>
+ * @param string $select ce que l'on sélectionne
+ * @param string $table le nom de la table
+ * @param string $where paramètre de recherche
+ * @param array $values array contenant les valeurs à mettre dans le execute
+ * @param string $orderBy la valeur du order by
+ * @param pdo $db base de données
+ * @return array le tableau contenant les éléments recherchés
+ */
+function selectWhereOrderBy($select, $table, $where, $values, $orderBy, $fetchAll, $db) {
+    $query = $db->prepare("SELECT " . $select . " FROM " . $table . " WHERE " . $where . " ORDER BY " . $orderBy);
+    $query->execute($values);
+    if($fetchAll) {
+        return $query->fetchAll();
+    }
+    return $query->fetch();
+}
+
 /**
  * Requête SQL : SELECT quelquechose FROM maTable
  * @version 1.0
