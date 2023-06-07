@@ -24,8 +24,7 @@
 <?php
 include('../View/Banniere.html');
 require('../Model/connexion_DB.php');
-error_reporting(E_ALL);
-ini_set("display_errors", 1);
+
 $selectMail = $db->prepare("SELECT * FROM utilisateur");
 $selectMail->execute();
 $mails = $selectMail->fetchAll();
