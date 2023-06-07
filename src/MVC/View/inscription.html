@@ -1,5 +1,5 @@
-<?php
-/**
+
+<!--
  * Permet, en tant qu'utilisateur, de s'inscrire dans la base de données
  * Il doit entrer un nom, prenom, une adresse email, un mot de passe et son rôle (un code sera demandé si c'est un prof)
  * 
@@ -9,11 +9,9 @@
  * @author Alexandre Delloue <alexandre.delloue@uphf.fr>
  * @author Thomas Sandra <thomas.sandra@uphf.fr>
  * @author Theo Vesque <theo.vesque@uphf.fr>
- */
+ * @author Nathan Lermigeaux <nathan.lermigeaux@uphf.fr>
+-->
 
-// Inclure les fonctions
-
-?>
 
 
 
@@ -53,11 +51,7 @@
 
 </div>
 
-<?php
-    if(isset($_POST['inscrire'])) {
-        VerifFormulaireInscription($_POST['role'], $_POST['nom'], $_POST['prenom'], $_POST['email'], $_POST['mdp'], $_POST['confirm_mdp'], $_POST['profCode'], $db);
-    }
-?>
+
 
 
 

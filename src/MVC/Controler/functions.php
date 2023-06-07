@@ -277,5 +277,3 @@ function selectDPImacrocibleentreeMacrocible($db) {
 ?>
 
 
-?>
-
