@@ -4,6 +4,10 @@ body {
   font-family: "Roboto", sans-serif;
   background-color: #ffffff;
   color: #24303d;
+  background-image: url("background.svg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed, scroll;
 }
 
 h1 {
@@ -15,9 +19,10 @@ h1 {
 }
 
 .main {
-  width: 30vw;
-  height: 80vh;
-  border-radius: 3vw;
+  width: 20vw;
+  height: fit-content;
+  min-height: 50vh;
+  border-radius: 2em;
   background-color: rgb(255, 255, 255);
   text-align: center;
   border: 2px solid black;
@@ -43,8 +48,8 @@ p {
 
 input {
   border: 2px solid #24303d;
-  padding: 2%;
-  border-radius: 0.5vw;
+  padding: 3%;
+  border-radius: 0.8vw;
 }
 
 input:hover {
@@ -54,11 +59,16 @@ input:hover {
 .button {
   background-color: #24303d;
   color: white;
-  margin-top: 20px;
   font-size: 16px;
-  width: 180px;
-  padding: 3%;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 5px;
+  margin-bottom: 5px;
   border: none;
+  border-radius: 1em;
+  padding: 0.5em;
+  padding-left: 1em;
+  padding-right: 1em;
 }
 
 .button_connexion_reinitialiser {
@@ -68,6 +78,10 @@ input:hover {
   border: none;
   color: #24303d;
   font-weight: bold;
+}
+
+.button_connexion_inscrire {
+  margin-bottom: 20px;
 }
 
 .button_connexion_reinitialiser:hover:hover {
@@ -104,7 +118,7 @@ a:visited {
 }
 
 .input_margin_bottom {
-  margin-bottom: 8px;
+  margin-bottom: 20px;
 }
 
 .support {
@@ -115,12 +129,6 @@ a:visited {
   position: absolute;
   right: 0;
   bottom: 0;
-}
-
-.info_input {
-  padding: 10px;
-  border: 2px solid #000000;
-  border-radius: 1vw;
 }
 
 .div_mdp {

@@ -71,7 +71,8 @@
   border: 1.5px solid #abbdff;
 }
 
-.button1:hover, .button2:hover {
+.button1:hover,
+.button2:hover {
   background-color: #abbdff;
   border: none;
   color: #24303d;
@@ -89,16 +90,16 @@
   width: 90%;
   height: 30px;
   border: 1.5px solid #dddddd;
-  margin-bottom: 10px;  
+  margin-bottom: 10px;
 }
 
 .input_destinataire {
   width: 90%;
   height: 30px;
   border: 1.5px solid #dddddd;
-  margin-bottom: 10px; 
+  margin-bottom: 10px;
   margin-right: 90px;
-  margin-left: -130px
+  margin-left: -130px;
 }
 
 .fleche {
@@ -123,16 +124,17 @@ ul {
 }
 
 .drapeau {
-  position: absolute;;
+  position: absolute;
 }
 
 @media only screen and (max-width: 1200px) {
   .main2 {
     width: 65vw;
     height: 60vh;
-  }  
+  }
 
-  .input_destinataire_objet, .input_destinataire {
+  .input_destinataire_objet,
+  .input_destinataire {
     height: 5vh;
   }
 
@@ -140,15 +142,14 @@ ul {
     height: 20vh;
   }
 
-  .button1, .button2 {
+  .button1,
+  .button2 {
     height: 2.5vh;
   }
 }
 
-@media only screen and (max-width: 600px) {
+@media only screen and (max-width: 800px) {
   .main2 {
-    width: 70vh;
+    width: 100vw;
   }
 }
-
-

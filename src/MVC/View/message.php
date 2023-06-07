@@ -33,12 +33,6 @@ $mails = $selectMail->fetchAll();
 
 <h1>Nouveau Message</h1>
 
-<div class="drapeau">
-	<ul>
-		<li><a href="message_anglais.php" title="Mail"><img src="../View/uk.png" alt="Flag United Kingdom"></a></li>
-		<li><a href="message.php" title="Messagerie"><img src="../View/fr.png" alt="Drapeau Francais"></a></li>
-	</ul>
-</div>
 
 <div class="container2">
 	<a href="Page_messagerie.php"><img src="../View/fleche_retour.png" class="fleche" alt="icon pour le bouton retour"></a>

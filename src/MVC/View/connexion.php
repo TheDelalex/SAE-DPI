@@ -47,7 +47,7 @@ $_SESSION['mdp'] = null;
         <input type="submit" value="Se connecter" name="connexion" class="button input_margin_bottom"><br>
         <!-- Lien pour s'inscrire et Réinitialiser mot de passe -->
         <button name="reinitialiser" class="button_connexion_reinitialiser">Réinitialiser</button>
-        <button name="inscription" class="button_connexion_reinitialiser">S'inscrire</button>
+        <button name="inscription" class="button_connexion_reinitialiser button_connexion_inscrire">S'inscrire</button>
     </form>
 </div>
 

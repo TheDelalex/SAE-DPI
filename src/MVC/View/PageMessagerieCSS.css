@@ -1,72 +1,84 @@
-  table{
-    border-collapse: collapse;
-    margin:auto;
-    border: 5px solid;
-    border-radius: 20px 20px 20px 20px;
-    background-color: antiquewhite;
-  }
+table {
+  border-collapse: collapse;
+  margin: auto;
+  border: 3px solid;
+  background-color: antiquewhite;
+  margin-bottom: 5%;
+}
 
-  td, th{
-    padding: 5px;
-    max-width: 680px;
-    word-wrap: break-word;
-    text-align: center;
-  }
+td,
+th {
+  padding: 5px;
+  max-width: 680px;
+  word-wrap: break-word;
+  text-align: center;
+}
 
-  tr:nth-child(even) {background-color: #c4bebe;}
+tr:nth-child(even) {
+  background-color: #c4bebe;
+}
 
-  th {
-    width: 300px;
-    border-bottom: 5px solid;
-    font-size: x-large;
-  }
+th {
+  width: 300px;
+  border-bottom: 3px solid;
+  font-size: x-large;
+}
 
-  .bouton {
-    background-color: #24303d;
-    color: white;
-    margin-top: 10px;
-    margin-bottom: 20px;
-    font-size: 16px;
-    width: 180px;
-    margin-right: 10px;
-  }
+.bouton {
+  background-color: #24303d;
+  color: white;
+  font-size: 16px;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 5px;
+  margin-bottom: 5px;
+  border: none;
+  border-radius: 1em;
+  padding: 0.5em;
+}
 
-  .b {
-    display: flex;
-    justify-content: center;
-  }
-  
-  .bouton:hover {
-    background-color: #abbdff;
-    border: none;
-    color: #24303d;
-    font-weight: bold;
-    border: 1.5px solid #abbdff;
-  }
+.bouton:hover {
+  background-color: #abbdff;
+  border: none;
+  color: #24303d;
+  font-weight: bold;
+  border: 1.5px solid #abbdff;
+}
 
-  .bouton_tableau {
-    background-color: #24303d;
-    color: white;
-    font-size: 16px;
-    width: 180px;
-  }
+.b {
+  display: flex;
+  justify-content: center;
+}
 
-  .bouton_tableau:hover {
-    background-color: #abbdff;
-    border: none;
-    color: #24303d;
-    font-weight: bold;
-    border: 1.5px solid #abbdff;
-  }
+.bouton_tableau {
+  background-color: #24303d;
+  color: white;
+  font-size: 16px;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 5px;
+  margin-bottom: 5px;
+  border: none;
+  border-radius: 1em;
+  padding: 0.5em;
+}
 
-  .table {
-    display: flex;
-    justify-content: center;
-  }
+.bouton_tableau:hover {
+  background-color: #abbdff;
+  border: none;
+  color: #24303d;
+  font-weight: bold;
+  border: 1.5px solid #abbdff;
+}
 
-  .ligne {
-    text-align: center;
-  }
+.table {
+  display: flex;
+  justify-content: center;
+}
+
+.ligne {
+  text-align: center;
+}
 
 ul {
   list-style-type: none;
@@ -75,5 +87,16 @@ ul {
 }
 
 .drapeau {
-  position: absolute;;
+  position: absolute;
+}
+
+/* Global */
+.scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+
+/* Ascenseur */
+.scrollbar::-webkit-scrollbar-thumb {
+  background: #24303d;
+  border-radius: 8px;
 }

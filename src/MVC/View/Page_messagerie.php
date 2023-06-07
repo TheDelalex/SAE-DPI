@@ -16,6 +16,7 @@
 <html>
 <head>
 	<meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<link rel="stylesheet" href="../View/PageMessagerieCSS.css">
 	<link rel="website icon" href="../View/UPHF_logo.png">
 	<title>Messagerie</title>
@@ -31,12 +32,6 @@
 		}
 	?>
 
-	<div class="drapeau">
-		<ul>
-			<li><a href="../modele/Page_messagerie_anglais.php" title="Mail"><img src="../View/uk.png" alt="Flag United Kingdom"></a></li>
-			<li><a href="../modele/Page_messagerie.php" title="Messagerie"><img src="../View/fr.png" alt="Drapeau Francais"></a></li>
-		</ul>
-	</div>
 
 	<?php 
 		if (isset($_POST["mail_envoye"])) {
@@ -47,11 +42,7 @@
 		}
 	?>
 	
-	<div class="ligne">
-		<form action="message.php">
-			<input type="submit" value="Nouveau Message" class="bouton">
-		</form>
-	<div class="ligne">
+
 
 
 	<?php 
@@ -66,14 +57,16 @@
 	?>
 
 <!-- affichage d'un tableau qui contient les données du mail -->
+<div style="overflow-x: auto;" class="scrollbar">
 <table>
+	<thead>
 	<tr>
 		<th><b>Objet</b></th>
 		<th><b>Date</b></th>
 		<?php if (isset($_POST['mail_envoye'])): ?>
 			<th><b>Destinataire</b></th>
 			<th><b>Affichage</b></th>
-
+	</thead>
 			<div class="ligne">
 				<form>
 					<input type=submit value="Vers les mails reçus" name="retour" class="bouton">
@@ -92,6 +85,13 @@
 			</div>
 
 		<?php endif; ?>
+
+
+		<div class="ligne">
+			<form action="message.php">
+				<input type="submit" value="Nouveau Message" class="bouton">
+			</form>
+		<div class="ligne">
 
 
 	<?php foreach ($mails as $maile): ?>
@@ -158,6 +158,7 @@
 	<?php endif; ?>
 	<?php endforeach; ?>
 </table>
+</div>
 
 <?php 
 

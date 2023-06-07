@@ -12,7 +12,7 @@ body {
   margin-top: 50px;
   width: 60%;
   min-height: fit-content;
-  border-radius: 3%;
+  border-radius: 1em;
   background-color: white;
   border: 2px solid #24303d;
   padding: 20px;
@@ -37,15 +37,20 @@ p {
   margin-right: 10px;
 }
 
-.button {
+.bouton {
   background-color: #24303d;
   color: white;
-  margin-top: 10px;
   font-size: 16px;
-  width: 180px;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 5px;
+  margin-bottom: 5px;
+  border: none;
+  border-radius: 1em;
+  padding: 0.5em;
 }
 
-.button:hover {
+.bouton:hover {
   background-color: #abbdff;
   border: none;
   color: #24303d;
@@ -71,5 +76,4 @@ strong {
 }
 
 @media only screen and (max-width: 580) {
-  
 }

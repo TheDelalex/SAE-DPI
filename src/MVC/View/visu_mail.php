@@ -64,12 +64,12 @@ $mail = selectWhere("*", "mail", "idMail = ?", array($_SESSION['idMail']), false
 	<div class="container_button">
 		<!-- Bouton autres messages -->
 		<form method="post" action="Page_messagerie.php">
-			<input type="submit" value="Autres mails" name="mails" class="button">
+			<input type="submit" value="Autres mails" name="mails" class="bouton">
 		</form>
 
 		<!-- Bouton nouveau message -->
 		<form method="post" action="message.php">
-			<input type="submit" value="Nouveau mail" name="mails" class="button">
+			<input type="submit" value="Nouveau mail" name="mails" class="bouton">
 		</form>
 	</div>
 
