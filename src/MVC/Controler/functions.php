@@ -275,7 +275,3 @@ function selectDPImacrocibleentreeMacrocible($db) {
     return selectWhere("*", "macrocibleentree", "ipp = ?", array($_SESSION['ipp']), false, $db);
 }
 ?>
-
-
-
-

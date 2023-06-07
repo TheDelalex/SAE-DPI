@@ -66,7 +66,7 @@ $_SESSION['mdp'] = null;
 
 
     if(isset($_POST['inscription'])) {
-        page("inscription.php");
+        page("../Controler/inscription.php");
     }
 ?>
 
