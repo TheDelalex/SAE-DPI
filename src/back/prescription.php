@@ -167,7 +167,7 @@
     ?>
 
     
-    
+    <div style="overflow-x: auto;" class="scrollbar">
     <table width="100%" class="table info">
       <!-- Head tu tableau qui se génère par rapport au nombre de jours et aux horaires saisies dans le premier formulaire -->
     <thead>
@@ -291,6 +291,7 @@
       ?>
       </tbody>
     </table>
+    </div>
     <div class="gestion_tab">
         <form method="POST">
           <?php if($_SESSION['role'] == 2) { ?>

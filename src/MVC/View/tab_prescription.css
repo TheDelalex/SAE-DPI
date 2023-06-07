@@ -1,0 +1,118 @@
+table,
+th,
+td {
+  border: 1px solid;
+}
+
+table {
+  border-radius: 0.8em;
+}
+
+thead {
+  font-weight: bold;
+  text-align: center;
+}
+
+table {
+  padding: 0.2%;
+}
+
+th {
+  padding: 0.2%;
+}
+
+td {
+  padding: 0.3%;
+}
+
+/* Global */
+.scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+
+/* Ascenseur */
+.scrollbar::-webkit-scrollbar-thumb {
+  background: #24303d;
+  border-radius: 8px;
+}
+
+.entre_info {
+  border: 3px solid black;
+  border-radius: 1em;
+  padding: 0.3%;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 15px;
+  text-align: center;
+  background-color: beige;
+}
+
+input[type="text"],
+input[type="date"] {
+  border: 2px solid black;
+  padding: 2%;
+  margin-right: 10px;
+  border-radius: 0.8em;
+}
+
+input[type="text"]:hover,
+input[type="date"]:hover,
+input[type="text"]:focus,
+input[type="date"]:focus {
+  background: #d7d7d7;
+}
+
+h2 {
+  margin-bottom: 15px;
+}
+
+.bouton {
+  background-color: #24303d;
+  color: white;
+  font-size: 16px;
+  margin-left: 10px;
+  margin-right: auto;
+  margin-top: 20px;
+  margin-bottom: 5px;
+  border: none;
+  border-radius: 1em;
+  padding: 0.5em;
+}
+
+.bouton:hover {
+  background-color: #abbdff;
+  border: none;
+  color: #24303d;
+  font-weight: bold;
+  border: 1.5px solid #abbdff;
+}
+
+.valider_info_tab {
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 40px;
+  margin-bottom: 10px;
+  width: fit-content;
+}
+
+.gestion_tab {
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 10px;
+  width: fit-content;
+}
+
+.commentaire {
+  height: fit-content;
+}
+
+.info {
+  margin: 5px;
+  border: solid black;
+  background-color: beige;
+}
+
+td {
+  border: 1px solid black;
+}

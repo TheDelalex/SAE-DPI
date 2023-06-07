@@ -1,10 +1,23 @@
-table, th, td {
-    border: 1px solid;
+table,
+th,
+td {
+  border: 1px solid;
 }
 
 thead {
   font-weight: bold;
   text-align: center;
+}
+
+/* Global */
+.scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+
+/* Ascenseur */
+.scrollbar::-webkit-scrollbar-thumb {
+  background: #24303d;
+  border-radius: 8px;
 }
 
 .entre_info {
@@ -14,7 +27,7 @@ thead {
   margin-right: auto;
   margin-bottom: 15px;
   text-align: center;
-  padding:5px;
+  padding: 5px;
   background-color: beige;
 }
 
@@ -26,7 +39,7 @@ h2 {
   background-color: #24303d;
   color: white;
   font-size: 16px;
-  margin: auto
+  margin: auto;
 }
 
 .bouton:hover {
@@ -38,29 +51,28 @@ h2 {
 }
 
 .valider_info_tab {
-  margin-left:auto;
-  margin-right:auto;
-  margin-top:40px;
-  margin-bottom:10px;
-  width:fit-content;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 40px;
+  margin-bottom: 10px;
+  width: fit-content;
 }
 
 .gestion_tab {
-  margin-left:auto;
-  margin-right:auto;
-  margin-top:10px;
-  width:fit-content;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 10px;
+  width: fit-content;
 }
 
 .commentaire {
   height: fit-content;
 }
 
-
 .info {
-  margin:5px;
+  margin: 5px;
   border: solid black;
-  background-color: beige;;
+  background-color: beige;
 }
 
 td {

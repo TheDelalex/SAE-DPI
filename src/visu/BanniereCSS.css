@@ -39,9 +39,9 @@ body {
   background-color: cornflowerblue;
   margin-top: 10px;
   margin-bottom: 18px;
-  border:double;
+  border: double;
   border-width: thin;
-  border-color: cadetblue
+  border-color: cadetblue;
 }
 
 img {
@@ -98,4 +98,3 @@ li a:hover {
   bottom: 80%;
   font-size: 40px;
 }
-

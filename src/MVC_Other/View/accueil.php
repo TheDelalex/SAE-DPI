@@ -1,11 +1,22 @@
+<?php
+/**
+ * Page d'accueil qui recense les boutons pour naviguer ainsi que quelques informations utiles.
+ * 
+ * PHP version 8
+ * 
+ * @author Nathan Lermigeaux
+ * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
+ * @version 1.1.1
+ */
+?>
 <!DOCTYPE html>
 <html>
 
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<link rel="website icon" href="UPHF_logo.png">
-	<link rel="stylesheet" href="accueil.css">
+	<link rel="website icon" href="../View/UPHF_logo.png">
+	<link rel="stylesheet" href="../View/accueil.css">
 	<title>Accueil</title>
 </head>
 
