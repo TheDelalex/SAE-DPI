@@ -24,7 +24,7 @@ if(session_cache_expire() == 0) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="../View/creerSimuCSS.css">
-    <script src="../functions.js"></script>
+    <script src="../Controler/functions.js"></script>
     <title>Créer Simulation</title>
 </head>
 <body>
