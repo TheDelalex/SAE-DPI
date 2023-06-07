@@ -25,10 +25,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../View/connexion.css">
-    <script src="../fonctions/functions.js"></script>
+    <script src="../Controler/functions.js"></script>
+    <script defer src="../Controler/inscription.js"></script>
 
 </head>
 <body>
+
 
 <h1>Dossier Patient Informatisé</h1>
 
@@ -38,11 +40,15 @@
     </div>
     <form method="post">
         <div class="info_input">
-            <p>Nom : </p><input type="text" name="nom" placeholder="Entrez votre nom"><br>
-            <p>Prénom : </p><input type="text" name="prenom" placeholder="Entrez votre prénom"><br>
-            <p>Adresse email : </p><input type="text" name="email" placeholder="Entrez votre email">
-            <p>Mot de passe : </p><input type="password" name="mdp" placeholder="Entrez votre mot de passe">
-            <p>Confirmer le mot de passe : </p><input type="password" name="confirm_mdp" placeholder="Confirmez votre mot de passe"><br>
+            <p>Nom : </p><input type="text" name="nom" placeholder="Entrez votre nom" id="nom"><br>
+            <p>Prénom : </p><input type="text" name="prenom" placeholder="Entrez votre prénom" id="prenom"><br>
+            <p>Adresse email : </p><input type="text" name="email" placeholder="Entrez votre email" id="email">
+            <p>Mot de passe : </p>
+                <input type="password" name="mdp" placeholder="Entrez votre mot de passe" id="mdp">
+
+            <p>Confirmer le mot de passe : </p>
+                <input type="password" name="confirm_mdp" placeholder="Confirmez votre mot de passe" id="mdp2">
+            <br>
             <p id="p_code" hidden>Si vous êtes prof, entrer le Prof'Code : </p><input type="password" name="profCode" placeholder="Entrez le Prof'Code" id="input_code" hidden><br>
             <input type="radio" id="1" name="role" value="1" class="input_radio" onchange="afficherCheckboxEtudiant(this)"><span>Étudiant</span>
             <input type="radio" id="2" name="role" value="2" class="input_radio" onchange="afficherCheckboxEnseignant(this)"><span>Professeur</span><br>
@@ -51,6 +57,8 @@
         <a href="connexion.php">Se connecter</a>
     </form>
 
+    <p id="p_erreur"></p>
+
 </div>
 
 <?php
@@ -58,6 +66,8 @@
         VerifFormulaireInscription($_POST['role'], $_POST['nom'], $_POST['prenom'], $_POST['email'], $_POST['mdp'], $_POST['confirm_mdp'], $_POST['profCode'], $db);
     }
 ?>
+
+
 
 
 
