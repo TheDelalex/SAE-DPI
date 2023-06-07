@@ -76,7 +76,7 @@ ini_set("display_errors", 0);
                         <?php if($patients['etat'] == 0 && $_SESSION['correction'] == "off"): ?>
                             <td><input class="bouton" type="submit" value="Supprimer le DPI" name="suppDPI"></td>
                         <?php endif; ?>
-                        <td><input class="bouton" type="submit" <?php echo $_SESSION['correction'] == "off" ? "value = Modifier le DPI" : "value = Corriger le DPI"; ?> name="modifDPI"></td>
+                        <td><input class="bouton" type="submit" <?php echo $_SESSION['correction'] == "off" ? "value = Modifier le DPI" : "value = Corriger le DPI"; ?> name="modifDPI" class="modifDPI"></td>
                         <?php 
                         $select = $db->prepare("SELECT commentaire FROM patientsimu WHERE idUtilisateur = ? AND idScenario = ? AND ipp = ?");
                         $select->execute(array($_SESSION['idUtil'], $_SESSION['idScenario'], $_SESSION['ipp']));

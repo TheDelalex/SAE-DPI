@@ -7,6 +7,10 @@
  * @version 1.0
  * @author Thomas Sandra <thomas.sandra@uphf.fr>
  */
+
+ // Inclure les fonctions
+require_once("../Model/connexion_DB.php");
+require_once("../Model/fonction.php");
 ?>
 
 <!DOCTYPE html>
@@ -14,13 +18,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="../visu/creerSimuCSS.css">
+    <link rel="stylesheet" href="../View/CSS/creerSimuCSS.css">
     <script src="../fonctions/functions.js"></script>
     <title>Réaliser Simulation</title>
 </head>
 <body>
-    <?php include ('../visu/Banniere.html'); 
-    require("../fonctions/functions.php");
+    <?php include ('../View/Banniere.html'); 
 
     $scenarios = $db->prepare("SELECT * FROM simulation WHERE idScenario = ?");
     $scenarios->execute(array($_SESSION['idScenario']));

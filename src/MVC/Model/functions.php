@@ -28,6 +28,28 @@ function selectWhere($select, $table, $where, $values, $fetchAll, $db) {
     return $query->fetch();
 }
 
+
+/**
+ * Requête SQL : SELECT quelquechose FROM maTable WHERE quelquechose
+ * @version 1.0
+ * @author Thomas Sandra <Thomas.Sandra@uphf.fr> Theo Vesque <Theo.Vesque@uphf.com>
+ * @param string $select ce que l'on sélectionne
+ * @param string $table le nom de la table
+ * @param string $where paramètre de recherche
+ * @param array $values array contenant les valeurs à mettre dans le execute
+ * @param string $orderBy la valeur du order by
+ * @param pdo $db base de données
+ * @return array le tableau contenant les éléments recherchés
+ */
+function selectWhereOrderBy($select, $table, $where, $values, $orderBy, $fetchAll, $db) {
+    $query = $db->prepare("SELECT " . $select . " FROM " . $table . " WHERE " . $where . " ORDER BY " . $orderBy);
+    $query->execute($values);
+    if($fetchAll) {
+        return $query->fetchAll();
+    }
+    return $query->fetch();
+}
+
 /**
  * Requête SQL : SELECT quelquechose FROM maTable
  * @version 1.0
@@ -136,6 +158,32 @@ function selectRowCount($select, $table, $where, $values, $db) {
 function updateWhere($table, $set, $where, $values, $db) {
     $update = $db->prepare("UPDATE ". $table . " SET " . $set . " WHERE " . $where);
     $update->execute($values);
+}
+
+//retourne un patient
+function selectPatientSimuSelectionDPI($p, $db) {
+    $query = $db->prepare("SELECT * FROM patientsimu WHERE ipp = ? AND idScenario = ? AND idUtilisateur = ?");
+    if($_SESSION['correction'] == "off") {
+        $query->execute(array($p, $_SESSION['idScenario'], $_SESSION['idUtil']));
+    } else {
+        $query->execute(array($p, $_SESSION['idScenario'], $_SESSION['idUtil']));
+    }
+    return $query->fetch();
+}
+
+function selectSoins($db) {
+    if($_SESSION['role'] == 2) {
+        $selectSoins = $db->prepare("SELECT * FROM diagrammesoins WHERE id = ?");
+    } else {
+        $selectSoins = $db->prepare("SELECT * FROM diagrammesimu WHERE id = ?");
+    }
+    $selectSoins->execute(array($_SESSION['idSoins']));
+    return $selectSoins->fetch();
+}
+
+function deleteAll($table, $db) {
+    $sql = $db->prepare("DELETE FROM " . $table);
+    $sql->execute();
 }
 
 ?>

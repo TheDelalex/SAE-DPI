@@ -12,9 +12,6 @@
  */
 
 // Inclure les fonctions
-require_once("../Model/connexion_DB.php");
-require_once("../Model/functions.php");
-require_once("../Controler/inscription.php");
 
 ?>
 
@@ -27,7 +24,7 @@ require_once("../Controler/inscription.php");
     <title>Page d'inscription</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../View/CSS/connexion.css">
+    <link rel="stylesheet" href="../View/connexion.css">
     <script src="../fonctions/functions.js"></script>
 
 </head>

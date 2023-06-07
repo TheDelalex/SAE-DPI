@@ -180,7 +180,11 @@ ob_start();
             </table>
         </div>
     </div>
-    <?php if ($_SESSION['role'] == 2): ?>
+    <?php 
+
+    $selectIdCreateur = selectFetchAll("patientsimu", "*", "ipp = ? AND idUtilisateur = ?", array($_SESSION['ipp'], $_SESSION['idUtil']), $db);
+    
+    if ($_SESSION['role'] == 2 || $_SESSION['role'] == 1 && $selectIdCreateur[0]['idUtilisateur']): ?>
         <div class="block_bouton">
             <input class="bouton" type="button" value="Ajouter une action" name="addAction" onclick="test()">
         </div>
@@ -236,8 +240,8 @@ header("Location: intervenants.php");
     if($_SESSION['role']==1){
         //Si l'élève est connecté, on supprime les données de la table observetrans_simu
         $j=0;
-        $requete = $db->prepare("DELETE FROM observtrans_simu WHERE ipp=$ipp AND idScenario=$idscenario");
-        $requete->execute();
+        $requete = $db->prepare("DELETE FROM observtrans_simu WHERE ipp=? AND idScenario=?");
+        $requete->execute(array($ipp, $idscenario));
         while ($ok) {
             if(isset($_POST['date'.$j])){
                 echo("boucle if eleve");

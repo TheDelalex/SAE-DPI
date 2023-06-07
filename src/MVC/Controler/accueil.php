@@ -3,7 +3,7 @@
  * Page d'accueil qui recense les boutons pour naviguer ainsi que quelques informations utiles.
  * 
  * PHP version 8
- * @author Nathan LERMIGEAUX <nathan.lermigeaux@uphf.fr>
+ * 
  * @author Thomas Sandra <Thomas.Sandra@uphf.fr>
  * @version 1.0
  */

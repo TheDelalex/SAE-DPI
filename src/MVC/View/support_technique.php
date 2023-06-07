@@ -92,8 +92,44 @@
                 </form>
 
                 <?php
-                if(isset($_POST['valider'])) {
-                    validerCategorie($_POST['categorie'], $db);
+                if(isset($_POST['valider']))
+                {   
+                    if($_POST['categorie']=="") {
+                        echo "Chosissez une catégorie";
+                    }
+    
+                    $categorie = $_POST['categorie'];
+    
+                    //récupère dans la BDD chaque lignes pour la catégorie choisie
+                    $question= $db->prepare("SELECT * FROM question_support WHERE categorie = ?");
+                    $question->execute(array($categorie));
+                    $q =$question->fetchAll();
+    
+                    //affiche toutes les questions et réponses pour la catégorie choisie
+                    $nb = 0;
+                    $j=0;
+                    echo"<div class='liste_question'>";
+                        foreach($q as $question)
+                        {
+                            echo"<div class='accordion'>";
+                                    echo"<div class='accordion-item'>";
+                                        echo"<button id='accordion-button-$j' aria-expanded='false'>";
+                                        echo"<span class='accordion-title'>";
+                                            echo $q[$nb][2];
+                                        echo"</span>";
+                                        echo("<span class='icon' aria-hidden='true'></span>");
+                                        echo"</button>";
+                                            echo"<div class='accordion-content'>";
+                                                echo "<p>".$q[$nb][3]. "</p>";
+                                            echo"</div>";
+                                    echo"</div>";
+                            echo"</div>";
+    
+                            $nb+=1;
+                            $j=+1;
+                        } 
+                        $i=0;
+                    echo "</div>";
                 }
                 ?>
             </div>
@@ -112,6 +148,23 @@
                 ?>
             </div>
         <?php endif; ?>
-        <script src="support_technique.js"></script>
+        <script>
+        const items = document.querySelectorAll(".accordion button");
+        console.log(items);
+        function toggleAccordion() {
+            const itemToggle = this.getAttribute('aria-expanded');
+
+            
+            for (i = 0; i < items.length; i++) {
+                items[i].setAttribute('aria-expanded', 'false');
+            }
+            
+            if (itemToggle == 'false') {
+                this.setAttribute('aria-expanded', 'true');
+            }
+        }
+
+        items.forEach(item => item.addEventListener('click', toggleAccordion));
+    </script>
     </body>
 </html>

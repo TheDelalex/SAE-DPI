@@ -1,181 +1,218 @@
 @import url("https://fonts.googleapis.com/css?family=Hind:300,400&display=swap");
 
 * {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 *::before,
 *::after {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 .liste_question {
-    margin: 0 auto;
-    padding: 4rem;
-    width: 48rem;
+  margin: 0 auto;
+  padding: 4rem;
+  width: 100%;
 }
 
 /*Gestion des bordures des items*/
 .accordion:first-child {
-    border-top: 2px solid black;
-    border-left: 2px solid black;
-    border-right: 2px solid black;
-    
-    border-top-right-radius: 20px;
-    border-top-left-radius: 20px;
+  border-top: 2px solid black;
+  border-left: 2px solid black;
+  border-right: 2px solid black;
+
+  border-top-right-radius: 20px;
+  border-top-left-radius: 20px;
 }
 
 .accordion {
-    border-right: 2px solid black;
-    border-left: 2px solid black;
-    background-color: white;
+  border-right: 2px solid black;
+  border-left: 2px solid black;
+  background-color: white;
 }
 
 .accordion:last-child {
-    border-bottom: 2px solid black;
-    border-bottom-left-radius: 20px;
-    border-bottom-right-radius: 20px;
+  border-bottom: 2px solid black;
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
 }
 /*--------------------------------*/
 
 .accordion .accordion-item {
-    border-bottom: 1px solid #e5e5e5;
-    margin-left: 10px;
-    margin-right: 10px;
+  border-bottom: 1px solid #e5e5e5;
+  margin-left: 10px;
+  margin-right: 10px;
 }
 
-.accordion .accordion-item button[aria-expanded='true'] {
-    border-bottom: 1px solid #03b5d2;
+.accordion .accordion-item button[aria-expanded="true"] {
+  border-bottom: 1px solid #03b5d2;
 }
 
 .accordion button {
-    position: relative;
-    display: block;
-    text-align: left;
-    width: 100%;
-    padding: 1em 0;
-    color: #204e85;
-    font-size: 1.15rem;
-    font-weight: 400;
-    border: none;
-    background: none;
-    outline: none;
+  position: relative;
+  display: block;
+  text-align: left;
+  width: 100%;
+  padding: 1em 0;
+  color: #204e85;
+  font-size: 1.15rem;
+  font-weight: 400;
+  border: none;
+  background: none;
+  outline: none;
 }
 
 .accordion button:hover,
 .accordion button:focus {
-    cursor: pointer;
-    color: #03b5d2;
+  cursor: pointer;
+  color: #03b5d2;
 }
 
 .accordion button:hover::after,
 .accordion button:focus::after {
-    cursor: pointer;
-    color: #03b5d2;
-    border: 1px solid #03b5d2;
+  cursor: pointer;
+  color: #03b5d2;
+  border: 1px solid #03b5d2;
 }
 
 .accordion button .accordion-title {
-    padding: 1em 1.5em 1em 0;
+  padding: 1em 1.5em 1em 0;
 }
 
 .accordion button .icon {
-    display: inline-block;
-    position: absolute;
-    top: 12px;
-    right: 0;
-    width: 22px;
-    height: 22px;
-    border: 1px solid;
-    border-radius: 22px;
+  display: inline-block;
+  position: absolute;
+  top: 12px;
+  right: 0;
+  width: 22px;
+  height: 22px;
+  border: 1px solid;
+  border-radius: 22px;
 }
 
 .accordion button .icon::before {
-    display: block;
-    position: absolute;
-    content: '';
-    top: 9px;
-    left: 5px;
-    width: 10px;
-    height: 2px;
-    background: currentColor;
+  display: block;
+  position: absolute;
+  content: "";
+  top: 9px;
+  left: 5px;
+  width: 10px;
+  height: 2px;
+  background: currentColor;
 }
 
 .accordion button .icon::after {
-    display: block;
-    position: absolute;
-    content: '';
-    top: 5px;
-    left: 9px;
-    width: 2px;
-    height: 10px;
-    background: currentColor;
+  display: block;
+  position: absolute;
+  content: "";
+  top: 5px;
+  left: 9px;
+  width: 2px;
+  height: 10px;
+  background: currentColor;
 }
 
-.accordion button[aria-expanded='true'] {
-    color: #03b5d2;
+.accordion button[aria-expanded="true"] {
+  color: #03b5d2;
 }
 
-.accordion button[aria-expanded='true'] .icon::after {
-    width: 0;
+.accordion button[aria-expanded="true"] .icon::after {
+  width: 0;
 }
 
-.accordion button[aria-expanded='true']+.accordion-content {
-    opacity: 1;
-    max-height: 9em;
-    transition: all 200ms linear;
-    will-change: opacity, max-height;
+.accordion button[aria-expanded="true"] + .accordion-content {
+  opacity: 1;
+  max-height: 9em;
+  transition: all 200ms linear;
+  will-change: opacity, max-height;
 }
 
 .accordion .accordion-content {
-    opacity: 0;
-    max-height: 0;
-    overflow: hidden;
-    transition: opacity 200ms linear, max-height 200ms linear;
-    will-change: opacity, max-height;
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: opacity 200ms linear, max-height 200ms linear;
+  will-change: opacity, max-height;
 }
 
 .accordion .accordion-content p {
-    font-size: 1rem;
-    font-weight: 300;
-    margin: 2em 0;
+  font-size: 1rem;
+  font-weight: 300;
+  margin: 2em 0;
 }
 
 .container {
-    text-align: center;
-    background-color: beige;
-    width:fit-content;
-    padding: 20px;
-    border: 5px solid black;
-    border-radius: 3%;
-    margin: auto;
-    margin-bottom: 20px
+  text-align: center;
+  background-color: beige;
+  width: 40vw;
+  padding: 20px;
+  border: 3px solid black;
+  border-radius: 1em;
+  margin: auto;
+  margin-bottom: 20px;
 }
 
-.bouton {
-    background-color: #24303d;
-    color: white;
-    margin-top: 20px;
-    margin-bottom: 20px;
-    font-size: 16px;
-    width: 150px;
-    margin-right: 10px;
-}
-
-.bouton:hover {
-    background-color: #abbdff;
-    border: none;
-    color: #24303d;
-    font-weight: bold;
-    border: 1.5px solid #abbdff;
-}
-
-select {
-    font-size: large;
-    margin-bottom: 10px;
+.container select,
+.container input[type="submit"],
+.container textarea {
+  width: 60%;
 }
 
 textarea {
-    resize: none;
+  border: 2px solid black;
+  padding: 2%;
+  border-radius: 1em;
+  margin-bottom: 10px;
 }
- 
+
+select {
+  border: 2px solid black;
+  padding: 1%;
+}
+
+.bouton {
+  background-color: #24303d;
+  color: white;
+  margin-bottom: 20px;
+  font-size: 16px;
+  width: 150px;
+  margin-right: 10px;
+  border: none !important;
+  border-radius: 1em;
+  padding: 1%;
+}
+
+.bouton:hover {
+  background-color: #abbdff;
+  border: none;
+  color: #24303d;
+  font-weight: bold;
+  border: 1.5px solid #abbdff;
+}
+
+select {
+  font-size: large;
+  margin-bottom: 10px;
+}
+
+textarea {
+  resize: none;
+}
+
+@media screen and (max-width: 767px) {
+  .container {
+    width: 80vw;
+  }
+}
+
+@media screen and (max-width: 512px) {
+  .container {
+    width: 90vw;
+  }
+
+  .container select,
+  .container input[type="submit"],
+  .container textarea {
+    width: 80%;
+  }
+}
