@@ -27,9 +27,6 @@
 	// Inclusion de la bannière de l'application et des fonctions utilitaires
 	include("../View/BanniereDPI.html");
 	
-	// Activation des messages d'erreur
-	error_reporting(E_ALL);
-	ini_set("display_errors", 1);
 
 	/* selection du nombre de jours */
 	if($_SESSION['role'] == 2) {
@@ -87,7 +84,7 @@
 		?>
 		<?php
 			// récupère les informations du patient
-			$v = selectFetch("patient", "*", "ipp = ?", array($_SESSION['ipp']), $db);
+			$v = selectWhere("*", "patient", "ipp = ?", array($_SESSION['ipp']), false, $db);
 		?>
 	<?php
 		// vérifie si l'option de correction est désactivée et si l'utilisateur a le rôle adéquat

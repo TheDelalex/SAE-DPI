@@ -12,6 +12,8 @@
 
 ob_start();
 
+
+
 ?>
 
 
@@ -32,14 +34,14 @@ ob_start();
     <h1>Observation transmission</h1>
     <?php 
         //On récupère les données de la table observtrans rempli par le professeur
-        $soins = selectFetchAll("historiquesoins", "*", "ipp = ? AND idScenario = ?", array($_SESSION['ipp'], $_SESSION['idScenario']), $db);
+        $soins = selectWhere( "*", "historiquesoins", "ipp = ? AND idScenario = ?", array($_SESSION['ipp'], $_SESSION['idScenario']), true, $db);
 
         //On récupère les données de la table observtrans rempli par le professeur
-        $data = selectFetchAll("observetrans", "*", "ipp=? AND idScenario=?", array($_SESSION['ipp'],$_SESSION['idScenario']), $db);
+        $data = selectWhere("*", "observetrans", "ipp=? AND idScenario=?", array($_SESSION['ipp'],$_SESSION['idScenario']), true, $db);
 
         //On regarde les données dans la table de l'étudiant : 
-        $value = selectFetchAll("observtrans_simu", "*", "ipp=? AND idScenario= ? AND idUtilisateur = ?", array($_SESSION['ipp'],$_SESSION['idScenario'],$_SESSION['idUtil']), $db);
-
+        $value = selectWhere( "*", "observtrans_simu", "ipp=? AND idScenario= ? AND idUtilisateur = ?", array($_SESSION['ipp'],$_SESSION['idScenario'],$_SESSION['idUtil']), true, $db);
+ 
 
 
 

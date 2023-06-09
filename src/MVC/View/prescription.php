@@ -252,7 +252,7 @@ ob_start();
             $p+=1;
           }
           page("prescription.php");    
-        } else echo "2";
+        } 
 
         
         ?>

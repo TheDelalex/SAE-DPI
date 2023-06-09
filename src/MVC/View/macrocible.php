@@ -238,7 +238,7 @@ if(isset($_POST['valider'])){
 
 <?php
 if(isset($_POST['valider'])){
-    page("../Controler/intervenants.php");
+    page("../Controler/observation_medicales.php");
 } endif ;
 ?>
 

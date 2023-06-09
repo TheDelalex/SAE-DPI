@@ -16,6 +16,8 @@
 //ini_set("display_errors", 1);   
 
 ob_start();
+error_reporting(E_ALL);
+ini_set("display_errors", 1);
 
 ?>
 
@@ -134,7 +136,7 @@ ob_start();
         </div>
         <?php
         
-        $selectIdCreateur = selectFetchAll("patientsimu", "*", "ipp = ? AND idUtilisateur = ?", array($_SESSION['ipp'], $_SESSION['idUtil']), $db);
+        $selectIdCreateur = selectWhere( "*", "patientsimu", "ipp = ? AND idUtilisateur = ?", array($_SESSION['ipp'], $_SESSION['idUtil']), true, $db);
         
         if ($_SESSION['role'] == 2 || $_SESSION['role'] == 1 && $selectIdCreateur[0]['idUtilisateur']): ?>
         <div class="block_bouton">
