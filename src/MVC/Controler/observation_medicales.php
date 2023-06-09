@@ -3,7 +3,7 @@
 // Inclure les fonctions
 require_once("../Model/connexion_DB.php");
 require_once("../Model/functions.php");
-require_once("functions.php");
+require("functions.php");
 
 
 
@@ -20,12 +20,7 @@ function insert($ipp, $idIma, $nomDestination, $db) {
 }
 
 
-/*Suppression d'une image de la base de données ainsi que du dossier du patient*/
-function deleteImage($db, $donnees)
-{
-    deleteWhere("courriers", "idImage = ? AND chemin = ?", array($donnees[1], $donnees[0]), $db);
-    unlink($donnees[0]);
-}
+
 
 require_once("../View/observation_medicales.php");
 

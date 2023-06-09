@@ -103,6 +103,16 @@ ini_set("display_errors", 1);
             }
         }
     }
+
+     /*Suppression d'une image de la base de données ainsi que du dossier du patient*/
+     /*
+     function deleteImage($db, $donnees)
+     {
+         $delete = $db->prepare("DELETE FROM courriers WHERE idImage=? AND chemin=?");
+         $delete->execute(array($donnees[1], $donnees[0]));
+         unlink($donnees[0]);
+     }
+     */
     ?>
 </body>
 
