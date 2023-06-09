@@ -139,7 +139,7 @@ if(isset($_POST['valider'])){
 
     echo("Fin des requêtes");
 
-    page("observation_medicales.php");
+    page("../Controler/observation_medicales.php");
     
 }?>
 <?php else: ?>
@@ -238,7 +238,7 @@ if(isset($_POST['valider'])){
 
 <?php
 if(isset($_POST['valider'])){
-    page("observation_medicales.php");
+    page("../Controler/observation_medicales.php");
 } endif ;
 ?>
 

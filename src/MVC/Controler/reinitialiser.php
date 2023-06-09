@@ -5,8 +5,7 @@ require_once("../Model/connexion_DB.php");
 require_once("../Model/functions.php");
 require("functions.php");
 
-error_reporting(E_ALL);
-ini_set("display_errors", 1);
+
 
 function sendReinitialisationMail($mail,$db) {
     // Vérifie si l'adresse mail est enregistrée dans la base de données

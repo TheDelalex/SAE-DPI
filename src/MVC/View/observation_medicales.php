@@ -76,6 +76,7 @@ ini_set("display_errors", 1);
         }
     </script>
     
+    
     <form class="ajout_doc" method="POST" enctype="multipart/form-data">
         <input class="bouton" type="file" id="fichier" name="fichier" />
         <input class="bouton" type="submit" name="submit" value="Valider">
