@@ -2,11 +2,15 @@
 
 h1 {
   top: 0;
-  width: 100%;
+  width: 30vw;
   position: absolute;
+  display: block;
+  margin-left: 35vw;
+  margin-right: 35vw;
   text-align: center;
   color: white;
   cursor: default;
+  font-size: 26px;
 }
 
 .haut {
@@ -39,9 +43,9 @@ body {
   background-color: cornflowerblue;
   margin-top: 10px;
   margin-bottom: 18px;
-  border:double;
+  border: double;
   border-width: thin;
-  border-color: cadetblue
+  border-color: cadetblue;
 }
 
 img {
@@ -77,8 +81,8 @@ li a:hover {
 }
 
 .logo {
-  width: 240px;
-  height: 96px;
+  width: 10vw;
+  min-width: 150px;
 }
 
 .img_logout {
@@ -99,3 +103,12 @@ li a:hover {
   font-size: 40px;
 }
 
+@media screen and (max-width: 600px) {
+  h1 {
+    font-size: 14px;
+  }
+
+  .img_logout {
+    width: 30px;
+  }
+}
