@@ -10,7 +10,6 @@ require("functions.php");
 if(session_cache_expire() == 0) {
     session_destroy();
 }
-
 $_SESSION['etu'] = null;
 $_SESSION['ipp'] = null;
 $patient = selectWhere("*", "patient", "idScenario = ?", array($_SESSION['idScenario']), true, $db);
@@ -60,6 +59,22 @@ function submit($execute, $page, $db) {
 
 require_once("../View/selectionDPI.php");
 
+
+
+?>
+
+
+<?php
+/**
+ * 
+ * Page permettant le choix du DPI et d'en ajouter un a la smiluation
+ * 
+ * PHP version 8
+ * 
+ * @version 1.0
+ * @author Anthony Williame <anthony.williame@uphf.fr>
+ * @author Alexandre Delloue <alexandre.delloue@uphf.fr>
+ */
 
 
 ?>

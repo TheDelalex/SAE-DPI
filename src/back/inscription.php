@@ -12,6 +12,7 @@
 
 // Inclusion du fichier contenant les fonctions
 require("../fonctions/functions.php");
+
 ?>
 
 <!DOCTYPE html>

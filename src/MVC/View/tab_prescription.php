@@ -7,6 +7,8 @@ session_start();
 
 ob_start();
 
+error_reporting(E_ALL);
+ini_set("display_errors", 0);
 ?>
 
 
@@ -26,12 +28,6 @@ ob_start();
 
 <?php 
     include("../View/BanniereDPI.html");
-
-
-    $_SESSION['userId'] = 21;
-
-    
-
 
     $nb_jours = 0;
     foreach($heures as $heure):
@@ -133,14 +129,12 @@ ob_start();
     </div>
 
       <?php
-
         
       // Si l'utilisateur est un enseignant et qu'il est sur la page de correction, affiche un textarea pour qu'il puisse renseigner un commentaire sur le travail de l'étudiant 
-      if($_SESSION['role'] == 2 && $_SESSION['correction'] == 'on')
+      if($_SESSION['role'] == 2 && $_SESSION['correct'] == 'on')
       { 
         //récupère le commentaire
-        $com = selectWhere("commentaire", "prescription_simu", "idScenario = ? AND idUtilisateur = ? AND ipp = ? ", array($_SESSION['idScenario'], $_SESSION['idUtil'], $_SESSION['ipp']) , false, $db);
-        
+        $com = selectWhere("com_diagramme_soins", "commentaire_correction", "id_scenario = ?", array($_SESSION['idScenario']), false, $db);
         ?>
         <!-- Textarea pour le commentaire -->
         <form method="post">
@@ -149,20 +143,29 @@ ob_start();
         </form>
       <?php 
       
+
+      // si il appuie sur valider, alors le commentaire est enregistré dans la table de l'étudiant 
+      if(isset($_POST['valider_com']))
+      {
+        $update = $db->prepare("UPDATE commentaire_correction SET com_diagramme_soins = ?  WHERE id_scenario = ? && id_patient = ?");
+        $update->execute(array($_POST['commentaire'], $_SESSION['idScenario'], $_SESSION['ipp']));
+        //updateWhere("commentaire_correction", "com_prescription = ?", "id_scenario = ? && id_user = ?" , array($_POST['commentaire'], $_SESSION['idScenario'], $_SESSION['userId']), $db);
       }
 
+      }
 
-        // si il appuie sur valider, alors le commentaire est enregistré dans la table de l'étudiant 
-        if(isset($_POST['valider_com']))
-        {
-          updateWhere("prescription_simu", "commentaire = ?", "idScenario = ? and idUtilisateur = ?" , array( $_POST['commentaire'], $_SESSION['idScenario'], $_SESSION['userId']), $db);
-
-        }
-
+      
         // si l'utilisateur est un étudiant, alors le commentaire est affiché 
         if($_SESSION['role'] == 1 && $_SESSION['visu'] == 'on')
         {
-          echo $com;
+          //$com = selectWhere("*", "commentaire_correction", "id_scenario = ? AND id_patient", array($_SESSION['idScenario'], $_SESSION['ipp']), false, $db);
+          $select = $db->prepare("SELECT * FROM commentaire_correction WHERE id_scenario = ? && id_patient = ?");
+          $select->execute(array($_SESSION['idScenario'], $_SESSION['ipp']));
+          $com = $select->fetch();
+
+          echo "<div>";
+            echo $com['com_prescription'];
+          echo "</div>";
         }
 
 

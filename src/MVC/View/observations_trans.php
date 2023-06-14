@@ -12,7 +12,7 @@
 
 ob_start();
 
-
+echo $_SESSION['correct'];
 
 ?>
 

@@ -1,18 +1,3 @@
-<?php
-/**
- * 
- * Page permettant le choix du DPI et d'en ajouter un a la smiluation
- * 
- * PHP version 8
- * 
- * @version 1.0
- * @author Anthony Williame <anthony.williame@uphf.fr>
- * @author Alexandre Delloue <alexandre.delloue@uphf.fr>
- */
-
-error_reporting(E_ALL);
-ini_set("display_errors", 0);
-?>
 <html>
 <head>
     <meta charset="UTF-8">
@@ -60,12 +45,12 @@ ini_set("display_errors", 0);
                         <?php 
                         $commentaires = selectCommentaire($_SESSION['idUtil'], $_SESSION['idScenario'], $_SESSION['ipp'], $db);
                         $commentaire = $commentaires[0]['commentaire'];
-                        if($_SESSION['correction'] != "off" && $_SESSION['role'] == 2): ?>
+                        if($_SESSION['correct'] != "off" && $_SESSION['role'] == 2): ?>
                             <form method="POST">
                                 <input type="text" name="commentaire" placeholder="Entrez un commentaire si vous le souhaitez..." <?php echo $commentaire == null ? "" : "value = ".$commentaire; ?> />
                                 <input type="submit" name="submit" value="Enregistrer le commentaire" />
                             </form>
-                        <?php elseif($_SESSION['correction'] != "off" && $_SESSION['role'] == 1): ?>
+                        <?php elseif($_SESSION['correct'] != "off" && $_SESSION['role'] == 1): ?>
                             <p><?php echo $commentaire; ?></p>
                         <?php endif; ?>
                     </tr>
@@ -75,6 +60,14 @@ ini_set("display_errors", 0);
     </form>
 
     <?php
+                                
+       if ($_SESSION['correct'] == 'on' ){
+            if(isset($_POST['modifDPI'])){
+                insertInto("commentaire_correction(id_scenario, id_patient, com_observation_medicales ,com_observation_trans, com_intervenants, com_prescription, com_diagramme_soins, com_biologie)", "(?,?,?,?,?,?,?,?)", array($_SESSION['idScenario'], $_POST['id'], "", "", "", "", "", ""), $db);
+                modifDPI($_POST['id'], $_SESSION['correction'], array($_POST['commentaire'], $_SESSION['ipp'], $_SESSION['idScenario'], $_SESSION['idUtil']), "observation_medicales.php", $db);
+            }
+    
+        }
     
         if(isset($_POST['retour'])) {
             if($_SESSION['role'] == 2) {

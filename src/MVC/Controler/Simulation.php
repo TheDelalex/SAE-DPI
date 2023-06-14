@@ -44,6 +44,7 @@ function rea($idE, $cle, $idUtil, $page, $db) {
 function correct($idE, $page) {
 	$_SESSION['idScenario'] = $idE;
 	$_SESSION['visu'] = 'on';
+	$_SESSION['correct'] = 'on';
 	page($page);
 }
 

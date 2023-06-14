@@ -23,6 +23,27 @@ require '../phpmailer/includes/PHPMailer.php';
 require '../phpmailer/includes/SMTP.php';
 require '../phpmailer/includes/Exception.php';
 
+
+// Vérifie si le formulaire a été soumis
+
+function VerifFormulaireInscription($role2, $name2, $prenom2, $email2, $password2, $confirmPassword2, $profcode2, $db) {
+    // Si le rôle sélectionné est "étudiant" ou le rôle sélectionné est "professeur" et que le champ "Prof'Code" est correct
+    if($role2== "1" || ($role2 == "2" && $profcode2 == '589203')){
+        // Conversion du rôle en entier
+        $role = intval($role2);
+        // Sanitation des données du nom et du prénom
+        $name = htmlspecialchars($name2);
+        $surname = htmlspecialchars($prenom2);
+        // Sanitation de l'adresse email
+        $mail = htmlspecialchars($email2);
+        // Récupération du mot de passe et de la confirmation du mot de passe
+        $password = $password2;
+        $confirmPassword = $confirmPassword2;
+        // Appel de la fonction pour demander la validation de l'inscription
+        demanderValidation($surname, $name, $role, $mail, $password, $confirmPassword, $db);
+    }
+}
+
 /**
 * Fonction de relocalisation de page
 * Cette fonction permet de rediriger l'utilisateur vers une autre page

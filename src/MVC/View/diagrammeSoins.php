@@ -506,7 +506,48 @@
 
 
 
-<?php 
+<?php
+        
+		// Si l'utilisateur est un enseignant et qu'il est sur la page de correction, affiche un textarea pour qu'il puisse renseigner un commentaire sur le travail de l'étudiant 
+		if($_SESSION['role'] == 2 && $_SESSION['correct'] == 'on')
+		{ 
+		  //récupère le commentaire
+		  $com = selectWhere("com_prescription", "commentaire_correction", "id_scenario = ?", array($_SESSION['idScenario']), false, $db);
+		  ?>
+		  <!-- Textarea pour le commentaire -->
+		  <form method="post">
+			<textarea rows="4" cols="50" name="commentaire" placeholder="Entrez votre commentaire ..." <?php echo $com == null ? "" : "value = ".$com; ?> class="commentaire"></textarea><br>
+			<input type="submit" name="valider_com" value="Valider commentaire">
+		  </form>
+		<?php 
+		
+		echo $_SESSION['ipp'];
+
+		// si il appuie sur valider, alors le commentaire est enregistré dans la table de l'étudiant 
+		if(isset($_POST['valider_com']))
+		{
+		  $update = $db->prepare("UPDATE commentaire_correction SET com_diagramme_soins = ?  WHERE id_scenario = ? && id_patient = ?");
+		  $update->execute(array($_POST['commentaire'], $_SESSION['idScenario'], $_SESSION['ipp']));
+		  //updateWhere("commentaire_correction", "com_prescription = ?", "id_scenario = ? && id_user = ?" , array($_POST['commentaire'], $_SESSION['idScenario'], $_SESSION['userId']), $db);
+		}
+  
+		} 
+
+		  // si l'utilisateur est un étudiant, alors le commentaire est affiché 
+		  if($_SESSION['role'] == 1 && $_SESSION['visu'] == 'on')
+		  {
+			//$com = selectWhere("*", "commentaire_correction", "id_scenario = ? AND id_patient", array($_SESSION['idScenario'], $_SESSION['ipp']), false, $db);
+			$select = $db->prepare("SELECT * FROM commentaire_correction WHERE id_scenario = ? && id_patient = ?");
+			$select->execute(array($_SESSION['idScenario'], $_SESSION['ipp']));
+			$com = $select->fetch();
+  
+			echo "<div>";
+			  echo $com['com_diagramme_soins'];
+			echo "</div>";
+		  }
+
+
+
 if(isset($_POST['addHisto'])) {
 	page('addHisto.php');
 } 
