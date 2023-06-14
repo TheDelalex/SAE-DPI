@@ -274,10 +274,11 @@ ob_start();
         <form method="POST">
           <?php if($_SESSION['role'] == 2) { ?>
             <input class="bouton" type="submit" name="ajout" value="Ajouter prescriptions">
-          <?php } ?>
+          <?php ?>
             <!-- Bouton qui permet à l'utilisateur de réinitialiser la page et les données saisies -->
             <input class="bouton" type="submit" name="supprimer" value="Réinitialiser la page" onclick="confirmerReinitialisation()">
-        </form>
+            <?php  } ?>
+          </form>
     </div>
 
     <?php

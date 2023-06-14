@@ -19,7 +19,8 @@
     <title>Réaliser Simulation</title>
 </head>
 <body>
-    <?php require(userConnected()); ?>
+    <?php require(userConnected());
+    ?>
     <div class="container">
         <!-- visibilité du scénario pour l'étudiant -->
         <p>Nom : <?php echo $scenario['nom']; ?></p>
@@ -31,7 +32,7 @@
                 <?php $afficheReponse->execute(array($_SESSION['idUtil'], $_SESSION['idScenario'], $question['idQuestion']));
                 $reponse = $afficheReponse->fetch(); ?>
                 <input type="hidden" name="idQuestion" value=<?php echo $question['idQuestion']; ?> />
-                <p><?php echo $question['idScenario']; ?> : <input type="text" name=<?php echo "reponse" . $question['idQuestion']; ?> <?php echo $reponse == null ? "" : "value = ".$reponse['reponse']; ?> /></p>
+                <p><?php echo $questions[0][2]; ?> : <input type="text" name=<?php echo "reponse" . $question['idQuestion']; ?> <?php echo $reponse == null ? "" : "value = ".$reponse['reponse']; ?> /></p>
             <?php endforeach; ?>
             <div class="container_button">
                 <!-- Le bouton accéder aux dossiers patient permettra à l'utilisateur de voir tous les patients du scénario-->

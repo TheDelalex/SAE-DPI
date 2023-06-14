@@ -70,7 +70,7 @@ if(session_cache_expire() == 0) {
         while ($ok) {
             $question=$_POST["question".$j];
             if($question != NULL){
-                addQuestions($question, $_SESSION['idUtil'], $db);
+                addQuestions($question, $_SESSION['idScenario'], $db);
                 $j++;
             }
             else {

@@ -11,7 +11,8 @@ if(session_cache_expire() == 0) {
 }
 
 $scenario = selectWhere("*", "simulation", "idScenario = ?", array($_SESSION['idScenario']), false, $db);
-$questions = selectWhere("*", "simulation", "idScenario = ?", array($_SESSION['idScenario']), true, $db);
+$questions = selectWhere("*", "questions", "idScenario = ?", array($_SESSION['idScenario']), true, $db);
+
 
 function insertDPI($insert, $nbValues, $values, $db) {
 	insertInto($insert, $nbValues, $values, $db);
