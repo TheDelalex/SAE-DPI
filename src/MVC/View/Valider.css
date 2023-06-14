@@ -8,18 +8,22 @@ body {
   margin-left: auto;
   margin-right: auto;
   margin-top: 50px;
-  width: 45vw;
+  width: fit-content;
   height: 500px;
   border-radius: 3%;
   background-color: white;
   border: 2px solid #24303d;
   padding: 20px;
-  background-color:#E8DCCA;
+  background-color: #e8dcca;
 }
 
 .container_button {
   display: flex;
   justify-content: center;
+}
+
+table {
+  border-spacing: 30px 15px;
 }
 
 .container_button input {
@@ -40,28 +44,4 @@ body {
   color: #24303d;
   font-weight: bold;
   border: 1.5px solid #abbdff;
-}
-
-@media only screen and (max-width: 1100px) {
-  .container {
-    width: 60vw;
-  }
-}
-
-@media only screen and (max-width: 800px) {
-  .container {
-    width: 70vw;
-  }
-}
-
-@media only screen and (max-width: 680px) {
-  .container {
-    width: 80vw;
-  }
-}
-
-@media only screen and (max-width: 600px) {
-  .container {
-    width: 95vw;
-  }
 }
