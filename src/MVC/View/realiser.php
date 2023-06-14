@@ -31,7 +31,7 @@
                 <?php $afficheReponse->execute(array($_SESSION['idUtil'], $_SESSION['idScenario'], $question['idQuestion']));
                 $reponse = $afficheReponse->fetch(); ?>
                 <input type="hidden" name="idQuestion" value=<?php echo $question['idQuestion']; ?> />
-                <p><?php echo $question['Qscenario']; ?> : <input type="text" name=<?php echo "reponse" . $question['idQuestion']; ?> <?php echo $reponse == null ? "" : "value = ".$reponse['reponse']; ?> /></p>
+                <p><?php echo $question['idScenario']; ?> : <input type="text" name=<?php echo "reponse" . $question['idQuestion']; ?> <?php echo $reponse == null ? "" : "value = ".$reponse['reponse']; ?> /></p>
             <?php endforeach; ?>
             <div class="container_button">
                 <!-- Le bouton accéder aux dossiers patient permettra à l'utilisateur de voir tous les patients du scénario-->
@@ -46,7 +46,9 @@
             $afficheReponse->execute(array($_SESSION['idUtil'], $_SESSION['idScenario'], $question['idQuestion']));
             $reponse = $afficheReponse->fetch();
             if($reponse == null) {
-                insertDPI("reponse(idQuestion, idUtilisateur, idScenario, question)","(?,?,?,?)",array($question['idQuestion'],$_SESSION['idUtil'], $_SESSION['idScenario'], $question['question']), $db);
+                if($question['idQuestion']!=null) {
+                    insertDPI("reponse(idQuestion, idUtilisateur, idScenario, question)","(?,?,?,?)",array($question['idQuestion'],$_SESSION['idUtil'], $_SESSION['idScenario'], $question['question']), $db);
+                }
             } else {
                 setResponse("reponse", "reponse = ?", "idQuestion = ? AND idScenario = ? AND idUtilisateur = ?", array($_POST['reponse' . $question['idQuestion']], $question['idQuestion'], $_SESSION['idScenario'], $_SESSION['idUtil']), $db);
             }
@@ -55,6 +57,7 @@
     }
     if(isset($_POST['back'])) {
         foreach($questions as $question) {
+            if($question['idQuestion'] != null) {
             $afficheReponse->execute(array($_SESSION['idUtil'], $_SESSION['idScenario'], $question['idQuestion']));
             $reponse = $afficheReponse->fetch();
             if($reponse == null) {
@@ -63,6 +66,7 @@
                 setResponse("reponse", "reponse = ?", "idQuestion = ? AND idScenario = ? AND idUtilisateur = ?", array($_POST['reponse' . $question['idQuestion']], $question['idQuestion'], $_SESSION['idScenario'], $_SESSION['idUtil']), $db);
             }
         }
+    }
         insertDPI("simuaccess(idScenario,idUtilisateur,access)", "(?,?,?)", array($_SESSION['idScenario'], $_SESSION['idUtil'], 1), $db);
         page("Simulation.php");
     } ?>

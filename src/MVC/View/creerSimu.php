@@ -61,6 +61,7 @@ if(session_cache_expire() == 0) {
     <?php
     // Vérifie si le formulaire a été soumis
     if(isset($_POST['back']) || isset($_POST['submit'])){
+        echo $_POST["etat"];
         $idscenario = updateScenarioInfos($_POST['acces'], $_POST['name'], $_SESSION['idUtil'], $_POST['description'], $_POST['etat'], $db);
         // Vérifie s'il y a des questions dans le formulaire
         $ok = true;

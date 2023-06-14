@@ -57,8 +57,8 @@ if(session_cache_expire() == 0) {
 			<input type="hidden" name="idE" value=<?php echo $s['idScenario'] ?> />
 			<?php 
 
-			$access = SelectAccess($s['idScenario'], $_SESSION['idUtil'], $db);
-			
+			//$access = SelectAccess($s['idScenario'], $_SESSION['idUtil'], $db);
+			$access = selectWhere("*", "simuaccess", "idScenario  = ? && idUtilisateur = ?", array($s['idScenario'], $_SESSION['idUtil']), true, $db);
 
 			//vérifie si l'utilisateur peut réaliser un scénario et vérifie la clé
 			if ($access == null) { //L'étudiant à encore accès au scénario

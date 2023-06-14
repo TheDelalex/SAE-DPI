@@ -186,4 +186,5 @@ function deleteAll($table, $db) {
     $sql->execute();
 }
 
+
 ?>

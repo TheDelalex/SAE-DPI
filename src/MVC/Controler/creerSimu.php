@@ -19,7 +19,7 @@ function updateScenarioInfos($acces, $name, $idUtil, $description, $etat, $db) {
 	$desc = $description;
 	// Vérifie si la case "publier" a été cochée
 	if($etat == 'on') {
-		$etat = 0;
+		$etat = 1;
 	}
 	// Sinon, la simulation restera privée
 	else {
