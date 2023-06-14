@@ -137,10 +137,13 @@ ini_set("display_errors", 0);
         $com = selectWhere("com_diagramme_soins", "commentaire_correction", "id_scenario = ?", array($_SESSION['idScenario']), false, $db);
         ?>
         <!-- Textarea pour le commentaire -->
-        <form method="post">
-          <textarea rows="4" cols="50" name="commentaire" placeholder="Entrez votre commentaire ..." <?php echo $com == null ? "" : "value = ".$com; ?> class="commentaire"></textarea><br>
-          <input type="submit" name="valider_com" value="Valider commentaire">
-        </form>
+        <div class="div_commentaire">
+            <h2>Entrez un commentaire concernant cette page :</h2>
+            <form method="post">
+                <textarea rows="6" cols="50" name="commentaire" placeholder="Entrez votre commentaire ..."  class="commentaire"></textarea><br>
+                <input type="submit" name="valider_com" value="Valider commentaire" class="bouton">
+            </form>
+          </div>
       <?php 
       
 

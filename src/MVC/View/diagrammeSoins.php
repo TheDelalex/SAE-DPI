@@ -515,13 +515,15 @@
 		  $com = selectWhere("com_prescription", "commentaire_correction", "id_scenario = ?", array($_SESSION['idScenario']), false, $db);
 		  ?>
 		  <!-- Textarea pour le commentaire -->
-		  <form method="post">
-			<textarea rows="4" cols="50" name="commentaire" placeholder="Entrez votre commentaire ..." <?php echo $com == null ? "" : "value = ".$com; ?> class="commentaire"></textarea><br>
-			<input type="submit" name="valider_com" value="Valider commentaire">
-		  </form>
+		  <div class="div_commentaire">
+  		  <h2>Entrez un commentaire concernant cette page :</h2>
+            <form method="post">
+                <textarea rows="6" cols="50" name="commentaire" placeholder="Entrez votre commentaire ..."  class="commentaire"></textarea><br>
+                <input type="submit" name="valider_com" value="Valider commentaire" class="bouton">
+            </form>
+          </div>
 		<?php 
 		
-		echo $_SESSION['ipp'];
 
 		// si il appuie sur valider, alors le commentaire est enregistré dans la table de l'étudiant 
 		if(isset($_POST['valider_com']))

@@ -38,6 +38,7 @@ if(session_cache_expire() == 0) {
 	<h1>Simulation</h1>
 	<?php
 
+	$_SESSION['correct'] = null;
 
 
 
@@ -86,6 +87,7 @@ if(session_cache_expire() == 0) {
     }
 
     if(isset($_POST['correct'])) {
+		$_SESSION['correct'] = 'on';
 		correct($_POST['idE'], 'correctionSimu.php');
 	}
 
