@@ -116,3 +116,35 @@ h2 {
 td {
   border: 1px solid black;
 }
+
+.div_commentaire {
+  margin-top: 5%;
+  background-color: beige;
+  width: 80vw;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 1em;
+  border: 3px solid black;
+  padding: 1%;
+}
+
+.div_commentaire h2 {
+  text-align: center;
+}
+
+.div_commentaire textarea {
+  width: 80%;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 1%;
+  border-radius: 1em;
+  border: 1px solid black;
+}
+
+.div_commentaire .bouton {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}

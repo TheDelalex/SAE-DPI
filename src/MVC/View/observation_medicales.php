@@ -153,8 +153,9 @@ ini_set("display_errors", 1);
             $select->execute(array($_SESSION['idScenario'], $_SESSION['ipp']));
             $com = $select->fetch();
   
-            echo "<div>";
-              echo $com['com_observation_medicales'];
+            echo "<div class='div_commentaire'>";
+              echo "<h2>" . "Commentaire de votre enseignant :" . "</h2>";
+              echo "<p>" . nl2br($com['com_observation_medicales']) . "</p>";
             echo "</div>";
           }
 

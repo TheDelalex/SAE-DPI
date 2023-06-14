@@ -296,8 +296,9 @@ page("intervenants.php");
             $select->execute(array($_SESSION['idScenario'], $_SESSION['ipp']));
             $com = $select->fetch();
   
-            echo "<div>";
-              echo $com['com_observation_trans'];
+            echo "<div class='div_commentaire'>";
+              echo "<h2>" . "Commentaire de votre enseignant :" . "</h2>";
+              echo "<p>" . nl2br($com['com_observation_trans']) . "</p>";
             echo "</div>";
           }
 
