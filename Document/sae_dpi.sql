@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Jan 10, 2023 at 11:04 AM
+-- Generation Time: Jun 14, 2023 at 09:06 AM
 -- Server version: 5.7.24
--- PHP Version: 8.1.0
+-- PHP Version: 8.0.1
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -39,7 +39,8 @@ CREATE TABLE `biologie` (
 
 INSERT INTO `biologie` (`idPatient`, `idImage`, `chemin`) VALUES
 (1, 1, '../Fichiers/1/Biologie/test.pdf'),
-(1, 2, '../Fichiers/1/Biologie/UPHF_logo.png');
+(1, 2, '../Fichiers/1/Biologie/UPHF_logo.png'),
+(1, 3, '../Fichiers/1/Biologie/Muller.pdf');
 
 -- --------------------------------------------------------
 
@@ -56,12 +57,30 @@ CREATE TABLE `checkutilisateur` (
   `mdp` text NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
+-- --------------------------------------------------------
+
 --
--- Dumping data for table `checkutilisateur`
+-- Table structure for table `commentaire_correction`
 --
 
-INSERT INTO `checkutilisateur` (`id`, `prenom`, `nom`, `role`, `mail`, `mdp`) VALUES
-(1, 'Theo', 'Theo Vesque', 1, 'theo1@gmail.com', '15035ea2261c520ccabda771d17fe522667d7dd5');
+CREATE TABLE `commentaire_correction` (
+  `id_commentaire` int(11) NOT NULL,
+  `id_scenario` int(11) NOT NULL,
+  `id_patient` text,
+  `com_observation_medicales` text NOT NULL,
+  `com_observation_trans` text NOT NULL,
+  `com_intervenants` text NOT NULL,
+  `com_prescription` text NOT NULL,
+  `com_diagramme_soins` text NOT NULL,
+  `com_biologie` text NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+--
+-- Dumping data for table `commentaire_correction`
+--
+
+INSERT INTO `commentaire_correction` (`id_commentaire`, `id_scenario`, `id_patient`, `com_observation_medicales`, `com_observation_trans`, `com_intervenants`, `com_prescription`, `com_diagramme_soins`, `com_biologie`) VALUES
+(18, 95, 'a', '', '', '', 'aaa', '', '');
 
 -- --------------------------------------------------------
 
@@ -210,7 +229,10 @@ INSERT INTO `diagrammesoins` (`id`, `ipp`, `idScenario`, `date`, `heure`, `TA`, 
 (11, '9068', 1, '2019-06-03', '20:00', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (12, '1', 16, '2022-11-08', '08:00', '1', '1', '1', '1', '1', '1', '1', '1', '1', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '1', '1', '1', '1', '', '', '', '', '', '', '1', '1', '1', '', '', '', ''),
 (13, '1', 16, '2022-11-08', '12:00', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(14, '1', 16, '2022-11-08', '20:00', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+(14, '1', 16, '2022-11-08', '20:00', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(15, '1', 20, '2022-11-08', '08:00', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(16, '1', 20, '2022-11-08', '12:00', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(17, '1', 20, '2022-11-08', '20:00', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -244,7 +266,8 @@ INSERT INTO `donneesadministratives` (`ipp`, `idScenario`, `adresse`, `tel_perso
 ('1', 19, '1', '1', '1', '1', '11', '1', '1', '1'),
 ('1', 19, '1', '1', '1', '1', '1', '1', '1', '1'),
 ('12', 19, '1', '11', '1', '1', '1', '1', '1', '1'),
-('a', 19, 'a', 'a', 'a', 'a', 'a', 'a', 'a', 'a');
+('a', 19, 'a', 'a', 'a', 'a', 'a', 'a', 'a', 'a'),
+('1', 20, '1', '1', '1', '1', '1', '1', '1', '1');
 
 -- --------------------------------------------------------
 
@@ -275,7 +298,8 @@ INSERT INTO `donneesmedicales` (`ipp`, `idScenario`, `allergies`, `antecedents`,
 ('1', 19, '1', '1', '1', '1', '1'),
 ('1', 19, '1', '1', '1', '1', '1'),
 ('12', 19, '1', '1', '1', '1', '1'),
-('a', 19, 'a', 'a', 'a', 'aa', 'a');
+('a', 19, 'a', 'a', 'a', 'aa', 'a'),
+('1', 20, '1', '1', '1', '1', '1');
 
 -- --------------------------------------------------------
 
@@ -302,7 +326,8 @@ INSERT INTO `donneesphysiquespsychologiques` (`ipp`, `idScenario`, `infos`) VALU
 ('1', 19, '1'),
 ('1', 19, '1'),
 ('12', 19, '1'),
-('a', 19, 'a');
+('a', 19, 'a'),
+('1', 20, '1');
 
 -- --------------------------------------------------------
 
@@ -331,7 +356,8 @@ INSERT INTO `donnees_sociales` (`ipp`, `idScenario`, `mesure_protection`, `suivi
 ('1', 19, '1', '1', '1'),
 ('1', 19, '1', '1', '1'),
 ('12', 19, '1', '11', '1'),
-('a', 19, 'a', 'a', 'a');
+('a', 19, 'a', 'a', 'a'),
+('1', 20, '1', '1', '1');
 
 -- --------------------------------------------------------
 
@@ -366,7 +392,8 @@ CREATE TABLE `historiquesoins` (
 
 INSERT INTO `historiquesoins` (`idSoin`, `soin`, `ipp`, `idScenario`) VALUES
 (1, 'Du 10 au 17/09/18 Chirurgie - Clinique de Wignehies', '9068', 1),
-(2, 'Du 21/05 au 01/06/19 Chirurgie -  Clinique de Wignehies', '9068', 1);
+(2, 'Du 21/05 au 01/06/19 Chirurgie -  Clinique de Wignehies', '9068', 1),
+(3, 'Du 21/05 au 01/06/19 Chirurgie -  Clinique de Wignehies', '1', 20);
 
 -- --------------------------------------------------------
 
@@ -396,7 +423,8 @@ INSERT INTO `informationsmedicale` (`ipp`, `idScenario`, `medecin_traitant`, `ad
 ('1', 19, '1', '1', '1', '1'),
 ('1', 19, '1', '1', '1', '1'),
 ('12', 19, '1', '1', '1', '1'),
-('a', 19, 'a', 'a', 'a', 'a');
+('a', 19, 'a', 'a', 'a', 'a'),
+('1', 20, '1', '1', '1', '1');
 
 -- --------------------------------------------------------
 
@@ -535,7 +563,27 @@ INSERT INTO `log` (`idLog`, `date`, `idUtil`, `actions`) VALUES
 (21, '2023-01-10 10:28:47', 21, 'Connexion'),
 (22, '2023-01-10 10:29:22', 0, 'Connexion'),
 (23, '2023-01-10 10:39:00', 21, 'Connexion'),
-(24, '2023-01-10 11:02:30', 21, 'Suppression du DPI : ');
+(24, '2023-01-10 11:02:30', 21, 'Suppression du DPI : '),
+(25, '2023-05-03 13:46:04', 18, 'Connexion'),
+(26, '2023-05-03 13:47:32', 18, 'Création du DPI du patient 1 par le prof'),
+(27, '2023-05-03 13:52:43', 0, 'Connexion'),
+(28, '2023-05-03 13:59:45', 18, 'Connexion'),
+(29, '2023-05-09 08:16:31', -1, 'Connexion'),
+(30, '2023-05-09 08:19:33', -1, 'Connexion'),
+(31, '2023-05-09 08:21:56', -1, 'Connexion'),
+(32, '2023-05-09 08:22:20', -1, 'Connexion'),
+(33, '2023-05-09 08:23:05', -1, 'Connexion'),
+(34, '2023-05-09 08:23:05', -1, 'Connexion'),
+(35, '2023-05-09 08:24:21', -1, 'Connexion'),
+(36, '2023-05-09 08:24:21', -1, 'Connexion'),
+(37, '2023-05-09 13:06:50', 18, 'Connexion'),
+(38, '2023-05-10 14:36:57', 18, 'Connexion'),
+(39, '2023-05-10 14:42:34', 18, 'Connexion'),
+(40, '2023-05-16 06:19:18', -1, 'Connexion'),
+(41, '2023-05-16 06:21:09', -1, 'Connexion'),
+(42, '2023-05-24 12:02:00', 0, 'Connexion'),
+(43, '2023-05-24 12:09:05', 0, 'Connexion'),
+(44, '2023-05-24 12:10:36', 18, 'Connexion');
 
 -- --------------------------------------------------------
 
@@ -578,7 +626,8 @@ INSERT INTO `macrocibleentree` (`ipp`, `idScenario`, `syntheseentree`, `hygienec
 ('1', 19, '1', '1', '1', '1', '1', '1', '1'),
 ('1', 19, '1', '1', '1', '1', '1', '1', '1'),
 ('12', 19, '1', '1', '11', '1', '1', '1', '1'),
-('a', 19, 'a', 'a', 'a', 'a', 'a', 'a', 'a');
+('a', 19, 'a', 'a', 'a', 'a', 'a', 'a', 'a'),
+('1', 20, '1', '1', '1', '1', '1', '1', '1');
 
 -- --------------------------------------------------------
 
@@ -617,7 +666,7 @@ INSERT INTO `mail` (`idMail`, `objet`, `message`, `date`, `expediteur`, `destina
 (15, 'Test', 'nzdjklaendk', '2022-12-02 14:45:54', 18, 8, NULL, 0),
 (16, 'Test', 'nzdjklaendk', '2022-12-02 14:45:58', 18, 18, NULL, 0),
 (17, 'Test', 'nzdjklaendk', '2022-12-02 14:45:59', 18, 8, NULL, 0),
-(18, 'Test', 'nzdjklaendk', '2022-12-02 14:46:00', 18, 18, NULL, 0),
+(18, 'Test', 'nzdjklaendk', '2022-12-02 14:46:00', 18, 18, NULL, 1),
 (19, 'aaa', '....', '2022-12-05 10:00:19', 21, 21, NULL, 1),
 (20, 'Réponse à votre question ', 'aaa', '2023-01-04 10:08:01', 0, 21, NULL, 1),
 (21, 'test', 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', '2023-01-04 10:09:09', 21, 22, NULL, 0);
@@ -705,7 +754,8 @@ CREATE TABLE `patient` (
 INSERT INTO `patient` (`ipp`, `idScenario`, `nom`, `prenom`, `ddn`, `poids`, `age`, `taille`, `iep`, `dde`, `dds`, `lieuHP`) VALUES
 ('a', 14, 'a', 'a', '2022-11-10', 'a', 'a', 'a', 'a', '2022-11-16', '2022-10-31', 'a'),
 ('aa', 17, 'a', 'a', '2022-11-24', 'a', 'a', 'a', 'a', '2022-11-24', '2022-11-24', 'a'),
-('1', 18, '1', '1', '2022-11-01', '1', '1', '1', '1', '2022-11-08', '2022-11-25', '1');
+('1', 18, '1', '1', '2022-11-01', '1', '1', '1', '1', '2022-11-08', '2022-11-25', '1'),
+('1', 20, '1', '1', '2023-05-12', '1', '1', '1', '1', '2023-05-18', '2023-05-26', '1');
 
 -- --------------------------------------------------------
 
@@ -870,7 +920,8 @@ INSERT INTO `question_support` (`idQuestion`, `categorie`, `question`, `reponse`
 (22, '', '', ''),
 (23, '', '', ''),
 (24, '', '', ''),
-(25, '', '', '');
+(25, '', '', ''),
+(26, 'Compte', 'Je sais pas comment me connecter à mon compte woula', 'Rentre tes identifiants et casse pas les couilles');
 
 -- --------------------------------------------------------
 
@@ -926,7 +977,9 @@ INSERT INTO `simulation` (`idScenario`, `nom`, `cle`, `etat`, `description`, `id
 (16, 'ScenarioSansNom', '', 1, '', 21),
 (17, 'ScenarioSansNom', '', 1, '', 21),
 (18, 'ScenarioSansNom', '', 1, '', 21),
-(19, 'ScenarioSansNom', '', 0, '', 21);
+(19, 'ScenarioSansNom', '', 0, '', 21),
+(20, 'Test', '1234', 0, 'qdfvdfbzerb', 18),
+(21, NULL, NULL, NULL, NULL, 18);
 
 -- --------------------------------------------------------
 
@@ -953,7 +1006,8 @@ INSERT INTO `traitementdomicile` (`traitement`, `ipp`, `idScenario`) VALUES
 ('1', '1', 19),
 ('1', '1', 19),
 ('1', '12', 19),
-('a', 'a', 19);
+('a', 'a', 19),
+('1', '1', 20);
 
 -- --------------------------------------------------------
 
@@ -975,17 +1029,13 @@ CREATE TABLE `utilisateur` (
 --
 
 INSERT INTO `utilisateur` (`idUtil`, `prenom`, `nom`, `role`, `mail`, `mdp`) VALUES
+(-1, 'test', 'test', 1, 'test@test.com', '8bb6118f8fd6935ad0876a3be34a717d32708ffd'),
 (0, 'Admin', 'DPI', 3, 'sae.dpi123456789@gmail.com', '26e7000e332c7f0d7187d52df1432119c4a1c873'),
-(7, 'Thomas', 'Sandra', 1, 'dellouealexandre36@gmail.com', '916db0d346d649f82db257aaa0f9a28adea47e3e'),
 (8, 'Anthony', 'Williame', 2, 'Anthony.williame90@gmail.com', '48702402390800348772c2161b6c1d0336e84122'),
-(9, 'Nathan', 'Lermigeaux', 1, 'scorrios@gmail.com', '64022ea6c38a335ea56c2c6b4666d4f901e343b8'),
 (12, 'Thomas', 'Sandra', 2, 'Thomas.Sandra@uphf.fr', '22f734cb29a085992374edd3cf2a7e2876777ae1'),
-(14, 'Anthony', 'WIlliame', 1, 'anthony.williame@uphf.fr', 'd311b1c8e5fe83187cf2d83c8e080dbcff9fc4ef'),
 (18, 'Thomas', 'Sandra', 2, 'thomassandradu0059@gmail.com', '22f734cb29a085992374edd3cf2a7e2876777ae1'),
-(19, 'Anthony', 'Williame', 1, 'anthony.williame@gmail.com', '48702402390800348772c2161b6c1d0336e84122'),
 (20, 'Nathan', 'Lermigeaux', 2, 'nathanlermigeaux@gmail.com', '64022ea6c38a335ea56c2c6b4666d4f901e343b8'),
-(21, 'Theo', 'Vesque 2', 2, 'theo@gmail.com', '15035ea2261c520ccabda771d17fe522667d7dd5'),
-(22, 'Theo', 'Vesque', 1, 'theo1@gmail.com', '15035ea2261c520ccabda771d17fe522667d7dd5');
+(21, 'Theo', 'Vesque 2', 2, 'theo@gmail.com', '15035ea2261c520ccabda771d17fe522667d7dd5');
 
 -- --------------------------------------------------------
 
@@ -1077,6 +1127,12 @@ ALTER TABLE `biologie`
 --
 ALTER TABLE `checkutilisateur`
   ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `commentaire_correction`
+--
+ALTER TABLE `commentaire_correction`
+  ADD PRIMARY KEY (`id_commentaire`);
 
 --
 -- Indexes for table `courriers`
@@ -1221,7 +1277,13 @@ ALTER TABLE `valeur_medicament_simu`
 -- AUTO_INCREMENT for table `checkutilisateur`
 --
 ALTER TABLE `checkutilisateur`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `commentaire_correction`
+--
+ALTER TABLE `commentaire_correction`
+  MODIFY `id_commentaire` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
 
 --
 -- AUTO_INCREMENT for table `diagrammesimu`
@@ -1233,7 +1295,7 @@ ALTER TABLE `diagrammesimu`
 -- AUTO_INCREMENT for table `diagrammesoins`
 --
 ALTER TABLE `diagrammesoins`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
 
 --
 -- AUTO_INCREMENT for table `historiquesimu`
@@ -1245,7 +1307,7 @@ ALTER TABLE `historiquesimu`
 -- AUTO_INCREMENT for table `historiquesoins`
 --
 ALTER TABLE `historiquesoins`
-  MODIFY `idSoin` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `idSoin` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `jours_prescriptions`
@@ -1263,7 +1325,7 @@ ALTER TABLE `jours_prescriptions_simu`
 -- AUTO_INCREMENT for table `log`
 --
 ALTER TABLE `log`
-  MODIFY `idLog` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=25;
+  MODIFY `idLog` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=45;
 
 --
 -- AUTO_INCREMENT for table `mail`
@@ -1311,7 +1373,7 @@ ALTER TABLE `question_etu`
 -- AUTO_INCREMENT for table `question_support`
 --
 ALTER TABLE `question_support`
-  MODIFY `idQuestion` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=26;
+  MODIFY `idQuestion` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
 
 --
 -- AUTO_INCREMENT for table `reponse`
@@ -1329,13 +1391,13 @@ ALTER TABLE `simuaccess`
 -- AUTO_INCREMENT for table `simulation`
 --
 ALTER TABLE `simulation`
-  MODIFY `idScenario` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=20;
+  MODIFY `idScenario` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
 
 --
 -- AUTO_INCREMENT for table `utilisateur`
 --
 ALTER TABLE `utilisateur`
-  MODIFY `idUtil` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=23;
+  MODIFY `idUtil` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
 
 --
 -- AUTO_INCREMENT for table `valeur_medicament`
