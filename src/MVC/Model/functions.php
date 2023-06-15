@@ -186,5 +186,13 @@ function deleteAll($table, $db) {
     $sql->execute();
 }
 
+function selectScenario($db) {
+    $selectScenario = $db->prepare("SELECT * FROM simulation ORDER BY idScenario DESC limit 1");
+    $selectScenario->execute();
+    $select = $selectScenario->fetch();
+    
+    return $select;
+}
+
 
 ?>

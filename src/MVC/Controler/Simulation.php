@@ -50,6 +50,8 @@ function correct($idE, $page) {
 
 function creer($name, $acces, $etat, $description, $idUtil, $page, $db) {
 	insertInto("simulation(nom, cle, etat, description, idCreateur)", "(?, ?, ?, ?, ?)", array($name, $acces, $etat, $description, $idUtil), $db);
+	$simulation = selectScenario($db);
+	$_SESSION['idScenario'] = $simulation['idScenario'];
 	page($page);
 }
 

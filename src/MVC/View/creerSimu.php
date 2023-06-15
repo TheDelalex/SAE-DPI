@@ -16,6 +16,7 @@ ini_set("display_errors", 1);
 if(session_cache_expire() == 0) {
     session_destroy();
 } 
+
 ?>
 
 <!DOCTYPE html>
@@ -37,7 +38,7 @@ if(session_cache_expire() == 0) {
     <form method="POST">
             <input type="text" placeholder="Nom du Scenario" name="name" class="input_message">
             <input type="text" placeholder="Mot de Passe" name="acces" class="input_mdp">
-            <textarea rows="4" cols="50" name="description" placeholder="Entrez votre description ..." class="input_description"></textarea>
+            <textarea rows="4" cols="50" name="description" placeholder="Entrez vos consignes ..." class="input_description"></textarea>
             <div id="newQ">
                 <!-- Ajout des nouvelles questions dans cette div-->
             </div>
@@ -49,11 +50,11 @@ if(session_cache_expire() == 0) {
             </label>
         </div>
         <div class="container_button">
+            <input type="button" value="Ajouter une Question" name="addQ" class="button" onclick="addQuestion()">
             <input type="submit" value="Accéder aux dossiers patient" class="button" name="submit">
             <input type="submit" value="Quitter et Sauvegarder" name="back" class="button">
         </div>
         <div class="center">
-            <input type="button" value="Ajouter une Question" name="addQ" class="button" onclick="addQuestion()">
             <input type="submit" value="Annuler" name="cancel" class="button">
         </div>
     </form>

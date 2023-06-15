@@ -7,6 +7,10 @@
  * @version 1.0
  * @author Thomas Sandra <thomas.sandra@uphf.fr>
  */
+
+ error_reporting(E_ALL);
+ini_set("display_errors", 1);
+
 ?>
 
 <!DOCTYPE html>
@@ -20,11 +24,13 @@
 </head>
 <body>
     <?php require(userConnected());
+    
+
     ?>
     <div class="container">
         <!-- visibilité du scénario pour l'étudiant -->
         <p>Nom : <?php echo $scenario['nom']; ?></p>
-        <p>Description : <?php echo $scenario['description']; ?></p>
+        <p>Consignes : <?php echo $scenario['description']; ?></p>
         <form method="POST">
             <!-- Si l'utilisateur a déjà entré les réponses, elles seront affichés dans les input, sinon il pourra les rentrés -->
             <?php $afficheReponse = $db->prepare("SELECT * FROM reponse WHERE idUtilisateur = ? AND idScenario = ? AND idQuestion = ?"); ?>
@@ -36,19 +42,29 @@
             <?php endforeach; ?>
             <div class="container_button">
                 <!-- Le bouton accéder aux dossiers patient permettra à l'utilisateur de voir tous les patients du scénario-->
+                <input type="submit" value="Enregistrer vos réponses" class="button" name="valider_reponses">
                 <input type="submit" value="Accéder aux dossiers patient" class="button" name="submit">
                 <!-- Le bouton Enregistrer et Quitter enregistrera toute les données que l'utilisateur a ajouté au scénario (réponses, modification de dossier patient) et retourna sur la page de toutes les simulations (cette action ne permettra plus à l'étudiant de modifier quoi que ce soit donc fermera le scénario) -->
                 <input type="submit" value="Enregistrer et Quitter" name="back" class="button">
             </div>
         </form>
     </div>
+
+    <?php
+
+        if(isset($_POST['valider_reponses'])) {
+        }
+
+    ?>
+
+
     <?php if(isset($_POST['submit'])) {
         foreach($questions as $question) {
             $afficheReponse->execute(array($_SESSION['idUtil'], $_SESSION['idScenario'], $question['idQuestion']));
             $reponse = $afficheReponse->fetch();
-            if($reponse == null) {
+            if($reponse != null) {
                 if($question['idQuestion']!=null) {
-                    insertDPI("reponse(idQuestion, idUtilisateur, idScenario, question)","(?,?,?,?)",array($question['idQuestion'],$_SESSION['idUtil'], $_SESSION['idScenario'], $question['question']), $db);
+                    insertInto("reponse(idQuestion, idUtilisateur, idScenario, question)","(?,?,?,?)",array($question['idQuestion'],$_SESSION['idUtil'], $_SESSION['idScenario'], $question['Qscenario']), $db);
                 }
             } else {
                 setResponse("reponse", "reponse = ?", "idQuestion = ? AND idScenario = ? AND idUtilisateur = ?", array($_POST['reponse' . $question['idQuestion']], $question['idQuestion'], $_SESSION['idScenario'], $_SESSION['idUtil']), $db);
@@ -62,7 +78,7 @@
             $afficheReponse->execute(array($_SESSION['idUtil'], $_SESSION['idScenario'], $question['idQuestion']));
             $reponse = $afficheReponse->fetch();
             if($reponse == null) {
-                insertDPI("reponse(idQuestion, idUtilisateur, idScenario, question)","(?,?,?,?)",array($question['idQuestion'],$_SESSION['idUtil'], $_SESSION['idScenario'], $question['question']), $db);
+                insertInto("reponse(idQuestion, idUtilisateur, idScenario, question)","(?,?,?,?)",array($question['idQuestion'],$_SESSION['idUtil'], $_SESSION['idScenario'], $question['Qscenario']), $db);
             } else {
                 setResponse("reponse", "reponse = ?", "idQuestion = ? AND idScenario = ? AND idUtilisateur = ?", array($_POST['reponse' . $question['idQuestion']], $question['idQuestion'], $_SESSION['idScenario'], $_SESSION['idUtil']), $db);
             }
