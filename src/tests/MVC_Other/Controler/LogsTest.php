@@ -1,5 +1,5 @@
 <?php
-require 'MVC_Other/Model/functions.php';
+require 'MVC/Model/functions.php';
 
 function recupval($name, $db) {
     $nom = selectWhere("idUtil", "utilisateur", "nom = ?", array($name), false, $db);

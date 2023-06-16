@@ -22,7 +22,7 @@
 <body>
 
 <?php
-include('../View/Banniere.html');
+include(userConnected());
 require('../Model/connexion_DB.php');
 
 $selectMail = $db->prepare("SELECT * FROM utilisateur");

@@ -1,5 +1,5 @@
 <?php
-require 'MVC_Other/Model/functions.php';
+require 'MVC/Model/functions.php';
 
 function userConnected() {
     if($_SESSION['role'] == 3) {
