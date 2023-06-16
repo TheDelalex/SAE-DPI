@@ -81,7 +81,7 @@
 											"top": 57,
 											"width": 821,
 											"height": 13,
-											"text": "PC"
+											"text": "Serveur local"
 										},
 										{
 											"_type": "LabelView",
@@ -2123,7 +2123,7 @@
 					"_parent": {
 						"$ref": "AAAAAAGIvlA+yDsI+/Q="
 					},
-					"name": "PC"
+					"name": "Serveur local"
 				},
 				{
 					"_type": "UMLNode",
