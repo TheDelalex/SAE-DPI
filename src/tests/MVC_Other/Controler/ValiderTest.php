@@ -1,5 +1,5 @@
 <?php
-require 'MVC_Other/Model/functions.php';
+require 'MVC/Model/functions.php';
 
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\SMTP;
